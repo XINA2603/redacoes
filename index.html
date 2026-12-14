@@ -24,8 +24,6 @@
       --forest-hover: #175739;
       --sapphire: #234f82;
       --sapphire-hover: #1b3d65;
-      --amber: #b45309;
-      --amber-soft: #fef3c7;
       --border: #dfd7c8;
       --shadow-soft: 0 6px 22px rgba(30, 36, 43, 0.06);
     }
@@ -43,10 +41,7 @@
       flex-direction: column;
     }
 
-    h1, h2, h3, .font-editorial {
-      font-family: 'Fraunces', Georgia, serif;
-      letter-spacing: -0.015em;
-    }
+    h1, h2, h3, .font-editorial { font-family: 'Fraunces', Georgia, serif; letter-spacing: -0.015em; }
 
     header.topbar {
       background: rgba(255, 253, 249, 0.96);
@@ -73,10 +68,7 @@
       font-family: 'Fraunces', Georgia, serif; font-size: 15px; font-weight: 700;
       box-shadow: 0 2px 6px rgba(143, 45, 39, 0.25);
     }
-    .brand-sub {
-      font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
-      color: var(--ink-muted); font-weight: 700; display: block;
-    }
+    .brand-sub { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); font-weight: 700; display: block; }
 
     .nav-tabs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .nav-btn {
@@ -85,9 +77,7 @@
       transition: all 0.15s ease;
     }
     .nav-btn:hover { background: #ece5d8; color: var(--ink-primary); }
-    .nav-btn.active {
-      background: var(--accent-soft); color: var(--accent-editorial); border-color: var(--accent-border);
-    }
+    .nav-btn.active { background: var(--accent-soft); color: var(--accent-editorial); border-color: var(--accent-border); }
 
     .user-session-box { display: flex; align-items: center; gap: 10px; }
     .user-pill {
@@ -95,73 +85,106 @@
       font-size: 12px; background: #efe9dc; border: 1px solid var(--border);
       padding: 4px 11px 4px 5px; border-radius: 999px; color: var(--ink-primary); font-weight: 600;
     }
-    .avatar-top {
-      width: 26px; height: 26px; border-radius: 999px; object-fit: cover;
-      border: 1.5px solid var(--accent-editorial); display: none;
-    }
+    .avatar-top { width: 26px; height: 26px; border-radius: 999px; object-fit: cover; border: 1.5px solid var(--accent-editorial); display: none; }
     .avatar-top.visible { display: block; }
-
-    .avatar-aluno {
-      width: 36px; height: 36px; border-radius: 999px; object-fit: cover;
-      border: 1.5px solid var(--border); flex-shrink: 0; background: #e8e0d2;
-    }
+    .avatar-aluno { width: 36px; height: 36px; border-radius: 999px; object-fit: cover; border: 1.5px solid var(--border); flex-shrink: 0; background: #e8e0d2; }
     .aluno-row-identity { display: flex; align-items: center; gap: 10px; }
 
     .view { display: none; flex: 1; }
     .view.active { display: flex; flex-direction: column; }
 
-    /* LOGIN */
+    /* TELA DE INÍCIO COM OBRAS CLÁSSICAS E CÍRCULO MINIMALISTA ("PLOP") */
     #view-login {
+      position: relative;
       align-items: center;
       justify-content: center;
       padding: 28px 16px;
-      background:
-        radial-gradient(circle at top left, rgba(143, 45, 39, 0.16), transparent 48%),
-        linear-gradient(155deg, #1d242b 0%, #2d3741 55%, #1d242b 100%);
+      overflow: hidden;
+      background: #14181d;
     }
+    .login-bg-layer { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+    .login-bg-slide {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      opacity: 0; transform: scale(1);
+      transition: opacity 1.6s ease-in-out, transform 12s ease-out;
+      filter: brightness(0.76) contrast(1.03);
+    }
+    .login-bg-slide.current { opacity: 1; transform: scale(1.05); }
+    .login-bg-vignette { position: absolute; inset: 0; background: radial-gradient(circle at center, rgba(15, 19, 24, 0.14) 0%, rgba(12, 15, 20, 0.58) 100%); }
+    .login-art-credit {
+      position: absolute; left: 16px; bottom: 14px; z-index: 2;
+      font-size: 11.5px; color: rgba(255, 255, 255, 0.9);
+      background: rgba(15, 19, 24, 0.55); padding: 5px 12px; border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16); backdrop-filter: blur(4px);
+      max-width: calc(100% - 32px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .login-orb {
+      position: relative; z-index: 3; width: 276px; height: 276px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.36), 0 0 0 8px rgba(255, 255, 255, 0.16);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 28px;
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+    }
+    .login-orb:hover { transform: scale(1.03); }
+    .login-orb.plopping { animation: orbPlopOut 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; pointer-events: none; }
+    @keyframes orbPlopOut {
+      0% { transform: scale(1); opacity: 1; }
+      45% { transform: scale(1.18); opacity: 0.95; }
+      100% { transform: scale(1.42); opacity: 0; }
+    }
+
+    .orb-monogram {
+      width: 40px; height: 40px; border-radius: 50%; background: #1e242b; color: #ffffff;
+      font-family: 'Fraunces', Georgia, serif; font-size: 18px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; margin-bottom: 10px;
+    }
+    .login-orb h1 { font-size: 20px; color: #1e242b; line-height: 1.2; margin-bottom: 6px; }
+    .login-orb p { font-size: 11.5px; color: #64748b; margin-bottom: 16px; line-height: 1.4; }
+    .orb-trigger-btn {
+      background: #1e242b; color: #ffffff; border: none; border-radius: 999px;
+      padding: 10px 20px; font-size: 12.5px; font-weight: 700; letter-spacing: 0.02em;
+      cursor: pointer; box-shadow: 0 6px 16px rgba(30, 36, 43, 0.22);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    .orb-trigger-btn:hover { background: var(--accent-editorial); transform: translateY(-1px); }
+
     .login-card {
-      background: var(--bg-paper); width: 100%; max-width: 445px; border-radius: 14px;
-      overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.38); border: 1px solid rgba(255,255,255,0.12);
+      position: relative; z-index: 3; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(14px);
+      width: 100%; max-width: 430px; border-radius: 22px; overflow: hidden;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.42); border: 1px solid rgba(255, 255, 255, 0.65);
+      display: none;
     }
-    .login-header {
-      background: linear-gradient(135deg, var(--accent-editorial) 0%, var(--accent-editorial-dark) 100%);
-      color: #fffaf5; padding: 22px 24px; text-align: center;
+    .login-card.open { display: block; animation: cardPlopIn 0.46s cubic-bezier(0.22, 1.35, 0.36, 1) forwards; }
+    @keyframes cardPlopIn {
+      0% { opacity: 0; transform: scale(0.68); border-radius: 140px; }
+      65% { opacity: 1; transform: scale(1.03); border-radius: 24px; }
+      100% { opacity: 1; transform: scale(1); border-radius: 22px; }
     }
-    .login-header h1 { font-size: 22px; margin-bottom: 5px; font-weight: 700; }
-    .login-header p { font-size: 12.5px; opacity: 0.92; }
-    .google-login-box {
-      padding: 16px 22px 13px; border-bottom: 1px solid var(--border); text-align: center; background: #faf6ef;
+
+    .login-header { position: relative; background: #ffffff; color: var(--ink-primary); padding: 20px 24px 14px; text-align: center; border-bottom: 1px solid #eceff3; }
+    .login-header h1 { font-size: 20px; margin-bottom: 3px; font-weight: 700; color: #1e242b; }
+    .login-header p { font-size: 12px; color: var(--ink-muted); }
+    .login-close-orb {
+      position: absolute; top: 14px; right: 14px; width: 28px; height: 28px; border-radius: 50%;
+      border: 1px solid #e2e8f0; background: #f8fafc; color: #64748b; font-size: 14px; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
     }
-    #googleBtnWrap {
-      min-height: 42px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-    .login-tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--border); background: #f3ece0; }
-    .login-tab {
-      padding: 12px; border: none; background: transparent; font-weight: 700; font-size: 13px;
-      color: var(--ink-muted); cursor: pointer; border-bottom: 3px solid transparent;
-    }
-    .login-tab.active {
-      color: var(--accent-editorial); border-bottom-color: var(--accent-editorial); background: var(--bg-paper);
-    }
-    .login-body { padding: 20px 22px; }
-    .link-btn {
-      background: none; border: none; color: var(--sapphire); font-size: 13px;
-      font-weight: 700; cursor: pointer; text-decoration: underline;
-    }
+    .login-close-orb:hover { background: #fee2e2; color: var(--accent-editorial); border-color: #fecaca; }
+
+    .google-login-box { padding: 14px 22px 12px; border-bottom: 1px solid #eceff3; text-align: center; background: #fafbfc; }
+    #googleBtnWrap { min-height: 42px; display: flex; justify-content: center; align-items: center; }
+    .login-tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid #eceff3; background: #f4f6f8; }
+    .login-tab { padding: 11px; border: none; background: transparent; font-weight: 700; font-size: 13px; color: var(--ink-muted); cursor: pointer; border-bottom: 2.5px solid transparent; }
+    .login-tab.active { color: var(--accent-editorial); border-bottom-color: var(--accent-editorial); background: #ffffff; }
+    .login-body { padding: 18px 22px 20px; background: #ffffff; }
+    .link-btn { background: none; border: none; color: var(--sapphire); font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: underline; }
 
     /* LAYOUT GERAL */
     .container { max-width: 1180px; width: 100%; margin: 22px auto; padding: 0 16px 40px; }
-    .card {
-      background: var(--bg-paper); border: 1px solid var(--border); border-radius: 12px;
-      padding: 20px 22px; box-shadow: var(--shadow-soft); margin-bottom: 18px;
-    }
-    .card-title {
-      font-size: 17px; font-weight: 700; margin-bottom: 14px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-    }
+    .card { background: var(--bg-paper); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; box-shadow: var(--shadow-soft); margin-bottom: 18px; }
+    .card-title { font-size: 17px; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
@@ -175,9 +198,7 @@
       width: 100%; border: 1px solid #cfc5b4; border-radius: 8px; padding: 9px 12px;
       font-size: 14px; font-family: inherit; background: #fff; color: var(--ink-primary);
     }
-    input:focus, select:focus, textarea:focus {
-      outline: none; border-color: var(--accent-editorial); box-shadow: 0 0 0 3px rgba(143, 45, 39, 0.12);
-    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent-editorial); box-shadow: 0 0 0 3px rgba(143, 45, 39, 0.12); }
 
     .btn {
       border: none; border-radius: 8px; padding: 9px 15px; font-size: 13px; font-weight: 700;
@@ -203,33 +224,20 @@
       cursor: pointer; font-size: 13px; font-weight: 600; color: var(--ink-primary);
       display: flex; align-items: center; gap: 8px;
     }
-    .turma-pill.active {
-      background: var(--accent-soft); border-color: var(--accent-editorial); color: var(--accent-editorial);
-    }
+    .turma-pill.active { background: var(--accent-soft); border-color: var(--accent-editorial); color: var(--accent-editorial); }
     .pill-count { background: #e6dfd1; color: var(--ink-primary); font-size: 11px; padding: 2px 7px; border-radius: 999px; font-weight: 700; }
     .turma-pill.active .pill-count { background: var(--accent-editorial); color: #fff; }
 
     .subtabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
     .toggle-tipo { display: flex; gap: 8px; margin-bottom: 12px; }
-    .toggle-tipo button {
-      flex: 1; padding: 10px; border: 1px solid #cfc5b4; background: #f7f3eb;
-      border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; color: var(--ink-secondary);
-    }
-    .toggle-tipo button.active {
-      background: var(--accent-soft); border-color: var(--accent-editorial); color: var(--accent-editorial);
-    }
+    .toggle-tipo button { flex: 1; padding: 10px; border: 1px solid #cfc5b4; background: #f7f3eb; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; color: var(--ink-secondary); }
+    .toggle-tipo button.active { background: var(--accent-soft); border-color: var(--accent-editorial); color: var(--accent-editorial); }
 
-    .dropzone {
-      border: 2px dashed #b9ae9b; border-radius: 10px; padding: 22px;
-      text-align: center; background: #faf6ef; cursor: pointer;
-    }
+    .dropzone { border: 2px dashed #b9ae9b; border-radius: 10px; padding: 22px; text-align: center; background: #faf6ef; cursor: pointer; }
     .dropzone:hover { border-color: var(--accent-editorial); background: var(--accent-soft); }
     .preview-upload { max-height: 280px; max-width: 100%; margin-top: 10px; border-radius: 8px; border: 1px solid var(--border); }
 
-    .kpi {
-      background: var(--bg-paper); border: 1px solid var(--border); border-radius: 10px;
-      padding: 14px 16px; box-shadow: var(--shadow-soft);
-    }
+    .kpi { background: var(--bg-paper); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; box-shadow: var(--shadow-soft); }
     .kpi-label { font-size: 12px; color: var(--ink-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
     .kpi-value { font-size: 24px; font-weight: 800; margin-top: 4px; font-family: 'Fraunces', Georgia, serif; }
 
@@ -244,318 +252,87 @@
     .badge-zero { background: #fee2e2; color: #991b1b; }
     .badge-rec { background: #e0e7ff; color: #1e3a8a; }
 
-    .rec-banner {
-      background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a;
-      padding: 12px 14px; border-radius: 10px; margin-bottom: 14px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-    }
+    .rec-banner { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; padding: 12px 14px; border-radius: 10px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .blind-box { background: #faf6ef; border: 1px dashed #b9ae9b; border-radius: 8px; padding: 10px; font-size: 12px; }
 
-    .blind-box {
-      background: #faf6ef; border: 1px dashed #b9ae9b; border-radius: 8px;
-      padding: 10px; font-size: 12px;
-    }
+    /* ESPAÇO LÚDICO & MANUAIS INTERATIVOS */
+    .student-playground { margin-top: 26px; display: flex; flex-direction: column; gap: 18px; }
+    .playground-divider { display: flex; align-items: center; gap: 12px; color: var(--ink-muted); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+    .playground-divider::before, .playground-divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
 
-    /* =========================================================================
-       ESPAÇO LÚDICO & MANUAIS INTERATIVOS (ALUNOS E PROFESSORES)
-       ========================================================================= */
-    .student-playground {
-      margin-top: 26px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-    .playground-divider {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      color: var(--ink-muted);
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-    .playground-divider::before,
-    .playground-divider::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
-
-    .manual-player {
-      background: linear-gradient(145deg, #1e242b 0%, #2a333d 100%);
-      color: #fffaf5;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid #374151;
-      box-shadow: 0 14px 34px rgba(30, 36, 43, 0.16);
-    }
-    .manual-player.prof-theme {
-      background: linear-gradient(145deg, #27191a 0%, #382224 100%);
-      border-color: #5c3336;
-    }
-    .manual-topbar {
-      background: rgba(0, 0, 0, 0.28);
-      padding: 12px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    }
+    .manual-player { background: linear-gradient(145deg, #1e242b 0%, #2a333d 100%); color: #fffaf5; border-radius: 14px; overflow: hidden; border: 1px solid #374151; box-shadow: 0 14px 34px rgba(30, 36, 43, 0.16); }
+    .manual-player.prof-theme { background: linear-gradient(145deg, #27191a 0%, #382224 100%); border-color: #5c3336; }
+    .manual-topbar { background: rgba(0, 0, 0, 0.28); padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
     .manual-dots { display: flex; align-items: center; gap: 6px; }
     .manual-dot { width: 10px; height: 10px; border-radius: 999px; background: #ef4444; }
     .manual-dot:nth-child(2) { background: #f59e0b; }
     .manual-dot:nth-child(3) { background: #10b981; }
-    .manual-live-pill {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(143, 45, 39, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      letter-spacing: 0.04em;
-    }
+    .manual-live-pill { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: rgba(143, 45, 39, 0.85); border: 1px solid rgba(255, 255, 255, 0.2); letter-spacing: 0.04em; }
 
-    .manual-stage {
-      padding: 24px 22px;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 20px;
-      align-items: center;
-      min-height: 235px;
-    }
-    @media (max-width: 820px) {
-      .manual-stage { grid-template-columns: 1fr; }
-    }
-    .manual-step-tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #fca5a5;
-      margin-bottom: 6px;
-    }
-    .manual-stage h3 {
-      font-size: 21px;
-      color: #fffaf5;
-      margin-bottom: 10px;
-      line-height: 1.25;
-    }
-    .manual-stage p {
-      font-size: 13.5px;
-      line-height: 1.6;
-      color: #d1d5db;
-      margin-bottom: 12px;
-    }
-    .manual-tip-box {
-      background: rgba(255, 255, 255, 0.08);
-      border-left: 3px solid #f59e0b;
-      padding: 9px 12px;
-      border-radius: 6px;
-      font-size: 12.5px;
-      color: #fef3c7;
-    }
+    .manual-stage { padding: 24px 22px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; align-items: center; min-height: 235px; }
+    @media (max-width: 820px) { .manual-stage { grid-template-columns: 1fr; } }
+    .manual-step-tag { display: inline-block; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #fca5a5; margin-bottom: 6px; }
+    .manual-stage h3 { font-size: 21px; color: #fffaf5; margin-bottom: 10px; line-height: 1.25; }
+    .manual-stage p { font-size: 13.5px; line-height: 1.6; color: #d1d5db; margin-bottom: 12px; }
+    .manual-tip-box { background: rgba(255, 255, 255, 0.08); border-left: 3px solid #f59e0b; padding: 9px 12px; border-radius: 6px; font-size: 12.5px; color: #fef3c7; }
+    .manual-screen-mock { background: #fffdf9; color: var(--ink-primary); border-radius: 10px; padding: 16px; border: 1px solid rgba(255, 255, 255, 0.25); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3); animation: fadeSlideIn 0.35s ease; }
+    @keyframes fadeSlideIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-    .manual-screen-mock {
-      background: #fffdf9;
-      color: var(--ink-primary);
-      border-radius: 10px;
-      padding: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
-      animation: fadeSlideIn 0.35s ease;
-    }
-    @keyframes fadeSlideIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .manual-progress-track {
-      height: 4px;
-      background: rgba(255, 255, 255, 0.14);
-      width: 100%;
-    }
-    .manual-progress-fill {
-      height: 100%;
-      background: #f59e0b;
-      width: 0%;
-      transition: width 0.25s linear;
-    }
-
-    .manual-controls {
-      padding: 12px 18px;
-      background: rgba(0, 0, 0, 0.22);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .manual-progress-track { height: 4px; background: rgba(255, 255, 255, 0.14); width: 100%; }
+    .manual-progress-fill { height: 100%; background: #f59e0b; width: 0%; transition: width 0.25s linear; }
+    .manual-controls { padding: 12px 18px; background: rgba(0, 0, 0, 0.22); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .manual-step-pills { display: flex; gap: 6px; flex-wrap: wrap; }
-    .m-step-btn {
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(255, 255, 255, 0.06);
-      color: #e5e7eb;
-      padding: 5px 10px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .m-step-btn.active {
-      background: #fffaf5;
-      color: var(--accent-editorial);
-      border-color: #fffaf5;
-      font-weight: 700;
-    }
+    .m-step-btn { border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.06); color: #e5e7eb; padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .m-step-btn.active { background: #fffaf5; color: var(--accent-editorial); border-color: #fffaf5; font-weight: 700; }
 
-    .achievements-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
+    .achievements-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     @media (max-width: 760px) { .achievements-grid { grid-template-columns: 1fr; } }
-
-    .badge-card {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      background: #faf6ef;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      opacity: 0.55;
-      transition: all 0.2s ease;
-    }
-    .badge-card.unlocked {
-      opacity: 1;
-      background: #fffdf9;
-      border-color: #cbd5e1;
-      box-shadow: 0 3px 10px rgba(31, 111, 74, 0.08);
-    }
-    .badge-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      background: #e6dfd1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-      flex-shrink: 0;
-    }
-    .badge-card.unlocked .badge-icon {
-      background: #dcfce7;
-    }
-
-    .inspira-box {
-      background: #faf6ef;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      margin-top: 8px;
-    }
-    .checklist-pre {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      font-size: 13px;
-      margin-top: 6px;
-    }
-    .checklist-pre label {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-    }
+    .badge-card { border: 1px solid var(--border); border-radius: 10px; padding: 12px; background: #faf6ef; display: flex; align-items: flex-start; gap: 10px; opacity: 0.55; transition: all 0.2s ease; }
+    .badge-card.unlocked { opacity: 1; background: #fffdf9; border-color: #cbd5e1; box-shadow: 0 3px 10px rgba(31, 111, 74, 0.08); }
+    .badge-icon { width: 34px; height: 34px; border-radius: 8px; background: #e6dfd1; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+    .badge-card.unlocked .badge-icon { background: #dcfce7; }
+    .inspira-box { background: #faf6ef; border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-top: 8px; }
+    .checklist-pre { display: flex; flex-direction: column; gap: 7px; font-size: 13px; margin-top: 6px; }
+    .checklist-pre label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
 
     /* TELA DE CORREÇÃO */
     #view-correcao { height: calc(100vh - 58px); overflow: hidden; }
     .grader-layout { display: flex; flex: 1; height: 100%; overflow: hidden; }
-
     .viewer-pane { flex: 1; display: flex; flex-direction: column; background: var(--bg-viewer); overflow: hidden; min-width: 0; }
-    .viewer-redbar {
-      background: var(--accent-editorial); color: #fffaf5; padding: 8px 14px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; flex-wrap: wrap;
-    }
+    .viewer-redbar { background: var(--accent-editorial); color: #fffaf5; padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; flex-wrap: wrap; }
     .viewer-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .v-btn {
-      background: rgba(0,0,0,0.22); color: #fff; border: 1px solid rgba(255,255,255,0.25);
-      border-radius: 5px; padding: 4px 9px; font-size: 12px; font-weight: 600; cursor: pointer;
-    }
+    .v-btn { background: rgba(0,0,0,0.22); color: #fff; border: 1px solid rgba(255,255,255,0.25); border-radius: 5px; padding: 4px 9px; font-size: 12px; font-weight: 600; cursor: pointer; }
     .v-btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .v-btn.active { background: #fffaf5; color: var(--accent-editorial); }
-
-    .viewer-canvas-area {
-      flex: 1; overflow: auto; display: flex; justify-content: center; align-items: flex-start; padding: 24px;
-    }
-    .sheet-stage {
-      position: relative; transform-origin: top center; transition: transform 0.15s ease;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.45); background: #fff;
-    }
-    .folha-pautada {
-      width: 720px; min-height: 980px; background: #fffdf7;
-      padding: 36px 42px 42px 58px; position: relative; color: #1e293b; border: 1px solid #d6d3d1;
-    }
-    .folha-header {
-      border-bottom: 2px solid #1e293b; padding-bottom: 10px; margin-bottom: 18px;
-      display: flex; justify-content: space-between; font-size: 12px; color: #475569;
-    }
-    .folha-titulo {
-      text-align: center; font-size: 18px; font-weight: 700; margin-bottom: 16px;
-      border-bottom: 1px solid #cbd5e1; padding-bottom: 6px; font-family: 'Fraunces', Georgia, serif;
-    }
-    .folha-linhas {
-      position: relative;
-      background-image: repeating-linear-gradient(to bottom, transparent 0px, transparent 27px, #cbd5e1 28px);
-      line-height: 28px; font-size: 15px; min-height: 840px;
-      white-space: pre-wrap; word-wrap: break-word; font-family: Georgia, serif; padding-top: 2px;
-    }
-    .folha-numeros {
-      position: absolute; left: -38px; top: 0; width: 28px; text-align: right;
-      font-family: monospace; font-size: 11px; color: #94a3b8; line-height: 28px; user-select: none;
-    }
+    .viewer-canvas-area { flex: 1; overflow: auto; display: flex; justify-content: center; align-items: flex-start; padding: 24px; }
+    .sheet-stage { position: relative; transform-origin: top center; transition: transform 0.15s ease; box-shadow: 0 12px 32px rgba(0,0,0,0.45); background: #fff; }
+    .folha-pautada { width: 720px; min-height: 980px; background: #fffdf7; padding: 36px 42px 42px 58px; position: relative; color: #1e293b; border: 1px solid #d6d3d1; }
+    .folha-header { border-bottom: 2px solid #1e293b; padding-bottom: 10px; margin-bottom: 18px; display: flex; justify-content: space-between; font-size: 12px; color: #475569; }
+    .folha-titulo { text-align: center; font-size: 18px; font-weight: 700; margin-bottom: 16px; border-bottom: 1px solid #cbd5e1; padding-bottom: 6px; font-family: 'Fraunces', Georgia, serif; }
+    .folha-linhas { position: relative; background-image: repeating-linear-gradient(to bottom, transparent 0px, transparent 27px, #cbd5e1 28px); line-height: 28px; font-size: 15px; min-height: 840px; white-space: pre-wrap; word-wrap: break-word; font-family: Georgia, serif; padding-top: 2px; }
+    .folha-numeros { position: absolute; left: -38px; top: 0; width: 28px; text-align: right; font-family: monospace; font-size: 11px; color: #94a3b8; line-height: 28px; user-select: none; }
     .manuscrita-img { display: block; max-width: 760px; height: auto; user-select: none; pointer-events: none; }
     canvas.draw-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 10; pointer-events: none; }
     canvas.draw-layer.drawing { pointer-events: auto; cursor: crosshair; }
 
-    .rubric-pane {
-      width: 400px; min-width: 350px; background: #f6f1e7;
-      border-left: 1px solid var(--border); display: flex; flex-direction: column; overflow-y: auto;
-    }
-    .rubric-top {
-      background: #ebe3d3; border-bottom: 1px solid var(--border); padding: 10px 14px;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    }
+    .rubric-pane { width: 400px; min-width: 350px; background: #f6f1e7; border-left: 1px solid var(--border); display: flex; flex-direction: column; overflow-y: auto; }
+    .rubric-top { background: #ebe3d3; border-bottom: 1px solid var(--border); padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .nota-badge { background: #1e242b; color: #fffaf5; padding: 6px 10px; border-radius: 8px; text-align: center; min-width: 74px; }
     .nota-badge span { display: block; font-size: 10px; opacity: 0.8; }
     .nota-badge strong { font-size: 18px; }
-
     .rubric-body { padding: 10px 12px 18px; display: flex; flex-direction: column; gap: 10px; }
     .crit-box { background: var(--bg-paper); border: 1px solid #d5ccb9; border-radius: 8px; overflow: hidden; }
-    .crit-header {
-      background: #3d4752; color: #fffaf5; font-size: 12px; font-weight: 700; padding: 7px 10px;
-      display: flex; justify-content: space-between; align-items: center; gap: 6px;
-    }
+    .crit-header { background: #3d4752; color: #fffaf5; font-size: 12px; font-weight: 700; padding: 7px 10px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
     .crit-d-select { background: #293038; color: #fff; border: 1px solid #6b7280; border-radius: 5px; font-size: 11px; padding: 2px 6px; width: auto; }
     .score-grid { display: grid; grid-template-columns: repeat(6, 1fr); padding: 8px 6px; gap: 4px; text-align: center; }
-    .score-opt {
-      display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer;
-      padding: 5px 2px; border-radius: 6px; border: 1px solid transparent; font-size: 12px; font-weight: 700;
-    }
+    .score-opt { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; padding: 5px 2px; border-radius: 6px; border: 1px solid transparent; font-size: 12px; font-weight: 700; }
     .score-opt:hover { background: #f3ece0; }
     .score-opt.selected { background: var(--accent-soft); border-color: var(--accent-editorial); color: var(--accent-editorial); }
     .crit-box.disabled-zero { opacity: 0.45; pointer-events: none; }
     .zero-box .crit-header { background: var(--accent-editorial-dark); }
     .zero-options { padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
     .proposta-radios { padding: 8px 10px; display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; }
-    .rubric-actions {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-      padding: 10px 12px; background: #ebe3d3; border-top: 1px solid var(--border);
-    }
+    .rubric-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 12px; background: #ebe3d3; border-top: 1px solid var(--border); }
 
     @media (max-width: 960px) {
       #view-correcao { height: auto; overflow: visible; }
@@ -565,100 +342,51 @@
       .folha-pautada { width: 100%; min-height: 600px; padding: 24px 18px 24px 44px; }
     }
 
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(17,24,39,0.65);
-      display: none; align-items: center; justify-content: center; z-index: 200; padding: 16px;
-    }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(17,24,39,0.65); display: none; align-items: center; justify-content: center; z-index: 200; padding: 16px; }
     .modal-backdrop.open { display: flex; }
     .modal-box { background: var(--bg-paper); border-radius: 12px; max-width: 780px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 22px; border: 1px solid var(--border); }
+    .modal-box.modal-compact { max-width: 400px; padding: 16px 18px; }
 
-    /* MODAL AVISO IA COMPACTO */
-    .modal-box.modal-compact {
-      max-width: 400px;
-      padding: 16px 18px;
-    }
-
-    /* DESCANSO DE TELA COM OBRAS CLÁSSICAS */
+    /* DESCANSO DE TELA EM TELA CHEIA (COM MENSAGEM E BOTÃO PARA VOLTAR) */
     .screensaver-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 500;
-      background: #0d1014;
-      display: none;
-      opacity: 0;
-      transition: opacity 0.8s ease;
-      overflow: hidden;
-      cursor: pointer;
+      position: fixed; inset: 0; z-index: 500; background: #0d1014;
+      display: none; opacity: 0; transition: opacity 0.8s ease; overflow: hidden;
     }
-    .screensaver-overlay.active {
-      display: block;
-    }
-    .screensaver-overlay.visible {
-      opacity: 1;
-    }
+    .screensaver-overlay.active { display: block; }
+    .screensaver-overlay.visible { opacity: 1; }
     .screensaver-slide {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      opacity: 0;
-      transform: scale(1);
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+      opacity: 0; transform: scale(1);
       transition: opacity 1.5s ease-in-out, transform 14s ease-out;
-      user-select: none;
+      user-select: none; pointer-events: none;
     }
-    .screensaver-slide.current {
-      opacity: 1;
-      transform: scale(1.04);
+    .screensaver-slide.current { opacity: 1; transform: scale(1.04); }
+    .screensaver-bottom-bar {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 5;
+      padding: 48px 28px 24px;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.45) 60%, rgba(0, 0, 0, 0) 100%);
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
     }
-    .screensaver-caption {
-      position: absolute;
-      left: 24px;
-      right: 24px;
-      bottom: 22px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      pointer-events: none;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0));
-      padding: 36px 18px 12px;
-      border-radius: 10px;
+    .screensaver-art-title { color: #fffaf5; font-family: 'Fraunces', Georgia, serif; font-size: 16px; font-weight: 600; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85); }
+    .screensaver-art-sub { color: rgba(255, 250, 245, 0.78); font-size: 11.5px; margin-top: 2px; }
+    .screensaver-wake-card {
+      background: rgba(255, 255, 255, 0.96); color: #1e242b;
+      padding: 10px 14px 10px 18px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 14px; flex-wrap: wrap;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 255, 255, 0.6);
     }
-    .screensaver-art-title {
-      color: #fffaf5;
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: 16px;
-      font-weight: 600;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+    .screensaver-funny-msg { font-size: 13.5px; font-weight: 700; color: #1e242b; }
+    .screensaver-wake-btn {
+      background: var(--accent-editorial); color: #ffffff; border: none; border-radius: 999px;
+      padding: 8px 16px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
     }
-    .screensaver-art-sub {
-      color: rgba(255, 250, 245, 0.78);
-      font-size: 11.5px;
-      margin-top: 2px;
-    }
-    .screensaver-hint {
-      color: rgba(255, 250, 245, 0.85);
-      font-size: 12px;
-      background: rgba(20, 24, 30, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      padding: 6px 12px;
-      border-radius: 999px;
-      backdrop-filter: blur(4px);
-    }
+    .screensaver-wake-btn:hover { background: var(--accent-editorial-dark); transform: scale(1.03); }
 
-    .loading-overlay {
-      position: fixed; inset: 0; background: rgba(244, 239, 230, 0.84);
-      display: none; align-items: center; justify-content: center; z-index: 250; font-weight: 700; color: var(--ink-primary);
-    }
+    .loading-overlay { position: fixed; inset: 0; background: rgba(244, 239, 230, 0.84); display: none; align-items: center; justify-content: center; z-index: 250; font-weight: 700; color: var(--ink-primary); }
     .loading-overlay.show { display: flex; }
 
-    .toast {
-      position: fixed; bottom: 20px; right: 20px; background: #1e242b; color: #fffaf5;
-      padding: 12px 16px; border-radius: 10px; font-size: 13px; font-weight: 600; z-index: 300; display: none; max-width: 420px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-    }
+    .toast { position: fixed; bottom: 20px; right: 20px; background: #1e242b; color: #fffaf5; padding: 12px 16px; border-radius: 10px; font-size: 13px; font-weight: 600; z-index: 300; display: none; max-width: 420px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
     .toast.show { display: block; }
     .toast.error { background: var(--accent-editorial); }
     .toast.success { background: var(--forest); }
@@ -694,12 +422,27 @@
     </div>
   </header>
 
-  <!-- TELA DE LOGIN -->
+  <!-- TELA DE LOGIN COM GALERIA CLÁSSICA DINÂMICA E CÍRCULO MINIMALISTA -->
   <section id="view-login" class="view active">
-    <div class="login-card">
+    <div class="login-bg-layer">
+      <img id="loginBgImgA" class="login-bg-slide" alt="Obra clássica de fundo">
+      <img id="loginBgImgB" class="login-bg-slide" alt="Obra clássica de fundo">
+      <div class="login-bg-vignette"></div>
+    </div>
+    <div id="loginArtCredit" class="login-art-credit">Acervo Clássico • Domínio Público</div>
+
+    <div id="loginOrb" class="login-orb">
+      <div class="orb-monogram">R</div>
+      <h1>Caderno de Redações</h1>
+      <p>Escrita, leitura crítica e devolutivas</p>
+      <button type="button" class="orb-trigger-btn" onclick="expandirLoginPlop()">Logar ou cadastrar</button>
+    </div>
+
+    <div id="loginCardBox" class="login-card">
       <div class="login-header">
+        <button type="button" class="login-close-orb" title="Minimizar" onclick="recolherLoginParaCirculo()">×</button>
         <h1>Caderno de Redações</h1>
-        <p>Espaço de produção textual, leitura crítica e devolutivas</p>
+        <p>Escolha seu perfil para acessar o atelier</p>
       </div>
 
       <div class="google-login-box">
@@ -709,7 +452,7 @@
         </p>
       </div>
 
-      <div id="boxGoogleTurma" class="login-body" style="display:none; background:#faf6ef; border-bottom:1px solid var(--border);">
+      <div id="boxGoogleTurma" class="login-body" style="display:none; background:#fafbfc; border-bottom:1px solid #eceff3;">
         <p style="font-size:13px; margin-bottom:10px;">
           <strong>Quase lá!</strong> Conta Google conectada (<span id="googleEmailPreview"></span>). Escolha seu perfil e informe o código para concluir:
         </p>
@@ -737,7 +480,7 @@
         <div id="subAlunoEntrar">
           <div class="field">
             <label for="loginEmailAluno">E-mail</label>
-            <input type="email" id="loginEmailAluno" placeholder="ex: seu.email@gmail.com">
+            <input type="email" id="loginEmailAluno" placeholder="seu.email@gmail.com">
           </div>
           <div class="field">
             <label for="loginSenhaAluno">Senha</label>
@@ -757,7 +500,7 @@
           </div>
           <div class="field">
             <label for="cadEmail">Seu e-mail *</label>
-            <input type="email" id="cadEmail" placeholder="ex: seu.email@gmail.com">
+            <input type="email" id="cadEmail" placeholder="seu.email@gmail.com">
           </div>
           <div class="field">
             <label for="cadCodigoTurma">Código da Turma (fornecido pelo professor) *</label>
@@ -780,7 +523,7 @@
         </p>
         <div class="field">
           <label for="loginEmailProf">E-mail do Professor *</label>
-          <input type="email" id="loginEmailProf" placeholder="ex: @profe.sed.sc.gov.br">
+          <input type="email" id="loginEmailProf" placeholder="seu.email@gmail.com">
         </div>
         <div class="field">
           <label for="loginSenhaProf">Senha do Professor *</label>
@@ -860,28 +603,20 @@
         <div id="listaRedacoesAluno"></div>
       </div>
 
-      <!-- SEÇÃO LÚDICA E MANUAL INTERATIVO PARA O ALUNO -->
       <div class="student-playground">
         <div class="playground-divider">Guia Interativo &amp; Oficina de Escrita</div>
 
         <div class="manual-player">
           <div class="manual-topbar">
             <div style="display:flex; align-items:center; gap:10px;">
-              <div class="manual-dots">
-                <span class="manual-dot"></span>
-                <span class="manual-dot"></span>
-                <span class="manual-dot"></span>
-              </div>
+              <div class="manual-dots"><span class="manual-dot"></span><span class="manual-dot"></span><span class="manual-dot"></span></div>
               <strong style="font-size:13px;">Manual Interativo: Como funciona o Caderno de Redações</strong>
             </div>
             <span id="manualStatusBadge" class="manual-live-pill">DEMONSTRAÇÃO EM LOOP</span>
           </div>
 
           <div id="manualStageContent" class="manual-stage"></div>
-
-          <div class="manual-progress-track">
-            <div id="manualProgressFill" class="manual-progress-fill"></div>
-          </div>
+          <div class="manual-progress-track"><div id="manualProgressFill" class="manual-progress-fill"></div></div>
 
           <div class="manual-controls">
             <div class="manual-step-pills" id="manualStepPills"></div>
@@ -973,15 +708,8 @@
           <table>
             <thead>
               <tr>
-                <th>Data</th>
-                <th>Aluno</th>
-                <th>Turma</th>
-                <th>Proposta</th>
-                <th>Formato</th>
-                <th>Status</th>
-                <th>Nota</th>
-                <th>Recuperação</th>
-                <th>Ação</th>
+                <th>Data</th><th>Aluno</th><th>Turma</th><th>Proposta</th>
+                <th>Formato</th><th>Status</th><th>Nota</th><th>Recuperação</th><th>Ação</th>
               </tr>
             </thead>
             <tbody id="tbodyRedacoes"></tbody>
@@ -989,28 +717,20 @@
         </div>
       </div>
 
-      <!-- MANUAL INTERATIVO DO PROFESSOR -->
       <div class="student-playground">
         <div class="playground-divider">Guia Rápido do Docente &amp; Fluxo de Calibração</div>
 
         <div class="manual-player prof-theme">
           <div class="manual-topbar">
             <div style="display:flex; align-items:center; gap:10px;">
-              <div class="manual-dots">
-                <span class="manual-dot"></span>
-                <span class="manual-dot"></span>
-                <span class="manual-dot"></span>
-              </div>
+              <div class="manual-dots"><span class="manual-dot"></span><span class="manual-dot"></span><span class="manual-dot"></span></div>
               <strong style="font-size:13px;">Manual Interativo do Professor: Gestão, Correção e Calibração às Cegas</strong>
             </div>
             <span id="profManualStatusBadge" class="manual-live-pill">TUTORIAL DOCENTE</span>
           </div>
 
           <div id="profManualStageContent" class="manual-stage"></div>
-
-          <div class="manual-progress-track">
-            <div id="profManualProgressFill" class="manual-progress-fill"></div>
-          </div>
+          <div class="manual-progress-track"><div id="profManualProgressFill" class="manual-progress-fill"></div></div>
 
           <div class="manual-controls">
             <div class="manual-step-pills" id="profManualStepPills"></div>
@@ -1090,7 +810,6 @@
             <div class="score-grid" id="gridD"></div>
           </div>
 
-          <!-- PARECER TÉCNICO ÀS CEGAS (IA) -->
           <div class="crit-box">
             <div class="crit-header">
               <span>Parecer Técnico às Cegas (IA)</span>
@@ -1177,13 +896,7 @@
         <div class="table-wrap">
           <table>
             <thead>
-              <tr>
-                <th>Nome</th>
-                <th>E-mail</th>
-                <th>Turma</th>
-                <th>Cadastro</th>
-                <th>Ação</th>
-              </tr>
+              <tr><th>Nome</th><th>E-mail</th><th>Turma</th><th>Cadastro</th><th>Ação</th></tr>
             </thead>
             <tbody id="tbodyAlunos"></tbody>
           </table>
@@ -1225,16 +938,19 @@
     </div>
   </div>
 
-  <!-- DESCANSO DE TELA (OBRAS CLÁSSICAS EM DOMÍNIO PÚBLICO) -->
-  <div id="screensaverOverlay" class="screensaver-overlay" onclick="desativarDescansoTela()">
-    <img id="ssImgA" class="screensaver-slide" alt="Obra clássica" referrerpolicy="no-referrer">
-    <img id="ssImgB" class="screensaver-slide" alt="Obra clássica" referrerpolicy="no-referrer">
-    <div class="screensaver-caption">
+  <!-- DESCANSO DE TELA EM TELA CHEIA (COM BOTÃO DE RETORNO E MENSAGEM) -->
+  <div id="screensaverOverlay" class="screensaver-overlay">
+    <img id="ssImgA" class="screensaver-slide" alt="Obra clássica">
+    <img id="ssImgB" class="screensaver-slide" alt="Obra clássica">
+    <div class="screensaver-bottom-bar">
       <div>
         <div id="ssCaptionTitle" class="screensaver-art-title">Acervo Clássico — Domínio Público</div>
         <div class="screensaver-art-sub">Galeria literária e artística • Caderno de Redações</div>
       </div>
-      <div class="screensaver-hint">Mova o mouse ou toque na tela para voltar</div>
+      <div class="screensaver-wake-card">
+        <span class="screensaver-funny-msg">Ops, cochilaste? Haha, volte logo aqui!</span>
+        <button type="button" class="screensaver-wake-btn" onclick="desativarDescansoTela()">Voltar ao trabalho</button>
+      </div>
     </div>
   </div>
 
@@ -1246,33 +962,25 @@
     const API_URL = 'https://script.google.com/macros/s/AKfycbzFKszlCj1dmXbZeY6ypmqt7qUumibwYnnaa3GMfVzshv9Bu2T27IQokAyFfD7c8T2s/exec';
     const GOOGLE_CLIENT_ID = '869625466636-g7ar5kplpsl0qhmi7ok8au480ea5ivlc.apps.googleusercontent.com';
     const SCORES = [0, 0.5, 1.0, 1.5, 2.0, 2.5];
-
-    // Tempo de inatividade para descanso de tela: 1 min 30 seg (90.000 ms)
     const TEMPO_INATIVIDADE_MS = 90000;
 
-    // Lista inicial de fallback caso a chamada ao Drive ainda esteja carregando
-    const OBRAS_FALLBACK = [
-      { titulo: 'Pierre-Auguste Renoir — Luncheon of the Boating Party', url: 'https://drive.google.com/thumbnail?id=1FVVYyMTidCqzNngokpzzSDnWdOPswml_&sz=w1920' },
-      { titulo: 'Jean-Honoré Fragonard — The Swing', url: 'https://drive.google.com/thumbnail?id=1uhHaXcQa5j2LBn1Y5_Q-vfejT-MLcz6a&sz=w1920' },
-      { titulo: 'Diego Velázquez — Las Meninas', url: 'https://drive.google.com/thumbnail?id=18u_aqireU2w11sy3MkX2lmqqgnL1hLMi&sz=w1920' },
-      { titulo: 'Henri Rousseau — La Bohémienne endormie', url: 'https://drive.google.com/thumbnail?id=1oDZstLDQeE3aF4Z_xyBS2oDkkhOt1EvH&sz=w1920' },
-      { titulo: 'Claude Monet — Impression, Sunrise', url: 'https://drive.google.com/thumbnail?id=1P8pO_bExXEu8ovKOshlq3YwBAIqt6Lz3&sz=w1920' },
-      { titulo: 'Rembrandt — The Night Watch', url: 'https://drive.google.com/thumbnail?id=1gPiV9CwF8vG1Xgh457--Xulfyi1SNpZv&sz=w1920' },
-      { titulo: 'Giovanni Segantini — Spring in the Alps', url: 'https://drive.google.com/thumbnail?id=1ubJEjzQMvb65YROVdIDkZigygIxLKrNM&sz=w1920' },
-      { titulo: 'Jean-Baptiste Raguenet — A View of Paris with the Ile de la Cité', url: 'https://drive.google.com/thumbnail?id=16JGlpOgjRGJJn-G_FjuQv0ULoc-Kd3WG&sz=w1920' },
-      { titulo: 'Paul Gauguin — Arii Matamoe (The Royal End)', url: 'https://drive.google.com/thumbnail?id=1h5SWaIO8ma8T_zkK3nYF36Gm0X1CRLNu&sz=w1920' }
+    const OBRAS_INICIAIS = [
+      { id: '1FVVYyMTidCqzNngokpzzSDnWdOPswml_', titulo: 'Pierre-Auguste Renoir — Luncheon of the Boating Party' },
+      { id: '1uhHaXcQa5j2LBn1Y5_Q-vfejT-MLcz6a', titulo: 'Jean-Honoré Fragonard — The Swing' },
+      { id: '18u_aqireU2w11sy3MkX2lmqqgnL1hLMi', titulo: 'Diego Velázquez — Las Meninas' },
+      { id: '1oDZstLDQeE3aF4Z_xyBS2oDkkhOt1EvH', titulo: 'Henri Rousseau — La Bohémienne endormie' },
+      { id: '1P8pO_bExXEu8ovKOshlq3YwBAIqt6Lz3', titulo: 'Claude Monet — Impression, Sunrise' },
+      { id: '1gPiV9CwF8vG1Xgh457--Xulfyi1SNpZv', titulo: 'Rembrandt — The Night Watch' },
+      { id: '1ubJEjzQMvb65YROVdIDkZigygIxLKrNM', titulo: 'Giovanni Segantini — Spring in the Alps' },
+      { id: '16JGlpOgjRGJJn-G_FjuQv0ULoc-Kd3WG', titulo: 'Jean-Baptiste Raguenet — A View of Paris with the Ile de la Cité' },
+      { id: '1h5SWaIO8ma8T_zkK3nYF36Gm0X1CRLNu', titulo: 'Paul Gauguin — Arii Matamoe (The Royal End)' }
     ];
 
-    let obrasScreensaver = OBRAS_FALLBACK.slice();
-    let ssInatividadeTimer = null;
-    let ssSlideshowTimer = null;
-    let ssAtivo = false;
-    let ssIndiceAtual = 0;
-    let ssSlotAtivo = 'A';
-
-    let googlePreToken = '';
-    let googlePerfilEscolhido = 'aluno';
-    let googleBtnRenderizado = false;
+    let obrasGaleria = OBRAS_INICIAIS.slice();
+    let cacheObrasBase64 = {};
+    let loginBgTimer = null, loginBgIndice = 0, loginBgSlot = 'A';
+    let ssInatividadeTimer = null, ssSlideshowTimer = null, ssAtivo = false, ssIndiceAtual = 0, ssSlotAtivo = 'A';
+    let googlePreToken = '', googlePerfilEscolhido = 'aluno', googleBtnRenderizado = false;
 
     let state = {
       token: sessionStorage.getItem('redacao_token') || '',
@@ -1280,51 +988,99 @@
       professorEmail: sessionStorage.getItem('redacao_prof_email') || '',
       userFoto: sessionStorage.getItem('redacao_user_foto') || '',
       googleLinked: sessionStorage.getItem('redacao_google_linked') === '1',
-      usuario: null,
-      turmas: [],
-      propostas: [],
-      redacoes: [],
-      alunos: [],
-      notaCorteRecuperacao: 6.0,
-      recuperacaoOrigemId: '',
-      turmaSelecionada: 'TODAS',
-      tipoEnvio: 'digitada',
-      fotoBase64Upload: '',
-      redacaoAtualId: null,
-      iaReveladaSessao: false,
-      zoom: 1,
-      rotacao: 0,
-      ferramenta: null,
-      anotacoes: [],
-      desenhando: false,
-      tracoAtual: null,
-      cacheImagens: {}
+      usuario: null, turmas: [], propostas: [], redacoes: [], alunos: [],
+      notaCorteRecuperacao: 6.0, recuperacaoOrigemId: '', turmaSelecionada: 'TODAS',
+      tipoEnvio: 'digitada', fotoBase64Upload: '', redacaoAtualId: null, iaReveladaSessao: false,
+      zoom: 1, rotacao: 0, ferramenta: null, anotacoes: [], desenhando: false, tracoAtual: null, cacheImagens: {}
     };
 
-    /* =========================================================================
-       DESCANSO DE TELA (OBRAS CLÁSSICAS APÓS 1MIN30S DE INATIVIDADE)
-       ========================================================================= */
-    async function carregarObrasScreensaver() {
+    /* ANIMAÇÃO "PLOP" DO CÍRCULO PARA O QUADRO DE LOGIN */
+    function expandirLoginPlop() {
+      const orb = document.getElementById('loginOrb');
+      const card = document.getElementById('loginCardBox');
+      if (!orb || !card) return;
+      orb.classList.add('plopping');
+      setTimeout(() => {
+        orb.style.display = 'none';
+        orb.classList.remove('plopping');
+        card.classList.add('open');
+        inicializarBotaoGoogle();
+      }, 280);
+    }
+
+    function recolherLoginParaCirculo() {
+      const orb = document.getElementById('loginOrb');
+      const card = document.getElementById('loginCardBox');
+      if (!orb || !card) return;
+      card.classList.remove('open');
+      orb.style.display = 'flex';
+    }
+
+    /* CARREGAMENTO BASE64 DAS OBRAS (FUNDO DO LOGIN E DESCANSO DE TELA) */
+    async function obterDataUriObra(obra) {
+      if (!obra || !obra.id) return '';
+      if (cacheObrasBase64[obra.id]) return cacheObrasBase64[obra.id];
+      try {
+        const res = await chamarAPI('obterObraBase64', { fileId: obra.id });
+        if (res && res.dataUri) {
+          cacheObrasBase64[obra.id] = res.dataUri;
+          return res.dataUri;
+        }
+      } catch (e) {}
+      return 'https://lh3.googleusercontent.com/d/' + obra.id + '=w1600';
+    }
+
+    async function iniciarGaleriaObras() {
+      iniciarRotacaoFundoLogin();
       try {
         const res = await chamarAPI('obterObrasDescansoTela', {});
-        if (res && Array.isArray(res.obras) && res.obras.length > 0) {
-          obrasScreensaver = res.obras;
-        }
+        if (res && Array.isArray(res.obras) && res.obras.length > 0) obrasGaleria = res.obras;
       } catch (e) {}
     }
 
+    function iniciarRotacaoFundoLogin() {
+      loginBgIndice = Math.floor(Math.random() * obrasGaleria.length);
+      atualizarSlideFundoLogin(loginBgIndice);
+      if (loginBgTimer) clearInterval(loginBgTimer);
+      loginBgTimer = setInterval(() => {
+        const loginAtivo = document.getElementById('view-login')?.classList.contains('active');
+        if (!loginAtivo || !obrasGaleria.length) return;
+        loginBgIndice = (loginBgIndice + 1) % obrasGaleria.length;
+        atualizarSlideFundoLogin(loginBgIndice);
+      }, 10000);
+    }
+
+    async function atualizarSlideFundoLogin(idx) {
+      const obra = obrasGaleria[idx];
+      if (!obra) return;
+      const imgA = document.getElementById('loginBgImgA');
+      const imgB = document.getElementById('loginBgImgB');
+      const credit = document.getElementById('loginArtCredit');
+      if (!imgA || !imgB) return;
+
+      const src = await obterDataUriObra(obra);
+      if (!src) return;
+
+      const prox = loginBgSlot === 'A' ? imgB : imgA;
+      const atual = loginBgSlot === 'A' ? imgA : imgB;
+      loginBgSlot = loginBgSlot === 'A' ? 'B' : 'A';
+
+      prox.classList.remove('current');
+      prox.onload = () => { void prox.offsetWidth; prox.classList.add('current'); atual.classList.remove('current'); };
+      prox.src = src;
+      if (credit) credit.textContent = obra.titulo || 'Acervo Clássico • Domínio Público';
+    }
+
+    /* DESCANSO DE TELA EM TELA CHEIA (APÓS 1 MIN 30 SEG DE INATIVIDADE) */
     function iniciarMonitorInatividade() {
-      const eventos = ['mousemove', 'mousedown', 'keydown', 'scroll', 'touchstart', 'wheel'];
-      eventos.forEach(ev => {
+      ['mousemove', 'mousedown', 'keydown', 'scroll', 'touchstart', 'wheel'].forEach(ev => {
         window.addEventListener(ev, registrarAtividadeUsuario, { passive: true });
       });
       reiniciarTimerInatividade();
     }
 
     function registrarAtividadeUsuario() {
-      if (ssAtivo) {
-        desativarDescansoTela();
-      }
+      if (ssAtivo) return; // Só fecha ao clicar no botão "Voltar ao trabalho"
       reiniciarTimerInatividade();
     }
 
@@ -1334,223 +1090,71 @@
     }
 
     function ativarDescansoTela() {
-      if (ssAtivo || !obrasScreensaver.length) return;
+      if (ssAtivo || !obrasGaleria.length) return;
       ssAtivo = true;
-
       const overlay = document.getElementById('screensaverOverlay');
       if (!overlay) return;
 
-      ssIndiceAtual = Math.floor(Math.random() * obrasScreensaver.length);
+      ssIndiceAtual = Math.floor(Math.random() * obrasGaleria.length);
       exibirSlideScreensaver(ssIndiceAtual);
-
       overlay.classList.add('active');
       requestAnimationFrame(() => overlay.classList.add('visible'));
 
       if (ssSlideshowTimer) clearInterval(ssSlideshowTimer);
       ssSlideshowTimer = setInterval(() => {
         if (!ssAtivo) return;
-        ssIndiceAtual = (ssIndiceAtual + 1) % obrasScreensaver.length;
+        ssIndiceAtual = (ssIndiceAtual + 1) % obrasGaleria.length;
         exibirSlideScreensaver(ssIndiceAtual);
       }, 12000);
     }
 
-    function exibirSlideScreensaver(idx) {
-      const obra = obrasScreensaver[idx];
+    async function exibirSlideScreensaver(idx) {
+      const obra = obrasGaleria[idx];
       if (!obra) return;
-
       const imgA = document.getElementById('ssImgA');
       const imgB = document.getElementById('ssImgB');
       const titleEl = document.getElementById('ssCaptionTitle');
       if (!imgA || !imgB) return;
 
-      const proximaImg = ssSlotAtivo === 'A' ? imgB : imgA;
-      const atualImg = ssSlotAtivo === 'A' ? imgA : imgB;
+      const src = await obterDataUriObra(obra);
+      if (!src || !ssAtivo) return;
+
+      const prox = ssSlotAtivo === 'A' ? imgB : imgA;
+      const atual = ssSlotAtivo === 'A' ? imgA : imgB;
       ssSlotAtivo = ssSlotAtivo === 'A' ? 'B' : 'A';
 
-      proximaImg.classList.remove('current');
-      proximaImg.onload = () => {
-        void proximaImg.offsetWidth;
-        proximaImg.classList.add('current');
-        atualImg.classList.remove('current');
-      };
-      proximaImg.onerror = () => {
-        ssIndiceAtual = (idx + 1) % obrasScreensaver.length;
-      };
-      proximaImg.src = obra.url;
-
-      if (titleEl) {
-        titleEl.textContent = obra.titulo || 'Obra Clássica — Domínio Público';
-      }
+      prox.classList.remove('current');
+      prox.onload = () => { void prox.offsetWidth; prox.classList.add('current'); atual.classList.remove('current'); };
+      prox.src = src;
+      if (titleEl) titleEl.textContent = obra.titulo || 'Obra Clássica — Domínio Público';
     }
 
     function desativarDescansoTela() {
       if (!ssAtivo) return;
       ssAtivo = false;
-      if (ssSlideshowTimer) {
-        clearInterval(ssSlideshowTimer);
-        ssSlideshowTimer = null;
-      }
+      if (ssSlideshowTimer) { clearInterval(ssSlideshowTimer); ssSlideshowTimer = null; }
       const overlay = document.getElementById('screensaverOverlay');
       if (overlay) {
         overlay.classList.remove('visible');
-        setTimeout(() => {
-          if (!ssAtivo) overlay.classList.remove('active');
-        }, 800);
+        setTimeout(() => { if (!ssAtivo) overlay.classList.remove('active'); }, 800);
       }
       reiniciarTimerInatividade();
     }
 
-    /* =========================================================================
-       MANUAL INTERATIVO ANIMADO & OFICINA LÚDICA DO ALUNO
-       ========================================================================= */
+    /* MANUAIS INTERATIVOS (ALUNO E PROFESSOR) & OFICINA LÚDICA */
     const PASSOS_MANUAL_ALUNO = [
-      {
-        tag: 'Passo 1 de 4 • Escolha da Proposta',
-        titulo: 'Leia o tema, o gênero e o Critério D',
-        descricao: 'Selecione a proposta ativa da sua turma. Observe se o Critério D exige Argumentação (texto dissertativo), Informatividade (texto expositivo) ou Narratividade (crônica/conto).',
-        dica: 'Dica: Antes de começar, sublinhe as palavras-chave do comando para não fugir do recorte temático.',
-        mockHtml: `
-          <div style="font-size:11px; font-weight:700; color:#8f2d27; text-transform:uppercase; margin-bottom:4px;">Proposta Selecionada</div>
-          <div style="font-weight:700; font-size:14px; margin-bottom:6px;">Proposta 1: Os impactos da IA na formação escolar</div>
-          <div style="font-size:12px; color:#525b66; background:#f4efe6; padding:8px; border-radius:6px; margin-bottom:8px;">
-            Gênero: <strong>Dissertação-argumentativa</strong><br>
-            Critério D avaliado: <strong>Argumentação (0,0 a 2,5)</strong>
-          </div>
-          <span class="badge badge-corrigida">✓ Tema compreendido</span>
-        `
-      },
-      {
-        tag: 'Passo 2 de 4 • Produção e Envio',
-        titulo: 'Digite na plataforma ou fotografe sua folha',
-        descricao: 'Você pode escrever diretamente na caixa de texto — acompanhando a contagem de palavras e linhas — ou enviar uma foto nítida da sua redação manuscrita no caderno.',
-        dica: 'Dica: Se enviar foto, apoie a folha em local bem iluminado e enquadre todas as margens.',
-        mockHtml: `
-          <div style="display:flex; gap:6px; margin-bottom:8px;">
-            <span style="flex:1; text-align:center; padding:5px; border-radius:5px; background:#fdf2f0; border:1px solid #8f2d27; color:#8f2d27; font-size:11px; font-weight:700;">Digitar Redação</span>
-            <span style="flex:1; text-align:center; padding:5px; border-radius:5px; background:#f4efe6; color:#525b66; font-size:11px; font-weight:600;">Foto Manuscrita</span>
-          </div>
-          <div style="font-family:Georgia, serif; font-size:12.5px; line-height:1.5; background:#fff; border:1px solid #dfd7c8; padding:8px; border-radius:6px; margin-bottom:6px;">
-            “Na contemporaneidade, o avanço das ferramentas digitais transforma as práticas de leitura e escrita na escola...”
-          </div>
-          <div style="display:flex; justify-content:space-between; font-size:11px; color:#76808c;">
-            <span>284 palavras</span>
-            <span>~26 linhas estimadas</span>
-          </div>
-        `
-      },
-      {
-        tag: 'Passo 3 de 4 • Devolutiva & Espelho',
-        titulo: 'Acompanhe os 4 critérios e o Espelho',
-        descricao: 'Na aba "Minhas Redações e Notas", você vê sua nota detalhada por critério (A, B, C e D), lê os comentários do professor e abre o Espelho com as marcações feitas no texto.',
-        dica: 'Dica: Leia cada apontamento no Espelho antes de iniciar uma nova produção.',
-        mockHtml: `
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <strong style="font-size:13px;">Resultado da Correção</strong>
-            <span class="badge badge-corrigida">Nota: 8,5 / 10,0</span>
-          </div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:11.5px; margin-bottom:8px;">
-            <div style="background:#f4efe6; padding:6px; border-radius:5px;">A) Tema: <strong>2,5</strong></div>
-            <div style="background:#f4efe6; padding:6px; border-radius:5px;">B) Norma: <strong>2,0</strong></div>
-            <div style="background:#f4efe6; padding:6px; border-radius:5px;">C) Coesão: <strong>2,0</strong></div>
-            <div style="background:#f4efe6; padding:6px; border-radius:5px;">D) Argum.: <strong>2,0</strong></div>
-          </div>
-          <div style="font-size:11.5px; color:#234f82; font-weight:600;">🔍 Clique em "Ver Espelho" para ver as anotações</div>
-        `
-      },
-      {
-        tag: 'Passo 4 de 4 • Recuperação por Maior Nota',
-        titulo: 'Reescreva e evolua sem risco de baixar a nota',
-        descricao: 'Quando a recuperação estiver disponível, clique em "Enviar Recuperação". Seu texto anterior é carregado como base para você aprimorar e o sistema mantém sempre a MAIOR NOTA.',
-        dica: 'Regra de ouro: Se você tirou 5,5 e na recuperação alcançar 8,0, sua nota final passa a ser 8,0!',
-        mockHtml: `
-          <div style="font-size:12px; margin-bottom:8px;">
-            <span class="badge badge-rec">Recuperação (Tentativa 2)</span>
-          </div>
-          <div style="display:flex; align-items:center; justify-content:space-between; background:#f4efe6; padding:8px 10px; border-radius:6px; font-size:12px; margin-bottom:8px;">
-            <span>Tentativa 1: <strong>5,5</strong></span>
-            <span>➔</span>
-            <span style="color:#1f6f4a;">Tentativa 2: <strong>8,0</strong></span>
-          </div>
-          <div style="font-size:12px; font-weight:700; color:#1f6f4a;">🏆 Nota final registrada: 8,0 (Maior Nota)</div>
-        `
-      }
+      { tag: 'Passo 1 de 4 • Escolha da Proposta', titulo: 'Leia o tema, o gênero e o Critério D', descricao: 'Selecione a proposta ativa da sua turma. Observe se o Critério D exige Argumentação, Informatividade ou Narratividade.', dica: 'Dica: Sublinhe as palavras-chave do comando para não fugir do recorte temático.', mockHtml: '<div style="font-size:11px;font-weight:700;color:#8f2d27;margin-bottom:4px;">PROPOSTA SELECIONADA</div><div style="font-weight:700;font-size:14px;margin-bottom:6px;">Proposta 1: Os impactos da IA na formação escolar</div><div style="font-size:12px;color:#525b66;background:#f4efe6;padding:8px;border-radius:6px;margin-bottom:8px;">Gênero: <strong>Dissertação-argumentativa</strong><br>Critério D: <strong>Argumentação (0,0 a 2,5)</strong></div><span class="badge badge-corrigida">✓ Tema compreendido</span>' },
+      { tag: 'Passo 2 de 4 • Produção e Envio', titulo: 'Digite na plataforma ou fotografe sua folha', descricao: 'Escreva diretamente na caixa de texto — acompanhando palavras e linhas — ou envie uma foto nítida da sua redação manuscrita.', dica: 'Dica: Se enviar foto, apoie a folha em local bem iluminado e enquadre todas as margens.', mockHtml: '<div style="display:flex;gap:6px;margin-bottom:8px;"><span style="flex:1;text-align:center;padding:5px;border-radius:5px;background:#fdf2f0;border:1px solid #8f2d27;color:#8f2d27;font-size:11px;font-weight:700;">Digitar Redação</span><span style="flex:1;text-align:center;padding:5px;border-radius:5px;background:#f4efe6;color:#525b66;font-size:11px;font-weight:600;">Foto Manuscrita</span></div><div style="font-family:Georgia,serif;font-size:12.5px;line-height:1.5;background:#fff;border:1px solid #dfd7c8;padding:8px;border-radius:6px;margin-bottom:6px;">“Na contemporaneidade, o avanço das ferramentas digitais transforma as práticas de leitura...”</div><div style="display:flex;justify-content:space-between;font-size:11px;color:#76808c;"><span>284 palavras</span><span>~26 linhas</span></div>' },
+      { tag: 'Passo 3 de 4 • Devolutiva & Espelho', titulo: 'Acompanhe os 4 critérios e o Espelho', descricao: 'Na aba "Minhas Redações e Notas", veja sua nota por critério (A, B, C e D), leia os comentários e abra o Espelho.', dica: 'Dica: Leia cada apontamento no Espelho antes de iniciar uma nova produção.', mockHtml: '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><strong style="font-size:13px;">Resultado</strong><span class="badge badge-corrigida">Nota: 8,5 / 10,0</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:11.5px;margin-bottom:8px;"><div style="background:#f4efe6;padding:6px;border-radius:5px;">A) Tema: <strong>2,5</strong></div><div style="background:#f4efe6;padding:6px;border-radius:5px;">B) Norma: <strong>2,0</strong></div><div style="background:#f4efe6;padding:6px;border-radius:5px;">C) Coesão: <strong>2,0</strong></div><div style="background:#f4efe6;padding:6px;border-radius:5px;">D) Argum.: <strong>2,0</strong></div></div><div style="font-size:11.5px;color:#234f82;font-weight:600;">🔍 Clique em "Ver Espelho"</div>' },
+      { tag: 'Passo 4 de 4 • Recuperação por Maior Nota', titulo: 'Reescreva e evolua sem risco de baixar a nota', descricao: 'Quando a recuperação estiver disponível, clique em "Enviar Recuperação". O sistema mantém sempre a MAIOR NOTA.', dica: 'Regra de ouro: Se você tirou 5,5 e na recuperação alcançar 8,0, sua nota final passa a ser 8,0!', mockHtml: '<div style="font-size:12px;margin-bottom:8px;"><span class="badge badge-rec">Recuperação (Tentativa 2)</span></div><div style="display:flex;align-items:center;justify-content:space-between;background:#f4efe6;padding:8px 10px;border-radius:6px;font-size:12px;margin-bottom:8px;"><span>Tentativa 1: <strong>5,5</strong></span><span>➔</span><span style="color:#1f6f4a;">Tentativa 2: <strong>8,0</strong></span></div><div style="font-size:12px;font-weight:700;color:#1f6f4a;">🏆 Nota final: 8,0 (Maior Nota)</div>' }
     ];
 
-    /* =========================================================================
-       MANUAL INTERATIVO ANIMADO DO PROFESSOR
-       ========================================================================= */
     const PASSOS_MANUAL_PROFESSOR = [
-      {
-        tag: 'Etapa 1 de 5 • Isolamento Docente',
-        titulo: 'Cadastre suas turmas e códigos de acesso',
-        descricao: 'Na aba "Turmas e Alunos", crie suas turmas com um código único (ex.: 3A2027). Todo aluno cadastrado com esse código fica vinculado exclusivamente ao seu painel.',
-        dica: 'Privacidade: Outros professores autorizados não enxergam suas turmas, propostas ou redações.',
-        mockHtml: `
-          <div style="font-size:11px; font-weight:700; color:#8f2d27; text-transform:uppercase; margin-bottom:6px;">Sua Turma Ativa</div>
-          <div style="background:#f4efe6; padding:9px; border-radius:6px; font-size:12px; margin-bottom:8px;">
-            <strong>3º Ano EM - Turma A</strong><br>
-            Código de acesso: <span class="badge badge-corrigida">3A2027</span>
-          </div>
-          <div style="font-size:11.5px; color:#525b66;">✓ Alunos entram automaticamente na sua fila</div>
-        `
-      },
-      {
-        tag: 'Etapa 2 de 5 • Propostas & Critério D',
-        titulo: 'Configure temas, gêneros e o Critério D',
-        descricao: 'Na aba "Propostas", cadastre os comandos de produção e escolha o foco do Critério D (Argumentação, Informatividade ou Narratividade) para cada gênero textual.',
-        dica: 'Flexibilidade: Libere uma proposta para todas as suas turmas ou restrinja a turmas específicas.',
-        mockHtml: `
-          <div style="font-size:12px; font-weight:700; margin-bottom:6px;">Proposta 2 • Texto Expositivo</div>
-          <div style="font-size:11.5px; background:#f4efe6; padding:8px; border-radius:6px; margin-bottom:8px;">
-            Critério D configurado: <strong>Informatividade</strong><br>
-            Turmas: <strong>1º Ano A, 1º Ano B</strong>
-          </div>
-          <span class="badge badge-corrigida">Ativa para envios</span>
-        `
-      },
-      {
-        tag: 'Etapa 3 de 5 • Leitura & Marcação Visual',
-        titulo: 'Corrija textos digitados ou fotos manuscritas',
-        descricao: 'No "Corretor", use zoom, rotação de 90°, caneta vermelha e marca-texto diretamente sobre a folha do aluno e assinale as notas de 0,0 a 2,5 nos 4 critérios.',
-        dica: 'Agilidade: Use "Salvar e Próxima" para avançar na fila sem voltar à listagem.',
-        mockHtml: `
-          <div style="display:flex; gap:6px; margin-bottom:8px; font-size:11px;">
-            <span style="background:#8f2d27; color:#fff; padding:3px 8px; border-radius:4px;">Caneta</span>
-            <span style="background:#fef3c7; color:#92400e; padding:3px 8px; border-radius:4px;">Marca-texto</span>
-            <span style="background:#e6dfd1; padding:3px 8px; border-radius:4px;">Girar 90°</span>
-          </div>
-          <div style="font-size:12px; background:#fffdf7; border:1px solid #d6d3d1; padding:8px; border-radius:6px;">
-            Critérios A + B + C + D = <strong>8,5 pts</strong>
-          </div>
-        `
-      },
-      {
-        tag: 'Etapa 4 de 5 • Cegueira Dupla (IA)',
-        titulo: 'Compare sua nota com o parecer técnico às cegas',
-        descricao: 'O parecer da IA só é desbloqueado após você preencher os 4 critérios. Ao clicar em "Comparar com minha avaliação", o sistema exibe um espelho técnico para reflexão.',
-        dica: 'Autonomia docente: Você decide se mantém 100% da sua nota ou se compõe a média ((Minha nota + Parecer) ÷ 2).',
-        mockHtml: `
-          <div style="font-size:11.5px; background:#fdf2f0; border:1px solid #e8c7c2; padding:8px; border-radius:6px; margin-bottom:6px;">
-            <strong>Sua nota:</strong> 8,0 &nbsp;|&nbsp; <strong>Parecer IA:</strong> 8,5
-          </div>
-          <div style="font-size:11.5px; color:#1f6f4a; font-weight:700;">
-            ☑ Compor nota final: 8,3 (ou manter 8,0)
-          </div>
-        `
-      },
-      {
-        tag: 'Etapa 5 de 5 • Recuperação & Boletim CSV',
-        titulo: 'Libere reescritas e exporte as notas da turma',
-        descricao: 'Redações abaixo da média (6,0) liberam recuperação automaticamente — ou você pode liberar manualmente na fila. O sistema preserva sempre a maior nota entre tentativas.',
-        dica: 'Fechamento: Clique em "Exportar CSV" para baixar a planilha completa da turma.',
-        mockHtml: `
-          <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; background:#f4efe6; padding:8px; border-radius:6px; margin-bottom:8px;">
-            <span>Recuperação (Maior Nota)</span>
-            <span class="badge badge-corrigida">Liberada</span>
-          </div>
-          <div style="font-size:11.5px; color:#234f82; font-weight:700;">📊 Exportar CSV (notas_redacoes.csv)</div>
-        `
-      }
+      { tag: 'Etapa 1 de 5 • Isolamento Docente', titulo: 'Cadastre suas turmas e códigos de acesso', descricao: 'Na aba "Turmas e Alunos", crie suas turmas com um código único (ex.: 3A2027). Todo aluno cadastrado fica vinculado ao seu painel.', dica: 'Privacidade: Outros professores não enxergam suas turmas, propostas ou redações.', mockHtml: '<div style="font-size:11px;font-weight:700;color:#8f2d27;margin-bottom:6px;">SUA TURMA ATIVA</div><div style="background:#f4efe6;padding:9px;border-radius:6px;font-size:12px;margin-bottom:8px;"><strong>3º Ano EM - Turma A</strong><br>Código: <span class="badge badge-corrigida">3A2027</span></div><div style="font-size:11.5px;color:#525b66;">✓ Alunos entram direto na sua fila</div>' },
+      { tag: 'Etapa 2 de 5 • Propostas & Critério D', titulo: 'Configure temas, gêneros e o Critério D', descricao: 'Na aba "Propostas", cadastre os comandos de produção e escolha o foco do Critério D para cada gênero.', dica: 'Flexibilidade: Libere uma proposta para todas as suas turmas ou restrinja a turmas específicas.', mockHtml: '<div style="font-size:12px;font-weight:700;margin-bottom:6px;">Proposta 2 • Texto Expositivo</div><div style="font-size:11.5px;background:#f4efe6;padding:8px;border-radius:6px;margin-bottom:8px;">Critério D: <strong>Informatividade</strong><br>Turmas: <strong>1º Ano A, 1º Ano B</strong></div><span class="badge badge-corrigida">Ativa para envios</span>' },
+      { tag: 'Etapa 3 de 5 • Leitura & Marcação Visual', titulo: 'Corrija textos digitados ou fotos manuscritas', descricao: 'No "Corretor", use zoom, rotação de 90°, caneta vermelha e marca-texto sobre a folha do aluno e assinale os 4 critérios.', dica: 'Agilidade: Use "Salvar e Próxima" para avançar na fila sem voltar à listagem.', mockHtml: '<div style="display:flex;gap:6px;margin-bottom:8px;font-size:11px;"><span style="background:#8f2d27;color:#fff;padding:3px 8px;border-radius:4px;">Caneta</span><span style="background:#fef3c7;color:#92400e;padding:3px 8px;border-radius:4px;">Marca-texto</span><span style="background:#e6dfd1;padding:3px 8px;border-radius:4px;">Girar 90°</span></div><div style="font-size:12px;background:#fffdf7;border:1px solid #d6d3d1;padding:8px;border-radius:6px;">Critérios A + B + C + D = <strong>8,5 pts</strong></div>' },
+      { tag: 'Etapa 4 de 5 • Cegueira Dupla (IA)', titulo: 'Compare sua nota com o parecer técnico às cegas', descricao: 'O parecer da IA só é desbloqueado após você preencher os 4 critérios, servindo de espelho técnico para reflexão.', dica: 'Autonomia docente: Você decide se mantém 100% da sua nota ou se compõe a média.', mockHtml: '<div style="font-size:11.5px;background:#fdf2f0;border:1px solid #e8c7c2;padding:8px;border-radius:6px;margin-bottom:6px;"><strong>Sua nota:</strong> 8,0 | <strong>Parecer IA:</strong> 8,5</div><div style="font-size:11.5px;color:#1f6f4a;font-weight:700;">☑ Compor nota final: 8,3 (ou manter 8,0)</div>' },
+      { tag: 'Etapa 5 de 5 • Recuperação & Boletim CSV', titulo: 'Libere reescritas e exporte as notas da turma', descricao: 'Redações abaixo da média (6,0) liberam recuperação automaticamente — ou manualmente na fila. O sistema preserva a maior nota.', dica: 'Fechamento: Clique em "Exportar CSV" para baixar a planilha completa da turma.', mockHtml: '<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;background:#f4efe6;padding:8px;border-radius:6px;margin-bottom:8px;"><span>Recuperação (Maior Nota)</span><span class="badge badge-corrigida">Liberada</span></div><div style="font-size:11.5px;color:#234f82;font-weight:700;">📊 Exportar CSV (notas_redacoes.csv)</div>' }
     ];
 
     const BANCO_INSPIRACAO = {
@@ -1563,221 +1167,101 @@
       ],
       repertorio: [
         { titulo: 'Paulo Freire (Educação e autonomia)', texto: '“Se a educação sozinha não transforma a sociedade, sem ela tampouco a sociedade muda.” — útil para temas sobre cidadania, leitura crítica e escola.' },
-        { titulo: 'Machado de Assis (Olhar crítico social)', texto: 'Em crônicas e romances como Memórias Póstumas de Brás Cubas, Machado ironiza aparências sociais e desigualdades — ótimo gancho para temas éticos e culturais.' },
+        { titulo: 'Machado de Assis (Olhar crítico social)', texto: 'Em crônicas e romances como Memórias Póstumas de Brás Cubas, Machado ironiza aparências sociais e desigualdades.' },
         { titulo: 'Zygmunt Bauman (Modernidade Líquida)', texto: 'O conceito de relações e informações “líquidas” ajuda a discutir redes sociais, imediatismo digital e fragilidade dos vínculos.' },
-        { titulo: 'Constituição Federal de 1988 (Art. 6º e Art. 205)', texto: 'Garante a educação, a cultura e a dignidade humana como direitos fundamentais — excelente base para cobrar políticas públicas na conclusão.' },
-        { titulo: 'Graciliano Ramos (Vidas Secas)', texto: 'A dificuldade de Fabiano em articular palavras mostra como o acesso à linguagem e à leitura é instrumento de emancipação e cidadania.' }
+        { titulo: 'Constituição Federal de 1988 (Art. 6º e Art. 205)', texto: 'Garante a educação, a cultura e a dignidade humana como direitos fundamentais — excelente base para cobrar políticas públicas.' },
+        { titulo: 'Graciliano Ramos (Vidas Secas)', texto: 'A dificuldade de Fabiano em articular palavras mostra como o acesso à linguagem e à leitura é instrumento de emancipação.' }
       ]
     };
 
-    let manualIndice = 0;
-    let manualPausado = false;
-    let manualProgresso = 0;
-    let manualTimer = null;
-
-    let profManualIndice = 0;
-    let profManualPausado = false;
-    let profManualProgresso = 0;
-    let profManualTimer = null;
+    let manualIndice = 0, manualPausado = false, manualProgresso = 0, manualTimer = null;
+    let profManualIndice = 0, profManualPausado = false, profManualProgresso = 0, profManualTimer = null;
 
     function iniciarManualInterativo() {
       const pills = document.getElementById('manualStepPills');
       if (!pills) return;
-
-      pills.innerHTML = PASSOS_MANUAL_ALUNO.map((p, i) => `
-        <button type="button" class="m-step-btn ${i === 0 ? 'active' : ''}" onclick="irParaPassoManual(${i})">
-          ${i + 1}. ${p.titulo.split(' ')[0]}
-        </button>
-      `).join('');
-
+      pills.innerHTML = PASSOS_MANUAL_ALUNO.map((p, i) => `<button type="button" class="m-step-btn ${i === 0 ? 'active' : ''}" onclick="irParaPassoManual(${i})">${i + 1}. ${p.titulo.split(' ')[0]}</button>`).join('');
       renderizarPassoManual();
-
       if (manualTimer) clearInterval(manualTimer);
       manualTimer = setInterval(() => {
-        if (manualPausado) return;
-        const viewAlunoAtiva = document.getElementById('view-aluno')?.classList.contains('active');
-        if (!viewAlunoAtiva) return;
-
+        if (manualPausado || !document.getElementById('view-aluno')?.classList.contains('active')) return;
         manualProgresso += 2.5;
         const bar = document.getElementById('manualProgressFill');
         if (bar) bar.style.width = Math.min(100, manualProgresso) + '%';
-
-        if (manualProgresso >= 100) {
-          manualProgresso = 0;
-          manualIndice = (manualIndice + 1) % PASSOS_MANUAL_ALUNO.length;
-          renderizarPassoManual();
-        }
+        if (manualProgresso >= 100) { manualProgresso = 0; manualIndice = (manualIndice + 1) % PASSOS_MANUAL_ALUNO.length; renderizarPassoManual(); }
       }, 150);
     }
 
     function renderizarPassoManual() {
-      const passo = PASSOS_MANUAL_ALUNO[manualIndice];
-      const stage = document.getElementById('manualStageContent');
+      const passo = PASSOS_MANUAL_ALUNO[manualIndice], stage = document.getElementById('manualStageContent');
       if (!stage || !passo) return;
-
-      stage.innerHTML = `
-        <div>
-          <span class="manual-step-tag">${passo.tag}</span>
-          <h3>${passo.titulo}</h3>
-          <p>${passo.descricao}</p>
-          <div class="manual-tip-box">${passo.dica}</div>
-        </div>
-        <div class="manual-screen-mock">
-          ${passo.mockHtml}
-        </div>
-      `;
-
-      document.querySelectorAll('#manualStepPills .m-step-btn').forEach((btn, idx) => {
-        btn.classList.toggle('active', idx === manualIndice);
-      });
-
+      stage.innerHTML = `<div><span class="manual-step-tag">${passo.tag}</span><h3>${passo.titulo}</h3><p>${passo.descricao}</p><div class="manual-tip-box">${passo.dica}</div></div><div class="manual-screen-mock">${passo.mockHtml}</div>`;
+      document.querySelectorAll('#manualStepPills .m-step-btn').forEach((btn, idx) => btn.classList.toggle('active', idx === manualIndice));
       const bar = document.getElementById('manualProgressFill');
       if (bar) bar.style.width = manualProgresso + '%';
     }
 
-    function irParaPassoManual(idx) {
-      manualIndice = idx;
-      manualProgresso = 0;
-      renderizarPassoManual();
-    }
-
-    function mudarPassoManual(delta) {
-      manualIndice = (manualIndice + delta + PASSOS_MANUAL_ALUNO.length) % PASSOS_MANUAL_ALUNO.length;
-      manualProgresso = 0;
-      renderizarPassoManual();
-    }
-
+    function irParaPassoManual(idx) { manualIndice = idx; manualProgresso = 0; renderizarPassoManual(); }
+    function mudarPassoManual(delta) { manualIndice = (manualIndice + delta + PASSOS_MANUAL_ALUNO.length) % PASSOS_MANUAL_ALUNO.length; manualProgresso = 0; renderizarPassoManual(); }
     function alternarPlayManual() {
       manualPausado = !manualPausado;
-      const btn = document.getElementById('btnManualPlayPause');
-      const badge = document.getElementById('manualStatusBadge');
-      if (btn) btn.textContent = manualPausado ? '▶ Continuar' : '❚❚ Pausar';
-      if (badge) badge.textContent = manualPausado ? 'PAUSADO' : 'DEMONSTRAÇÃO EM LOOP';
+      document.getElementById('btnManualPlayPause').textContent = manualPausado ? '▶ Continuar' : '❚❚ Pausar';
+      document.getElementById('manualStatusBadge').textContent = manualPausado ? 'PAUSADO' : 'DEMONSTRAÇÃO EM LOOP';
     }
 
     function iniciarManualProfessor() {
       const pills = document.getElementById('profManualStepPills');
       if (!pills) return;
-
-      pills.innerHTML = PASSOS_MANUAL_PROFESSOR.map((p, i) => `
-        <button type="button" class="m-step-btn ${i === 0 ? 'active' : ''}" onclick="irParaPassoManualProf(${i})">
-          ${i + 1}. ${p.titulo.split(' ')[0]}
-        </button>
-      `).join('');
-
+      pills.innerHTML = PASSOS_MANUAL_PROFESSOR.map((p, i) => `<button type="button" class="m-step-btn ${i === 0 ? 'active' : ''}" onclick="irParaPassoManualProf(${i})">${i + 1}. ${p.titulo.split(' ')[0]}</button>`).join('');
       renderizarPassoManualProf();
-
       if (profManualTimer) clearInterval(profManualTimer);
       profManualTimer = setInterval(() => {
-        if (profManualPausado) return;
-        const viewListaAtiva = document.getElementById('view-lista')?.classList.contains('active');
-        if (!viewListaAtiva) return;
-
+        if (profManualPausado || !document.getElementById('view-lista')?.classList.contains('active')) return;
         profManualProgresso += 2.5;
         const bar = document.getElementById('profManualProgressFill');
         if (bar) bar.style.width = Math.min(100, profManualProgresso) + '%';
-
-        if (profManualProgresso >= 100) {
-          profManualProgresso = 0;
-          profManualIndice = (profManualIndice + 1) % PASSOS_MANUAL_PROFESSOR.length;
-          renderizarPassoManualProf();
-        }
+        if (profManualProgresso >= 100) { profManualProgresso = 0; profManualIndice = (profManualIndice + 1) % PASSOS_MANUAL_PROFESSOR.length; renderizarPassoManualProf(); }
       }, 150);
     }
 
     function renderizarPassoManualProf() {
-      const passo = PASSOS_MANUAL_PROFESSOR[profManualIndice];
-      const stage = document.getElementById('profManualStageContent');
+      const passo = PASSOS_MANUAL_PROFESSOR[profManualIndice], stage = document.getElementById('profManualStageContent');
       if (!stage || !passo) return;
-
-      stage.innerHTML = `
-        <div>
-          <span class="manual-step-tag">${passo.tag}</span>
-          <h3>${passo.titulo}</h3>
-          <p>${passo.descricao}</p>
-          <div class="manual-tip-box">${passo.dica}</div>
-        </div>
-        <div class="manual-screen-mock">
-          ${passo.mockHtml}
-        </div>
-      `;
-
-      document.querySelectorAll('#profManualStepPills .m-step-btn').forEach((btn, idx) => {
-        btn.classList.toggle('active', idx === profManualIndice);
-      });
-
+      stage.innerHTML = `<div><span class="manual-step-tag">${passo.tag}</span><h3>${passo.titulo}</h3><p>${passo.descricao}</p><div class="manual-tip-box">${passo.dica}</div></div><div class="manual-screen-mock">${passo.mockHtml}</div>`;
+      document.querySelectorAll('#profManualStepPills .m-step-btn').forEach((btn, idx) => btn.classList.toggle('active', idx === profManualIndice));
       const bar = document.getElementById('profManualProgressFill');
       if (bar) bar.style.width = profManualProgresso + '%';
     }
 
-    function irParaPassoManualProf(idx) {
-      profManualIndice = idx;
-      profManualProgresso = 0;
-      renderizarPassoManualProf();
-    }
-
-    function mudarPassoManualProf(delta) {
-      profManualIndice = (profManualIndice + delta + PASSOS_MANUAL_PROFESSOR.length) % PASSOS_MANUAL_PROFESSOR.length;
-      profManualProgresso = 0;
-      renderizarPassoManualProf();
-    }
-
+    function irParaPassoManualProf(idx) { profManualIndice = idx; profManualProgresso = 0; renderizarPassoManualProf(); }
+    function mudarPassoManualProf(delta) { profManualIndice = (profManualIndice + delta + PASSOS_MANUAL_PROFESSOR.length) % PASSOS_MANUAL_PROFESSOR.length; profManualProgresso = 0; renderizarPassoManualProf(); }
     function alternarPlayManualProf() {
       profManualPausado = !profManualPausado;
-      const btn = document.getElementById('btnProfManualPlayPause');
-      const badge = document.getElementById('profManualStatusBadge');
-      if (btn) btn.textContent = profManualPausado ? '▶ Continuar' : '❚❚ Pausar';
-      if (badge) badge.textContent = profManualPausado ? 'PAUSADO' : 'TUTORIAL DOCENTE';
+      document.getElementById('btnProfManualPlayPause').textContent = profManualPausado ? '▶ Continuar' : '❚❚ Pausar';
+      document.getElementById('profManualStatusBadge').textContent = profManualPausado ? 'PAUSADO' : 'TUTORIAL DOCENTE';
     }
 
     function renderizarConquistasAluno() {
-      const grid = document.getElementById('gridConquistasAluno');
-      const contador = document.getElementById('conquistasContador');
+      const grid = document.getElementById('gridConquistasAluno'), contador = document.getElementById('conquistasContador');
       if (!grid) return;
-
-      const redacoes = state.redacoes || [];
-      const corrigidas = redacoes.filter(r => r.status === 'corrigida');
-
-      const temPrimeira = redacoes.length >= 1;
-      const temConstancia = redacoes.length >= 3;
-      const temNorma = corrigidas.some(r => Number(r.nota_b || 0) >= 2.0);
-      const temCoesao = corrigidas.some(r => Number(r.nota_c || 0) >= 2.0);
-      const temDestaque = corrigidas.some(r => Number(r.nota_total || 0) >= 8.5);
-      const temFenix = redacoes.some(r => ((Number(r.tentativa) || 1) > 1 || Boolean(r.redacao_origem_id)) && r.status === 'corrigida');
-
+      const redacoes = state.redacoes || [], corrigidas = redacoes.filter(r => r.status === 'corrigida');
       const lista = [
-        { icone: '✍️', titulo: 'Primeira Pena', desc: 'Enviou a 1ª redação', ok: temPrimeira },
-        { icone: '📚', titulo: 'Escritor Constante', desc: '3 ou mais redações enviadas', ok: temConstancia },
-        { icone: '📐', titulo: 'Domínio da Norma', desc: 'Nota ≥ 2,0 no Critério B', ok: temNorma },
-        { icone: '🔗', titulo: 'Texto Coeso', desc: 'Nota ≥ 2,0 no Critério C', ok: temCoesao },
-        { icone: '🌟', titulo: 'Destaque da Turma', desc: 'Nota final ≥ 8,5', ok: temDestaque },
-        { icone: '🔄', titulo: 'Fênix da Reescrita', desc: 'Concluiu uma recuperação', ok: temFenix }
+        { icone: '✍️', titulo: 'Primeira Pena', desc: 'Enviou a 1ª redação', ok: redacoes.length >= 1 },
+        { icone: '📚', titulo: 'Escritor Constante', desc: '3 ou mais redações enviadas', ok: redacoes.length >= 3 },
+        { icone: '📐', titulo: 'Domínio da Norma', desc: 'Nota ≥ 2,0 no Critério B', ok: corrigidas.some(r => Number(r.nota_b || 0) >= 2.0) },
+        { icone: '🔗', titulo: 'Texto Coeso', desc: 'Nota ≥ 2,0 no Critério C', ok: corrigidas.some(r => Number(r.nota_c || 0) >= 2.0) },
+        { icone: '🌟', titulo: 'Destaque da Turma', desc: 'Nota final ≥ 8,5', ok: corrigidas.some(r => Number(r.nota_total || 0) >= 8.5) },
+        { icone: '🔄', titulo: 'Fênix da Reescrita', desc: 'Concluiu uma recuperação', ok: redacoes.some(r => ((Number(r.tentativa) || 1) > 1 || Boolean(r.redacao_origem_id)) && r.status === 'corrigida') }
       ];
-
-      const totalOk = lista.filter(x => x.ok).length;
-      if (contador) contador.textContent = `${totalOk} / ${lista.length}`;
-
-      grid.innerHTML = lista.map(item => `
-        <div class="badge-card ${item.ok ? 'unlocked' : ''}">
-          <div class="badge-icon">${item.icone}</div>
-          <div>
-            <div style="font-size:12.5px; font-weight:700;">${item.titulo}</div>
-            <div style="font-size:11px; color:var(--ink-muted); margin-top:2px;">${item.desc}</div>
-          </div>
-        </div>
-      `).join('');
+      if (contador) contador.textContent = `${lista.filter(x => x.ok).length} / ${lista.length}`;
+      grid.innerHTML = lista.map(item => `<div class="badge-card ${item.ok ? 'unlocked' : ''}"><div class="badge-icon">${item.icone}</div><div><div style="font-size:12.5px; font-weight:700;">${item.titulo}</div><div style="font-size:11px; color:var(--ink-muted); margin-top:2px;">${item.desc}</div></div></div>`).join('');
     }
 
     function sortearInspiracao(categoria) {
       const lista = BANCO_INSPIRACAO[categoria] || [];
       if (!lista.length) return;
-      const item = lista[Math.floor(Math.random() * lista.length)];
-      const box = document.getElementById('boxInspiracaoAluno');
-      if (!box) return;
-      box.innerHTML = `
-        <strong style="font-size:12px; color:var(--accent-editorial);">${escapeHtml(item.titulo)}</strong>
-        <p style="font-size:13px; margin-top:4px; line-height:1.5;">${escapeHtml(item.texto)}</p>
-      `;
+      const item = lista[Math.floor(Math.random() * lista.length)], box = document.getElementById('boxInspiracaoAluno');
+      if (box) box.innerHTML = `<strong style="font-size:12px; color:var(--accent-editorial);">${escapeHtml(item.titulo)}</strong><p style="font-size:13px; margin-top:4px; line-height:1.5;">${escapeHtml(item.texto)}</p>`;
     }
 
     function renderizarAvatarTopo() {
@@ -1785,10 +1269,7 @@
       if (!img) return;
       if (state.googleLinked && state.userFoto) {
         img.src = state.userFoto;
-        img.onerror = () => {
-          img.classList.remove('visible');
-          img.removeAttribute('src');
-        };
+        img.onerror = () => { img.classList.remove('visible'); img.removeAttribute('src'); };
         img.classList.add('visible');
       } else {
         img.classList.remove('visible');
@@ -1798,67 +1279,36 @@
 
     function montarAvatarAlunoHtml(fotoUrl, nome) {
       if (!fotoUrl) return '';
-      const safeUrl = escapeHtml(fotoUrl);
-      const safeAlt = escapeHtml('Foto de ' + (nome || 'aluno'));
-      return `<img class="avatar-aluno" src="${safeUrl}" alt="${safeAlt}" referrerpolicy="no-referrer" onerror="this.style.display='none'">`;
+      return `<img class="avatar-aluno" src="${escapeHtml(fotoUrl)}" alt="${escapeHtml('Foto de ' + (nome || 'aluno'))}" referrerpolicy="no-referrer" onerror="this.style.display='none'">`;
     }
 
     async function chamarAPI(action, data = {}) {
       const payload = { action, ...data };
-
       if (IS_GAS) {
         const json = await new Promise((resolve, reject) => {
-          google.script.run
-            .withSuccessHandler(resolve)
-            .withFailureHandler(err => reject(new Error(err && err.message ? err.message : String(err))))
-            .executarAcao(payload);
+          google.script.run.withSuccessHandler(resolve).withFailureHandler(err => reject(new Error(err && err.message ? err.message : String(err)))).executarAcao(payload);
         });
         if (!json || !json.ok) throw new Error((json && json.error) || 'Erro ao comunicar com a planilha.');
         return json;
       }
 
-      const resp = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        redirect: 'follow',
-        body: JSON.stringify(payload)
-      });
-
+      const resp = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, redirect: 'follow', body: JSON.stringify(payload) });
       const text = await resp.text();
       let json;
-      try {
-        json = JSON.parse(text);
-      } catch (e) {
-        throw new Error('A API não respondeu em JSON. Confira se o Code.gs novo foi implantado como "Nova versão" com acesso para "Qualquer pessoa".');
-      }
+      try { json = JSON.parse(text); } catch (e) { throw new Error('A API não respondeu em JSON. Confira a implantação do Code.gs.'); }
       if (!json.ok) throw new Error(json.error || 'Erro ao comunicar com a planilha.');
       return json;
     }
 
-    /* =========================================================================
-       INICIALIZAÇÃO & GOOGLE IDENTITY SERVICES (COM RETRY AUTOMÁTICO)
-       ========================================================================= */
+    /* INICIALIZAÇÃO & GOOGLE IDENTITY SERVICES */
     function inicializarBotaoGoogle() {
       if (googleBtnRenderizado || IS_GAS) return;
       const wrap = document.getElementById('googleBtnWrap');
       if (!wrap) return;
-
-      if (
-        window.google &&
-        google.accounts &&
-        google.accounts.id &&
-        GOOGLE_CLIENT_ID &&
-        GOOGLE_CLIENT_ID.indexOf('.apps.googleusercontent.com') !== -1
-      ) {
-        google.accounts.id.initialize({
-          client_id: GOOGLE_CLIENT_ID,
-          callback: handleGoogleCredential
-        });
+      if (window.google && google.accounts && google.accounts.id && GOOGLE_CLIENT_ID.indexOf('.apps.googleusercontent.com') !== -1) {
+        google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: handleGoogleCredential });
         wrap.innerHTML = '';
-        google.accounts.id.renderButton(
-          wrap,
-          { theme: 'outline', size: 'large', text: 'continue_with', width: 320, locale: 'pt-BR' }
-        );
+        google.accounts.id.renderButton(wrap, { theme: 'outline', size: 'large', text: 'continue_with', width: 320, locale: 'pt-BR' });
         googleBtnRenderizado = true;
       }
     }
@@ -1870,21 +1320,17 @@
       iniciarManualProfessor();
       renderizarConquistasAluno();
       iniciarMonitorInatividade();
-      carregarObrasScreensaver();
+      iniciarGaleriaObras();
 
-      // Tenta renderizar imediatamente e segue tentando até o script GSI carregar
       inicializarBotaoGoogle();
       let tentativasGSI = 0;
       const gsiTimer = setInterval(() => {
         tentativasGSI++;
         inicializarBotaoGoogle();
-        if (googleBtnRenderizado || tentativasGSI >= 40) {
-          clearInterval(gsiTimer);
-        }
+        if (googleBtnRenderizado || tentativasGSI >= 40) clearInterval(gsiTimer);
       }, 250);
 
       if (!state.token) return;
-
       mostrarLoading(true);
       try {
         const sess = await chamarAPI('validarSessao', { token: state.token });
@@ -1894,53 +1340,32 @@
           state.professorEmail = sess.professorEmail || state.professorEmail;
           state.userFoto = sess.foto || (sess.usuario && sess.usuario.foto) || state.userFoto || '';
           state.googleLinked = Boolean(sess.googleLinked || (sess.usuario && sess.usuario.googleLinked));
-
-          if (sess.role === 'professor') {
-            ativarSessaoProfessor();
-            await carregarPainelProfessor();
-          } else {
-            ativarSessaoAluno();
-            await carregarPainelAluno();
-          }
-        } else {
-          limparSessaoLocal();
-        }
+          if (sess.role === 'professor') { ativarSessaoProfessor(); await carregarPainelProfessor(); }
+          else { ativarSessaoAluno(); await carregarPainelAluno(); }
+        } else { limparSessaoLocal(); }
       } catch (err) {
         limparSessaoLocal();
         mostrarToast(err.message, 'error');
-      } finally {
-        mostrarLoading(false);
-      }
+      } finally { mostrarLoading(false); }
     });
 
     function selecionarPerfilGoogle(perfil) {
       googlePerfilEscolhido = perfil;
       document.getElementById('btnGooglePerfilAluno').classList.toggle('active', perfil === 'aluno');
       document.getElementById('btnGooglePerfilProf').classList.toggle('active', perfil === 'professor');
-      document.getElementById('lblGoogleCodigo').textContent = perfil === 'professor'
-        ? 'Código de Convite Docente *'
-        : 'Código da Turma *';
-      document.getElementById('googleCodigoTurma').placeholder = perfil === 'professor'
-        ? 'Ex.: PROF2027'
-        : 'Ex.: 3A2027';
+      document.getElementById('lblGoogleCodigo').textContent = perfil === 'professor' ? 'Código de Convite Docente *' : 'Código da Turma *';
+      document.getElementById('googleCodigoTurma').placeholder = perfil === 'professor' ? 'Ex.: PROF2027' : 'Ex.: 3A2027';
     }
 
     async function handleGoogleCredential(response) {
       mostrarLoading(true);
       try {
         const res = await chamarAPI('loginGoogle', { credential: response.credential });
-
         if (res.status === 'logado') {
           const foto = res.foto || (res.usuario && res.usuario.foto) || '';
           salvarSessaoLocal(res.token, res.role, res.professorEmail || '', foto, true);
-          if (res.role === 'professor') {
-            ativarSessaoProfessor();
-            await carregarPainelProfessor();
-          } else {
-            state.usuario = res.usuario;
-            ativarSessaoAluno();
-            await carregarPainelAluno();
-          }
+          if (res.role === 'professor') { ativarSessaoProfessor(); await carregarPainelProfessor(); }
+          else { state.usuario = res.usuario; ativarSessaoAluno(); await carregarPainelAluno(); }
           mostrarToast('Login com Google realizado!', 'success');
         } else if (res.status === 'precisa_turma') {
           googlePreToken = res.preToken;
@@ -1949,11 +1374,8 @@
           document.getElementById('googleNomeAluno').value = res.nome || '';
           document.getElementById('boxGoogleTurma').style.display = 'block';
         }
-      } catch (err) {
-        mostrarToast(err.message, 'error');
-      } finally {
-        mostrarLoading(false);
-      }
+      } catch (err) { mostrarToast(err.message, 'error'); }
+      finally { mostrarLoading(false); }
     }
 
     async function finalizarCadastroGoogle() {
@@ -1961,35 +1383,22 @@
       const codigo_turma = document.getElementById('googleCodigoTurma').value.trim();
       mostrarLoading(true);
       try {
-        const res = await chamarAPI('concluirCadastroGoogle', {
-          preToken: googlePreToken,
-          payload: { nome, codigo_turma, perfil: googlePerfilEscolhido }
-        });
+        const res = await chamarAPI('concluirCadastroGoogle', { preToken: googlePreToken, payload: { nome, codigo_turma, perfil: googlePerfilEscolhido } });
         document.getElementById('boxGoogleTurma').style.display = 'none';
-
         if (res.role === 'professor') {
           salvarSessaoLocal(res.token, 'professor', res.professorEmail || '', res.foto || '', true);
-          ativarSessaoProfessor();
-          await carregarPainelProfessor();
+          ativarSessaoProfessor(); await carregarPainelProfessor();
           mostrarToast('Cadastro de professor concluído!', 'success');
         } else {
-          const foto = (res.usuario && res.usuario.foto) || '';
-          salvarSessaoLocal(res.token, 'aluno', '', foto, true);
-          state.usuario = res.usuario;
-          ativarSessaoAluno();
-          await carregarPainelAluno();
+          salvarSessaoLocal(res.token, 'aluno', '', (res.usuario && res.usuario.foto) || '', true);
+          state.usuario = res.usuario; ativarSessaoAluno(); await carregarPainelAluno();
           mostrarToast('Cadastro concluído!', 'success');
         }
-      } catch (err) {
-        mostrarToast(err.message, 'error');
-      } finally {
-        mostrarLoading(false);
-      }
+      } catch (err) { mostrarToast(err.message, 'error'); }
+      finally { mostrarLoading(false); }
     }
 
-    /* =========================================================================
-       LOGIN, CADASTRO E LOGOUT
-       ========================================================================= */
+    /* LOGIN, CADASTRO E LOGOUT */
     function trocarAbaLogin(tipo) {
       document.getElementById('tabLoginAluno').classList.toggle('active', tipo === 'aluno');
       document.getElementById('tabLoginProf').classList.toggle('active', tipo === 'professor');
@@ -2003,105 +1412,61 @@
     }
 
     async function entrarAluno() {
-      const email = document.getElementById('loginEmailAluno').value.trim();
-      const senha = document.getElementById('loginSenhaAluno').value;
+      const email = document.getElementById('loginEmailAluno').value.trim(), senha = document.getElementById('loginSenhaAluno').value;
       mostrarLoading(true);
       try {
-        const res = await chamarAPI('loginAluno', { payload: { email, senha } });
-        const u = res.usuario || {};
+        const res = await chamarAPI('loginAluno', { payload: { email, senha } }), u = res.usuario || {};
         salvarSessaoLocal(res.token, 'aluno', '', u.foto || '', Boolean(u.googleLinked));
-        state.usuario = u;
-        ativarSessaoAluno();
-        await carregarPainelAluno();
+        state.usuario = u; ativarSessaoAluno(); await carregarPainelAluno();
         mostrarToast('Bem-vindo(a), ' + u.nome + '!', 'success');
-      } catch (err) {
-        mostrarToast(err.message, 'error');
-      } finally {
-        mostrarLoading(false);
-      }
+      } catch (err) { mostrarToast(err.message, 'error'); }
+      finally { mostrarLoading(false); }
     }
 
     async function registrarAluno() {
-      const payload = {
-        nome: document.getElementById('cadNome').value.trim(),
-        email: document.getElementById('cadEmail').value.trim(),
-        codigo_turma: document.getElementById('cadCodigoTurma').value.trim(),
-        senha: document.getElementById('cadSenha').value
-      };
+      const payload = { nome: document.getElementById('cadNome').value.trim(), email: document.getElementById('cadEmail').value.trim(), codigo_turma: document.getElementById('cadCodigoTurma').value.trim(), senha: document.getElementById('cadSenha').value };
       mostrarLoading(true);
       try {
         const res = await chamarAPI('cadastrarAluno', { payload });
-        const u = res.usuario || {};
         salvarSessaoLocal(res.token, 'aluno', '', '', false);
-        state.usuario = u;
-        ativarSessaoAluno();
-        await carregarPainelAluno();
+        state.usuario = res.usuario || {}; ativarSessaoAluno(); await carregarPainelAluno();
         mostrarToast('Conta criada com sucesso!', 'success');
-      } catch (err) {
-        mostrarToast(err.message, 'error');
-      } finally {
-        mostrarLoading(false);
-      }
+      } catch (err) { mostrarToast(err.message, 'error'); }
+      finally { mostrarLoading(false); }
     }
 
     async function entrarProfessor() {
-      const senha = document.getElementById('loginSenhaProf').value;
-      const email = document.getElementById('loginEmailProf').value.trim();
+      const senha = document.getElementById('loginSenhaProf').value, email = document.getElementById('loginEmailProf').value.trim();
       mostrarLoading(true);
       try {
         const res = await chamarAPI('loginProfessor', { senha, email });
         salvarSessaoLocal(res.token, 'professor', res.professorEmail || email, '', false);
-        ativarSessaoProfessor();
-        await carregarPainelProfessor();
+        ativarSessaoProfessor(); await carregarPainelProfessor();
         mostrarToast('Acesso do corretor liberado!', 'success');
-      } catch (err) {
-        mostrarToast(err.message, 'error');
-      } finally {
-        mostrarLoading(false);
-      }
+      } catch (err) { mostrarToast(err.message, 'error'); }
+      finally { mostrarLoading(false); }
     }
 
     function salvarSessaoLocal(token, role, professorEmail = '', foto = '', googleLinked = false) {
-      state.token = token;
-      state.role = role;
-      state.professorEmail = professorEmail;
-      state.userFoto = foto || '';
-      state.googleLinked = Boolean(googleLinked);
-
-      sessionStorage.setItem('redacao_token', token);
-      sessionStorage.setItem('redacao_role', role);
-      if (professorEmail) sessionStorage.setItem('redacao_prof_email', professorEmail);
-      else sessionStorage.removeItem('redacao_prof_email');
-
-      if (foto) sessionStorage.setItem('redacao_user_foto', foto);
-      else sessionStorage.removeItem('redacao_user_foto');
-
+      state.token = token; state.role = role; state.professorEmail = professorEmail; state.userFoto = foto || ''; state.googleLinked = Boolean(googleLinked);
+      sessionStorage.setItem('redacao_token', token); sessionStorage.setItem('redacao_role', role);
+      if (professorEmail) sessionStorage.setItem('redacao_prof_email', professorEmail); else sessionStorage.removeItem('redacao_prof_email');
+      if (foto) sessionStorage.setItem('redacao_user_foto', foto); else sessionStorage.removeItem('redacao_user_foto');
       sessionStorage.setItem('redacao_google_linked', state.googleLinked ? '1' : '0');
     }
 
     function limparSessaoLocal() {
-      state.token = '';
-      state.role = '';
-      state.professorEmail = '';
-      state.userFoto = '';
-      state.googleLinked = false;
-      state.usuario = null;
-      sessionStorage.removeItem('redacao_token');
-      sessionStorage.removeItem('redacao_role');
-      sessionStorage.removeItem('redacao_prof_email');
-      sessionStorage.removeItem('redacao_user_foto');
-      sessionStorage.removeItem('redacao_google_linked');
+      state.token = ''; state.role = ''; state.professorEmail = ''; state.userFoto = ''; state.googleLinked = false; state.usuario = null;
+      sessionStorage.removeItem('redacao_token'); sessionStorage.removeItem('redacao_role');
+      sessionStorage.removeItem('redacao_prof_email'); sessionStorage.removeItem('redacao_user_foto'); sessionStorage.removeItem('redacao_google_linked');
     }
 
     function fazerLogout() {
-      limparSessaoLocal();
-      renderizarAvatarTopo();
+      limparSessaoLocal(); renderizarAvatarTopo();
       document.getElementById('topbar').classList.remove('visible');
       document.getElementById('navProfessor').style.display = 'none';
-      document.getElementById('loginSenhaProf').value = '';
-      document.getElementById('loginSenhaAluno').value = '';
-      navegar('login');
-      inicializarBotaoGoogle();
+      document.getElementById('loginSenhaProf').value = ''; document.getElementById('loginSenhaAluno').value = '';
+      recolherLoginParaCirculo(); navegar('login'); inicializarBotaoGoogle();
     }
 
     function ativarSessaoAluno() {
@@ -2118,11 +1483,8 @@
     function ativarSessaoProfessor() {
       document.getElementById('topbar').classList.add('visible');
       document.getElementById('navProfessor').style.display = 'flex';
-      document.getElementById('topUserLabel').textContent = state.professorEmail
-        ? `Professor (${state.professorEmail})`
-        : 'Professor Corretor';
-      renderizarAvatarTopo();
-      navegar('lista');
+      document.getElementById('topUserLabel').textContent = state.professorEmail ? `Professor (${state.professorEmail})` : 'Professor Corretor';
+      renderizarAvatarTopo(); navegar('lista');
     }
 
     function navegar(view) {
@@ -2133,63 +1495,32 @@
       if (btn) btn.classList.add('active');
     }
 
-    /* =========================================================================
-       PORTAL DO ALUNO + RECUPERAÇÃO (MAIOR NOTA)
-       ========================================================================= */
+    /* PORTAL DO ALUNO */
     async function carregarPainelAluno() {
       mostrarLoading(true);
       try {
         const res = await chamarAPI('obterPainelAluno', { token: state.token });
         state.usuario = res.usuario;
-        if (state.usuario && state.usuario.foto) {
-          state.userFoto = state.usuario.foto;
-          state.googleLinked = Boolean(state.usuario.googleLinked);
-          renderizarAvatarTopo();
-        }
-        state.propostas = res.propostas || [];
-        state.redacoes = res.redacoes || [];
-        state.notaCorteRecuperacao = Number(res.notaCorteRecuperacao ?? 6.0);
-
+        if (state.usuario && state.usuario.foto) { state.userFoto = state.usuario.foto; state.googleLinked = Boolean(state.usuario.googleLinked); renderizarAvatarTopo(); }
+        state.propostas = res.propostas || []; state.redacoes = res.redacoes || []; state.notaCorteRecuperacao = Number(res.notaCorteRecuperacao ?? 6.0);
         const sel = document.getElementById('alunoProposta');
-        if (state.propostas.length === 0) {
-          sel.innerHTML = '<option value="">Nenhuma proposta ativa para sua turma</option>';
-        } else {
-          sel.innerHTML = state.propostas.map(p =>
-            `<option value="${p.id}">Proposta ${p.numero}: ${escapeHtml(p.titulo)} (${escapeHtml(p.genero)})</option>`
-          ).join('');
-        }
-        atualizarDescPropostaAluno();
-        renderizarRedacoesAluno();
-        renderizarConquistasAluno();
-      } catch (err) {
-        mostrarToast(err.message, 'error');
-        if (err.message.includes('Sessão')) fazerLogout();
-      } finally {
-        mostrarLoading(false);
-      }
+        sel.innerHTML = state.propostas.length === 0 ? '<option value="">Nenhuma proposta ativa para sua turma</option>' : state.propostas.map(p => `<option value="${p.id}">Proposta ${p.numero}: ${escapeHtml(p.titulo)} (${escapeHtml(p.genero)})</option>`).join('');
+        atualizarDescPropostaAluno(); renderizarRedacoesAluno(); renderizarConquistasAluno();
+      } catch (err) { mostrarToast(err.message, 'error'); if (err.message.includes('Sessão')) fazerLogout(); }
+      finally { mostrarLoading(false); }
     }
 
     function iniciarRecuperacao(redacaoId) {
       const r = state.redacoes.find(x => x.id === redacaoId);
       if (!r) return;
-
-      state.recuperacaoOrigemId = r.id;
-      trocarSubAbaAluno('enviar');
-
+      state.recuperacaoOrigemId = r.id; trocarSubAbaAluno('enviar');
       const sel = document.getElementById('alunoProposta');
-      if (r.proposta_id && Array.from(sel.options).some(o => o.value === String(r.proposta_id))) {
-        sel.value = String(r.proposta_id);
-      }
+      if (r.proposta_id && Array.from(sel.options).some(o => o.value === String(r.proposta_id))) sel.value = String(r.proposta_id);
       atualizarDescPropostaAluno();
-
       document.getElementById('tituloFormAluno').textContent = 'Enviar Redação de Recuperação';
       document.getElementById('bannerRecuperacaoAtiva').style.display = 'flex';
       document.getElementById('alunoTitulo').value = r.titulo_redacao || '';
-      if (r.tipo_envio === 'digitada' && r.texto) {
-        selecionarTipoEnvio('digitada');
-        document.getElementById('alunoTexto').value = r.texto;
-        atualizarContadores();
-      }
+      if (r.tipo_envio === 'digitada' && r.texto) { selecionarTipoEnvio('digitada'); document.getElementById('alunoTexto').value = r.texto; atualizarContadores(); }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -2197,9 +1528,7 @@
       state.recuperacaoOrigemId = '';
       document.getElementById('tituloFormAluno').textContent = 'Enviar Redação';
       document.getElementById('bannerRecuperacaoAtiva').style.display = 'none';
-      document.getElementById('alunoTitulo').value = '';
-      document.getElementById('alunoTexto').value = '';
-      atualizarContadores();
+      document.getElementById('alunoTitulo').value = ''; document.getElementById('alunoTexto').value = ''; atualizarContadores();
     }
 
     function trocarSubAbaAluno(aba) {
@@ -2210,11 +1539,8 @@
     }
 
     function atualizarDescPropostaAluno() {
-      const id = document.getElementById('alunoProposta').value;
-      const p = state.propostas.find(x => x.id === id);
-      document.getElementById('alunoPropostaDesc').textContent = p
-        ? `${p.descricao || ''} • Critério D: ${p.criterio_d_label}`
-        : '';
+      const p = state.propostas.find(x => x.id === document.getElementById('alunoProposta').value);
+      document.getElementById('alunoPropostaDesc').textContent = p ? `${p.descricao || ''} • Critério D: ${p.criterio_d_label}` : '';
     }
 
     function selecionarTipoEnvio(tipo) {
@@ -2227,8 +1553,7 @@
 
     function atualizarContadores() {
       const txt = document.getElementById('alunoTexto').value.trim();
-      const palavras = txt ? txt.split(/\s+/).length : 0;
-      document.getElementById('contPalavras').textContent = palavras + ' palavras';
+      document.getElementById('contPalavras').textContent = (txt ? txt.split(/\s+/).length : 0) + ' palavras';
       document.getElementById('contLinhas').textContent = '~' + (txt ? Math.ceil(txt.length / 72) : 0) + ' linhas estimadas';
     }
 
@@ -2239,16 +1564,12 @@
       reader.onload = (e) => {
         const img = new Image();
         img.onload = () => {
-          const maxW = 1350;
-          const scale = img.width > maxW ? maxW / img.width : 1;
-          const c = document.createElement('canvas');
-          c.width = Math.round(img.width * scale);
-          c.height = Math.round(img.height * scale);
+          const maxW = 1350, scale = img.width > maxW ? maxW / img.width : 1, c = document.createElement('canvas');
+          c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
           c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
           state.fotoBase64Upload = c.toDataURL('image/jpeg', 0.76);
           const prev = document.getElementById('previewFoto');
-          prev.src = state.fotoBase64Upload;
-          prev.style.display = 'inline-block';
+          prev.src = state.fotoBase64Upload; prev.style.display = 'inline-block';
         };
         img.src = e.target.result;
       };
@@ -2256,73 +1577,38 @@
     }
 
     async function enviarRedacaoAluno() {
-      const proposta_id = document.getElementById('alunoProposta').value;
-      const titulo_redacao = document.getElementById('alunoTitulo').value.trim();
-      const texto = document.getElementById('alunoTexto').value.trim();
-
+      const proposta_id = document.getElementById('alunoProposta').value, titulo_redacao = document.getElementById('alunoTitulo').value.trim(), texto = document.getElementById('alunoTexto').value.trim();
       if (!proposta_id) return mostrarToast('Selecione uma proposta.', 'error');
       if (state.tipoEnvio === 'digitada' && !texto) return mostrarToast('Digite sua redação antes de enviar.', 'error');
       if (state.tipoEnvio === 'manuscrita' && !state.fotoBase64Upload) return mostrarToast('Anexe a foto da redação.', 'error');
 
       mostrarLoading(true);
       try {
-        await chamarAPI('enviarRedacao', {
-          token: state.token,
-          payload: {
-            proposta_id,
-            titulo_redacao,
-            tipo_envio: state.tipoEnvio,
-            redacao_origem_id: state.recuperacaoOrigemId || '',
-            texto: state.tipoEnvio === 'digitada' ? texto : '',
-            imagem_base64: state.tipoEnvio === 'manuscrita' ? state.fotoBase64Upload : ''
-          }
-        });
-        cancelarModoRecuperacao();
-        document.getElementById('inputFoto').value = '';
-        document.getElementById('previewFoto').style.display = 'none';
-        state.fotoBase64Upload = '';
-        await carregarPainelAluno();
-        trocarSubAbaAluno('notas');
+        await chamarAPI('enviarRedacao', { token: state.token, payload: { proposta_id, titulo_redacao, tipo_envio: state.tipoEnvio, redacao_origem_id: state.recuperacaoOrigemId || '', texto: state.tipoEnvio === 'digitada' ? texto : '', imagem_base64: state.tipoEnvio === 'manuscrita' ? state.fotoBase64Upload : '' } });
+        cancelarModoRecuperacao(); document.getElementById('inputFoto').value = ''; document.getElementById('previewFoto').style.display = 'none'; state.fotoBase64Upload = '';
+        await carregarPainelAluno(); trocarSubAbaAluno('notas');
         mostrarToast('Redação enviada e salva com sucesso!', 'success');
-      } catch (err) {
-        mostrarToast('Erro ao enviar: ' + err.message, 'error');
-      } finally {
-        mostrarLoading(false);
-      }
+      } catch (err) { mostrarToast('Erro ao enviar: ' + err.message, 'error'); }
+      finally { mostrarLoading(false); }
     }
 
     function renderizarRedacoesAluno() {
       const box = document.getElementById('listaRedacoesAluno');
-      if (state.redacoes.length === 0) {
-        box.innerHTML = '<p style="color:var(--ink-muted);">Você ainda não enviou nenhuma redação.</p>';
-        return;
-      }
+      if (state.redacoes.length === 0) { box.innerHTML = '<p style="color:var(--ink-muted);">Você ainda não enviou nenhuma redação.</p>'; return; }
       box.innerHTML = state.redacoes.map(r => {
-        const corr = r.status === 'corrigida';
-        const ehRec = (Number(r.tentativa) || 1) > 1 || Boolean(r.redacao_origem_id);
+        const corr = r.status === 'corrigida', ehRec = (Number(r.tentativa) || 1) > 1 || Boolean(r.redacao_origem_id);
         const jaTemRec = state.redacoes.some(x => String(x.redacao_origem_id) === String(r.id));
-        const podeRecuperar = corr && !ehRec && !jaTemRec && (
-          r.recuperacao_habilitada || Number(r.nota_total || 0) < state.notaCorteRecuperacao
-        );
-
+        const podeRecuperar = corr && !ehRec && !jaTemRec && (r.recuperacao_habilitada || Number(r.nota_total || 0) < state.notaCorteRecuperacao);
         return `
           <div style="border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:12px; background:#faf6ef;">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-              <div>
-                <strong>${escapeHtml(r.proposta_titulo || 'Redação')}</strong>
-                ${ehRec ? `<span class="badge badge-rec" style="margin-left:6px;">Recuperação (Tentativa ${r.tentativa})</span>` : ''}
-                <div style="font-size:12px; color:var(--ink-muted);">Enviada em ${escapeHtml(r.data_envio)} • ${r.tipo_envio === 'manuscrita' ? 'Manuscrita' : 'Digitada'}</div>
-              </div>
-              <span class="badge ${corr ? (r.motivo_zero ? 'badge-zero' : 'badge-corrigida') : 'badge-pendente'}">
-                ${corr ? 'Nota: ' + formatarNota(r.nota_total) + ' / 10,0' : 'Aguardando correção'}
-              </span>
+              <div><strong>${escapeHtml(r.proposta_titulo || 'Redação')}</strong>${ehRec ? `<span class="badge badge-rec" style="margin-left:6px;">Recuperação (Tentativa ${r.tentativa})</span>` : ''}<div style="font-size:12px; color:var(--ink-muted);">Enviada em ${escapeHtml(r.data_envio)} • ${r.tipo_envio === 'manuscrita' ? 'Manuscrita' : 'Digitada'}</div></div>
+              <span class="badge ${corr ? (r.motivo_zero ? 'badge-zero' : 'badge-corrigida') : 'badge-pendente'}">${corr ? 'Nota: ' + formatarNota(r.nota_total) + ' / 10,0' : 'Aguardando correção'}</span>
             </div>
             ${corr ? `
               <div style="margin-top:10px; display:flex; gap:12px; flex-wrap:wrap; font-size:12px;">
-                <span><strong>Tema/Proposta:</strong> ${formatarNota(r.nota_a)}</span>
-                <span><strong>Norma-padrão:</strong> ${formatarNota(r.nota_b)}</span>
-                <span><strong>Coerência/Coesão:</strong> ${formatarNota(r.nota_c)}</span>
-                <span><strong>${escapeHtml(r.criterio_d_label || 'Argumentação')}:</strong> ${formatarNota(r.nota_d)}</span>
+                <span><strong>Tema/Proposta:</strong> ${formatarNota(r.nota_a)}</span><span><strong>Norma-padrão:</strong> ${formatarNota(r.nota_b)}</span>
+                <span><strong>Coerência/Coesão:</strong> ${formatarNota(r.nota_c)}</span><span><strong>${escapeHtml(r.criterio_d_label || 'Argumentação')}:</strong> ${formatarNota(r.nota_d)}</span>
               </div>
               ${r.motivo_zero ? `<div style="margin-top:6px; font-size:12px; color:#991b1b;"><strong>Motivo do zero:</strong> ${escapeHtml(r.motivo_zero)}</div>` : ''}
               ${r.observacoes ? `<div style="margin-top:8px; background:#fff; border:1px solid var(--border); padding:10px; border-radius:8px; font-size:13px;"><strong>Observações do corretor:</strong><br>${escapeHtml(r.observacoes).replace(/\n/g,'<br>')}</div>` : ''}
@@ -2341,134 +1627,65 @@
       if (!r) return;
       document.getElementById('espelhoTitulo').textContent = `${r.proposta_titulo || 'Redação'} — Nota ${formatarNota(r.nota_total)}`;
       const div = document.getElementById('espelhoConteudo');
-      div.innerHTML = '<p>Carregando...</p>';
-      document.getElementById('modalEspelho').classList.add('open');
-
+      div.innerHTML = '<p>Carregando...</p>'; document.getElementById('modalEspelho').classList.add('open');
       let corpo = '';
       if (r.tipo_envio === 'manuscrita' && r.imagem_file_id) {
         const src = await carregarImagemSegura(r.imagem_file_id, r.imagem_url);
         corpo = `<img src="${src}" style="max-width:100%; border:1px solid var(--border); border-radius:8px;">`;
       } else {
-        corpo = `<div style="background:#fffdf7; border:1px solid #d6d3d1; padding:16px; border-radius:8px; white-space:pre-wrap; line-height:1.6; font-family:Georgia,serif;">
-          ${r.titulo_redacao ? `<h4 style="text-align:center; margin-bottom:10px;">${escapeHtml(r.titulo_redacao)}</h4>` : ''}
-          ${escapeHtml(r.texto)}
-        </div>`;
+        corpo = `<div style="background:#fffdf7; border:1px solid #d6d3d1; padding:16px; border-radius:8px; white-space:pre-wrap; line-height:1.6; font-family:Georgia,serif;">${r.titulo_redacao ? `<h4 style="text-align:center; margin-bottom:10px;">${escapeHtml(r.titulo_redacao)}</h4>` : ''}${escapeHtml(r.texto)}</div>`;
       }
-
-      div.innerHTML = `
-        <div style="margin-bottom:12px; font-size:13px;">
-          <strong>A) Tema/Proposta:</strong> ${formatarNota(r.nota_a)} |
-          <strong>B) Norma-padrão:</strong> ${formatarNota(r.nota_b)} |
-          <strong>C) Coerência/Coesão:</strong> ${formatarNota(r.nota_c)} |
-          <strong>D) ${escapeHtml(r.criterio_d_label || 'Argumentação')}:</strong> ${formatarNota(r.nota_d)}
-        </div>
-        ${r.observacoes ? `<div style="margin-bottom:12px; padding:10px; background:var(--accent-soft); border-radius:8px; font-size:13px;"><strong>Comentário:</strong> ${escapeHtml(r.observacoes).replace(/\n/g,'<br>')}</div>` : ''}
-        ${corpo}
-      `;
+      div.innerHTML = `<div style="margin-bottom:12px; font-size:13px;"><strong>A) Tema/Proposta:</strong> ${formatarNota(r.nota_a)} | <strong>B) Norma-padrão:</strong> ${formatarNota(r.nota_b)} | <strong>C) Coerência/Coesão:</strong> ${formatarNota(r.nota_c)} | <strong>D) ${escapeHtml(r.criterio_d_label || 'Argumentação')}:</strong> ${formatarNota(r.nota_d)}</div>${r.observacoes ? `<div style="margin-bottom:12px; padding:10px; background:var(--accent-soft); border-radius:8px; font-size:13px;"><strong>Comentário:</strong> ${escapeHtml(r.observacoes).replace(/\n/g,'<br>')}</div>` : ''}${corpo}`;
     }
 
-    /* =========================================================================
-       PROFESSOR — TURMAS, FILA, RECUPERAÇÃO E PARECER ÀS CEGAS
-       ========================================================================= */
+    /* PROFESSOR */
     async function carregarPainelProfessor() {
       mostrarLoading(true);
       try {
         const res = await chamarAPI('obterPainelProfessor', { token: state.token });
         state.professorEmail = res.professorEmail || state.professorEmail;
-        if (res.foto) {
-          state.userFoto = res.foto;
-          state.googleLinked = Boolean(res.googleLinked);
-        }
-        state.turmas = res.turmas || [];
-        state.propostas = res.propostas || [];
-        state.redacoes = res.redacoes || [];
-        state.alunos = res.alunos || [];
-
-        if (!state.turmas.some(t => t.id === state.turmaSelecionada)) {
-          state.turmaSelecionada = 'TODAS';
-        }
-
-        ativarSessaoProfessor();
-        renderizarPillsTurmas();
-        preencherFiltrosProfessor();
-        renderizarTabelaProfessor();
-        renderizarEditorPropostas();
-        renderizarEditorTurmas();
-        renderizarAlunosCadastrados();
-      } catch (err) {
-        mostrarToast(err.message, 'error');
-        if (err.message.includes('Sessão') || err.message.includes('negado')) fazerLogout();
-      } finally {
-        mostrarLoading(false);
-      }
+        if (res.foto) { state.userFoto = res.foto; state.googleLinked = Boolean(res.googleLinked); }
+        state.turmas = res.turmas || []; state.propostas = res.propostas || []; state.redacoes = res.redacoes || []; state.alunos = res.alunos || [];
+        if (!state.turmas.some(t => t.id === state.turmaSelecionada)) state.turmaSelecionada = 'TODAS';
+        ativarSessaoProfessor(); renderizarPillsTurmas(); preencherFiltrosProfessor(); renderizarTabelaProfessor();
+        renderizarEditorPropostas(); renderizarEditorTurmas(); renderizarAlunosCadastrados();
+      } catch (err) { mostrarToast(err.message, 'error'); if (err.message.includes('Sessão') || err.message.includes('negado')) fazerLogout(); }
+      finally { mostrarLoading(false); }
     }
 
     function renderizarPillsTurmas() {
-      const box = document.getElementById('turmaPillsContainer');
-      const totalPend = state.redacoes.filter(r => r.status !== 'corrigida').length;
-
-      let html = `
-        <button class="turma-pill ${state.turmaSelecionada === 'TODAS' ? 'active' : ''}" onclick="selecionarTurma('TODAS')">
-          Minhas Turmas <span class="pill-count">${totalPend} pend.</span>
-        </button>
-      `;
-
+      const box = document.getElementById('turmaPillsContainer'), totalPend = state.redacoes.filter(r => r.status !== 'corrigida').length;
+      let html = `<button class="turma-pill ${state.turmaSelecionada === 'TODAS' ? 'active' : ''}" onclick="selecionarTurma('TODAS')">Minhas Turmas <span class="pill-count">${totalPend} pend.</span></button>`;
       state.turmas.forEach(t => {
         const pend = state.redacoes.filter(r => r.turma_id === t.id && r.status !== 'corrigida').length;
-        html += `
-          <button class="turma-pill ${state.turmaSelecionada === t.id ? 'active' : ''}" onclick="selecionarTurma('${t.id}')">
-            ${escapeHtml(t.nome)} ${t.escola ? `<small style="opacity:0.75;">(${escapeHtml(t.escola)})</small>` : ''}
-            <span class="pill-count">${pend} pend.</span>
-          </button>
-        `;
+        html += `<button class="turma-pill ${state.turmaSelecionada === t.id ? 'active' : ''}" onclick="selecionarTurma('${t.id}')">${escapeHtml(t.nome)} ${t.escola ? `<small style="opacity:0.75;">(${escapeHtml(t.escola)})</small>` : ''} <span class="pill-count">${pend} pend.</span></button>`;
       });
-
       box.innerHTML = html;
     }
 
-    function selecionarTurma(turmaId) {
-      state.turmaSelecionada = turmaId;
-      renderizarPillsTurmas();
-      renderizarTabelaProfessor();
-    }
+    function selecionarTurma(turmaId) { state.turmaSelecionada = turmaId; renderizarPillsTurmas(); renderizarTabelaProfessor(); }
 
     function preencherFiltrosProfessor() {
-      const selP = document.getElementById('filtroProposta');
-      const valP = selP.value;
-      selP.innerHTML = '<option value="">Todas as minhas propostas</option>' +
-        state.propostas.map(p => `<option value="${p.id}">Proposta ${p.numero}: ${escapeHtml(String(p.titulo || '').substring(0, 38))}</option>`).join('');
+      const selP = document.getElementById('filtroProposta'), valP = selP.value;
+      selP.innerHTML = '<option value="">Todas as minhas propostas</option>' + state.propostas.map(p => `<option value="${p.id}">Proposta ${p.numero}: ${escapeHtml(String(p.titulo || '').substring(0, 38))}</option>`).join('');
       selP.value = valP;
-
-      const selAT = document.getElementById('filtroAlunosTurma');
-      const valAT = selAT.value;
-      selAT.innerHTML = '<option value="">Todas as minhas turmas</option>' +
-        state.turmas.map(t => `<option value="${t.id}">${escapeHtml(t.nome)}</option>`).join('');
+      const selAT = document.getElementById('filtroAlunosTurma'), valAT = selAT.value;
+      selAT.innerHTML = '<option value="">Todas as minhas turmas</option>' + state.turmas.map(t => `<option value="${t.id}">${escapeHtml(t.nome)}</option>`).join('');
       selAT.value = valAT;
     }
 
-    function obterRedacoesDaTurmaAtual() {
-      if (state.turmaSelecionada === 'TODAS') return state.redacoes;
-      return state.redacoes.filter(r => r.turma_id === state.turmaSelecionada);
-    }
+    function obterRedacoesDaTurmaAtual() { return state.turmaSelecionada === 'TODAS' ? state.redacoes : state.redacoes.filter(r => r.turma_id === state.turmaSelecionada); }
 
     function renderizarTabelaProfessor() {
-      const baseTurma = obterRedacoesDaTurmaAtual();
-      const turmaObj = state.turmas.find(t => t.id === state.turmaSelecionada);
-      document.getElementById('tituloTabelaTurma').textContent = turmaObj
-        ? `Fila de Correção — ${turmaObj.nome}`
-        : 'Fila de Correção — Minhas Turmas';
-
-      const corr = baseTurma.filter(r => r.status === 'corrigida');
-      const media = corr.length ? corr.reduce((a, r) => a + (Number(r.nota_total) || 0), 0) / corr.length : 0;
+      const baseTurma = obterRedacoesDaTurmaAtual(), turmaObj = state.turmas.find(t => t.id === state.turmaSelecionada);
+      document.getElementById('tituloTabelaTurma').textContent = turmaObj ? `Fila de Correção — ${turmaObj.nome}` : 'Fila de Correção — Minhas Turmas';
+      const corr = baseTurma.filter(r => r.status === 'corrigida'), media = corr.length ? corr.reduce((a, r) => a + (Number(r.nota_total) || 0), 0) / corr.length : 0;
       document.getElementById('kpiTotal').textContent = baseTurma.length;
       document.getElementById('kpiPendentes').textContent = baseTurma.length - corr.length;
       document.getElementById('kpiCorrigidas').textContent = corr.length;
       document.getElementById('kpiMedia').textContent = formatarNota(media);
 
-      const busca = (document.getElementById('filtroBusca').value || '').toLowerCase();
-      const prop = document.getElementById('filtroProposta').value;
-      const status = document.getElementById('filtroStatus').value;
-
+      const busca = (document.getElementById('filtroBusca').value || '').toLowerCase(), prop = document.getElementById('filtroProposta').value, status = document.getElementById('filtroStatus').value;
       const filtradas = baseTurma.filter(r => {
         if (prop && r.proposta_id !== prop) return false;
         if (status && r.status !== status) return false;
@@ -2477,41 +1694,19 @@
       });
 
       const tbody = document.getElementById('tbodyRedacoes');
-      if (filtradas.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; color:var(--ink-muted); padding:24px;">Nenhuma redação encontrada neste filtro.</td></tr>';
-        return;
-      }
-
+      if (filtradas.length === 0) { tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; color:var(--ink-muted); padding:24px;">Nenhuma redação encontrada neste filtro.</td></tr>'; return; }
       tbody.innerHTML = filtradas.map(r => {
-        const ehRec = (Number(r.tentativa) || 1) > 1 || Boolean(r.redacao_origem_id);
-        const recOn = Boolean(r.recuperacao_habilitada);
+        const ehRec = (Number(r.tentativa) || 1) > 1 || Boolean(r.redacao_origem_id), recOn = Boolean(r.recuperacao_habilitada);
         return `
           <tr>
             <td>${escapeHtml(r.data_envio || '')}</td>
-            <td>
-              <div class="aluno-row-identity">
-                ${montarAvatarAlunoHtml(r.aluno_foto, r.aluno_nome)}
-                <div>
-                  <strong>${escapeHtml(r.aluno_nome)}</strong><br>
-                  <small style="color:var(--ink-muted);">${escapeHtml(r.aluno_email || '')}</small>
-                </div>
-              </div>
-            </td>
+            <td><div class="aluno-row-identity">${montarAvatarAlunoHtml(r.aluno_foto, r.aluno_nome)}<div><strong>${escapeHtml(r.aluno_nome)}</strong><br><small style="color:var(--ink-muted);">${escapeHtml(r.aluno_email || '')}</small></div></div></td>
             <td>${escapeHtml(r.turma || '')}</td>
-            <td>
-              ${escapeHtml(r.proposta_titulo || '')}
-              ${ehRec ? `<br><span class="badge badge-rec">Recuperação (T${r.tentativa})</span>` : ''}
-            </td>
+            <td>${escapeHtml(r.proposta_titulo || '')}${ehRec ? `<br><span class="badge badge-rec">Recuperação (T${r.tentativa})</span>` : ''}</td>
             <td>${r.tipo_envio === 'manuscrita' ? 'Manuscrita' : 'Digitada'}</td>
             <td><span class="badge ${r.status === 'corrigida' ? 'badge-corrigida' : 'badge-pendente'}">${r.status === 'corrigida' ? 'Corrigida' : 'Pendente'}</span></td>
             <td><strong>${r.status === 'corrigida' ? formatarNota(r.nota_total) : '—'}</strong></td>
-            <td>
-              ${!ehRec ? `
-                <button class="btn ${recOn ? 'btn-success' : 'btn-outline'} btn-sm" onclick="toggleRecuperacao('${r.id}', ${!recOn})">
-                  ${recOn ? 'Liberada' : 'Liberar'}
-                </button>
-              ` : '<span style="font-size:11px; color:var(--ink-muted);">Versão rec.</span>'}
-            </td>
+            <td>${!ehRec ? `<button class="btn ${recOn ? 'btn-success' : 'btn-outline'} btn-sm" onclick="toggleRecuperacao('${r.id}', ${!recOn})">${recOn ? 'Liberada' : 'Liberar'}</button>` : '<span style="font-size:11px; color:var(--ink-muted);">Versão rec.</span>'}</td>
             <td><button class="btn btn-danger btn-sm" onclick="abrirCorrecao('${r.id}')">${r.status === 'corrigida' ? 'Revisar' : 'Corrigir'}</button></td>
           </tr>
         `;
@@ -2520,20 +1715,13 @@
 
     async function toggleRecuperacao(redacaoId, habilitada) {
       mostrarLoading(true);
-      try {
-        await chamarAPI('alternarRecuperacao', { token: state.token, redacaoId, habilitada });
-        await carregarPainelProfessor();
-        mostrarToast(habilitada ? 'Recuperação liberada para o aluno!' : 'Recuperação bloqueada.', 'success');
-      } catch (err) {
-        mostrarToast(err.message, 'error');
-      } finally {
-        mostrarLoading(false);
-      }
+      try { await chamarAPI('alternarRecuperacao', { token: state.token, redacaoId, habilitada }); await carregarPainelProfessor(); mostrarToast(habilitada ? 'Recuperação liberada!' : 'Recuperação bloqueada.', 'success'); }
+      catch (err) { mostrarToast(err.message, 'error'); }
+      finally { mostrarLoading(false); }
     }
 
     function abrirProximaPendente() {
-      const lista = obterRedacoesDaTurmaAtual();
-      const prox = lista.find(r => r.status !== 'corrigida') || lista[0];
+      const lista = obterRedacoesDaTurmaAtual(), prox = lista.find(r => r.status !== 'corrigida') || lista[0];
       if (!prox) return mostrarToast('Não há redações nesta turma.', 'error');
       abrirCorrecao(prox.id);
     }
@@ -2541,230 +1729,94 @@
     function exportarCSV() {
       const lista = obterRedacoesDaTurmaAtual();
       const headers = ['Data', 'Aluno', 'Email', 'Turma', 'Proposta', 'Tentativa', 'Status', 'Nota_A', 'Nota_B', 'Nota_C', 'Nota_D', 'Criterio_D', 'Nota_Professor', 'Nota_Parecer_IA', 'Nota_Total', 'Motivo_Zero', 'Observacoes'];
-      const linhas = lista.map(r => [
-        r.data_envio, r.aluno_nome, r.aluno_email, r.turma, r.proposta_titulo, r.tentativa || 1,
-        r.status, r.nota_a, r.nota_b, r.nota_c, r.nota_d, r.criterio_d_label,
-        r.nota_professor ?? r.nota_total, r.nota_ia, r.nota_total, r.motivo_zero, r.observacoes
-      ].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';'));
-
+      const linhas = lista.map(r => [r.data_envio, r.aluno_nome, r.aluno_email, r.turma, r.proposta_titulo, r.tentativa || 1, r.status, r.nota_a, r.nota_b, r.nota_c, r.nota_d, r.criterio_d_label, r.nota_professor ?? r.nota_total, r.nota_ia, r.nota_total, r.motivo_zero, r.observacoes].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';'));
       const blob = new Blob(['\uFEFF' + [headers.join(';'), ...linhas].join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'notas_redacoes.csv';
-      a.click();
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'notas_redacoes.csv'; a.click();
     }
 
-    /* =========================================================================
-       CORRETOR + PARECER TÉCNICO ÀS CEGAS (IA) COM TRAVA DE CEGUEIRA DUPLA
-       ========================================================================= */
+    /* CORRETOR + PARECER TÉCNICO ÀS CEGAS (IA) */
     function construirGradeBotoes(letra, containerId) {
-      document.getElementById(containerId).innerHTML = SCORES.map(val => `
-        <label class="score-opt" data-crit="${letra}" data-val="${val}">
-          <span>${val.toFixed(1).replace('.', ',')}</span>
-          <input type="radio" name="nota_${letra}" value="${val}" onchange="selecionarNota('${letra}', ${val})">
-        </label>
-      `).join('');
+      document.getElementById(containerId).innerHTML = SCORES.map(val => `<label class="score-opt" data-crit="${letra}" data-val="${val}"><span>${val.toFixed(1).replace('.', ',')}</span><input type="radio" name="nota_${letra}" value="${val}" onchange="selecionarNota('${letra}', ${val})"></label>`).join('');
     }
-
-    function selecionarNota(letra, val) {
-      document.querySelectorAll(`.score-opt[data-crit="${letra}"]`).forEach(el => {
-        el.classList.toggle('selected', Number(el.dataset.val) === Number(val));
-      });
-      recalcularTotal();
-    }
-
-    function obterNota(letra) {
-      const c = document.querySelector(`input[name="nota_${letra}"]:checked`);
-      return c ? Number(c.value) : 0;
-    }
-
+    function selecionarNota(letra, val) { document.querySelectorAll(`.score-opt[data-crit="${letra}"]`).forEach(el => el.classList.toggle('selected', Number(el.dataset.val) === Number(val))); recalcularTotal(); }
+    function obterNota(letra) { const c = document.querySelector(`input[name="nota_${letra}"]:checked`); return c ? Number(c.value) : 0; }
     function definirNota(letra, val) {
       const valido = val !== '' && val !== null && val !== undefined;
-      document.querySelectorAll(`input[name="nota_${letra}"]`).forEach(i => {
-        i.checked = valido && Number(i.value) === Number(val);
-      });
-      document.querySelectorAll(`.score-opt[data-crit="${letra}"]`).forEach(el => {
-        el.classList.toggle('selected', valido && Number(el.dataset.val) === Number(val));
-      });
+      document.querySelectorAll(`input[name="nota_${letra}"]`).forEach(i => { i.checked = valido && Number(i.value) === Number(val); });
+      document.querySelectorAll(`.score-opt[data-crit="${letra}"]`).forEach(el => el.classList.toggle('selected', valido && Number(el.dataset.val) === Number(val)));
     }
-
-    function professorJaAvaliou() {
-      const motivo = document.querySelector('input[name="motivoZero"]:checked')?.value || '';
-      if (motivo) return true;
-      return ['A', 'B', 'C', 'D'].every(l => !!document.querySelector(`input[name="nota_${l}"]:checked`));
-    }
-
+    function professorJaAvaliou() { const motivo = document.querySelector('input[name="motivoZero"]:checked')?.value || ''; return motivo ? true : ['A', 'B', 'C', 'D'].every(l => !!document.querySelector(`input[name="nota_${l}"]:checked`)); }
     function atualizarEstadoBotaoIA() {
-      const pronto = professorJaAvaliou();
-      const btnGerar = document.getElementById('btnGerarParecerIA');
-      if (btnGerar) {
-        btnGerar.disabled = !pronto;
-        btnGerar.title = pronto
-          ? 'Gerar segunda leitura técnica às cegas'
-          : 'Assinale os 4 critérios (ou motivo do zero) antes de acionar a IA';
-      }
+      const pronto = professorJaAvaliou(), btnGerar = document.getElementById('btnGerarParecerIA');
+      if (btnGerar) { btnGerar.disabled = !pronto; btnGerar.title = pronto ? 'Gerar segunda leitura técnica às cegas' : 'Assinale os 4 critérios antes de acionar a IA'; }
       const r = state.redacoes.find(x => x.id === state.redacaoAtualId);
       if (r) renderizarPainelIA(r);
     }
-
     function recalcularTotal() {
-      const motivo = document.querySelector('input[name="motivoZero"]:checked')?.value || '';
-      const notaProf = motivo ? 0 : (obterNota('A') + obterNota('B') + obterNota('C') + obterNota('D'));
-      const usarMedia = Boolean(document.getElementById('chkMediaIA')?.checked);
-      const r = state.redacoes.find(x => x.id === state.redacaoAtualId);
+      const motivo = document.querySelector('input[name="motivoZero"]:checked')?.value || '', notaProf = motivo ? 0 : (obterNota('A') + obterNota('B') + obterNota('C') + obterNota('D'));
+      const usarMedia = Boolean(document.getElementById('chkMediaIA')?.checked), r = state.redacoes.find(x => x.id === state.redacaoAtualId);
       const temIA = r && r.nota_ia !== '' && r.nota_ia !== null && !isNaN(Number(r.nota_ia));
-      const finalExibido = (usarMedia && temIA) ? ((notaProf + Number(r.nota_ia)) / 2) : notaProf;
-      document.getElementById('corrNotaTotal').textContent = formatarNota(finalExibido);
+      document.getElementById('corrNotaTotal').textContent = formatarNota((usarMedia && temIA) ? ((notaProf + Number(r.nota_ia)) / 2) : notaProf);
       atualizarEstadoBotaoIA();
     }
-
     function renderizarPainelIA(r) {
       const box = document.getElementById('painelIA');
       if (!box || !r) return;
-
-      const pronto = professorJaAvaliou();
-      const temIA = r.nota_ia !== '' && r.nota_ia !== null && !isNaN(Number(r.nota_ia));
-
-      if (!pronto && !state.iaReveladaSessao && !r.ia_revelada) {
-        box.innerHTML = '<span style="color:var(--ink-muted);">Atribua primeiro a sua nota nos 4 critérios acima para desbloquear o parecer às cegas.</span>';
-        return;
-      }
-
-      if (!temIA) {
-        box.innerHTML = 'Sua avaliação foi preenchida. Clique em <strong>Gerar parecer às cegas</strong> para obter uma segunda leitura de calibração.';
-        return;
-      }
-
-      if (!state.iaReveladaSessao && !r.ia_revelada) {
-        box.innerHTML = `
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-            <span><strong>Parecer às cegas pronto</strong> (oculto para preservar sua leitura independente).</span>
-            <button type="button" class="btn btn-outline btn-sm" onclick="abrirModalAvisoIA()">Comparar com minha avaliação</button>
-          </div>
-        `;
-        return;
-      }
-
-      const notaIA = Number(r.nota_ia);
-      const p = r.parecer_ia || {};
-      const chkAnterior = Boolean(document.getElementById('chkMediaIA')?.checked);
-      box.innerHTML = `
-        <div style="margin-bottom:6px;">
-          <strong>Nota de referência do parecer:</strong> ${formatarNota(notaIA)} / 10,0
-          ${p.resumo ? `<div style="margin-top:4px; color:var(--ink-secondary);">${escapeHtml(p.resumo)}</div>` : ''}
-          ${p.pontos_fortes ? `<div style="margin-top:4px;"><strong>Pontos fortes:</strong> ${escapeHtml(p.pontos_fortes)}</div>` : ''}
-          ${p.pontos_melhoria ? `<div style="margin-top:4px;"><strong>Ajustes sugeridos:</strong> ${escapeHtml(p.pontos_melhoria)}</div>` : ''}
-        </div>
-        <label style="display:flex; align-items:center; gap:6px; margin-top:8px; font-weight:700; cursor:pointer;">
-          <input type="checkbox" id="chkMediaIA" ${chkAnterior ? 'checked' : ''} onchange="recalcularTotal()">
-          Compor nota final com o parecer ((Minha nota + Parecer) ÷ 2)
-        </label>
-      `;
+      const pronto = professorJaAvaliou(), temIA = r.nota_ia !== '' && r.nota_ia !== null && !isNaN(Number(r.nota_ia));
+      if (!pronto && !state.iaReveladaSessao && !r.ia_revelada) { box.innerHTML = '<span style="color:var(--ink-muted);">Atribua primeiro a sua nota nos 4 critérios acima para desbloquear o parecer às cegas.</span>'; return; }
+      if (!temIA) { box.innerHTML = 'Sua avaliação foi preenchida. Clique em <strong>Gerar parecer às cegas</strong> para obter uma segunda leitura de calibração.'; return; }
+      if (!state.iaReveladaSessao && !r.ia_revelada) { box.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;"><span><strong>Parecer às cegas pronto</strong> (oculto para preservar sua leitura independente).</span><button type="button" class="btn btn-outline btn-sm" onclick="abrirModalAvisoIA()">Comparar com minha avaliação</button></div>`; return; }
+      const notaIA = Number(r.nota_ia), p = r.parecer_ia || {}, chkAnterior = Boolean(document.getElementById('chkMediaIA')?.checked);
+      box.innerHTML = `<div style="margin-bottom:6px;"><strong>Nota de referência do parecer:</strong> ${formatarNota(notaIA)} / 10,0${p.resumo ? `<div style="margin-top:4px; color:var(--ink-secondary);">${escapeHtml(p.resumo)}</div>` : ''}${p.pontos_fortes ? `<div style="margin-top:4px;"><strong>Pontos fortes:</strong> ${escapeHtml(p.pontos_fortes)}</div>` : ''}${p.pontos_melhoria ? `<div style="margin-top:4px;"><strong>Ajustes sugeridos:</strong> ${escapeHtml(p.pontos_melhoria)}</div>` : ''}</div><label style="display:flex; align-items:center; gap:6px; margin-top:8px; font-weight:700; cursor:pointer;"><input type="checkbox" id="chkMediaIA" ${chkAnterior ? 'checked' : ''} onchange="recalcularTotal()"> Compor nota final com o parecer ((Minha nota + Parecer) ÷ 2)</label>`;
     }
-
-    function abrirModalAvisoIA() {
-      if (!professorJaAvaliou()) {
-        return mostrarToast('Atribua sua nota nos 4 critérios antes de visualizar o parecer.', 'error');
-      }
-      document.getElementById('modalAvisoIA').classList.add('open');
-    }
-
-    function fecharModalAvisoIA() {
-      document.getElementById('modalAvisoIA').classList.remove('open');
-    }
-
-    function confirmarRevelacaoIA() {
-      fecharModalAvisoIA();
-      state.iaReveladaSessao = true;
-      const r = state.redacoes.find(x => x.id === state.redacaoAtualId);
-      renderizarPainelIA(r);
-    }
+    function abrirModalAvisoIA() { if (!professorJaAvaliou()) return mostrarToast('Atribua sua nota nos 4 critérios antes de visualizar o parecer.', 'error'); document.getElementById('modalAvisoIA').classList.add('open'); }
+    function fecharModalAvisoIA() { document.getElementById('modalAvisoIA').classList.remove('open'); }
+    function confirmarRevelacaoIA() { fecharModalAvisoIA(); state.iaReveladaSessao = true; renderizarPainelIA(state.redacoes.find(x => x.id === state.redacaoAtualId)); }
 
     async function rodarAvaliacaoIA() {
       if (!state.redacaoAtualId) return;
-      if (!professorJaAvaliou()) {
-        return mostrarToast('Atribua sua nota nos 4 critérios antes de gerar o parecer às cegas.', 'error');
-      }
+      if (!professorJaAvaliou()) return mostrarToast('Atribua sua nota nos 4 critérios antes de gerar o parecer às cegas.', 'error');
       mostrarLoading(true);
       try {
         await chamarAPI('gerarParecerIA', { token: state.token, redacaoId: state.redacaoAtualId });
-        await carregarPainelProfessor();
-        const rAtual = state.redacoes.find(x => x.id === state.redacaoAtualId);
-        renderizarPainelIA(rAtual);
+        await carregarPainelProfessor(); renderizarPainelIA(state.redacoes.find(x => x.id === state.redacaoAtualId));
         mostrarToast('Parecer às cegas gerado! Clique em "Comparar com minha avaliação".', 'success');
-      } catch (err) {
-        mostrarToast('Erro ao gerar parecer: ' + err.message, 'error');
-      } finally {
-        mostrarLoading(false);
-      }
+      } catch (err) { mostrarToast('Erro ao gerar parecer: ' + err.message, 'error'); }
+      finally { mostrarLoading(false); }
     }
 
     function aplicarMotivoZero() {
       const travar = !!(document.querySelector('input[name="motivoZero"]:checked')?.value || '');
-      ['boxCritA', 'boxCritB', 'boxCritC', 'boxCritD'].forEach(id => {
-        document.getElementById(id).classList.toggle('disabled-zero', travar);
-      });
+      ['boxCritA', 'boxCritB', 'boxCritC', 'boxCritD'].forEach(id => document.getElementById(id).classList.toggle('disabled-zero', travar));
       if (travar) ['A', 'B', 'C', 'D'].forEach(l => definirNota(l, 0));
       recalcularTotal();
     }
-
-    function limparNotasFormulario() {
-      ['A', 'B', 'C', 'D'].forEach(l => definirNota(l, ''));
-      document.querySelector('input[name="motivoZero"][value=""]').checked = true;
-      aplicarMotivoZero();
-      document.getElementById('corrObservacoes').value = '';
-    }
+    function limparNotasFormulario() { ['A', 'B', 'C', 'D'].forEach(l => definirNota(l, '')); document.querySelector('input[name="motivoZero"][value=""]').checked = true; aplicarMotivoZero(); document.getElementById('corrObservacoes').value = ''; }
 
     async function abrirCorrecao(id) {
       const r = state.redacoes.find(x => x.id === id);
       if (!r) return;
-
-      state.redacaoAtualId = id;
-      state.iaReveladaSessao = Boolean(r.ia_revelada);
-      state.zoom = 1;
-      state.rotacao = 0;
+      state.redacaoAtualId = id; state.iaReveladaSessao = Boolean(r.ia_revelada); state.zoom = 1; state.rotacao = 0;
       state.anotacoes = Array.isArray(r.anotacoes) ? JSON.parse(JSON.stringify(r.anotacoes)) : [];
-      atualizarTransformacao();
-      navegar('correcao');
+      atualizarTransformacao(); navegar('correcao');
 
       document.getElementById('viewerTitle').textContent = `${r.aluno_nome} (${r.turma}) — ${r.proposta_titulo || ''}`;
       document.getElementById('corrAlunoNome').textContent = r.aluno_nome;
       document.getElementById('corrAlunoMeta').textContent = `${r.turma} • ${r.aluno_email || ''}`;
 
       const av = document.getElementById('corrAlunoAvatar');
-      if (r.aluno_foto) {
-        av.src = r.aluno_foto;
-        av.onerror = () => { av.style.display = 'none'; };
-        av.style.display = 'block';
-      } else {
-        av.style.display = 'none';
-        av.removeAttribute('src');
-      }
+      if (r.aluno_foto) { av.src = r.aluno_foto; av.onerror = () => { av.style.display = 'none'; }; av.style.display = 'block'; }
+      else { av.style.display = 'none'; av.removeAttribute('src'); }
 
-      document.getElementById('corrPropostaRadios').innerHTML = state.propostas.map(p => `
-        <label style="display:flex; align-items:center; gap:5px; cursor:pointer; font-weight:600;">
-          <input type="radio" name="corrProposta" value="${p.id}" ${p.id === r.proposta_id ? 'checked' : ''} onchange="trocarPropCorrecao('${p.id}')">
-          Prop. ${p.numero}
-        </label>
-      `).join('');
-
+      document.getElementById('corrPropostaRadios').innerHTML = state.propostas.map(p => `<label style="display:flex; align-items:center; gap:5px; cursor:pointer; font-weight:600;"><input type="radio" name="corrProposta" value="${p.id}" ${p.id === r.proposta_id ? 'checked' : ''} onchange="trocarPropCorrecao('${p.id}')"> Prop. ${p.numero}</label>`).join('');
       document.getElementById('selectCriterioD').value = r.criterio_d_label || 'Argumentação';
       document.getElementById('corrObservacoes').value = r.observacoes || '';
 
-      const mRadio = document.querySelector(`input[name="motivoZero"][value="${r.motivo_zero || ''}"]`)
-        || document.querySelector('input[name="motivoZero"][value=""]');
+      const mRadio = document.querySelector(`input[name="motivoZero"][value="${r.motivo_zero || ''}"]`) || document.querySelector('input[name="motivoZero"][value=""]');
       mRadio.checked = true;
-
-      if (r.status === 'corrigida') {
-        definirNota('A', r.nota_a);
-        definirNota('B', r.nota_b);
-        definirNota('C', r.nota_c);
-        definirNota('D', r.nota_d);
-      } else {
-        ['A', 'B', 'C', 'D'].forEach(l => definirNota(l, ''));
-      }
-      aplicarMotivoZero();
-      renderizarPainelIA(r);
+      if (r.status === 'corrigida') { definirNota('A', r.nota_a); definirNota('B', r.nota_b); definirNota('C', r.nota_c); definirNota('D', r.nota_d); }
+      else { ['A', 'B', 'C', 'D'].forEach(l => definirNota(l, '')); }
+      aplicarMotivoZero(); renderizarPainelIA(r);
 
       const content = document.getElementById('sheetContent');
       if (r.tipo_envio === 'manuscrita' && (r.imagem_file_id || r.imagem_url)) {
@@ -2774,190 +1826,80 @@
         document.getElementById('imgFolha').onload = redimensionarCanvas;
       } else {
         const nums = Array.from({ length: 30 }, (_, i) => String(i + 1).padStart(2, '0')).join('\n');
-        content.innerHTML = `
-          <div class="folha-pautada">
-            <div class="folha-header">
-              <span><strong>ALUNO(A):</strong> ${escapeHtml(r.aluno_nome)}</span>
-              <span><strong>TURMA:</strong> ${escapeHtml(r.turma)}</span>
-            </div>
-            <div class="folha-titulo">${escapeHtml(r.titulo_redacao || 'Sem título')}</div>
-            <div class="folha-linhas"><div class="folha-numeros">${nums}</div>${escapeHtml(r.texto || '')}</div>
-          </div>
-        `;
+        content.innerHTML = `<div class="folha-pautada"><div class="folha-header"><span><strong>ALUNO(A):</strong> ${escapeHtml(r.aluno_nome)}</span><span><strong>TURMA:</strong> ${escapeHtml(r.turma)}</span></div><div class="folha-titulo">${escapeHtml(r.titulo_redacao || 'Sem título')}</div><div class="folha-linhas"><div class="folha-numeros">${nums}</div>${escapeHtml(r.texto || '')}</div></div>`;
         setTimeout(redimensionarCanvas, 50);
       }
     }
 
-    function trocarPropCorrecao(propId) {
-      const p = state.propostas.find(x => x.id === propId);
-      if (p && p.criterio_d_label) document.getElementById('selectCriterioD').value = p.criterio_d_label;
-    }
+    function trocarPropCorrecao(propId) { const p = state.propostas.find(x => x.id === propId); if (p && p.criterio_d_label) document.getElementById('selectCriterioD').value = p.criterio_d_label; }
 
     async function salvarCorrecaoAtual(irParaProxima) {
       if (!state.redacaoAtualId) return;
       const motivo_zero = document.querySelector('input[name="motivoZero"]:checked')?.value || '';
-      if (!motivo_zero) {
-        const falta = ['A', 'B', 'C', 'D'].some(l => !document.querySelector(`input[name="nota_${l}"]:checked`));
-        if (falta) return mostrarToast('Assinale uma nota em todos os 4 critérios (ou marque Motivo do Zero).', 'error');
-      }
-
-      const propId = document.querySelector('input[name="corrProposta"]:checked')?.value || '';
-      const propObj = state.propostas.find(p => p.id === propId) || {};
-      const usarMediaIA = Boolean(document.getElementById('chkMediaIA')?.checked);
-
+      if (!motivo_zero && ['A', 'B', 'C', 'D'].some(l => !document.querySelector(`input[name="nota_${l}"]:checked`))) return mostrarToast('Assinale uma nota em todos os 4 critérios (ou marque Motivo do Zero).', 'error');
+      const propId = document.querySelector('input[name="corrProposta"]:checked')?.value || '', propObj = state.propostas.find(p => p.id === propId) || {}, usarMediaIA = Boolean(document.getElementById('chkMediaIA')?.checked);
       mostrarLoading(true);
       try {
-        await chamarAPI('salvarCorrecao', {
-          token: state.token,
-          payload: {
-            id: state.redacaoAtualId,
-            proposta_id: propId,
-            proposta_titulo: propObj.titulo || '',
-            nota_a: obterNota('A'),
-            nota_b: obterNota('B'),
-            nota_c: obterNota('C'),
-            nota_d: obterNota('D'),
-            criterio_d_label: document.getElementById('selectCriterioD').value,
-            motivo_zero,
-            usar_media_ia: usarMediaIA,
-            revelar_ia: state.iaReveladaSessao,
-            observacoes: document.getElementById('corrObservacoes').value.trim(),
-            anotacoes: state.anotacoes
-          }
-        });
-        mostrarToast('Correção salva na planilha!', 'success');
-        await carregarPainelProfessor();
-
+        await chamarAPI('salvarCorrecao', { token: state.token, payload: { id: state.redacaoAtualId, proposta_id: propId, proposta_titulo: propObj.titulo || '', nota_a: obterNota('A'), nota_b: obterNota('B'), nota_c: obterNota('C'), nota_d: obterNota('D'), criterio_d_label: document.getElementById('selectCriterioD').value, motivo_zero, usar_media_ia: usarMediaIA, revelar_ia: state.iaReveladaSessao, observacoes: document.getElementById('corrObservacoes').value.trim(), anotacoes: state.anotacoes } });
+        mostrarToast('Correção salva na planilha!', 'success'); await carregarPainelProfessor();
         if (irParaProxima) {
           const prox = obterRedacoesDaTurmaAtual().find(r => r.status !== 'corrigida' && r.id !== state.redacaoAtualId);
-          if (prox) abrirCorrecao(prox.id);
-          else {
-            mostrarToast('Todas as redações pendentes desta turma foram corrigidas!', 'success');
-            navegar('lista');
-          }
+          if (prox) abrirCorrecao(prox.id); else { mostrarToast('Todas as redações pendentes desta turma foram corrigidas!', 'success'); navegar('lista'); }
         }
-      } catch (err) {
-        mostrarToast('Erro ao salvar correção: ' + err.message, 'error');
-      } finally {
-        mostrarLoading(false);
-      }
+      } catch (err) { mostrarToast('Erro ao salvar correção: ' + err.message, 'error'); }
+      finally { mostrarLoading(false); }
     }
 
-    /* =========================================================================
-       ZOOM, ROTAÇÃO & ANOTAÇÕES CANVAS
-       ========================================================================= */
-    function ajustarZoom(d) {
-      state.zoom = Math.max(0.5, Math.min(2.0, Number((state.zoom + d).toFixed(2))));
-      atualizarTransformacao();
-    }
-    function rotacionarFolha() {
-      state.rotacao = (state.rotacao + 90) % 360;
-      atualizarTransformacao();
-    }
-    function atualizarTransformacao() {
-      document.getElementById('zoomLabel').textContent = Math.round(state.zoom * 100) + '%';
-      document.getElementById('sheetStage').style.transform = `scale(${state.zoom}) rotate(${state.rotacao}deg)`;
-    }
+    /* ZOOM, ROTAÇÃO & ANOTAÇÕES CANVAS */
+    function ajustarZoom(d) { state.zoom = Math.max(0.5, Math.min(2.0, Number((state.zoom + d).toFixed(2)))); atualizarTransformacao(); }
+    function rotacionarFolha() { state.rotacao = (state.rotacao + 90) % 360; atualizarTransformacao(); }
+    function atualizarTransformacao() { document.getElementById('zoomLabel').textContent = Math.round(state.zoom * 100) + '%'; document.getElementById('sheetStage').style.transform = `scale(${state.zoom}) rotate(${state.rotacao}deg)`; }
     function alternarFerramenta(t) {
       state.ferramenta = state.ferramenta === t ? null : t;
       document.getElementById('btnCanetaVermelha').classList.toggle('active', state.ferramenta === 'red');
       document.getElementById('btnMarcaTexto').classList.toggle('active', state.ferramenta === 'yellow');
       document.getElementById('drawCanvas').classList.toggle('drawing', !!state.ferramenta);
     }
-    function redimensionarCanvas() {
-      const content = document.getElementById('sheetContent');
-      const c = document.getElementById('drawCanvas');
-      c.width = content.offsetWidth || 720;
-      c.height = content.offsetHeight || 960;
-      redesenharAnotacoes();
-    }
+    function redimensionarCanvas() { const content = document.getElementById('sheetContent'), c = document.getElementById('drawCanvas'); c.width = content.offsetWidth || 720; c.height = content.offsetHeight || 960; redesenharAnotacoes(); }
     function redesenharAnotacoes() {
-      const c = document.getElementById('drawCanvas');
-      const ctx = c.getContext('2d');
+      const c = document.getElementById('drawCanvas'), ctx = c.getContext('2d');
       ctx.clearRect(0, 0, c.width, c.height);
       state.anotacoes.forEach(tr => {
         if (!tr.points || tr.points.length < 2) return;
-        ctx.save();
-        ctx.beginPath();
-        ctx.strokeStyle = tr.color;
-        ctx.lineWidth = tr.width;
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
+        ctx.save(); ctx.beginPath(); ctx.strokeStyle = tr.color; ctx.lineWidth = tr.width; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
         tr.points.forEach((p, i) => i === 0 ? ctx.moveTo(p.x * c.width, p.y * c.height) : ctx.lineTo(p.x * c.width, p.y * c.height));
-        ctx.stroke();
-        ctx.restore();
+        ctx.stroke(); ctx.restore();
       });
     }
     function inicializarCanvas() {
       const c = document.getElementById('drawCanvas');
-      const pos = (e) => {
-        const rect = c.getBoundingClientRect();
-        const cx = e.touches ? e.touches[0].clientX : e.clientX;
-        const cy = e.touches ? e.touches[0].clientY : e.clientY;
-        return { x: (cx - rect.left) / rect.width, y: (cy - rect.top) / rect.height };
-      };
-      const start = (e) => {
-        if (!state.ferramenta) return;
-        e.preventDefault();
-        state.desenhando = true;
-        state.tracoAtual = {
-          color: state.ferramenta === 'yellow' ? 'rgba(250,204,21,0.42)' : 'rgba(220,38,38,0.88)',
-          width: state.ferramenta === 'yellow' ? 16 : 3,
-          points: [pos(e)]
-        };
-        state.anotacoes.push(state.tracoAtual);
-      };
-      const move = (e) => {
-        if (!state.desenhando || !state.tracoAtual) return;
-        e.preventDefault();
-        state.tracoAtual.points.push(pos(e));
-        redesenharAnotacoes();
-      };
+      const pos = (e) => { const rect = c.getBoundingClientRect(), cx = e.touches ? e.touches[0].clientX : e.clientX, cy = e.touches ? e.touches[0].clientY : e.clientY; return { x: (cx - rect.left) / rect.width, y: (cy - rect.top) / rect.height }; };
+      const start = (e) => { if (!state.ferramenta) return; e.preventDefault(); state.desenhando = true; state.tracoAtual = { color: state.ferramenta === 'yellow' ? 'rgba(250,204,21,0.42)' : 'rgba(220,38,38,0.88)', width: state.ferramenta === 'yellow' ? 16 : 3, points: [pos(e)] }; state.anotacoes.push(state.tracoAtual); };
+      const move = (e) => { if (!state.desenhando || !state.tracoAtual) return; e.preventDefault(); state.tracoAtual.points.push(pos(e)); redesenharAnotacoes(); };
       const end = () => { state.desenhando = false; state.tracoAtual = null; };
-      c.addEventListener('mousedown', start);
-      c.addEventListener('mousemove', move);
-      window.addEventListener('mouseup', end);
-      c.addEventListener('touchstart', start, { passive: false });
-      c.addEventListener('touchmove', move, { passive: false });
-      window.addEventListener('touchend', end);
+      c.addEventListener('mousedown', start); c.addEventListener('mousemove', move); window.addEventListener('mouseup', end);
+      c.addEventListener('touchstart', start, { passive: false }); c.addEventListener('touchmove', move, { passive: false }); window.addEventListener('touchend', end);
     }
     function desfazerAnotacao() { state.anotacoes.pop(); redesenharAnotacoes(); }
     function limparAnotacoes() { state.anotacoes = []; redesenharAnotacoes(); }
 
     async function carregarImagemSegura(fileId, fallbackUrl) {
       if (fileId && state.cacheImagens[fileId]) return state.cacheImagens[fileId];
-      if (fileId) {
-        try {
-          const res = await chamarAPI('obterImagemBase64', { token: state.token, fileId });
-          if (res.dataUri) { state.cacheImagens[fileId] = res.dataUri; return res.dataUri; }
-        } catch (e) {}
-      }
+      if (fileId) { try { const res = await chamarAPI('obterImagemBase64', { token: state.token, fileId }); if (res.dataUri) { state.cacheImagens[fileId] = res.dataUri; return res.dataUri; } } catch (e) {} }
       return fallbackUrl || '';
     }
 
-    /* =========================================================================
-       PROPOSTAS E TURMAS
-       ========================================================================= */
+    /* PROPOSTAS E TURMAS */
     function renderizarEditorPropostas() {
       const box = document.getElementById('editorPropostas');
       box.innerHTML = state.propostas.map((p, idx) => {
-        const permStr = String(p.turmas_permitidas || 'TODAS').trim();
-        const todas = !permStr || permStr.toUpperCase() === 'TODAS';
-        const selecionadas = todas ? [] : permStr.split(',').map(s => s.trim());
-
+        const permStr = String(p.turmas_permitidas || 'TODAS').trim(), todas = !permStr || permStr.toUpperCase() === 'TODAS', selecionadas = todas ? [] : permStr.split(',').map(s => s.trim());
         return `
           <div style="border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:12px; background:#faf6ef;">
             <div class="grid-3">
               <div class="field"><label>Proposta Nº</label><input type="number" value="${p.numero}" onchange="state.propostas[${idx}].numero=Number(this.value)"></div>
               <div class="field"><label>Gênero</label><input type="text" value="${escapeHtml(p.genero || '')}" onchange="state.propostas[${idx}].genero=this.value"></div>
-              <div class="field">
-                <label>Critério D</label>
-                <select onchange="state.propostas[${idx}].criterio_d_label=this.value">
-                  <option value="Argumentação" ${p.criterio_d_label === 'Argumentação' ? 'selected' : ''}>Argumentação</option>
-                  <option value="Informatividade" ${p.criterio_d_label === 'Informatividade' ? 'selected' : ''}>Informatividade</option>
-                  <option value="Narratividade" ${p.criterio_d_label === 'Narratividade' ? 'selected' : ''}>Narratividade</option>
-                </select>
-              </div>
+              <div class="field"><label>Critério D</label><select onchange="state.propostas[${idx}].criterio_d_label=this.value"><option value="Argumentação" ${p.criterio_d_label === 'Argumentação' ? 'selected' : ''}>Argumentação</option><option value="Informatividade" ${p.criterio_d_label === 'Informatividade' ? 'selected' : ''}>Informatividade</option><option value="Narratividade" ${p.criterio_d_label === 'Narratividade' ? 'selected' : ''}>Narratividade</option></select></div>
             </div>
             <div class="field"><label>Tema / Título</label><input type="text" value="${escapeHtml(p.titulo || '')}" onchange="state.propostas[${idx}].titulo=this.value"></div>
             <div class="field"><label>Instrução</label><input type="text" value="${escapeHtml(p.descricao || '')}" onchange="state.propostas[${idx}].descricao=this.value"></div>
@@ -2965,9 +1907,7 @@
               <label>Minhas turmas com acesso a esta proposta</label>
               <div class="checkbox-turmas">
                 <label><input type="checkbox" ${todas ? 'checked' : ''} onchange="definirTurmaProposta(${idx}, 'TODAS', this.checked)"> <strong>Todas as minhas turmas</strong></label>
-                ${state.turmas.map(t => `
-                  <label><input type="checkbox" ${!todas && selecionadas.includes(t.id) ? 'checked' : ''} onchange="definirTurmaProposta(${idx}, '${t.id}', this.checked)"> ${escapeHtml(t.nome)}</label>
-                `).join('')}
+                ${state.turmas.map(t => `<label><input type="checkbox" ${!todas && selecionadas.includes(t.id) ? 'checked' : ''} onchange="definirTurmaProposta(${idx}, '${t.id}', this.checked)"> ${escapeHtml(t.nome)}</label>`).join('')}
               </div>
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -2980,9 +1920,8 @@
     }
 
     function definirTurmaProposta(idx, turmaId, marcado) {
-      if (turmaId === 'TODAS') {
-        state.propostas[idx].turmas_permitidas = marcado ? 'TODAS' : '';
-      } else {
+      if (turmaId === 'TODAS') { state.propostas[idx].turmas_permitidas = marcado ? 'TODAS' : ''; }
+      else {
         const atual = String(state.propostas[idx].turmas_permitidas || '').trim();
         let lista = (!atual || atual.toUpperCase() === 'TODAS') ? [] : atual.split(',').map(s => s.trim()).filter(Boolean);
         if (marcado && !lista.includes(turmaId)) lista.push(turmaId);
@@ -2992,31 +1931,13 @@
       renderizarEditorPropostas();
     }
 
-    function adicionarProposta() {
-      state.propostas.push({
-        id: 'prop-' + Date.now(),
-        numero: state.propostas.length + 1,
-        titulo: 'Nova Proposta',
-        genero: 'Dissertação-argumentativa',
-        criterio_d_label: 'Argumentação',
-        descricao: '',
-        turmas_permitidas: 'TODAS',
-        ativa: true
-      });
-      renderizarEditorPropostas();
-    }
+    function adicionarProposta() { state.propostas.push({ id: 'prop-' + Date.now(), numero: state.propostas.length + 1, titulo: 'Nova Proposta', genero: 'Dissertação-argumentativa', criterio_d_label: 'Argumentação', descricao: '', turmas_permitidas: 'TODAS', ativa: true }); renderizarEditorPropostas(); }
 
     async function salvarPropostasServidor() {
       mostrarLoading(true);
-      try {
-        await chamarAPI('salvarPropostas', { token: state.token, propostas: state.propostas });
-        await carregarPainelProfessor();
-        mostrarToast('Propostas salvas na planilha!', 'success');
-      } catch (err) {
-        mostrarToast('Erro ao salvar propostas: ' + err.message, 'error');
-      } finally {
-        mostrarLoading(false);
-      }
+      try { await chamarAPI('salvarPropostas', { token: state.token, propostas: state.propostas }); await carregarPainelProfessor(); mostrarToast('Propostas salvas na planilha!', 'success'); }
+      catch (err) { mostrarToast('Erro ao salvar propostas: ' + err.message, 'error'); }
+      finally { mostrarLoading(false); }
     }
 
     function renderizarEditorTurmas() {
@@ -3036,98 +1957,46 @@
       `).join('');
     }
 
-    function adicionarTurma() {
-      const num = state.turmas.length + 1;
-      state.turmas.push({
-        id: 'turma-' + Date.now(),
-        nome: 'Nova Turma ' + num,
-        escola: '',
-        codigo_acesso: 'TURMA' + num,
-        ativa: true
-      });
-      renderizarEditorTurmas();
-    }
+    function adicionarTurma() { const num = state.turmas.length + 1; state.turmas.push({ id: 'turma-' + Date.now(), nome: 'Nova Turma ' + num, escola: '', codigo_acesso: 'TURMA' + num, ativa: true }); renderizarEditorTurmas(); }
 
     async function salvarTurmasServidor() {
       mostrarLoading(true);
-      try {
-        await chamarAPI('salvarTurmas', { token: state.token, turmas: state.turmas });
-        await carregarPainelProfessor();
-        mostrarToast('Turmas salvas na planilha!', 'success');
-      } catch (err) {
-        mostrarToast('Erro ao salvar turmas: ' + err.message, 'error');
-      } finally {
-        mostrarLoading(false);
-      }
+      try { await chamarAPI('salvarTurmas', { token: state.token, turmas: state.turmas }); await carregarPainelProfessor(); mostrarToast('Turmas salvas na planilha!', 'success'); }
+      catch (err) { mostrarToast('Erro ao salvar turmas: ' + err.message, 'error'); }
+      finally { mostrarLoading(false); }
     }
 
     function renderizarAlunosCadastrados() {
-      const filtroTurma = document.getElementById('filtroAlunosTurma').value;
-      const lista = filtroTurma ? state.alunos.filter(a => a.turma_id === filtroTurma) : state.alunos;
-      const tbody = document.getElementById('tbodyAlunos');
-
-      if (lista.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--ink-muted); padding:18px;">Nenhum aluno cadastrado nesta turma ainda.</td></tr>';
-        return;
-      }
-
-      tbody.innerHTML = lista.map(a => `
-        <tr>
-          <td>
-            <div class="aluno-row-identity">
-              ${montarAvatarAlunoHtml(a.foto, a.nome)}
-              <strong>${escapeHtml(a.nome)}</strong>
-            </div>
-          </td>
-          <td>${escapeHtml(a.email)}</td>
-          <td>${escapeHtml(a.turma_nome)}</td>
-          <td>${escapeHtml(a.data_cadastro || '')}</td>
-          <td><button class="btn btn-outline btn-sm" onclick="resetarSenhaAluno('${a.id}', '${escapeHtml(a.nome)}')">Redefinir Senha</button></td>
-        </tr>
-      `).join('');
+      const filtroTurma = document.getElementById('filtroAlunosTurma').value, lista = filtroTurma ? state.alunos.filter(a => a.turma_id === filtroTurma) : state.alunos, tbody = document.getElementById('tbodyAlunos');
+      if (lista.length === 0) { tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--ink-muted); padding:18px;">Nenhum aluno cadastrado nesta turma ainda.</td></tr>'; return; }
+      tbody.innerHTML = lista.map(a => `<tr><td><div class="aluno-row-identity">${montarAvatarAlunoHtml(a.foto, a.nome)}<strong>${escapeHtml(a.nome)}</strong></div></td><td>${escapeHtml(a.email)}</td><td>${escapeHtml(a.turma_nome)}</td><td>${escapeHtml(a.data_cadastro || '')}</td><td><button class="btn btn-outline btn-sm" onclick="resetarSenhaAluno('${a.id}', '${escapeHtml(a.nome)}')">Redefinir Senha</button></td></tr>`).join('');
     }
 
     async function resetarSenhaAluno(alunoId, nome) {
       const nova = prompt(`Digite uma nova senha provisória (mín. 4 caracteres) para ${nome}:`);
       if (!nova) return;
       mostrarLoading(true);
-      try {
-        await chamarAPI('redefinirSenhaAluno', { token: state.token, alunoId, novaSenha: nova });
-        mostrarToast('Senha redefinida com sucesso!', 'success');
-      } catch (err) {
-        mostrarToast(err.message, 'error');
-      } finally {
-        mostrarLoading(false);
-      }
+      try { await chamarAPI('redefinirSenhaAluno', { token: state.token, alunoId, novaSenha: nova }); mostrarToast('Senha redefinida com sucesso!', 'success'); }
+      catch (err) { mostrarToast(err.message, 'error'); }
+      finally { mostrarLoading(false); }
     }
 
-    /* =========================================================================
-       UTILITÁRIOS
-       ========================================================================= */
-    function formatarNota(n) {
-      const num = Number(String(n ?? 0).replace(',', '.'));
-      return isNaN(num) ? '0,0' : num.toFixed(1).replace('.', ',');
-    }
-    function escapeHtml(str) {
-      return String(str ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-    }
-    function mostrarLoading(ativo) {
-      document.getElementById('loadingOverlay').classList.toggle('show', ativo);
-    }
+    /* UTILITÁRIOS */
+    function formatarNota(n) { const num = Number(String(n ?? 0).replace(',', '.')); return isNaN(num) ? '0,0' : num.toFixed(1).replace('.', ','); }
+    function escapeHtml(str) { return String(str ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+    function mostrarLoading(ativo) { document.getElementById('loadingOverlay').classList.toggle('show', ativo); }
     let toastTimer;
     function mostrarToast(msg, tipo = '') {
       const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.className = 'toast show ' + tipo;
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 4500);
+      el.textContent = msg; el.className = 'toast show ' + tipo;
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 4500);
     }
   </script>
 
-  <footer style="width:100%; padding:14px 16px; text-align:center; font-size:12px; color:var(--ink-muted); background:#ece5d8; border-top:1px solid var(--border);">
-    <a href="privacidade.html" target="_blank" rel="noopener noreferrer" style="color:var(--ink-primary); text-decoration:underline; font-weight:600;">
-      Política de Privacidade
-    </a>
+  <footer style="width:100%; padding:14px 16px; text-align:center; font-size:12px; color:var(--ink-muted); background:#ece5d8; border-top:1px solid var(--border); display:flex; justify-content:center; align-items:center; gap:14px; flex-wrap:wrap;">
+    <a href="privacidade.html" target="_blank" rel="noopener noreferrer" style="color:var(--ink-primary); text-decoration:underline; font-weight:600;">Política de Privacidade</a>
+    <span>•</span>
+    <button type="button" onclick="ativarDescansoTela()" style="background:none; border:none; color:var(--ink-secondary); text-decoration:underline; cursor:pointer; font-size:12px; font-weight:600;">Galeria em Tela Cheia</button>
   </footer>
 </body>
 </html>
