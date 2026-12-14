@@ -132,6 +132,12 @@
     .google-login-box {
       padding: 16px 22px 13px; border-bottom: 1px solid var(--border); text-align: center; background: #faf6ef;
     }
+    #googleBtnWrap {
+      min-height: 42px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
     .login-tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--border); background: #f3ece0; }
     .login-tab {
       padding: 12px; border: none; background: transparent; font-weight: 700; font-size: 13px;
@@ -697,7 +703,7 @@
       </div>
 
       <div class="google-login-box">
-        <div id="googleBtnWrap" style="display:flex; justify-content:center;"></div>
+        <div id="googleBtnWrap"></div>
         <p style="font-size:11.5px; color:var(--ink-muted); margin-top:8px;">
           Entre com sua conta Google para vincular seu perfil
         </p>
@@ -731,7 +737,7 @@
         <div id="subAlunoEntrar">
           <div class="field">
             <label for="loginEmailAluno">E-mail</label>
-            <input type="email" id="loginEmailAluno" placeholder="@gmail.com ou @profe.sed.sc.gov.br">
+            <input type="email" id="loginEmailAluno" placeholder="seu.email@gmail.com">
           </div>
           <div class="field">
             <label for="loginSenhaAluno">Senha</label>
@@ -751,7 +757,7 @@
           </div>
           <div class="field">
             <label for="cadEmail">Seu e-mail *</label>
-            <input type="email" id="cadEmail" placeholder="ex: @gmail.com">
+            <input type="email" id="cadEmail" placeholder="seu.email@gmail.com">
           </div>
           <div class="field">
             <label for="cadCodigoTurma">Código da Turma (fornecido pelo professor) *</label>
@@ -774,7 +780,7 @@
         </p>
         <div class="field">
           <label for="loginEmailProf">E-mail do Professor *</label>
-          <input type="email" id="loginEmailProf" placeholder="seu.email@gmail.com">
+          <input type="email" id="loginEmailProf" placeholder="@profe.sed.sc.gov.br">
         </div>
         <div class="field">
           <label for="loginSenhaProf">Senha do Professor *</label>
@@ -1266,6 +1272,7 @@
 
     let googlePreToken = '';
     let googlePerfilEscolhido = 'aluno';
+    let googleBtnRenderizado = false;
 
     let state = {
       token: sessionStorage.getItem('redacao_token') || '',
@@ -1303,9 +1310,7 @@
         if (res && Array.isArray(res.obras) && res.obras.length > 0) {
           obrasScreensaver = res.obras;
         }
-      } catch (e) {
-        // Mantém OBRAS_FALLBACK silenciosamente se houver erro de rede
-      }
+      } catch (e) {}
     }
 
     function iniciarMonitorInatividade() {
@@ -1831,8 +1836,33 @@
     }
 
     /* =========================================================================
-       INICIALIZAÇÃO & GOOGLE IDENTITY SERVICES
+       INICIALIZAÇÃO & GOOGLE IDENTITY SERVICES (COM RETRY AUTOMÁTICO)
        ========================================================================= */
+    function inicializarBotaoGoogle() {
+      if (googleBtnRenderizado || IS_GAS) return;
+      const wrap = document.getElementById('googleBtnWrap');
+      if (!wrap) return;
+
+      if (
+        window.google &&
+        google.accounts &&
+        google.accounts.id &&
+        GOOGLE_CLIENT_ID &&
+        GOOGLE_CLIENT_ID.indexOf('.apps.googleusercontent.com') !== -1
+      ) {
+        google.accounts.id.initialize({
+          client_id: GOOGLE_CLIENT_ID,
+          callback: handleGoogleCredential
+        });
+        wrap.innerHTML = '';
+        google.accounts.id.renderButton(
+          wrap,
+          { theme: 'outline', size: 'large', text: 'continue_with', width: 320, locale: 'pt-BR' }
+        );
+        googleBtnRenderizado = true;
+      }
+    }
+
     window.addEventListener('DOMContentLoaded', async () => {
       ['A', 'B', 'C', 'D'].forEach(l => construirGradeBotoes(l, 'grid' + l));
       inicializarCanvas();
@@ -1841,6 +1871,17 @@
       renderizarConquistasAluno();
       iniciarMonitorInatividade();
       carregarObrasScreensaver();
+
+      // Tenta renderizar imediatamente e segue tentando até o script GSI carregar
+      inicializarBotaoGoogle();
+      let tentativasGSI = 0;
+      const gsiTimer = setInterval(() => {
+        tentativasGSI++;
+        inicializarBotaoGoogle();
+        if (googleBtnRenderizado || tentativasGSI >= 40) {
+          clearInterval(gsiTimer);
+        }
+      }, 250);
 
       if (!state.token) return;
 
@@ -1869,26 +1910,6 @@
         mostrarToast(err.message, 'error');
       } finally {
         mostrarLoading(false);
-      }
-    });
-
-    window.addEventListener('load', () => {
-      if (
-        window.google &&
-        google.accounts &&
-        google.accounts.id &&
-        !IS_GAS &&
-        GOOGLE_CLIENT_ID &&
-        GOOGLE_CLIENT_ID.indexOf('.apps.googleusercontent.com') !== -1
-      ) {
-        google.accounts.id.initialize({
-          client_id: GOOGLE_CLIENT_ID,
-          callback: handleGoogleCredential
-        });
-        google.accounts.id.renderButton(
-          document.getElementById('googleBtnWrap'),
-          { theme: 'outline', size: 'large', text: 'continue_with', width: 320, locale: 'pt-BR' }
-        );
       }
     });
 
@@ -2080,6 +2101,7 @@
       document.getElementById('loginSenhaProf').value = '';
       document.getElementById('loginSenhaAluno').value = '';
       navegar('login');
+      inicializarBotaoGoogle();
     }
 
     function ativarSessaoAluno() {
