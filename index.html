@@ -400,6 +400,10 @@
           Área restrita ao corretor para avaliar redações, gerenciar turmas e configurar propostas.
         </p>
         <div class="field">
+          <label for="loginEmailProf">E-mail do Professor (opcional)</label>
+          <input type="email" id="loginEmailProf" placeholder="seu.email@gmail.com">
+        </div>
+        <div class="field">
           <label for="loginSenhaProf">Senha do Professor</label>
           <input type="password" id="loginSenhaProf" placeholder="Digite a senha do corretor" onkeydown="if(event.key==='Enter') entrarProfessor()">
         </div>
@@ -624,7 +628,7 @@
     <div class="container">
       <div class="card">
         <div class="card-title">
-          <span>Propostas de Redação</span>
+          <span>Minhas Propostas de Redação</span>
           <button class="btn btn-primary btn-sm" onclick="adicionarProposta()">+ Nova Proposta</button>
         </div>
         <div id="editorPropostas"></div>
@@ -640,7 +644,7 @@
     <div class="container">
       <div class="card">
         <div class="card-title">
-          <span>Turmas Cadastradas</span>
+          <span>Minhas Turmas Cadastradas</span>
           <button class="btn btn-primary btn-sm" onclick="adicionarTurma()">+ Nova Turma</button>
         </div>
         <p style="font-size:13px; color:#4b5563; margin-bottom:12px;">
@@ -654,7 +658,7 @@
 
       <div class="card">
         <div class="card-title">
-          <span>Alunos Cadastrados</span>
+          <span>Alunos das Minhas Turmas</span>
           <select id="filtroAlunosTurma" style="width:auto;" onchange="renderizarAlunosCadastrados()">
             <option value="">Todas as turmas</option>
           </select>
@@ -694,7 +698,7 @@
   <script>
     const IS_GAS = typeof google !== 'undefined' && google.script && google.script.run;
     const API_URL = 'https://script.google.com/macros/s/AKfycbzFKszlCj1dmXbZeY6ypmqt7qUumibwYnnaa3GMfVzshv9Bu2T27IQokAyFfD7c8T2s/exec';
-    const GOOGLE_CLIENT_ID = '869625466636-g7ar5kplpsl0qhmi7ok8au480ea5ivlc.apps.googleusercontent.com';
+    const GOOGLE_CLIENT_ID = 'COLE_SEU_CLIENT_ID_AQUI.apps.googleusercontent.com';
     const SCORES = [0, 0.5, 1.0, 1.5, 2.0, 2.5];
 
     let googlePreToken = '';
@@ -702,6 +706,7 @@
     let state = {
       token: sessionStorage.getItem('redacao_token') || '',
       role: sessionStorage.getItem('redacao_role') || '',
+      professorEmail: sessionStorage.getItem('redacao_prof_email') || '',
       usuario: null,
       turmas: [],
       propostas: [],
@@ -767,6 +772,7 @@
         if (sess.valida) {
           state.role = sess.role;
           state.usuario = sess.usuario;
+          state.professorEmail = sess.professorEmail || state.professorEmail;
           if (sess.role === 'professor') {
             ativarSessaoProfessor();
             await carregarPainelProfessor();
@@ -811,7 +817,7 @@
         const res = await chamarAPI('loginGoogle', { credential: response.credential });
 
         if (res.status === 'logado') {
-          salvarSessaoLocal(res.token, res.role);
+          salvarSessaoLocal(res.token, res.role, res.professorEmail || '');
           if (res.role === 'professor') {
             ativarSessaoProfessor();
             await carregarPainelProfessor();
@@ -844,7 +850,7 @@
           payload: { nome, codigo_turma }
         });
         document.getElementById('boxGoogleTurma').style.display = 'none';
-        salvarSessaoLocal(res.token, 'aluno');
+        salvarSessaoLocal(res.token, 'aluno', '');
         state.usuario = res.usuario;
         ativarSessaoAluno();
         await carregarPainelAluno();
@@ -877,7 +883,7 @@
       mostrarLoading(true);
       try {
         const res = await chamarAPI('loginAluno', { payload: { email, senha } });
-        salvarSessaoLocal(res.token, 'aluno');
+        salvarSessaoLocal(res.token, 'aluno', '');
         state.usuario = res.usuario;
         ativarSessaoAluno();
         await carregarPainelAluno();
@@ -899,7 +905,7 @@
       mostrarLoading(true);
       try {
         const res = await chamarAPI('cadastrarAluno', { payload });
-        salvarSessaoLocal(res.token, 'aluno');
+        salvarSessaoLocal(res.token, 'aluno', '');
         state.usuario = res.usuario;
         ativarSessaoAluno();
         await carregarPainelAluno();
@@ -913,10 +919,11 @@
 
     async function entrarProfessor() {
       const senha = document.getElementById('loginSenhaProf').value;
+      const email = document.getElementById('loginEmailProf').value.trim();
       mostrarLoading(true);
       try {
-        const res = await chamarAPI('loginProfessor', { senha });
-        salvarSessaoLocal(res.token, 'professor');
+        const res = await chamarAPI('loginProfessor', { senha, email });
+        salvarSessaoLocal(res.token, 'professor', res.professorEmail || email);
         ativarSessaoProfessor();
         await carregarPainelProfessor();
         mostrarToast('Acesso do corretor liberado!', 'success');
@@ -927,19 +934,24 @@
       }
     }
 
-    function salvarSessaoLocal(token, role) {
+    function salvarSessaoLocal(token, role, professorEmail = '') {
       state.token = token;
       state.role = role;
+      state.professorEmail = professorEmail;
       sessionStorage.setItem('redacao_token', token);
       sessionStorage.setItem('redacao_role', role);
+      if (professorEmail) sessionStorage.setItem('redacao_prof_email', professorEmail);
+      else sessionStorage.removeItem('redacao_prof_email');
     }
 
     function limparSessaoLocal() {
       state.token = '';
       state.role = '';
+      state.professorEmail = '';
       state.usuario = null;
       sessionStorage.removeItem('redacao_token');
       sessionStorage.removeItem('redacao_role');
+      sessionStorage.removeItem('redacao_prof_email');
     }
 
     function fazerLogout() {
@@ -962,7 +974,9 @@
     function ativarSessaoProfessor() {
       document.getElementById('topbar').classList.add('visible');
       document.getElementById('navProfessor').style.display = 'flex';
-      document.getElementById('userPill').textContent = 'Professor Corretor';
+      document.getElementById('userPill').textContent = state.professorEmail
+        ? `Professor (${state.professorEmail})`
+        : 'Professor Corretor';
       navegar('lista');
     }
 
@@ -1168,11 +1182,17 @@
       mostrarLoading(true);
       try {
         const res = await chamarAPI('obterPainelProfessor', { token: state.token });
+        state.professorEmail = res.professorEmail || state.professorEmail;
         state.turmas = res.turmas || [];
         state.propostas = res.propostas || [];
         state.redacoes = res.redacoes || [];
         state.alunos = res.alunos || [];
 
+        if (!state.turmas.some(t => t.id === state.turmaSelecionada)) {
+          state.turmaSelecionada = 'TODAS';
+        }
+
+        ativarSessaoProfessor();
         renderizarPillsTurmas();
         preencherFiltrosProfessor();
         renderizarTabelaProfessor();
@@ -1193,7 +1213,7 @@
 
       let html = `
         <button class="turma-pill ${state.turmaSelecionada === 'TODAS' ? 'active' : ''}" onclick="selecionarTurma('TODAS')">
-          Todas as Turmas <span class="pill-count">${totalPend} pend.</span>
+          Minhas Turmas <span class="pill-count">${totalPend} pend.</span>
         </button>
       `;
 
@@ -1219,13 +1239,13 @@
     function preencherFiltrosProfessor() {
       const selP = document.getElementById('filtroProposta');
       const valP = selP.value;
-      selP.innerHTML = '<option value="">Todas as propostas</option>' +
+      selP.innerHTML = '<option value="">Todas as minhas propostas</option>' +
         state.propostas.map(p => `<option value="${p.id}">Proposta ${p.numero}: ${escapeHtml(String(p.titulo || '').substring(0, 38))}</option>`).join('');
       selP.value = valP;
 
       const selAT = document.getElementById('filtroAlunosTurma');
       const valAT = selAT.value;
-      selAT.innerHTML = '<option value="">Todas as turmas</option>' +
+      selAT.innerHTML = '<option value="">Todas as minhas turmas</option>' +
         state.turmas.map(t => `<option value="${t.id}">${escapeHtml(t.nome)}</option>`).join('');
       selAT.value = valAT;
     }
@@ -1240,7 +1260,7 @@
       const turmaObj = state.turmas.find(t => t.id === state.turmaSelecionada);
       document.getElementById('tituloTabelaTurma').textContent = turmaObj
         ? `Fila de Correção — ${turmaObj.nome}`
-        : 'Fila de Correção — Todas as Turmas';
+        : 'Fila de Correção — Minhas Turmas';
 
       const corr = baseTurma.filter(r => r.status === 'corrigida');
       const media = corr.length ? corr.reduce((a, r) => a + (Number(r.nota_total) || 0), 0) / corr.length : 0;
@@ -1591,9 +1611,9 @@
             <div class="field"><label>Tema / Título</label><input type="text" value="${escapeHtml(p.titulo || '')}" onchange="state.propostas[${idx}].titulo=this.value"></div>
             <div class="field"><label>Instrução</label><input type="text" value="${escapeHtml(p.descricao || '')}" onchange="state.propostas[${idx}].descricao=this.value"></div>
             <div class="field">
-              <label>Turmas com acesso a esta proposta</label>
+              <label>Minhas turmas com acesso a esta proposta</label>
               <div class="checkbox-turmas">
-                <label><input type="checkbox" ${todas ? 'checked' : ''} onchange="definirTurmaProposta(${idx}, 'TODAS', this.checked)"> <strong>Todas as turmas</strong></label>
+                <label><input type="checkbox" ${todas ? 'checked' : ''} onchange="definirTurmaProposta(${idx}, 'TODAS', this.checked)"> <strong>Todas as minhas turmas</strong></label>
                 ${state.turmas.map(t => `
                   <label><input type="checkbox" ${!todas && selecionadas.includes(t.id) ? 'checked' : ''} onchange="definirTurmaProposta(${idx}, '${t.id}', this.checked)"> ${escapeHtml(t.nome)}</label>
                 `).join('')}
