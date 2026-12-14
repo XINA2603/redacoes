@@ -1749,10 +1749,6 @@
     function exportarCSV() {
       const lista = obterRedacoesDaTurmaAtual();
       const headers = ['Data', 'Aluno', 'Email', 'Turma', 'Proposta', 'Tentativa', 'Status', 'Nota_A', 'Nota_B', 'Nota_C', 'Nota_D', 'Criterio_D', 'Nota_Professor', 'Nota_Parecer_IA', 'Nota_Total', 'Motivo_Zero', 'Observacoes'];
-      const linhas = lista.map(r => [r.data_envio, r.aluno_nome, r.aluno_email, r.turma, r.proposta_titulo, r.tentativa || 1, r.status, r.nota_a, r.nota_b, r.nota_c, r.nota_d, r.criterio_d
-      function exportarCSV() {
-      const lista = obterRedacoesDaTurmaAtual();
-      const headers = ['Data', 'Aluno', 'Email', 'Turma', 'Proposta', 'Tentativa', 'Status', 'Nota_A', 'Nota_B', 'Nota_C', 'Nota_D', 'Criterio_D', 'Nota_Professor', 'Nota_Parecer_IA', 'Nota_Total', 'Motivo_Zero', 'Observacoes'];
       const linhas = lista.map(r => [
         r.data_envio, r.aluno_nome, r.aluno_email, r.turma, r.proposta_titulo, r.tentativa || 1,
         r.status, r.nota_a, r.nota_b, r.nota_c, r.nota_d, r.criterio_d_label,
