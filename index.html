@@ -26,42 +26,6 @@
       --sapphire-hover: #1b3d65;
       --border: #dfd7c8;
       --shadow-soft: 0 6px 22px rgba(30, 36, 43, 0.06);
-      /* CURSOR PADRÃO: TRIÂNGULO PRETO MINIMALISTA COM CANTOS ARREDONDADOS */
-    body {
-      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M4 4 L19.5 11 L11 19.5 Z' fill='%23111111' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 4 4, auto;
-    }
-
-    /* AO PASSAR EM CLICÁVEIS: MUDA PARA PONTA DE CANETA-TINTEIRO */
-    a, button, label, select, .turma-pill, .dropzone, .score-opt, input[type="radio"], input[type="checkbox"] {
-      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M2 2 L13 6 L19 14 L14 19 L6 13 Z' fill='%238f2d27' stroke='%23ffffff' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M15.5 20.5 L20.5 15.5 L24.5 19.5 L19.5 24.5 Z' fill='%236e201b' stroke='%23ffffff' stroke-width='1.4' stroke-linejoin='round'/%3E%3Cline x1='2.8' y1='2.8' x2='10.8' y2='10.8' stroke='%23ffffff' stroke-width='1.3' stroke-linecap='round'/%3E%3Ccircle cx='11.5' cy='11.5' r='1.7' fill='%23ffffff'/%3E%3C/svg%3E") 2 2, pointer !important;
-    }
-
-    /* MANTÉM O CURSOR DE TEXTO AO DIGITAR */
-    input[type="text"], input[type="email"], input[type="password"], input[type="number"], textarea {
-      cursor: text;
-    }
-      /* TRAZ O MENU DO <select> PARA DENTRO DO CSS (PERMITE CURSOR CUSTOMIZADO) */
-    select,
-    ::picker(select) {
-      appearance: base-select;
-    }
-
-    ::picker(select) {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--bg-paper);
-      box-shadow: 0 10px 28px rgba(30, 36, 43, 0.14);
-      padding: 4px;
-      margin-top: 4px;
-      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M2 2 L13 6 L19 14 L14 19 L6 13 Z' fill='%238f2d27' stroke='%23ffffff' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M15.5 20.5 L20.5 15.5 L24.5 19.5 L19.5 24.5 Z' fill='%236e201b' stroke='%23ffffff' stroke-width='1.4' stroke-linejoin='round'/%3E%3Cline x1='2.8' y1='2.8' x2='10.8' y2='10.8' stroke='%23ffffff' stroke-width='1.3' stroke-linecap='round'/%3E%3Ccircle cx='11.5' cy='11.5' r='1.7' fill='%23ffffff'/%3E%3C/svg%3E") 2 2, pointer !important;
-    }
-
-    select option {
-      padding: 8px 10px;
-      border-radius: 6px;
-      color: var(--ink-primary);
-      background: transparent;
-      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M2 2 L13 6 L19 14 L14 19 L6 13 Z' fill='%238f2d27' stroke='%23ffffff' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M15.5 20.5 L20.5 15.5 L24.5 19.5 L19.5 24.5 Z' fill='%236e201b' stroke='%23ffffff' stroke-width='1.4' stroke-linejoin='round'/%3E%3Cline x1='2.8' y
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -75,6 +39,40 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M4 4 L19.5 11 L11 19.5 Z' fill='%23111111' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 4 4, auto;
+    }
+
+    /* CURSOR DE CANETA-TINTEIRO EM ELEMENTOS CLICÁVEIS */
+    a, button, label, select, .turma-pill, .dropzone, .score-opt, input[type="radio"], input[type="checkbox"] {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M2 2 L13 6 L19 14 L14 19 L6 13 Z' fill='%238f2d27' stroke='%23ffffff' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M15.5 20.5 L20.5 15.5 L24.5 19.5 L19.5 24.5 Z' fill='%236e201b' stroke='%23ffffff' stroke-width='1.4' stroke-linejoin='round'/%3E%3Cline x1='2.8' y1='2.8' x2='10.8' y2='10.8' stroke='%23ffffff' stroke-width='1.3' stroke-linecap='round'/%3E%3Ccircle cx='11.5' cy='11.5' r='1.7' fill='%23ffffff'/%3E%3C/svg%3E") 2 2, pointer !important;
+    }
+
+    input[type="text"], input[type="email"], input[type="password"], input[type="number"], textarea {
+      cursor: text;
+    }
+
+    /* MENU <select> ESTILIZADO NO CSS PARA MANTER O CURSOR CUSTOMIZADO */
+    select, ::picker(select) { appearance: base-select; }
+    ::picker(select) {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-paper);
+      box-shadow: 0 10px 28px rgba(30, 36, 43, 0.14);
+      padding: 4px;
+      margin-top: 4px;
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M2 2 L13 6 L19 14 L14 19 L6 13 Z' fill='%238f2d27' stroke='%23ffffff' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M15.5 20.5 L20.5 15.5 L24.5 19.5 L19.5 24.5 Z' fill='%236e201b' stroke='%23ffffff' stroke-width='1.4' stroke-linejoin='round'/%3E%3Cline x1='2.8' y1='2.8' x2='10.8' y2='10.8' stroke='%23ffffff' stroke-width='1.3' stroke-linecap='round'/%3E%3Ccircle cx='11.5' cy='11.5' r='1.7' fill='%23ffffff'/%3E%3C/svg%3E") 2 2, pointer !important;
+    }
+    select option {
+      padding: 8px 10px;
+      border-radius: 6px;
+      color: var(--ink-primary);
+      background: transparent;
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M2 2 L13 6 L19 14 L14 19 L6 13 Z' fill='%238f2d27' stroke='%23ffffff' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M15.5 20.5 L20.5 15.5 L24.5 19.5 L19.5 24.5 Z' fill='%236e201b' stroke='%23ffffff' stroke-width='1.4' stroke-linejoin='round'/%3E%3Cline x1='2.8' y1='2.8' x2='10.8' y2='10.8' stroke='%23ffffff' stroke-width='1.3' stroke-linecap='round'/%3E%3Ccircle cx='11.5' cy='11.5' r='1.7' fill='%23ffffff'/%3E%3C/svg%3E") 2 2, pointer !important;
+    }
+    select option:hover, select option:checked {
+      background: var(--accent-soft);
+      color: var(--accent-editorial);
+      font-weight: 600;
     }
 
     h1, h2, h3, .font-editorial { font-family: 'Fraunces', Georgia, serif; letter-spacing: -0.015em; }
@@ -129,7 +127,7 @@
     .view { display: none; flex: 1; }
     .view.active { display: flex; flex-direction: column; }
 
-    /* TELA DE INÍCIO COM OBRAS CLÁSSICAS E CÍRCULO MINIMALISTA ("PLOP") */
+    /* TELA DE INÍCIO COM OBRAS CLÁSSICAS E MORPHING ELÁSTICO ("PLOP") */
     #view-login {
       position: relative;
       align-items: center;
@@ -155,52 +153,76 @@
       max-width: calc(100% - 32px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
 
-    .login-orb {
-      position: relative; z-index: 3; width: 276px; height: 276px; border-radius: 50%;
-      background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px);
+    .login-shell {
+      position: relative;
+      z-index: 3;
+      width: 276px;
+      height: 276px;
+      border-radius: 138px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(14px);
+      overflow: hidden;
       box-shadow: 0 22px 60px rgba(0, 0, 0, 0.36), 0 0 0 8px rgba(255, 255, 255, 0.16);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; padding: 28px;
-      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+      transition:
+        width 0.52s cubic-bezier(0.34, 1.32, 0.64, 1),
+        height 0.52s cubic-bezier(0.34, 1.32, 0.64, 1),
+        border-radius 0.48s cubic-bezier(0.34, 1.25, 0.64, 1),
+        box-shadow 0.45s ease,
+        transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      will-change: width, height, border-radius, transform;
     }
-    .login-orb:hover { transform: scale(1.03); }
-    .login-orb.plopping { animation: orbPlopOut 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; pointer-events: none; }
-    @keyframes orbPlopOut {
-      0% { transform: scale(1); opacity: 1; }
-      45% { transform: scale(1.18); opacity: 0.95; }
-      100% { transform: scale(1.42); opacity: 0; }
+    .login-shell:not(.expanded):hover { transform: scale(1.03); }
+    .login-shell.expanded {
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.97);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(255, 255, 255, 0.65);
     }
 
-    .orb-monogram {
-      width: 68px;
-      height: 46px;
+    .login-orb-content {
+      position: absolute;
+      inset: 0;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      margin-bottom: 6px;
+      text-align: center;
+      padding: 28px;
+      opacity: 1;
+      transform: scale(1);
+      transition: opacity 0.26s ease 0.18s, transform 0.36s cubic-bezier(0.34, 1.4, 0.64, 1) 0.14s;
     }
+    .login-shell.expanded .login-orb-content {
+      opacity: 0;
+      transform: scale(0.86);
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.2s ease;
+    }
+
+    .orb-monogram { width: 68px; height: 46px; display: flex; align-items: center; justify-content: center; margin-bottom: 6px; }
     .orb-monogram svg { width: 100%; height: 100%; overflow: visible; }
-    .login-orb h1 { font-size: 20px; color: #1e242b; line-height: 1.2; margin-bottom: 6px; }
-    .login-orb p { font-size: 11.5px; color: #64748b; margin-bottom: 16px; line-height: 1.4; }
+    .login-orb-content h1 { font-size: 20px; color: #1e242b; line-height: 1.2; margin-bottom: 6px; }
+    .login-orb-content p { font-size: 11.5px; color: #64748b; margin-bottom: 16px; line-height: 1.4; }
     .orb-trigger-btn {
       background: #1e242b; color: #ffffff; border: none; border-radius: 999px;
       padding: 10px 20px; font-size: 12.5px; font-weight: 700; letter-spacing: 0.02em;
-      cursor: pointer; box-shadow: 0 6px 16px rgba(30, 36, 43, 0.22);
+      box-shadow: 0 6px 16px rgba(30, 36, 43, 0.22);
       transition: transform 0.15s ease, background-color 0.15s ease;
     }
     .orb-trigger-btn:hover { background: var(--accent-editorial); transform: translateY(-1px); }
 
-    .login-card {
-      position: relative; z-index: 3; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(14px);
-      width: 100%; max-width: 430px; border-radius: 22px; overflow: hidden;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.42); border: 1px solid rgba(255, 255, 255, 0.65);
+    .login-card-content {
+      width: 100%;
       display: none;
+      opacity: 0;
+      transform: scale(0.95);
+      pointer-events: none;
+      transition: opacity 0.15s ease, transform 0.2s ease;
     }
-    .login-card.open { display: block; animation: cardPlopIn 0.46s cubic-bezier(0.22, 1.35, 0.36, 1) forwards; }
-    @keyframes cardPlopIn {
-      0% { opacity: 0; transform: scale(0.68); border-radius: 140px; }
-      65% { opacity: 1; transform: scale(1.03); border-radius: 24px; }
-      100% { opacity: 1; transform: scale(1); border-radius: 22px; }
+    .login-shell.expanded .login-card-content {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+      transition: opacity 0.28s ease 0.16s, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.14s;
     }
 
     .login-header { position: relative; background: #ffffff; color: var(--ink-primary); padding: 20px 24px 14px; text-align: center; border-bottom: 1px solid #eceff3; }
@@ -209,17 +231,18 @@
     .login-close-orb {
       position: absolute; top: 14px; right: 14px; width: 28px; height: 28px; border-radius: 50%;
       border: 1px solid #e2e8f0; background: #f8fafc; color: #64748b; font-size: 14px; font-weight: 700;
-      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      display: flex; align-items: center; justify-content: center;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
     .login-close-orb:hover { background: #fee2e2; color: var(--accent-editorial); border-color: #fecaca; }
 
     .google-login-box { padding: 14px 22px 12px; border-bottom: 1px solid #eceff3; text-align: center; background: #fafbfc; }
     #googleBtnWrap { min-height: 42px; display: flex; justify-content: center; align-items: center; }
     .login-tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid #eceff3; background: #f4f6f8; }
-    .login-tab { padding: 11px; border: none; background: transparent; font-weight: 700; font-size: 13px; color: var(--ink-muted); cursor: pointer; border-bottom: 2.5px solid transparent; }
+    .login-tab { padding: 11px; border: none; background: transparent; font-weight: 700; font-size: 13px; color: var(--ink-muted); border-bottom: 2.5px solid transparent; }
     .login-tab.active { color: var(--accent-editorial); border-bottom-color: var(--accent-editorial); background: #ffffff; }
     .login-body { padding: 18px 22px 20px; background: #ffffff; }
-    .link-btn { background: none; border: none; color: var(--sapphire); font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: underline; }
+    .link-btn { background: none; border: none; color: var(--sapphire); font-size: 13px; font-weight: 700; text-decoration: underline; }
 
     /* LAYOUT GERAL */
     .container { max-width: 1180px; width: 100%; margin: 22px auto; padding: 0 16px 40px; }
@@ -242,7 +265,7 @@
 
     .btn {
       border: none; border-radius: 8px; padding: 9px 15px; font-size: 13px; font-weight: 700;
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       transition: background-color 0.15s ease, transform 0.05s ease;
     }
     .btn:active { transform: translateY(1px); }
@@ -261,7 +284,7 @@
     .turma-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
     .turma-pill {
       background: var(--bg-paper); border: 1px solid #cfc5b4; border-radius: 9px; padding: 9px 14px;
-      cursor: pointer; font-size: 13px; font-weight: 600; color: var(--ink-primary);
+      font-size: 13px; font-weight: 600; color: var(--ink-primary);
       display: flex; align-items: center; gap: 8px;
     }
     .turma-pill.active { background: var(--accent-soft); border-color: var(--accent-editorial); color: var(--accent-editorial); }
@@ -270,10 +293,10 @@
 
     .subtabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
     .toggle-tipo { display: flex; gap: 8px; margin-bottom: 12px; }
-    .toggle-tipo button { flex: 1; padding: 10px; border: 1px solid #cfc5b4; background: #f7f3eb; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; color: var(--ink-secondary); }
+    .toggle-tipo button { flex: 1; padding: 10px; border: 1px solid #cfc5b4; background: #f7f3eb; border-radius: 8px; font-weight: 700; font-size: 13px; color: var(--ink-secondary); }
     .toggle-tipo button.active { background: var(--accent-soft); border-color: var(--accent-editorial); color: var(--accent-editorial); }
 
-    .dropzone { border: 2px dashed #b9ae9b; border-radius: 10px; padding: 22px; text-align: center; background: #faf6ef; cursor: pointer; }
+    .dropzone { border: 2px dashed #b9ae9b; border-radius: 10px; padding: 22px; text-align: center; background: #faf6ef; }
     .dropzone:hover { border-color: var(--accent-editorial); background: var(--accent-soft); }
     .preview-upload { max-height: 280px; max-width: 100%; margin-top: 10px; border-radius: 8px; border: 1px solid var(--border); }
 
@@ -322,7 +345,7 @@
     .manual-progress-fill { height: 100%; background: #f59e0b; width: 0%; transition: width 0.25s linear; }
     .manual-controls { padding: 12px 18px; background: rgba(0, 0, 0, 0.22); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .manual-step-pills { display: flex; gap: 6px; flex-wrap: wrap; }
-    .m-step-btn { border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.06); color: #e5e7eb; padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .m-step-btn { border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.06); color: #e5e7eb; padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; }
     .m-step-btn.active { background: #fffaf5; color: var(--accent-editorial); border-color: #fffaf5; font-weight: 700; }
 
     .achievements-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -333,7 +356,7 @@
     .badge-card.unlocked .badge-icon { background: #dcfce7; }
     .inspira-box { background: #faf6ef; border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-top: 8px; }
     .checklist-pre { display: flex; flex-direction: column; gap: 7px; font-size: 13px; margin-top: 6px; }
-    .checklist-pre label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+    .checklist-pre label { display: flex; align-items: center; gap: 8px; }
 
     /* TELA DE CORREÇÃO */
     #view-correcao { height: calc(100vh - 58px); overflow: hidden; }
@@ -341,7 +364,7 @@
     .viewer-pane { flex: 1; display: flex; flex-direction: column; background: var(--bg-viewer); overflow: hidden; min-width: 0; }
     .viewer-redbar { background: var(--accent-editorial); color: #fffaf5; padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; flex-wrap: wrap; }
     .viewer-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .v-btn { background: rgba(0,0,0,0.22); color: #fff; border: 1px solid rgba(255,255,255,0.25); border-radius: 5px; padding: 4px 9px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .v-btn { background: rgba(0,0,0,0.22); color: #fff; border: 1px solid rgba(255,255,255,0.25); border-radius: 5px; padding: 4px 9px; font-size: 12px; font-weight: 600; }
     .v-btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .v-btn.active { background: #fffaf5; color: var(--accent-editorial); }
     .viewer-canvas-area { flex: 1; overflow: auto; display: flex; justify-content: center; align-items: flex-start; padding: 24px; }
@@ -365,7 +388,7 @@
     .crit-header { background: #3d4752; color: #fffaf5; font-size: 12px; font-weight: 700; padding: 7px 10px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
     .crit-d-select { background: #293038; color: #fff; border: 1px solid #6b7280; border-radius: 5px; font-size: 11px; padding: 2px 6px; width: auto; }
     .score-grid { display: grid; grid-template-columns: repeat(6, 1fr); padding: 8px 6px; gap: 4px; text-align: center; }
-    .score-opt { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; padding: 5px 2px; border-radius: 6px; border: 1px solid transparent; font-size: 12px; font-weight: 700; }
+    .score-opt { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 5px 2px; border-radius: 6px; border: 1px solid transparent; font-size: 12px; font-weight: 700; }
     .score-opt:hover { background: #f3ece0; }
     .score-opt.selected { background: var(--accent-soft); border-color: var(--accent-editorial); color: var(--accent-editorial); }
     .crit-box.disabled-zero { opacity: 0.45; pointer-events: none; }
@@ -418,7 +441,7 @@
     .screensaver-funny-msg { font-size: 13.5px; font-weight: 700; color: #1e242b; }
     .screensaver-wake-btn {
       background: var(--accent-editorial); color: #ffffff; border: none; border-radius: 999px;
-      padding: 8px 16px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+      padding: 8px 16px; font-size: 12.5px; font-weight: 700;
       transition: background-color 0.15s ease, transform 0.1s ease;
     }
     .screensaver-wake-btn:hover { background: var(--accent-editorial-dark); transform: scale(1.03); }
@@ -432,7 +455,7 @@
     .toast.success { background: var(--forest); }
 
     .checkbox-turmas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
-    .checkbox-turmas label { font-size: 12px; font-weight: 500; display: flex; align-items: center; gap: 5px; cursor: pointer; }
+    .checkbox-turmas label { font-size: 12px; font-weight: 500; display: flex; align-items: center; gap: 5px; }
   </style>
 </head>
 <body>
@@ -470,7 +493,7 @@
     </div>
   </header>
 
-  <!-- TELA DE LOGIN COM GALERIA CLÁSSICA DINÂMICA E CÍRCULO MINIMALISTA -->
+  <!-- TELA DE LOGIN COM GALERIA CLÁSSICA DINÂMICA E MORPHING ELÁSTICO -->
   <section id="view-login" class="view active">
     <div class="login-bg-layer">
       <img id="loginBgImgA" class="login-bg-slide" alt="Obra clássica de fundo">
@@ -479,113 +502,115 @@
     </div>
     <div id="loginArtCredit" class="login-art-credit">Acervo Clássico • Domínio Público</div>
 
-    <div id="loginOrb" class="login-orb">
-      <div class="orb-monogram" aria-label="Caderno de Redações">
-        <svg viewBox="0 0 64 46" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M4.5 36.8 C15 29.5, 28.5 30.2, 42 30.8 C29.5 33.2, 17 36.5, 7.8 40.6 C5.0 41.8, 2.8 38.2, 4.5 36.8 Z" fill="#8f2d27"/>
-          <path d="M42.4 30.6 L46.0 18.6 L51.6 13.0 L57.6 19.0 L52.0 24.6 Z" fill="#1e242b"/>
-          <path d="M53.0 11.6 L59.0 17.6 L61.5 15.1 L55.5 9.1 Z" fill="#1e242b" opacity="0.82"/>
-          <line x1="42.6" y1="30.4" x2="49.0" y2="23.4" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
-          <circle cx="49.9" cy="22.4" r="1.6" fill="#ffffff"/>
-        </svg>
-      </div>
-      <h1>Caderno de Redações</h1>
-      <p>Escrita, leitura crítica e devolutivas</p>
-      <button type="button" class="orb-trigger-btn" onclick="expandirLoginPlop()">Logar ou cadastrar</button>
-    </div>
-
-    <div id="loginCardBox" class="login-card">
-      <div class="login-header">
-        <button type="button" class="login-close-orb" title="Minimizar" onclick="recolherLoginParaCirculo()">×</button>
+    <div id="loginShell" class="login-shell">
+      <div id="loginOrbContent" class="login-orb-content">
+        <div class="orb-monogram" aria-label="Caderno de Redações">
+          <svg viewBox="0 0 64 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4.5 36.8 C15 29.5, 28.5 30.2, 42 30.8 C29.5 33.2, 17 36.5, 7.8 40.6 C5.0 41.8, 2.8 38.2, 4.5 36.8 Z" fill="#8f2d27"/>
+            <path d="M42.4 30.6 L46.0 18.6 L51.6 13.0 L57.6 19.0 L52.0 24.6 Z" fill="#1e242b"/>
+            <path d="M53.0 11.6 L59.0 17.6 L61.5 15.1 L55.5 9.1 Z" fill="#1e242b" opacity="0.82"/>
+            <line x1="42.6" y1="30.4" x2="49.0" y2="23.4" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="49.9" cy="22.4" r="1.6" fill="#ffffff"/>
+          </svg>
+        </div>
         <h1>Caderno de Redações</h1>
-        <p>Escolha seu perfil para acessar o atelier</p>
+        <p>Escrita, leitura crítica e devolutivas</p>
+        <button type="button" class="orb-trigger-btn" onclick="expandirLoginPlop()">Logar ou cadastrar</button>
       </div>
 
-      <div class="google-login-box">
-        <div id="googleBtnWrap"></div>
-        <p style="font-size:11.5px; color:var(--ink-muted); margin-top:8px;">
-          Entre com sua conta Google para vincular seu perfil
-        </p>
-      </div>
-
-      <div id="boxGoogleTurma" class="login-body" style="display:none; background:#fafbfc; border-bottom:1px solid #eceff3;">
-        <p style="font-size:13px; margin-bottom:10px;">
-          <strong>Quase lá!</strong> Conta Google conectada (<span id="googleEmailPreview"></span>). Escolha seu perfil e informe o código para concluir:
-        </p>
-        <div class="toggle-tipo" style="margin-bottom:10px;">
-          <button type="button" id="btnGooglePerfilAluno" class="active" onclick="selecionarPerfilGoogle('aluno')">Sou Aluno</button>
-          <button type="button" id="btnGooglePerfilProf" onclick="selecionarPerfilGoogle('professor')">Sou Professor</button>
-        </div>
-        <div class="field">
-          <label for="googleNomeAluno">Nome completo *</label>
-          <input type="text" id="googleNomeAluno">
-        </div>
-        <div class="field">
-          <label id="lblGoogleCodigo" for="googleCodigoTurma">Código da Turma *</label>
-          <input type="text" id="googleCodigoTurma" placeholder="Ex.: 3A2027" style="text-transform:uppercase;">
-        </div>
-        <button class="btn btn-success btn-full" onclick="finalizarCadastroGoogle()">Concluir e Entrar</button>
-      </div>
-
-      <div class="login-tabs">
-        <button id="tabLoginAluno" class="login-tab active" onclick="trocarAbaLogin('aluno')">Sou Aluno</button>
-        <button id="tabLoginProf" class="login-tab" onclick="trocarAbaLogin('professor')">Sou Professor</button>
-      </div>
-
-      <div id="formLoginAluno" class="login-body">
-        <div id="subAlunoEntrar">
-          <div class="field">
-            <label for="loginEmailAluno">E-mail</label>
-            <input type="email" id="loginEmailAluno" placeholder="ex: seu.email@gmail.com">
-          </div>
-          <div class="field">
-            <label for="loginSenhaAluno">Senha</label>
-            <input type="password" id="loginSenhaAluno" placeholder="Sua senha cadastrada" onkeydown="if(event.key==='Enter') entrarAluno()">
-          </div>
-          <button class="btn btn-primary btn-full" onclick="entrarAluno()">Entrar no Portal do Aluno</button>
-          <div style="text-align:center; margin-top:14px;">
-            <span style="font-size:13px; color:var(--ink-muted);">Ainda não tem conta?</span>
-            <button type="button" class="link-btn" onclick="alternarCadastroAluno(true)">Primeiro acesso</button>
-          </div>
+      <div id="loginCardContent" class="login-card-content">
+        <div class="login-header">
+          <button type="button" class="login-close-orb" title="Minimizar" onclick="recolherLoginParaCirculo()">×</button>
+          <h1>Caderno de Redações</h1>
+          <p>Escolha seu perfil para acessar o atelier</p>
         </div>
 
-        <div id="subAlunoCadastrar" style="display:none;">
-          <div class="field">
-            <label for="cadNome">Nome completo *</label>
-            <input type="text" id="cadNome" placeholder="Ex.: Maria Eduarda Silva">
-          </div>
-          <div class="field">
-            <label for="cadEmail">Seu e-mail *</label>
-            <input type="email" id="cadEmail" placeholder="ex: seu.email@gmail.com">
-          </div>
-          <div class="field">
-            <label for="cadCodigoTurma">Código da Turma (fornecido pelo professor) *</label>
-            <input type="text" id="cadCodigoTurma" placeholder="Ex.: 3A2027" style="text-transform:uppercase;">
-          </div>
-          <div class="field">
-            <label for="cadSenha">Crie uma senha (mín. 4 caracteres) *</label>
-            <input type="password" id="cadSenha" placeholder="Crie uma senha fácil de lembrar">
-          </div>
-          <button class="btn btn-success btn-full" onclick="registrarAluno()">Criar Conta e Entrar</button>
-          <div style="text-align:center; margin-top:14px;">
-            <button type="button" class="link-btn" onclick="alternarCadastroAluno(false)">Já tenho conta — voltar ao login</button>
-          </div>
+        <div class="google-login-box">
+          <div id="googleBtnWrap"></div>
+          <p style="font-size:11.5px; color:var(--ink-muted); margin-top:8px;">
+            Entre com sua conta Google para vincular seu perfil
+          </p>
         </div>
-      </div>
 
-      <div id="formLoginProfessor" class="login-body" style="display:none;">
-        <p style="font-size:13px; color:var(--ink-secondary); margin-bottom:14px;">
-          Área restrita ao corretor para avaliar redações, gerenciar suas turmas e configurar propostas.
-        </p>
-        <div class="field">
-          <label for="loginEmailProf">E-mail do Professor *</label>
-          <input type="email" id="loginEmailProf" placeholder="ex: seu.email@gmail.com">
+        <div id="boxGoogleTurma" class="login-body" style="display:none; background:#fafbfc; border-bottom:1px solid #eceff3;">
+          <p style="font-size:13px; margin-bottom:10px;">
+            <strong>Quase lá!</strong> Conta Google conectada (<span id="googleEmailPreview"></span>). Escolha seu perfil e informe o código para concluir:
+          </p>
+          <div class="toggle-tipo" style="margin-bottom:10px;">
+            <button type="button" id="btnGooglePerfilAluno" class="active" onclick="selecionarPerfilGoogle('aluno')">Sou Aluno</button>
+            <button type="button" id="btnGooglePerfilProf" onclick="selecionarPerfilGoogle('professor')">Sou Professor</button>
+          </div>
+          <div class="field">
+            <label for="googleNomeAluno">Nome completo *</label>
+            <input type="text" id="googleNomeAluno">
+          </div>
+          <div class="field">
+            <label id="lblGoogleCodigo" for="googleCodigoTurma">Código da Turma *</label>
+            <input type="text" id="googleCodigoTurma" placeholder="Ex.: 3A2027" style="text-transform:uppercase;">
+          </div>
+          <button class="btn btn-success btn-full" onclick="finalizarCadastroGoogle()">Concluir e Entrar</button>
         </div>
-        <div class="field">
-          <label for="loginSenhaProf">Senha do Professor *</label>
-          <input type="password" id="loginSenhaProf" placeholder="Digite a senha do corretor" onkeydown="if(event.key==='Enter') entrarProfessor()">
+
+        <div class="login-tabs">
+          <button id="tabLoginAluno" class="login-tab active" onclick="trocarAbaLogin('aluno')">Sou Aluno</button>
+          <button id="tabLoginProf" class="login-tab" onclick="trocarAbaLogin('professor')">Sou Professor</button>
         </div>
-        <button class="btn btn-danger btn-full" onclick="entrarProfessor()">Acessar Painel de Correção</button>
+
+        <div id="formLoginAluno" class="login-body">
+          <div id="subAlunoEntrar">
+            <div class="field">
+              <label for="loginEmailAluno">E-mail</label>
+              <input type="email" id="loginEmailAluno" placeholder="ex: seu.email@gmail.com">
+            </div>
+            <div class="field">
+              <label for="loginSenhaAluno">Senha</label>
+              <input type="password" id="loginSenhaAluno" placeholder="Sua senha cadastrada" onkeydown="if(event.key==='Enter') entrarAluno()">
+            </div>
+            <button class="btn btn-primary btn-full" onclick="entrarAluno()">Entrar no Portal do Aluno</button>
+            <div style="text-align:center; margin-top:14px;">
+              <span style="font-size:13px; color:var(--ink-muted);">Ainda não tem conta?</span>
+              <button type="button" class="link-btn" onclick="alternarCadastroAluno(true)">Primeiro acesso</button>
+            </div>
+          </div>
+
+          <div id="subAlunoCadastrar" style="display:none;">
+            <div class="field">
+              <label for="cadNome">Nome completo *</label>
+              <input type="text" id="cadNome" placeholder="Ex.: Maria Eduarda Silva">
+            </div>
+            <div class="field">
+              <label for="cadEmail">Seu e-mail *</label>
+              <input type="email" id="cadEmail" placeholder="ex: seu.email@gmail.com">
+            </div>
+            <div class="field">
+              <label for="cadCodigoTurma">Código da Turma (fornecido pelo professor) *</label>
+              <input type="text" id="cadCodigoTurma" placeholder="Ex.: 3A2027" style="text-transform:uppercase;">
+            </div>
+            <div class="field">
+              <label for="cadSenha">Crie uma senha (mín. 4 caracteres) *</label>
+              <input type="password" id="cadSenha" placeholder="Crie uma senha fácil de lembrar">
+            </div>
+            <button class="btn btn-success btn-full" onclick="registrarAluno()">Criar Conta e Entrar</button>
+            <div style="text-align:center; margin-top:14px;">
+              <button type="button" class="link-btn" onclick="alternarCadastroAluno(false)">Já tenho conta — voltar ao login</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="formLoginProfessor" class="login-body" style="display:none;">
+          <p style="font-size:13px; color:var(--ink-secondary); margin-bottom:14px;">
+            Área restrita ao corretor para avaliar redações, gerenciar suas turmas e configurar propostas.
+          </p>
+          <div class="field">
+            <label for="loginEmailProf">E-mail do Professor *</label>
+            <input type="email" id="loginEmailProf" placeholder="ex: seu.email@gmail.com">
+          </div>
+          <div class="field">
+            <label for="loginSenhaProf">Senha do Professor *</label>
+            <input type="password" id="loginSenhaProf" placeholder="Digite a senha do corretor" onkeydown="if(event.key==='Enter') entrarProfessor()">
+          </div>
+          <button class="btn btn-danger btn-full" onclick="entrarProfessor()">Acessar Painel de Correção</button>
+        </div>
       </div>
     </div>
   </section>
@@ -670,10 +695,8 @@
             </div>
             <span id="manualStatusBadge" class="manual-live-pill">DEMONSTRAÇÃO EM LOOP</span>
           </div>
-
           <div id="manualStageContent" class="manual-stage"></div>
           <div class="manual-progress-track"><div id="manualProgressFill" class="manual-progress-fill"></div></div>
-
           <div class="manual-controls">
             <div class="manual-step-pills" id="manualStepPills"></div>
             <div style="display:flex; gap:6px;">
@@ -697,9 +720,7 @@
           </div>
 
           <div class="card" style="margin-bottom:0;">
-            <div class="card-title">
-              <span>Inspira-Texto &amp; Checklist</span>
-            </div>
+            <div class="card-title"><span>Inspira-Texto &amp; Checklist</span></div>
             <p style="font-size:12.5px; color:var(--ink-secondary); margin-bottom:10px;">
               Travou no meio do parágrafo? Sorteie um conectivo ou uma referência para enriquecer seu texto:
             </p>
@@ -713,7 +734,6 @@
                 Clique em um dos botões acima para gerar sugestões prontas de conectivos ou referências literárias e filosóficas.
               </p>
             </div>
-
             <div style="margin-top:14px; border-top:1px solid var(--border); padding-top:12px;">
               <strong style="font-size:12.5px;">Checklist antes de enviar:</strong>
               <div class="checklist-pre">
@@ -784,10 +804,8 @@
             </div>
             <span id="profManualStatusBadge" class="manual-live-pill">TUTORIAL DOCENTE</span>
           </div>
-
           <div id="profManualStageContent" class="manual-stage"></div>
           <div class="manual-progress-track"><div id="profManualProgressFill" class="manual-progress-fill"></div></div>
-
           <div class="manual-controls">
             <div class="manual-step-pills" id="profManualStepPills"></div>
             <div style="display:flex; gap:6px;">
@@ -972,7 +990,7 @@
     </div>
   </div>
 
-  <!-- MODAL AVISO PEDAGÓGICO DA IA (COMPACTO) -->
+  <!-- MODAL AVISO PEDAGÓGICO DA IA -->
   <div id="modalAvisoIA" class="modal-backdrop">
     <div class="modal-box modal-compact">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
@@ -994,7 +1012,7 @@
     </div>
   </div>
 
-  <!-- DESCANSO DE TELA EM TELA CHEIA (COM BOTÃO DE RETORNO E MENSAGEM) -->
+  <!-- DESCANSO DE TELA EM TELA CHEIA -->
   <div id="screensaverOverlay" class="screensaver-overlay">
     <img id="ssImgA" class="screensaver-slide" alt="Obra clássica">
     <img id="ssImgB" class="screensaver-slide" alt="Obra clássica">
@@ -1037,6 +1055,7 @@
     let loginBgTimer = null, loginBgIndice = 0, loginBgSlot = 'A';
     let ssInatividadeTimer = null, ssSlideshowTimer = null, ssAtivo = false, ssIndiceAtual = 0, ssSlotAtivo = 'A';
     let googlePreToken = '', googlePerfilEscolhido = 'aluno', googleBtnRenderizado = false;
+    let loginMorphTimer = null;
 
     let state = {
       token: sessionStorage.getItem('redacao_token') || '',
@@ -1050,38 +1069,65 @@
       zoom: 1, rotacao: 0, ferramenta: null, anotacoes: [], desenhando: false, tracoAtual: null, cacheImagens: {}
     };
 
-    /* ANIMAÇÃO "PLOP" DO CÍRCULO PARA O QUADRO DE LOGIN */
+    /* MORPHING FLUIDO DO CÍRCULO PARA O QUADRO DE LOGIN */
     function expandirLoginPlop() {
-      const orb = document.getElementById('loginOrb');
-      const card = document.getElementById('loginCardBox');
-      if (!orb || !card) return;
-      orb.classList.add('plopping');
-      setTimeout(() => {
-        orb.style.display = 'none';
-        orb.classList.remove('plopping');
-        card.classList.add('open');
-        inicializarBotaoGoogle();
-      }, 280);
+      const shell = document.getElementById('loginShell');
+      const card = document.getElementById('loginCardContent');
+      if (!shell || !card || shell.classList.contains('expanded')) return;
+      clearTimeout(loginMorphTimer);
+
+      const targetW = Math.min(430, window.innerWidth - 32);
+      card.style.display = 'block';
+      card.style.width = targetW + 'px';
+      const targetH = card.scrollHeight;
+      card.style.width = '';
+
+      shell.style.width = '276px';
+      shell.style.height = '276px';
+      shell.style.maxWidth = 'none';
+      void shell.offsetWidth;
+
+      shell.classList.add('expanded');
+      shell.style.width = targetW + 'px';
+      shell.style.height = targetH + 'px';
+      inicializarBotaoGoogle();
+
+      loginMorphTimer = setTimeout(() => {
+        if (shell.classList.contains('expanded')) {
+          shell.style.height = 'auto';
+          shell.style.width = '100%';
+          shell.style.maxWidth = '430px';
+        }
+      }, 540);
     }
 
     function recolherLoginParaCirculo() {
-      const orb = document.getElementById('loginOrb');
-      const card = document.getElementById('loginCardBox');
-      if (!orb || !card) return;
-      card.classList.remove('open');
-      orb.style.display = 'flex';
+      const shell = document.getElementById('loginShell');
+      const card = document.getElementById('loginCardContent');
+      if (!shell || !card || !shell.classList.contains('expanded')) return;
+      clearTimeout(loginMorphTimer);
+
+      shell.style.width = shell.offsetWidth + 'px';
+      shell.style.height = shell.offsetHeight + 'px';
+      shell.style.maxWidth = 'none';
+      void shell.offsetWidth;
+
+      shell.classList.remove('expanded');
+      shell.style.width = '276px';
+      shell.style.height = '276px';
+
+      loginMorphTimer = setTimeout(() => {
+        if (!shell.classList.contains('expanded')) card.style.display = 'none';
+      }, 540);
     }
 
-    /* CARREGAMENTO BASE64 DAS OBRAS (FUNDO DO LOGIN E DESCANSO DE TELA) */
+    /* CARREGAMENTO BASE64 DAS OBRAS */
     async function obterDataUriObra(obra) {
       if (!obra || !obra.id) return '';
       if (cacheObrasBase64[obra.id]) return cacheObrasBase64[obra.id];
       try {
         const res = await chamarAPI('obterObraBase64', { fileId: obra.id });
-        if (res && res.dataUri) {
-          cacheObrasBase64[obra.id] = res.dataUri;
-          return res.dataUri;
-        }
+        if (res && res.dataUri) { cacheObrasBase64[obra.id] = res.dataUri; return res.dataUri; }
       } catch (e) {}
       return 'https://lh3.googleusercontent.com/d/' + obra.id + '=w1600';
     }
@@ -1099,8 +1145,7 @@
       atualizarSlideFundoLogin(loginBgIndice);
       if (loginBgTimer) clearInterval(loginBgTimer);
       loginBgTimer = setInterval(() => {
-        const loginAtivo = document.getElementById('view-login')?.classList.contains('active');
-        if (!loginAtivo || !obrasGaleria.length) return;
+        if (!document.getElementById('view-login')?.classList.contains('active') || !obrasGaleria.length) return;
         loginBgIndice = (loginBgIndice + 1) % obrasGaleria.length;
         atualizarSlideFundoLogin(loginBgIndice);
       }, 10000);
@@ -1109,76 +1154,48 @@
     async function atualizarSlideFundoLogin(idx) {
       const obra = obrasGaleria[idx];
       if (!obra) return;
-      const imgA = document.getElementById('loginBgImgA');
-      const imgB = document.getElementById('loginBgImgB');
-      const credit = document.getElementById('loginArtCredit');
+      const imgA = document.getElementById('loginBgImgA'), imgB = document.getElementById('loginBgImgB'), credit = document.getElementById('loginArtCredit');
       if (!imgA || !imgB) return;
-
       const src = await obterDataUriObra(obra);
       if (!src) return;
-
-      const prox = loginBgSlot === 'A' ? imgB : imgA;
-      const atual = loginBgSlot === 'A' ? imgA : imgB;
+      const prox = loginBgSlot === 'A' ? imgB : imgA, atual = loginBgSlot === 'A' ? imgA : imgB;
       loginBgSlot = loginBgSlot === 'A' ? 'B' : 'A';
-
       prox.classList.remove('current');
       prox.onload = () => { void prox.offsetWidth; prox.classList.add('current'); atual.classList.remove('current'); };
       prox.src = src;
       if (credit) credit.textContent = obra.titulo || 'Acervo Clássico • Domínio Público';
     }
 
-    /* DESCANSO DE TELA EM TELA CHEIA (APÓS 1 MIN 30 SEG DE INATIVIDADE) */
+    /* DESCANSO DE TELA */
     function iniciarMonitorInatividade() {
-      ['mousemove', 'mousedown', 'keydown', 'scroll', 'touchstart', 'wheel'].forEach(ev => {
-        window.addEventListener(ev, registrarAtividadeUsuario, { passive: true });
-      });
+      ['mousemove', 'mousedown', 'keydown', 'scroll', 'touchstart', 'wheel'].forEach(ev => window.addEventListener(ev, registrarAtividadeUsuario, { passive: true }));
       reiniciarTimerInatividade();
     }
-
-    function registrarAtividadeUsuario() {
-      if (ssAtivo) return;
-      reiniciarTimerInatividade();
-    }
-
-    function reiniciarTimerInatividade() {
-      if (ssInatividadeTimer) clearTimeout(ssInatividadeTimer);
-      ssInatividadeTimer = setTimeout(ativarDescansoTela, TEMPO_INATIVIDADE_MS);
-    }
+    function registrarAtividadeUsuario() { if (ssAtivo) return; reiniciarTimerInatividade(); }
+    function reiniciarTimerInatividade() { if (ssInatividadeTimer) clearTimeout(ssInatividadeTimer); ssInatividadeTimer = setTimeout(ativarDescansoTela, TEMPO_INATIVIDADE_MS); }
 
     function ativarDescansoTela() {
       if (ssAtivo || !obrasGaleria.length) return;
       ssAtivo = true;
       const overlay = document.getElementById('screensaverOverlay');
       if (!overlay) return;
-
       ssIndiceAtual = Math.floor(Math.random() * obrasGaleria.length);
       exibirSlideScreensaver(ssIndiceAtual);
       overlay.classList.add('active');
       requestAnimationFrame(() => overlay.classList.add('visible'));
-
       if (ssSlideshowTimer) clearInterval(ssSlideshowTimer);
-      ssSlideshowTimer = setInterval(() => {
-        if (!ssAtivo) return;
-        ssIndiceAtual = (ssIndiceAtual + 1) % obrasGaleria.length;
-        exibirSlideScreensaver(ssIndiceAtual);
-      }, 12000);
+      ssSlideshowTimer = setInterval(() => { if (!ssAtivo) return; ssIndiceAtual = (ssIndiceAtual + 1) % obrasGaleria.length; exibirSlideScreensaver(ssIndiceAtual); }, 12000);
     }
 
     async function exibirSlideScreensaver(idx) {
       const obra = obrasGaleria[idx];
       if (!obra) return;
-      const imgA = document.getElementById('ssImgA');
-      const imgB = document.getElementById('ssImgB');
-      const titleEl = document.getElementById('ssCaptionTitle');
+      const imgA = document.getElementById('ssImgA'), imgB = document.getElementById('ssImgB'), titleEl = document.getElementById('ssCaptionTitle');
       if (!imgA || !imgB) return;
-
       const src = await obterDataUriObra(obra);
       if (!src || !ssAtivo) return;
-
-      const prox = ssSlotAtivo === 'A' ? imgB : imgA;
-      const atual = ssSlotAtivo === 'A' ? imgA : imgB;
+      const prox = ssSlotAtivo === 'A' ? imgB : imgA, atual = ssSlotAtivo === 'A' ? imgA : imgB;
       ssSlotAtivo = ssSlotAtivo === 'A' ? 'B' : 'A';
-
       prox.classList.remove('current');
       prox.onload = () => { void prox.offsetWidth; prox.classList.add('current'); atual.classList.remove('current'); };
       prox.src = src;
@@ -1190,14 +1207,11 @@
       ssAtivo = false;
       if (ssSlideshowTimer) { clearInterval(ssSlideshowTimer); ssSlideshowTimer = null; }
       const overlay = document.getElementById('screensaverOverlay');
-      if (overlay) {
-        overlay.classList.remove('visible');
-        setTimeout(() => { if (!ssAtivo) overlay.classList.remove('active'); }, 800);
-      }
+      if (overlay) { overlay.classList.remove('visible'); setTimeout(() => { if (!ssAtivo) overlay.classList.remove('active'); }, 800); }
       reiniciarTimerInatividade();
     }
 
-    /* MANUAIS INTERATIVOS (ALUNO E PROFESSOR) & OFICINA LÚDICA */
+    /* MANUAIS INTERATIVOS & OFICINA LÚDICA */
     const PASSOS_MANUAL_ALUNO = [
       { tag: 'Passo 1 de 4 • Escolha da Proposta', titulo: 'Leia o tema, o gênero e o Critério D', descricao: 'Selecione a proposta ativa da sua turma. Observe se o Critério D exige Argumentação, Informatividade ou Narratividade.', dica: 'Dica: Sublinhe as palavras-chave do comando para não fugir do recorte temático.', mockHtml: '<div style="font-size:11px;font-weight:700;color:#8f2d27;margin-bottom:4px;">PROPOSTA SELECIONADA</div><div style="font-weight:700;font-size:14px;margin-bottom:6px;">Proposta 1: Os impactos da IA na formação escolar</div><div style="font-size:12px;color:#525b66;background:#f4efe6;padding:8px;border-radius:6px;margin-bottom:8px;">Gênero: <strong>Dissertação-argumentativa</strong><br>Critério D: <strong>Argumentação (0,0 a 2,5)</strong></div><span class="badge badge-corrigida">✓ Tema compreendido</span>' },
       { tag: 'Passo 2 de 4 • Produção e Envio', titulo: 'Digite na plataforma ou fotografe sua folha', descricao: 'Escreva diretamente na caixa de texto — acompanhando palavras e linhas — ou envie uma foto nítida da sua redação manuscrita.', dica: 'Dica: Se enviar foto, apoie a folha em local bem iluminado e enquadre todas as margens.', mockHtml: '<div style="display:flex;gap:6px;margin-bottom:8px;"><span style="flex:1;text-align:center;padding:5px;border-radius:5px;background:#fdf2f0;border:1px solid #8f2d27;color:#8f2d27;font-size:11px;font-weight:700;">Digitar Redação</span><span style="flex:1;text-align:center;padding:5px;border-radius:5px;background:#f4efe6;color:#525b66;font-size:11px;font-weight:600;">Foto Manuscrita</span></div><div style="font-family:Georgia,serif;font-size:12.5px;line-height:1.5;background:#fff;border:1px solid #dfd7c8;padding:8px;border-radius:6px;margin-bottom:6px;">“Na contemporaneidade, o avanço das ferramentas digitais transforma as práticas de leitura...”</div><div style="display:flex;justify-content:space-between;font-size:11px;color:#76808c;"><span>284 palavras</span><span>~26 linhas</span></div>' },
@@ -1435,8 +1449,7 @@
     }
 
     async function finalizarCadastroGoogle() {
-      const nome = document.getElementById('googleNomeAluno').value.trim();
-      const codigo_turma = document.getElementById('googleCodigoTurma').value.trim();
+      const nome = document.getElementById('googleNomeAluno').value.trim(), codigo_turma = document.getElementById('googleCodigoTurma').value.trim();
       mostrarLoading(true);
       try {
         const res = await chamarAPI('concluirCadastroGoogle', { preToken: googlePreToken, payload: { nome, codigo_turma, perfil: googlePerfilEscolhido } });
@@ -1827,7 +1840,7 @@
       if (!temIA) { box.innerHTML = 'Sua avaliação foi preenchida. Clique em <strong>Gerar parecer às cegas</strong> para obter uma segunda leitura de calibração.'; return; }
       if (!state.iaReveladaSessao && !r.ia_revelada) { box.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;"><span><strong>Parecer às cegas pronto</strong> (oculto para preservar sua leitura independente).</span><button type="button" class="btn btn-outline btn-sm" onclick="abrirModalAvisoIA()">Comparar com minha avaliação</button></div>`; return; }
       const notaIA = Number(r.nota_ia), p = r.parecer_ia || {}, chkAnterior = Boolean(document.getElementById('chkMediaIA')?.checked);
-      box.innerHTML = `<div style="margin-bottom:6px;"><strong>Nota de referência do parecer:</strong> ${formatarNota(notaIA)} / 10,0${p.resumo ? `<div style="margin-top:4px; color:var(--ink-secondary);">${escapeHtml(p.resumo)}</div>` : ''}${p.pontos_fortes ? `<div style="margin-top:4px;"><strong>Pontos fortes:</strong> ${escapeHtml(p.pontos_fortes)}</div>` : ''}${p.pontos_melhoria ? `<div style="margin-top:4px;"><strong>Ajustes sugeridos:</strong> ${escapeHtml(p.pontos_melhoria)}</div>` : ''}</div><label style="display:flex; align-items:center; gap:6px; margin-top:8px; font-weight:700; cursor:pointer;"><input type="checkbox" id="chkMediaIA" ${chkAnterior ? 'checked' : ''} onchange="recalcularTotal()"> Compor nota final com o parecer ((Minha nota + Parecer) ÷ 2)</label>`;
+      box.innerHTML = `<div style="margin-bottom:6px;"><strong>Nota de referência do parecer:</strong> ${formatarNota(notaIA)} / 10,0${p.resumo ? `<div style="margin-top:4px; color:var(--ink-secondary);">${escapeHtml(p.resumo)}</div>` : ''}${p.pontos_fortes ? `<div style="margin-top:4px;"><strong>Pontos fortes:</strong> ${escapeHtml(p.pontos_fortes)}</div>` : ''}${p.pontos_melhoria ? `<div style="margin-top:4px;"><strong>Ajustes sugeridos:</strong> ${escapeHtml(p.pontos_melhoria)}</div>` : ''}</div><label style="display:flex; align-items:center; gap:6px; margin-top:8px; font-weight:700;"><input type="checkbox" id="chkMediaIA" ${chkAnterior ? 'checked' : ''} onchange="recalcularTotal()"> Compor nota final com o parecer ((Minha nota + Parecer) ÷ 2)</label>`;
     }
     function abrirModalAvisoIA() { if (!professorJaAvaliou()) return mostrarToast('Atribua sua nota nos 4 critérios antes de visualizar o parecer.', 'error'); document.getElementById('modalAvisoIA').classList.add('open'); }
     function fecharModalAvisoIA() { document.getElementById('modalAvisoIA').classList.remove('open'); }
@@ -1868,7 +1881,7 @@
       if (r.aluno_foto) { av.src = r.aluno_foto; av.onerror = () => { av.style.display = 'none'; }; av.style.display = 'block'; }
       else { av.style.display = 'none'; av.removeAttribute('src'); }
 
-      document.getElementById('corrPropostaRadios').innerHTML = state.propostas.map(p => `<label style="display:flex; align-items:center; gap:5px; cursor:pointer; font-weight:600;"><input type="radio" name="corrProposta" value="${p.id}" ${p.id === r.proposta_id ? 'checked' : ''} onchange="trocarPropCorrecao('${p.id}')"> Prop. ${p.numero}</label>`).join('');
+      document.getElementById('corrPropostaRadios').innerHTML = state.propostas.map(p => `<label style="display:flex; align-items:center; gap:5px; font-weight:600;"><input type="radio" name="corrProposta" value="${p.id}" ${p.id === r.proposta_id ? 'checked' : ''} onchange="trocarPropCorrecao('${p.id}')"> Prop. ${p.numero}</label>`).join('');
       document.getElementById('selectCriterioD').value = r.criterio_d_label || 'Argumentação';
       document.getElementById('corrObservacoes').value = r.observacoes || '';
 
@@ -2056,7 +2069,7 @@
   <footer style="width:100%; padding:14px 16px; text-align:center; font-size:12px; color:var(--ink-muted); background:#ece5d8; border-top:1px solid var(--border); display:flex; justify-content:center; align-items:center; gap:14px; flex-wrap:wrap;">
     <a href="privacidade.html" target="_blank" rel="noopener noreferrer" style="color:var(--ink-primary); text-decoration:underline; font-weight:600;">Política de Privacidade</a>
     <span>•</span>
-    <button type="button" onclick="ativarDescansoTela()" style="background:none; border:none; color:var(--ink-secondary); text-decoration:underline; cursor:pointer; font-size:12px; font-weight:600;">Galeria em Tela Cheia</button>
+    <button type="button" onclick="ativarDescansoTela()" style="background:none; border:none; color:var(--ink-secondary); text-decoration:underline; font-size:12px; font-weight:600;">Galeria em Tela Cheia</button>
   </footer>
 </body>
 </html>
