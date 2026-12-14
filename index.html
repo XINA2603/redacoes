@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Redações</title>
+  <style>
+    :root {
+      --bg-app: #f3f4f6;
+      --bg-viewer: #26292e;
+      --accent-red: #c9302c;
+      --accent-red-dark: #a52420;
+      --blue-btn: #2563eb;
+      --blue-btn-hover: #1d4ed8;
+      --green-btn: #16a34a;
+      --green-btn-hover: #15803d;
+      --border: #d1d5db;
+      --panel-bg: #f8f9fa;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-app);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header.topbar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      min-height: 54px;
+      padding: 8px 18px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    header.topbar.visible { display: flex; }
+
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; }
+    .brand-badge {
+      background: var(--accent-red); color: #fff; font-size: 11px;
+      font-weight: 700; padding: 3px 7px; border-radius: 4px;
+    }
+
+    .nav-tabs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-btn {
+      border: 1px solid transparent; background: transparent; color: #374151;
+      padding: 7px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .nav-btn:hover { background: #f3f4f6; }
+    .nav-btn.active { background: #fef2f2; color: var(--accent-red); border-color: #fecaca; }
+
+    .user-pill {
+      font-size: 12px; background: #f3f4f6; border: 1px solid #d1d5db;
+      padding: 5px 10px; border-radius: 999px; color: #374151; font-weight: 600;
+    }
+
+    .view { display: none; flex: 1; }
+    .view.active { display: flex; flex-direction: column; }
+
+    /* LOGIN */
+    #view-login {
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+    }
+    .login-card {
+      background: #fff; width: 100%; max-width: 440px; border-radius: 12px;
+      overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+    .login-header { background: var(--accent-red); color: #fff; padding: 20px 22px; text-align: center; }
+    .login-header h1 { font-size: 19px; margin-bottom: 4px; }
+    .login-header p { font-size: 12px; opacity: 0.9; }
+    .login-tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--border); background: #f9fafb; }
+    .login-tab {
+      padding: 12px; border: none; background: transparent; font-weight: 700; font-size: 13px;
+      color: #6b7280; cursor: pointer; border-bottom: 3px solid transparent;
+    }
+    .login-tab.active { color: var(--accent-red); border-bottom-color: var(--accent-red); background: #fff; }
+    .login-body { padding: 20px 22px; }
+    .link-btn {
+      background: none; border: none; color: var(--blue-btn); font-size: 13px;
+      font-weight: 600; cursor: pointer; text-decoration: underline;
+    }
+
+    /* LAYOUT GERAL */
+    .container { max-width: 1180px; width: 100%; margin: 20px auto; padding: 0 16px 40px; }
+    .card {
+      background: #fff; border: 1px solid var(--border); border-radius: 8px;
+      padding: 18px 20px; box-shadow: 0 1px 2px rgba(0,0,0,0.04); margin-bottom: 16px;
+    }
+    .card-title {
+      font-size: 16px; font-weight: 700; margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    @media (max-width: 860px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    .field label { font-size: 13px; font-weight: 600; color: #374151; }
+
+    input[type="text"], input[type="email"], input[type="password"], input[type="number"], select, textarea {
+      width: 100%; border: 1px solid #cbd5e1; border-radius: 6px; padding: 9px 11px;
+      font-size: 14px; font-family: inherit; background: #fff;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none; border-color: var(--blue-btn); box-shadow: 0 0 0 2px rgba(37,99,235,0.14);
+    }
+
+    .btn {
+      border: none; border-radius: 6px; padding: 9px 14px; font-size: 13px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--blue-btn); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--blue-btn-hover); }
+    .btn-success { background: var(--green-btn); color: #fff; }
+    .btn-success:hover:not(:disabled) { background: var(--green-btn-hover); }
+    .btn-danger { background: var(--accent-red); color: #fff; }
+    .btn-danger:hover:not(:disabled) { background: var(--accent-red-dark); }
+    .btn-outline { background: #fff; color: #374151; border: 1px solid #cbd5e1; }
+    .btn-outline:hover:not(:disabled) { background: #f3f4f6; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+    .btn-full { width: 100%; }
+
+    .turma-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .turma-pill {
+      background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 9px 14px;
+      cursor: pointer; font-size: 13px; font-weight: 600; color: #374151;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .turma-pill.active { background: #fef2f2; border-color: var(--accent-red); color: var(--accent-red); }
+    .pill-count { background: #e5e7eb; color: #111827; font-size: 11px; padding: 2px 7px; border-radius: 999px; }
+    .turma-pill.active .pill-count { background: var(--accent-red); color: #fff; }
+
+    .subtabs { display: flex; gap: 8px; margin-bottom: 16px; }
+    .toggle-tipo { display: flex; gap: 8px; margin-bottom: 12px; }
+    .toggle-tipo button {
+      flex: 1; padding: 10px; border: 1px solid #cbd5e1; background: #f9fafb;
+      border-radius: 6px; font-weight: 600; cursor: pointer;
+    }
+    .toggle-tipo button.active { background: #eff6ff; border-color: var(--blue-btn); color: var(--blue-btn); }
+
+    .dropzone {
+      border: 2px dashed #9ca3af; border-radius: 8px; padding: 22px;
+      text-align: center; background: #f9fafb; cursor: pointer;
+    }
+    .dropzone:hover { border-color: var(--blue-btn); background: #eff6ff; }
+    .preview-upload { max-height: 280px; max-width: 100%; margin-top: 10px; border-radius: 6px; border: 1px solid var(--border); }
+
+    .kpi { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; }
+    .kpi-label { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+    .kpi-value { font-size: 23px; font-weight: 800; margin-top: 4px; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px; border-bottom: 1px solid #e5e7eb; text-align: left; }
+    th { background: #f9fafb; font-weight: 700; color: #374151; }
+
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .badge-pendente { background: #fef3c7; color: #92400e; }
+    .badge-corrigida { background: #dcfce7; color: #166534; }
+    .badge-zero { background: #fee2e2; color: #991b1b; }
+
+    /* TELA DE CORREÇÃO */
+    #view-correcao { height: calc(100vh - 54px); overflow: hidden; }
+    .grader-layout { display: flex; flex: 1; height: 100%; overflow: hidden; }
+
+    .viewer-pane { flex: 1; display: flex; flex-direction: column; background: var(--bg-viewer); overflow: hidden; min-width: 0; }
+    .viewer-redbar {
+      background: var(--accent-red); color: #fff; padding: 7px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; flex-wrap: wrap;
+    }
+    .viewer-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .v-btn {
+      background: rgba(0,0,0,0.22); color: #fff; border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 4px; padding: 4px 9px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .v-btn.active { background: #fff; color: var(--accent-red); }
+
+    .viewer-canvas-area {
+      flex: 1; overflow: auto; display: flex; justify-content: center; align-items: flex-start; padding: 24px;
+    }
+    .sheet-stage {
+      position: relative; transform-origin: top center; transition: transform 0.15s ease;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.45); background: #fff;
+    }
+    .folha-pautada {
+      width: 720px; min-height: 980px; background: #fffdf7;
+      padding: 36px 42px 42px 58px; position: relative; color: #1e293b; border: 1px solid #d6d3d1;
+    }
+    .folha-header {
+      border-bottom: 2px solid #1e293b; padding-bottom: 10px; margin-bottom: 18px;
+      display: flex; justify-content: space-between; font-size: 12px; color: #475569;
+    }
+    .folha-titulo {
+      text-align: center; font-size: 18px; font-weight: 700; margin-bottom: 16px;
+      border-bottom: 1px solid #cbd5e1; padding-bottom: 6px;
+    }
+    .folha-linhas {
+      position: relative;
+      background-image: repeating-linear-gradient(to bottom, transparent 0px, transparent 27px, #cbd5e1 28px);
+      line-height: 28px; font-size: 15px; min-height: 840px;
+      white-space: pre-wrap; word-wrap: break-word; font-family: Georgia, serif; padding-top: 2px;
+    }
+    .folha-numeros {
+      position: absolute; left: -38px; top: 0; width: 28px; text-align: right;
+      font-family: monospace; font-size: 11px; color: #94a3b8; line-height: 28px; user-select: none;
+    }
+    .manuscrita-img { display: block; max-width: 760px; height: auto; user-select: none; pointer-events: none; }
+    canvas.draw-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 10; pointer-events: none; }
+    canvas.draw-layer.drawing { pointer-events: auto; cursor: crosshair; }
+
+    .rubric-pane {
+      width: 390px; min-width: 350px; background: var(--panel-bg);
+      border-left: 1px solid #cbd5e1; display: flex; flex-direction: column; overflow-y: auto;
+    }
+    .rubric-top {
+      background: #e9ecef; border-bottom: 1px solid #ced4da; padding: 10px 14px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .nota-badge { background: #111827; color: #fff; padding: 6px 10px; border-radius: 6px; text-align: center; min-width: 74px; }
+    .nota-badge span { display: block; font-size: 10px; opacity: 0.8; }
+    .nota-badge strong { font-size: 18px; }
+
+    .rubric-body { padding: 10px 12px 18px; display: flex; flex-direction: column; gap: 10px; }
+    .crit-box { background: #fff; border: 1px solid #cbd5e1; border-radius: 5px; overflow: hidden; }
+    .crit-header {
+      background: #4b5563; color: #fff; font-size: 12px; font-weight: 700; padding: 6px 10px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .crit-d-select { background: #374151; color: #fff; border: 1px solid #6b7280; border-radius: 4px; font-size: 11px; padding: 2px 5px; width: auto; }
+    .score-grid { display: grid; grid-template-columns: repeat(6, 1fr); padding: 8px 6px; gap: 4px; text-align: center; }
+    .score-opt {
+      display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer;
+      padding: 5px 2px; border-radius: 4px; border: 1px solid transparent; font-size: 12px; font-weight: 700;
+    }
+    .score-opt:hover { background: #f3f4f6; }
+    .score-opt.selected { background: #dbeafe; border-color: #3b82f6; color: #1d4ed8; }
+    .crit-box.disabled-zero { opacity: 0.45; pointer-events: none; }
+    .zero-box .crit-header { background: #7f1d1d; }
+    .zero-options { padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+    .proposta-radios { padding: 8px 10px; display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; }
+    .rubric-actions {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      padding: 10px 12px; background: #e9ecef; border-top: 1px solid #ced4da;
+    }
+
+    @media (max-width: 960px) {
+      #view-correcao { height: auto; overflow: visible; }
+      .grader-layout { flex-direction: column; overflow: visible; }
+      .viewer-pane { min-height: 55vh; }
+      .rubric-pane { width: 100%; min-width: 0; border-left: none; border-top: 2px solid #cbd5e1; }
+      .folha-pautada { width: 100%; min-height: 600px; padding: 24px 18px 24px 44px; }
+    }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(17,24,39,0.65);
+      display: none; align-items: center; justify-content: center; z-index: 200; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { background: #fff; border-radius: 10px; max-width: 780px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 20px; }
+
+    .loading-overlay {
+      position: fixed; inset: 0; background: rgba(255,255,255,0.78);
+      display: none; align-items: center; justify-content: center; z-index: 250; font-weight: 700;
+    }
+    .loading-overlay.show { display: flex; }
+
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; background: #111827; color: #fff;
+      padding: 12px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; z-index: 300; display: none; max-width: 420px;
+    }
+    .toast.show { display: block; }
+    .toast.error { background: var(--accent-red); }
+    .toast.success { background: #15803d; }
+
+    .checkbox-turmas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+    .checkbox-turmas label { font-size: 12px; font-weight: 500; display: flex; align-items: center; gap: 5px; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  <header id="topbar" class="topbar">
+    <div class="brand">
+      <span class="brand-badge">REDAÇÃO</span>
+      <span>Sistema de Redações</span>
+    </div>
+
+    <nav class="nav-tabs" id="navProfessor" style="display:none;">
+      <button class="nav-btn" data-view="lista" onclick="navegar('lista')">Turmas e Fila</button>
+      <button class="nav-btn" data-view="correcao" onclick="abrirProximaPendente()">Corretor</button>
+      <button class="nav-btn" data-view="propostas" onclick="navegar('propostas')">Propostas</button>
+      <button class="nav-btn" data-view="turmas" onclick="navegar('turmas')">Gerenciar Turmas e Alunos</button>
+    </nav>
+
+    <div style="display:flex; align-items:center; gap:8px;">
+      <span id="userPill" class="user-pill"></span>
+      <button class="btn btn-outline btn-sm" onclick="fazerLogout()">Sair</button>
+    </div>
+  </header>
+
+  <!-- TELA DE LOGIN -->
+  <section id="view-login" class="view active">
+    <div class="login-card">
+      <div class="login-header">
+        <h1>Sistema de Redações</h1>
+        <p>Portal de envio e correção de textos</p>
+      </div>
+
+      <div class="login-tabs">
+        <button id="tabLoginAluno" class="login-tab active" onclick="trocarAbaLogin('aluno')">Sou Aluno</button>
+        <button id="tabLoginProf" class="login-tab" onclick="trocarAbaLogin('professor')">Sou Professor</button>
+      </div>
+
+      <div id="formLoginAluno" class="login-body">
+        <div id="subAlunoEntrar">
+          <div class="field">
+            <label for="loginEmailAluno">E-mail</label>
+            <input type="email" id="loginEmailAluno" placeholder="seu.email@gmail.com">
+          </div>
+          <div class="field">
+            <label for="loginSenhaAluno">Senha</label>
+            <input type="password" id="loginSenhaAluno" placeholder="Sua senha cadastrada" onkeydown="if(event.key==='Enter') entrarAluno()">
+          </div>
+          <button class="btn btn-primary btn-full" onclick="entrarAluno()">Entrar no Portal do Aluno</button>
+          <div style="text-align:center; margin-top:14px;">
+            <span style="font-size:13px; color:#6b7280;">Ainda não tem conta?</span>
+            <button type="button" class="link-btn" onclick="alternarCadastroAluno(true)">Primeiro acesso</button>
+          </div>
+        </div>
+
+        <div id="subAlunoCadastrar" style="display:none;">
+          <div class="field">
+            <label for="cadNome">Nome completo *</label>
+            <input type="text" id="cadNome" placeholder="Ex.: Maria Eduarda Silva">
+          </div>
+          <div class="field">
+            <label for="cadEmail">Seu e-mail *</label>
+            <input type="email" id="cadEmail" placeholder="seu.email@gmail.com">
+          </div>
+          <div class="field">
+            <label for="cadCodigoTurma">Código da Turma (fornecido pelo professor) *</label>
+            <input type="text" id="cadCodigoTurma" placeholder="Ex.: 3A2027" style="text-transform:uppercase;">
+          </div>
+          <div class="field">
+            <label for="cadSenha">Crie uma senha (mín. 4 caracteres) *</label>
+            <input type="password" id="cadSenha" placeholder="Crie uma senha fácil de lembrar">
+          </div>
+          <button class="btn btn-success btn-full" onclick="registrarAluno()">Criar Conta e Entrar</button>
+          <div style="text-align:center; margin-top:14px;">
+            <button type="button" class="link-btn" onclick="alternarCadastroAluno(false)">Já tenho conta — voltar ao login</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="formLoginProfessor" class="login-body" style="display:none;">
+        <p style="font-size:13px; color:#4b5563; margin-bottom:14px;">
+          Área restrita ao corretor para avaliar redações, gerenciar turmas e configurar propostas.
+        </p>
+        <div class="field">
+          <label for="loginSenhaProf">Senha do Professor</label>
+          <input type="password" id="loginSenhaProf" placeholder="Digite a senha do corretor" onkeydown="if(event.key==='Enter') entrarProfessor()">
+        </div>
+        <button class="btn btn-danger btn-full" onclick="entrarProfessor()">Acessar Painel de Correção</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTAL DO ALUNO -->
+  <section id="view-aluno" class="view">
+    <div class="container">
+      <div class="subtabs">
+        <button id="btnAbaAlunoEnviar" class="btn btn-primary" onclick="trocarSubAbaAluno('enviar')">Nova Redação</button>
+        <button id="btnAbaAlunoNotas" class="btn btn-outline" onclick="trocarSubAbaAluno('notas')">Minhas Redações e Notas</button>
+      </div>
+
+      <div id="alunoBoxEnviar" class="card">
+        <div class="card-title">
+          <span>Enviar Redação</span>
+          <span id="alunoTurmaTag" class="badge badge-corrigida"></span>
+        </div>
+
+        <div class="field">
+          <label for="alunoProposta">Proposta disponível para a sua turma *</label>
+          <select id="alunoProposta" onchange="atualizarDescPropostaAluno()"></select>
+          <small id="alunoPropostaDesc" style="color:#4b5563; margin-top:4px;"></small>
+        </div>
+
+        <div class="field">
+          <label for="alunoTitulo">Título da Redação (opcional)</label>
+          <input type="text" id="alunoTitulo" placeholder="Digite o título do seu texto">
+        </div>
+
+        <div class="toggle-tipo">
+          <button type="button" id="btnTipoDigitada" class="active" onclick="selecionarTipoEnvio('digitada')">Digitar Redação</button>
+          <button type="button" id="btnTipoManuscrita" onclick="selecionarTipoEnvio('manuscrita')">Enviar Foto (Manuscrita)</button>
+        </div>
+
+        <div id="boxDigitada" class="field">
+          <label for="alunoTexto">Texto da Redação *</label>
+          <textarea id="alunoTexto" rows="13" placeholder="Escreva sua redação aqui..." oninput="atualizarContadores()"></textarea>
+          <div style="display:flex; justify-content:space-between; font-size:12px; color:#6b7280; margin-top:4px;">
+            <span id="contPalavras">0 palavras</span>
+            <span id="contLinhas">~0 linhas estimadas</span>
+          </div>
+        </div>
+
+        <div id="boxManuscrita" class="field" style="display:none;">
+          <label>Foto da folha manuscrita *</label>
+          <div class="dropzone" onclick="document.getElementById('inputFoto').click()">
+            <p style="font-weight:600;">Clique para selecionar ou tirar foto da folha</p>
+            <p style="font-size:12px; color:#6b7280; margin-top:4px;">A imagem é reduzida automaticamente para envio rápido.</p>
+            <input type="file" id="inputFoto" accept="image/*" style="display:none;" onchange="processarFotoUpload(event)">
+            <img id="previewFoto" class="preview-upload" style="display:none;">
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end;">
+          <button class="btn btn-success" onclick="enviarRedacaoAluno()">Enviar Redação</button>
+        </div>
+      </div>
+
+      <div id="alunoBoxNotas" class="card" style="display:none;">
+        <div class="card-title">
+          <span>Minhas Redações e Notas</span>
+          <button class="btn btn-outline btn-sm" onclick="carregarPainelAluno()">Atualizar</button>
+        </div>
+        <div id="listaRedacoesAluno"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFESSOR: TURMAS E FILA -->
+  <section id="view-lista" class="view">
+    <div class="container">
+      <div class="turma-pills" id="turmaPillsContainer"></div>
+
+      <div class="grid-4" style="margin-bottom:16px;">
+        <div class="kpi"><div class="kpi-label">Redações na Turma</div><div class="kpi-value" id="kpiTotal">0</div></div>
+        <div class="kpi"><div class="kpi-label">Pendentes</div><div class="kpi-value" id="kpiPendentes" style="color:#b45309;">0</div></div>
+        <div class="kpi"><div class="kpi-label">Corrigidas</div><div class="kpi-value" id="kpiCorrigidas" style="color:#15803d;">0</div></div>
+        <div class="kpi"><div class="kpi-label">Média da Turma</div><div class="kpi-value" id="kpiMedia">0,0</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span id="tituloTabelaTurma">Fila de Correção</span>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-outline btn-sm" onclick="carregarPainelProfessor()">Atualizar</button>
+            <button class="btn btn-outline btn-sm" onclick="exportarCSV()">Exportar CSV (desta turma)</button>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:14px;">
+          <input type="text" id="filtroBusca" placeholder="Buscar por nome ou e-mail..." oninput="renderizarTabelaProfessor()">
+          <select id="filtroProposta" onchange="renderizarTabelaProfessor()"><option value="">Todas as propostas</option></select>
+          <select id="filtroStatus" onchange="renderizarTabelaProfessor()">
+            <option value="">Todos os status</option>
+            <option value="pendente">Pendentes</option>
+            <option value="corrigida">Corrigidas</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Aluno</th>
+                <th>Turma</th>
+                <th>Proposta</th>
+                <th>Formato</th>
+                <th>Status</th>
+                <th>Nota</th>
+                <th>Ação</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyRedacoes"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFESSOR: CORRETOR -->
+  <section id="view-correcao" class="view">
+    <div class="grader-layout">
+      <div class="viewer-pane">
+        <div class="viewer-redbar">
+          <div id="viewerTitle" style="font-weight:700;">Nenhuma redação selecionada</div>
+          <div class="viewer-controls">
+            <button class="v-btn" onclick="ajustarZoom(-0.1)">Zoom -</button>
+            <span id="zoomLabel" style="font-size:12px;">100%</span>
+            <button class="v-btn" onclick="ajustarZoom(0.1)">Zoom +</button>
+            <button class="v-btn" onclick="rotacionarFolha()">Girar 90°</button>
+            <button id="btnCanetaVermelha" class="v-btn" onclick="alternarFerramenta('red')">Caneta</button>
+            <button id="btnMarcaTexto" class="v-btn" onclick="alternarFerramenta('yellow')">Marca-texto</button>
+            <button class="v-btn" onclick="desfazerAnotacao()">Desfazer</button>
+            <button class="v-btn" onclick="limparAnotacoes()">Limpar</button>
+          </div>
+        </div>
+        <div class="viewer-canvas-area">
+          <div id="sheetStage" class="sheet-stage">
+            <div id="sheetContent"></div>
+            <canvas id="drawCanvas" class="draw-layer"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <aside class="rubric-pane">
+        <div class="rubric-top">
+          <div>
+            <div style="font-size:13px; font-weight:700;" id="corrAlunoNome">Selecione uma prova</div>
+            <div style="font-size:11px; color:#4b5563;" id="corrAlunoMeta">—</div>
+          </div>
+          <div class="nota-badge">
+            <span>NOTA FINAL</span>
+            <strong id="corrNotaTotal">0,0</strong>
+          </div>
+        </div>
+
+        <div class="rubric-body">
+          <div class="crit-box" id="boxCritA">
+            <div class="crit-header">A) Adequação ao tema e à proposta</div>
+            <div class="score-grid" id="gridA"></div>
+          </div>
+          <div class="crit-box" id="boxCritB">
+            <div class="crit-header">B) Modalidade escrita na variedade padrão</div>
+            <div class="score-grid" id="gridB"></div>
+          </div>
+          <div class="crit-box" id="boxCritC">
+            <div class="crit-header">C) Coerência e Coesão</div>
+            <div class="score-grid" id="gridC"></div>
+          </div>
+          <div class="crit-box" id="boxCritD">
+            <div class="crit-header">
+              <span>D) Nível de</span>
+              <select id="selectCriterioD" class="crit-d-select">
+                <option value="Argumentação">Argumentação</option>
+                <option value="Informatividade">Informatividade</option>
+                <option value="Narratividade">Narratividade</option>
+              </select>
+            </div>
+            <div class="score-grid" id="gridD"></div>
+          </div>
+
+          <div class="crit-box zero-box">
+            <div class="crit-header">Motivo do Zero (opcional)</div>
+            <div class="zero-options">
+              <label><input type="radio" name="motivoZero" value="" checked onchange="aplicarMotivoZero()"> Nenhum (pontuação normal)</label>
+              <label><input type="radio" name="motivoZero" value="Fuga do tema" onchange="aplicarMotivoZero()"> Fuga do tema</label>
+              <label><input type="radio" name="motivoZero" value="Texto curto" onchange="aplicarMotivoZero()"> Texto curto</label>
+              <label><input type="radio" name="motivoZero" value="Redação em branco" onchange="aplicarMotivoZero()"> Redação em branco</label>
+            </div>
+          </div>
+
+          <div class="crit-box">
+            <div class="crit-header">Proposta Assinalada</div>
+            <div class="proposta-radios" id="corrPropostaRadios"></div>
+          </div>
+
+          <div class="crit-box">
+            <div class="crit-header">Observações ao Aluno</div>
+            <div style="padding:8px;">
+              <textarea id="corrObservacoes" rows="4" placeholder="Comentário construtivo para o aluno..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="rubric-actions">
+          <button class="btn btn-primary" onclick="salvarCorrecaoAtual(false)">Salvar Correção</button>
+          <button class="btn btn-success" onclick="salvarCorrecaoAtual(true)">Salvar e Próxima</button>
+          <button class="btn btn-outline" onclick="navegar('lista')">Voltar à Fila</button>
+          <button class="btn btn-danger" onclick="limparNotasFormulario()">Zerar Campos</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- PROFESSOR: PROPOSTAS -->
+  <section id="view-propostas" class="view">
+    <div class="container">
+      <div class="card">
+        <div class="card-title">
+          <span>Propostas de Redação</span>
+          <button class="btn btn-primary btn-sm" onclick="adicionarProposta()">+ Nova Proposta</button>
+        </div>
+        <div id="editorPropostas"></div>
+        <div style="display:flex; justify-content:flex-end; margin-top:12px;">
+          <button class="btn btn-success" onclick="salvarPropostasServidor()">Salvar Propostas na Planilha</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFESSOR: TURMAS E ALUNOS -->
+  <section id="view-turmas" class="view">
+    <div class="container">
+      <div class="card">
+        <div class="card-title">
+          <span>Turmas Cadastradas</span>
+          <button class="btn btn-primary btn-sm" onclick="adicionarTurma()">+ Nova Turma</button>
+        </div>
+        <p style="font-size:13px; color:#4b5563; margin-bottom:12px;">
+          Passe o <strong>Código de Acesso</strong> da turma para seus alunos usarem no primeiro cadastro.
+        </p>
+        <div id="editorTurmas"></div>
+        <div style="display:flex; justify-content:flex-end; margin-top:12px;">
+          <button class="btn btn-success" onclick="salvarTurmasServidor()">Salvar Turmas na Planilha</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Alunos Cadastrados</span>
+          <select id="filtroAlunosTurma" style="width:auto;" onchange="renderizarAlunosCadastrados()">
+            <option value="">Todas as turmas</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>E-mail</th>
+                <th>Turma</th>
+                <th>Cadastro</th>
+                <th>Ação</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyAlunos"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL ESPELHO -->
+  <div id="modalEspelho" class="modal-backdrop">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 id="espelhoTitulo">Espelho da Redação</h3>
+        <button class="btn btn-outline btn-sm" onclick="document.getElementById('modalEspelho').classList.remove('open')">Fechar</button>
+      </div>
+      <div id="espelhoConteudo"></div>
+    </div>
+  </div>
+
+  <div id="loadingOverlay" class="loading-overlay">Conectando à planilha...</div>
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const IS_GAS = typeof google !== 'undefined' && google.script && google.script.run;
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzFKszlCj1dmXbZeY6ypmqt7qUumibwYnnaa3GMfVzshv9Bu2T27IQokAyFfD7c8T2s/exec';
+    const SCORES = [0, 0.5, 1.0, 1.5, 2.0, 2.5];
+
+    let state = {
+      token: sessionStorage.getItem('redacao_token') || '',
+      role: sessionStorage.getItem('redacao_role') || '',
+      usuario: null,
+      turmas: [],
+      propostas: [],
+      redacoes: [],
+      alunos: [],
+      turmaSelecionada: 'TODAS',
+      tipoEnvio: 'digitada',
+      fotoBase64Upload: '',
+      redacaoAtualId: null,
+      zoom: 1,
+      rotacao: 0,
+      ferramenta: null,
+      anotacoes: [],
+      desenhando: false,
+      tracoAtual: null,
+      cacheImagens: {}
+    };
+
+    async function chamarAPI(action, data = {}) {
+      const payload = { action, ...data };
+
+      if (IS_GAS) {
+        const json = await new Promise((resolve, reject) => {
+          google.script.run
+            .withSuccessHandler(resolve)
+            .withFailureHandler(err => reject(new Error(err && err.message ? err.message : String(err))))
+            .executarAcao(payload);
+        });
+        if (!json || !json.ok) throw new Error((json && json.error) || 'Erro ao comunicar com a planilha.');
+        return json;
+      }
+
+      const resp = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        redirect: 'follow',
+        body: JSON.stringify(payload)
+      });
+
+      const text = await resp.text();
+      let json;
+      try {
+        json = JSON.parse(text);
+      } catch (e) {
+        throw new Error('A API não respondeu em JSON. Confira se o Code.gs novo foi implantado como "Nova versão" com acesso para "Qualquer pessoa".');
+      }
+      if (!json.ok) throw new Error(json.error || 'Erro ao comunicar com a planilha.');
+      return json;
+    }
+
+    /* =========================================================================
+       INICIALIZAÇÃO
+       ========================================================================= */
+    window.addEventListener('DOMContentLoaded', async () => {
+      ['A', 'B', 'C', 'D'].forEach(l => construirGradeBotoes(l, 'grid' + l));
+      inicializarCanvas();
+
+      if (!state.token) return;
+
+      mostrarLoading(true);
+      try {
+        const sess = await chamarAPI('validarSessao', { token: state.token });
+        if (sess.valida) {
+          state.role = sess.role;
+          state.usuario = sess.usuario;
+          if (sess.role === 'professor') {
+            ativarSessaoProfessor();
+            await carregarPainelProfessor();
+          } else {
+            ativarSessaoAluno();
+            await carregarPainelAluno();
+          }
+        } else {
+          limparSessaoLocal();
+        }
+      } catch (err) {
+        limparSessaoLocal();
+        mostrarToast(err.message, 'error');
+      } finally {
+        mostrarLoading(false);
+      }
+    });
+
+    /* =========================================================================
+       LOGIN, CADASTRO E LOGOUT
+       ========================================================================= */
+    function trocarAbaLogin(tipo) {
+      document.getElementById('tabLoginAluno').classList.toggle('active', tipo === 'aluno');
+      document.getElementById('tabLoginProf').classList.toggle('active', tipo === 'professor');
+      document.getElementById('formLoginAluno').style.display = tipo === 'aluno' ? 'block' : 'none';
+      document.getElementById('formLoginProfessor').style.display = tipo === 'professor' ? 'block' : 'none';
+    }
+
+    function alternarCadastroAluno(mostrar) {
+      document.getElementById('subAlunoEntrar').style.display = mostrar ? 'none' : 'block';
+      document.getElementById('subAlunoCadastrar').style.display = mostrar ? 'block' : 'none';
+    }
+
+    async function entrarAluno() {
+      const email = document.getElementById('loginEmailAluno').value.trim();
+      const senha = document.getElementById('loginSenhaAluno').value;
+      mostrarLoading(true);
+      try {
+        const res = await chamarAPI('loginAluno', { payload: { email, senha } });
+        salvarSessaoLocal(res.token, 'aluno');
+        state.usuario = res.usuario;
+        ativarSessaoAluno();
+        await carregarPainelAluno();
+        mostrarToast('Bem-vindo(a), ' + res.usuario.nome + '!', 'success');
+      } catch (err) {
+        mostrarToast(err.message, 'error');
+      } finally {
+        mostrarLoading(false);
+      }
+    }
+
+    async function registrarAluno() {
+      const payload = {
+        nome: document.getElementById('cadNome').value.trim(),
+        email: document.getElementById('cadEmail').value.trim(),
+        codigo_turma: document.getElementById('cadCodigoTurma').value.trim(),
+        senha: document.getElementById('cadSenha').value
+      };
+      mostrarLoading(true);
+      try {
+        const res = await chamarAPI('cadastrarAluno', { payload });
+        salvarSessaoLocal(res.token, 'aluno');
+        state.usuario = res.usuario;
+        ativarSessaoAluno();
+        await carregarPainelAluno();
+        mostrarToast('Conta criada com sucesso!', 'success');
+      } catch (err) {
+        mostrarToast(err.message, 'error');
+      } finally {
+        mostrarLoading(false);
+      }
+    }
+
+    async function entrarProfessor() {
+      const senha = document.getElementById('loginSenhaProf').value;
+      mostrarLoading(true);
+      try {
+        const res = await chamarAPI('loginProfessor', { senha });
+        salvarSessaoLocal(res.token, 'professor');
+        ativarSessaoProfessor();
+        await carregarPainelProfessor();
+        mostrarToast('Acesso do corretor liberado!', 'success');
+      } catch (err) {
+        mostrarToast(err.message, 'error');
+      } finally {
+        mostrarLoading(false);
+      }
+    }
+
+    function salvarSessaoLocal(token, role) {
+      state.token = token;
+      state.role = role;
+      sessionStorage.setItem('redacao_token', token);
+      sessionStorage.setItem('redacao_role', role);
+    }
+
+    function limparSessaoLocal() {
+      state.token = '';
+      state.role = '';
+      state.usuario = null;
+      sessionStorage.removeItem('redacao_token');
+      sessionStorage.removeItem('redacao_role');
+    }
+
+    function fazerLogout() {
+      limparSessaoLocal();
+      document.getElementById('topbar').classList.remove('visible');
+      document.getElementById('navProfessor').style.display = 'none';
+      document.getElementById('loginSenhaProf').value = '';
+      document.getElementById('loginSenhaAluno').value = '';
+      navegar('login');
+    }
+
+    function ativarSessaoAluno() {
+      document.getElementById('topbar').classList.add('visible');
+      document.getElementById('navProfessor').style.display = 'none';
+      document.getElementById('userPill').textContent = `${state.usuario.nome} • ${state.usuario.turma_nome}`;
+      document.getElementById('alunoTurmaTag').textContent = state.usuario.turma_nome;
+      navegar('aluno');
+    }
+
+    function ativarSessaoProfessor() {
+      document.getElementById('topbar').classList.add('visible');
+      document.getElementById('navProfessor').style.display = 'flex';
+      document.getElementById('userPill').textContent = 'Professor Corretor';
+      navegar('lista');
+    }
+
+    function navegar(view) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('view-' + view).classList.add('active');
+      const btn = document.querySelector(`.nav-btn[data-view="${view}"]`);
+      if (btn) btn.classList.add('active');
+    }
+
+    /* =========================================================================
+       PORTAL DO ALUNO
+       ========================================================================= */
+    async function carregarPainelAluno() {
+      mostrarLoading(true);
+      try {
+        const res = await chamarAPI('obterPainelAluno', { token: state.token });
+        state.usuario = res.usuario;
+        state.propostas = res.propostas || [];
+        state.redacoes = res.redacoes || [];
+
+        const sel = document.getElementById('alunoProposta');
+        if (state.propostas.length === 0) {
+          sel.innerHTML = '<option value="">Nenhuma proposta ativa para sua turma</option>';
+        } else {
+          sel.innerHTML = state.propostas.map(p =>
+            `<option value="${p.id}">Proposta ${p.numero}: ${escapeHtml(p.titulo)} (${escapeHtml(p.genero)})</option>`
+          ).join('');
+        }
+        atualizarDescPropostaAluno();
+        renderizarRedacoesAluno();
+      } catch (err) {
+        mostrarToast(err.message, 'error');
+        if (err.message.includes('Sessão')) fazerLogout();
+      } finally {
+        mostrarLoading(false);
+      }
+    }
+
+    function trocarSubAbaAluno(aba) {
+      document.getElementById('alunoBoxEnviar').style.display = aba === 'enviar' ? 'block' : 'none';
+      document.getElementById('alunoBoxNotas').style.display = aba === 'notas' ? 'block' : 'none';
+      document.getElementById('btnAbaAlunoEnviar').className = aba === 'enviar' ? 'btn btn-primary' : 'btn btn-outline';
+      document.getElementById('btnAbaAlunoNotas').className = aba === 'notas' ? 'btn btn-primary' : 'btn btn-outline';
+    }
+
+    function atualizarDescPropostaAluno() {
+      const id = document.getElementById('alunoProposta').value;
+      const p = state.propostas.find(x => x.id === id);
+      document.getElementById('alunoPropostaDesc').textContent = p
+        ? `${p.descricao || ''} • Critério D: ${p.criterio_d_label}`
+        : '';
+    }
+
+    function selecionarTipoEnvio(tipo) {
+      state.tipoEnvio = tipo;
+      document.getElementById('btnTipoDigitada').classList.toggle('active', tipo === 'digitada');
+      document.getElementById('btnTipoManuscrita').classList.toggle('active', tipo === 'manuscrita');
+      document.getElementById('boxDigitada').style.display = tipo === 'digitada' ? 'flex' : 'none';
+      document.getElementById('boxManuscrita').style.display = tipo === 'manuscrita' ? 'flex' : 'none';
+    }
+
+    function atualizarContadores() {
+      const txt = document.getElementById('alunoTexto').value.trim();
+      const palavras = txt ? txt.split(/\s+/).length : 0;
+      document.getElementById('contPalavras').textContent = palavras + ' palavras';
+      document.getElementById('contLinhas').textContent = '~' + (txt ? Math.ceil(txt.length / 72) : 0) + ' linhas estimadas';
+    }
+
+    function processarFotoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 1350;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          const c = document.createElement('canvas');
+          c.width = Math.round(img.width * scale);
+          c.height = Math.round(img.height * scale);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          state.fotoBase64Upload = c.toDataURL('image/jpeg', 0.76);
+          const prev = document.getElementById('previewFoto');
+          prev.src = state.fotoBase64Upload;
+          prev.style.display = 'inline-block';
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function enviarRedacaoAluno() {
+      const proposta_id = document.getElementById('alunoProposta').value;
+      const titulo_redacao = document.getElementById('alunoTitulo').value.trim();
+      const texto = document.getElementById('alunoTexto').value.trim();
+
+      if (!proposta_id) return mostrarToast('Selecione uma proposta.', 'error');
+      if (state.tipoEnvio === 'digitada' && !texto) return mostrarToast('Digite sua redação antes de enviar.', 'error');
+      if (state.tipoEnvio === 'manuscrita' && !state.fotoBase64Upload) return mostrarToast('Anexe a foto da redação.', 'error');
+
+      mostrarLoading(true);
+      try {
+        await chamarAPI('enviarRedacao', {
+          token: state.token,
+          payload: {
+            proposta_id,
+            titulo_redacao,
+            tipo_envio: state.tipoEnvio,
+            texto: state.tipoEnvio === 'digitada' ? texto : '',
+            imagem_base64: state.tipoEnvio === 'manuscrita' ? state.fotoBase64Upload : ''
+          }
+        });
+        document.getElementById('alunoTitulo').value = '';
+        document.getElementById('alunoTexto').value = '';
+        document.getElementById('inputFoto').value = '';
+        document.getElementById('previewFoto').style.display = 'none';
+        state.fotoBase64Upload = '';
+        atualizarContadores();
+        await carregarPainelAluno();
+        trocarSubAbaAluno('notas');
+        mostrarToast('Redação enviada e salva com sucesso!', 'success');
+      } catch (err) {
+        mostrarToast('Erro ao enviar: ' + err.message, 'error');
+      } finally {
+        mostrarLoading(false);
+      }
+    }
+
+    function renderizarRedacoesAluno() {
+      const box = document.getElementById('listaRedacoesAluno');
+      if (state.redacoes.length === 0) {
+        box.innerHTML = '<p style="color:#6b7280;">Você ainda não enviou nenhuma redação.</p>';
+        return;
+      }
+      box.innerHTML = state.redacoes.map(r => {
+        const corr = r.status === 'corrigida';
+        return `
+          <div style="border:1px solid #d1d5db; border-radius:8px; padding:14px; margin-bottom:12px; background:#f9fafb;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <div>
+                <strong>${escapeHtml(r.proposta_titulo || 'Redação')}</strong>
+                <div style="font-size:12px; color:#6b7280;">Enviada em ${escapeHtml(r.data_envio)} • ${r.tipo_envio === 'manuscrita' ? 'Manuscrita' : 'Digitada'}</div>
+              </div>
+              <span class="badge ${corr ? (r.motivo_zero ? 'badge-zero' : 'badge-corrigida') : 'badge-pendente'}">
+                ${corr ? 'Nota: ' + formatarNota(r.nota_total) + ' / 10,0' : 'Aguardando correção'}
+              </span>
+            </div>
+            ${corr ? `
+              <div style="margin-top:10px; display:flex; gap:12px; flex-wrap:wrap; font-size:12px;">
+                <span><strong>Tema/Proposta:</strong> ${formatarNota(r.nota_a)}</span>
+                <span><strong>Norma-padrão:</strong> ${formatarNota(r.nota_b)}</span>
+                <span><strong>Coerência/Coesão:</strong> ${formatarNota(r.nota_c)}</span>
+                <span><strong>${escapeHtml(r.criterio_d_label || 'Argumentação')}:</strong> ${formatarNota(r.nota_d)}</span>
+              </div>
+              ${r.motivo_zero ? `<div style="margin-top:6px; font-size:12px; color:#991b1b;"><strong>Motivo do zero:</strong> ${escapeHtml(r.motivo_zero)}</div>` : ''}
+              ${r.observacoes ? `<div style="margin-top:8px; background:#fff; border:1px solid #e5e7eb; padding:10px; border-radius:6px; font-size:13px;"><strong>Observações do corretor:</strong><br>${escapeHtml(r.observacoes).replace(/\n/g,'<br>')}</div>` : ''}
+              <div style="margin-top:10px;">
+                <button class="btn btn-outline btn-sm" onclick="abrirEspelho('${r.id}')">Ver Espelho da Redação</button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function abrirEspelho(id) {
+      const r = state.redacoes.find(x => x.id === id);
+      if (!r) return;
+      document.getElementById('espelhoTitulo').textContent = `${r.proposta_titulo || 'Redação'} — Nota ${formatarNota(r.nota_total)}`;
+      const div = document.getElementById('espelhoConteudo');
+      div.innerHTML = '<p>Carregando...</p>';
+      document.getElementById('modalEspelho').classList.add('open');
+
+      let corpo = '';
+      if (r.tipo_envio === 'manuscrita' && r.imagem_file_id) {
+        const src = await carregarImagemSegura(r.imagem_file_id, r.imagem_url);
+        corpo = `<img src="${src}" style="max-width:100%; border:1px solid #d1d5db; border-radius:6px;">`;
+      } else {
+        corpo = `<div style="background:#fffdf7; border:1px solid #d1d5db; padding:16px; border-radius:6px; white-space:pre-wrap; line-height:1.6; font-family:Georgia,serif;">
+          ${r.titulo_redacao ? `<h4 style="text-align:center; margin-bottom:10px;">${escapeHtml(r.titulo_redacao)}</h4>` : ''}
+          ${escapeHtml(r.texto)}
+        </div>`;
+      }
+
+      div.innerHTML = `
+        <div style="margin-bottom:12px; font-size:13px;">
+          <strong>A) Tema/Proposta:</strong> ${formatarNota(r.nota_a)} |
+          <strong>B) Norma-padrão:</strong> ${formatarNota(r.nota_b)} |
+          <strong>C) Coerência/Coesão:</strong> ${formatarNota(r.nota_c)} |
+          <strong>D) ${escapeHtml(r.criterio_d_label || 'Argumentação')}:</strong> ${formatarNota(r.nota_d)}
+        </div>
+        ${r.observacoes ? `<div style="margin-bottom:12px; padding:10px; background:#eff6ff; border-radius:6px; font-size:13px;"><strong>Comentário:</strong> ${escapeHtml(r.observacoes).replace(/\n/g,'<br>')}</div>` : ''}
+        ${corpo}
+      `;
+    }
+
+    /* =========================================================================
+       PROFESSOR — TURMAS E FILA
+       ========================================================================= */
+    async function carregarPainelProfessor() {
+      mostrarLoading(true);
+      try {
+        const res = await chamarAPI('obterPainelProfessor', { token: state.token });
+        state.turmas = res.turmas || [];
+        state.propostas = res.propostas || [];
+        state.redacoes = res.redacoes || [];
+        state.alunos = res.alunos || [];
+
+        renderizarPillsTurmas();
+        preencherFiltrosProfessor();
+        renderizarTabelaProfessor();
+        renderizarEditorPropostas();
+        renderizarEditorTurmas();
+        renderizarAlunosCadastrados();
+      } catch (err) {
+        mostrarToast(err.message, 'error');
+        if (err.message.includes('Sessão') || err.message.includes('negado')) fazerLogout();
+      } finally {
+        mostrarLoading(false);
+      }
+    }
+
+    function renderizarPillsTurmas() {
+      const box = document.getElementById('turmaPillsContainer');
+      const totalPend = state.redacoes.filter(r => r.status !== 'corrigida').length;
+
+      let html = `
+        <button class="turma-pill ${state.turmaSelecionada === 'TODAS' ? 'active' : ''}" onclick="selecionarTurma('TODAS')">
+          Todas as Turmas <span class="pill-count">${totalPend} pend.</span>
+        </button>
+      `;
+
+      state.turmas.forEach(t => {
+        const pend = state.redacoes.filter(r => r.turma_id === t.id && r.status !== 'corrigida').length;
+        html += `
+          <button class="turma-pill ${state.turmaSelecionada === t.id ? 'active' : ''}" onclick="selecionarTurma('${t.id}')">
+            ${escapeHtml(t.nome)} ${t.escola ? `<small style="opacity:0.75;">(${escapeHtml(t.escola)})</small>` : ''}
+            <span class="pill-count">${pend} pend.</span>
+          </button>
+        `;
+      });
+
+      box.innerHTML = html;
+    }
+
+    function selecionarTurma(turmaId) {
+      state.turmaSelecionada = turmaId;
+      renderizarPillsTurmas();
+      renderizarTabelaProfessor();
+    }
+
+    function preencherFiltrosProfessor() {
+      const selP = document.getElementById('filtroProposta');
+      const valP = selP.value;
+      selP.innerHTML = '<option value="">Todas as propostas</option>' +
+        state.propostas.map(p => `<option value="${p.id}">Proposta ${p.numero}: ${escapeHtml(String(p.titulo || '').substring(0, 38))}</option>`).join('');
+      selP.value = valP;
+
+      const selAT = document.getElementById('filtroAlunosTurma');
+      const valAT = selAT.value;
+      selAT.innerHTML = '<option value="">Todas as turmas</option>' +
+        state.turmas.map(t => `<option value="${t.id}">${escapeHtml(t.nome)}</option>`).join('');
+      selAT.value = valAT;
+    }
+
+    function obterRedacoesDaTurmaAtual() {
+      if (state.turmaSelecionada === 'TODAS') return state.redacoes;
+      return state.redacoes.filter(r => r.turma_id === state.turmaSelecionada);
+    }
+
+    function renderizarTabelaProfessor() {
+      const baseTurma = obterRedacoesDaTurmaAtual();
+      const turmaObj = state.turmas.find(t => t.id === state.turmaSelecionada);
+      document.getElementById('tituloTabelaTurma').textContent = turmaObj
+        ? `Fila de Correção — ${turmaObj.nome}`
+        : 'Fila de Correção — Todas as Turmas';
+
+      const corr = baseTurma.filter(r => r.status === 'corrigida');
+      const media = corr.length ? corr.reduce((a, r) => a + (Number(r.nota_total) || 0), 0) / corr.length : 0;
+      document.getElementById('kpiTotal').textContent = baseTurma.length;
+      document.getElementById('kpiPendentes').textContent = baseTurma.length - corr.length;
+      document.getElementById('kpiCorrigidas').textContent = corr.length;
+      document.getElementById('kpiMedia').textContent = formatarNota(media);
+
+      const busca = (document.getElementById('filtroBusca').value || '').toLowerCase();
+      const prop = document.getElementById('filtroProposta').value;
+      const status = document.getElementById('filtroStatus').value;
+
+      const filtradas = baseTurma.filter(r => {
+        if (prop && r.proposta_id !== prop) return false;
+        if (status && r.status !== status) return false;
+        if (busca && !(String(r.aluno_nome).toLowerCase().includes(busca) || String(r.aluno_email).toLowerCase().includes(busca))) return false;
+        return true;
+      });
+
+      const tbody = document.getElementById('tbodyRedacoes');
+      if (filtradas.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:#6b7280; padding:24px;">Nenhuma redação encontrada neste filtro.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtradas.map(r => `
+        <tr>
+          <td>${escapeHtml(r.data_envio || '')}</td>
+          <td><strong>${escapeHtml(r.aluno_nome)}</strong><br><small style="color:#6b7280;">${escapeHtml(r.aluno_email || '')}</small></td>
+          <td>${escapeHtml(r.turma || '')}</td>
+          <td>${escapeHtml(r.proposta_titulo || '')}</td>
+          <td>${r.tipo_envio === 'manuscrita' ? 'Manuscrita' : 'Digitada'}</td>
+          <td><span class="badge ${r.status === 'corrigida' ? 'badge-corrigida' : 'badge-pendente'}">${r.status === 'corrigida' ? 'Corrigida' : 'Pendente'}</span></td>
+          <td><strong>${r.status === 'corrigida' ? formatarNota(r.nota_total) : '—'}</strong></td>
+          <td><button class="btn btn-primary btn-sm" onclick="abrirCorrecao('${r.id}')">${r.status === 'corrigida' ? 'Revisar' : 'Corrigir'}</button></td>
+        </tr>
+      `).join('');
+    }
+
+    function abrirProximaPendente() {
+      const lista = obterRedacoesDaTurmaAtual();
+      const prox = lista.find(r => r.status !== 'corrigida') || lista[0];
+      if (!prox) return mostrarToast('Não há redações nesta turma.', 'error');
+      abrirCorrecao(prox.id);
+    }
+
+    function exportarCSV() {
+      const lista = obterRedacoesDaTurmaAtual();
+      const headers = ['Data', 'Aluno', 'Email', 'Turma', 'Proposta', 'Status', 'Nota_A', 'Nota_B', 'Nota_C', 'Nota_D', 'Criterio_D', 'Nota_Total', 'Motivo_Zero', 'Observacoes'];
+      const linhas = lista.map(r => [
+        r.data_envio, r.aluno_nome, r.aluno_email, r.turma, r.proposta_titulo,
+        r.status, r.nota_a, r.nota_b, r.nota_c, r.nota_d, r.criterio_d_label,
+        r.nota_total, r.motivo_zero, r.observacoes
+      ].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';'));
+
+      const blob = new Blob(['\uFEFF' + [headers.join(';'), ...linhas].join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'notas_redacoes.csv';
+      a.click();
+    }
+
+    /* =========================================================================
+       CORRETOR
+       ========================================================================= */
+    function construirGradeBotoes(letra, containerId) {
+      document.getElementById(containerId).innerHTML = SCORES.map(val => `
+        <label class="score-opt" data-crit="${letra}" data-val="${val}">
+          <span>${val.toFixed(1).replace('.', ',')}</span>
+          <input type="radio" name="nota_${letra}" value="${val}" onchange="selecionarNota('${letra}', ${val})">
+        </label>
+      `).join('');
+    }
+
+    function selecionarNota(letra, val) {
+      document.querySelectorAll(`.score-opt[data-crit="${letra}"]`).forEach(el => {
+        el.classList.toggle('selected', Number(el.dataset.val) === Number(val));
+      });
+      recalcularTotal();
+    }
+
+    function obterNota(letra) {
+      const c = document.querySelector(`input[name="nota_${letra}"]:checked`);
+      return c ? Number(c.value) : 0;
+    }
+
+    function definirNota(letra, val) {
+      const valido = val !== '' && val !== null && val !== undefined;
+      document.querySelectorAll(`input[name="nota_${letra}"]`).forEach(i => {
+        i.checked = valido && Number(i.value) === Number(val);
+      });
+      document.querySelectorAll(`.score-opt[data-crit="${letra}"]`).forEach(el => {
+        el.classList.toggle('selected', valido && Number(el.dataset.val) === Number(val));
+      });
+    }
+
+    function recalcularTotal() {
+      const motivo = document.querySelector('input[name="motivoZero"]:checked')?.value || '';
+      const total = motivo ? 0 : (obterNota('A') + obterNota('B') + obterNota('C') + obterNota('D'));
+      document.getElementById('corrNotaTotal').textContent = formatarNota(total);
+    }
+
+    function aplicarMotivoZero() {
+      const travar = !!(document.querySelector('input[name="motivoZero"]:checked')?.value || '');
+      ['boxCritA', 'boxCritB', 'boxCritC', 'boxCritD'].forEach(id => {
+        document.getElementById(id).classList.toggle('disabled-zero', travar);
+      });
+      if (travar) ['A', 'B', 'C', 'D'].forEach(l => definirNota(l, 0));
+      recalcularTotal();
+    }
+
+    function limparNotasFormulario() {
+      ['A', 'B', 'C', 'D'].forEach(l => definirNota(l, ''));
+      document.querySelector('input[name="motivoZero"][value=""]').checked = true;
+      aplicarMotivoZero();
+      document.getElementById('corrObservacoes').value = '';
+    }
+
+    async function abrirCorrecao(id) {
+      const r = state.redacoes.find(x => x.id === id);
+      if (!r) return;
+
+      state.redacaoAtualId = id;
+      state.zoom = 1;
+      state.rotacao = 0;
+      state.anotacoes = Array.isArray(r.anotacoes) ? JSON.parse(JSON.stringify(r.anotacoes)) : [];
+      atualizarTransformacao();
+      navegar('correcao');
+
+      document.getElementById('viewerTitle').textContent = `${r.aluno_nome} (${r.turma}) — ${r.proposta_titulo || ''}`;
+      document.getElementById('corrAlunoNome').textContent = r.aluno_nome;
+      document.getElementById('corrAlunoMeta').textContent = `${r.turma} • ${r.aluno_email || ''}`;
+
+      document.getElementById('corrPropostaRadios').innerHTML = state.propostas.map(p => `
+        <label style="display:flex; align-items:center; gap:5px; cursor:pointer; font-weight:600;">
+          <input type="radio" name="corrProposta" value="${p.id}" ${p.id === r.proposta_id ? 'checked' : ''} onchange="trocarPropCorrecao('${p.id}')">
+          Prop. ${p.numero}
+        </label>
+      `).join('');
+
+      document.getElementById('selectCriterioD').value = r.criterio_d_label || 'Argumentação';
+      document.getElementById('corrObservacoes').value = r.observacoes || '';
+
+      const mRadio = document.querySelector(`input[name="motivoZero"][value="${r.motivo_zero || ''}"]`)
+        || document.querySelector('input[name="motivoZero"][value=""]');
+      mRadio.checked = true;
+
+      if (r.status === 'corrigida') {
+        definirNota('A', r.nota_a);
+        definirNota('B', r.nota_b);
+        definirNota('C', r.nota_c);
+        definirNota('D', r.nota_d);
+      } else {
+        ['A', 'B', 'C', 'D'].forEach(l => definirNota(l, ''));
+      }
+      aplicarMotivoZero();
+
+      const content = document.getElementById('sheetContent');
+      if (r.tipo_envio === 'manuscrita' && (r.imagem_file_id || r.imagem_url)) {
+        content.innerHTML = '<div style="padding:40px;">Carregando folha manuscrita...</div>';
+        const src = await carregarImagemSegura(r.imagem_file_id, r.imagem_url);
+        content.innerHTML = `<img id="imgFolha" class="manuscrita-img" src="${src}">`;
+        document.getElementById('imgFolha').onload = redimensionarCanvas;
+      } else {
+        const nums = Array.from({ length: 30 }, (_, i) => String(i + 1).padStart(2, '0')).join('\n');
+        content.innerHTML = `
+          <div class="folha-pautada">
+            <div class="folha-header">
+              <span><strong>ALUNO(A):</strong> ${escapeHtml(r.aluno_nome)}</span>
+              <span><strong>TURMA:</strong> ${escapeHtml(r.turma)}</span>
+            </div>
+            <div class="folha-titulo">${escapeHtml(r.titulo_redacao || 'Sem título')}</div>
+            <div class="folha-linhas"><div class="folha-numeros">${nums}</div>${escapeHtml(r.texto || '')}</div>
+          </div>
+        `;
+        setTimeout(redimensionarCanvas, 50);
+      }
+    }
+
+    function trocarPropCorrecao(propId) {
+      const p = state.propostas.find(x => x.id === propId);
+      if (p && p.criterio_d_label) document.getElementById('selectCriterioD').value = p.criterio_d_label;
+    }
+
+    async function salvarCorrecaoAtual(irParaProxima) {
+      if (!state.redacaoAtualId) return;
+      const motivo_zero = document.querySelector('input[name="motivoZero"]:checked')?.value || '';
+      if (!motivo_zero) {
+        const falta = ['A', 'B', 'C', 'D'].some(l => !document.querySelector(`input[name="nota_${l}"]:checked`));
+        if (falta) return mostrarToast('Assinale uma nota em todos os 4 critérios (ou marque Motivo do Zero).', 'error');
+      }
+
+      const propId = document.querySelector('input[name="corrProposta"]:checked')?.value || '';
+      const propObj = state.propostas.find(p => p.id === propId) || {};
+
+      mostrarLoading(true);
+      try {
+        await chamarAPI('salvarCorrecao', {
+          token: state.token,
+          payload: {
+            id: state.redacaoAtualId,
+            proposta_id: propId,
+            proposta_titulo: propObj.titulo || '',
+            nota_a: obterNota('A'),
+            nota_b: obterNota('B'),
+            nota_c: obterNota('C'),
+            nota_d: obterNota('D'),
+            criterio_d_label: document.getElementById('selectCriterioD').value,
+            motivo_zero,
+            observacoes: document.getElementById('corrObservacoes').value.trim(),
+            anotacoes: state.anotacoes
+          }
+        });
+        mostrarToast('Correção salva na planilha!', 'success');
+        await carregarPainelProfessor();
+
+        if (irParaProxima) {
+          const prox = obterRedacoesDaTurmaAtual().find(r => r.status !== 'corrigida' && r.id !== state.redacaoAtualId);
+          if (prox) abrirCorrecao(prox.id);
+          else {
+            mostrarToast('Todas as redações pendentes desta turma foram corrigidas!', 'success');
+            navegar('lista');
+          }
+        }
+      } catch (err) {
+        mostrarToast('Erro ao salvar correção: ' + err.message, 'error');
+      } finally {
+        mostrarLoading(false);
+      }
+    }
+
+    /* =========================================================================
+       ZOOM, ROTAÇÃO & ANOTAÇÕES CANVAS
+       ========================================================================= */
+    function ajustarZoom(d) {
+      state.zoom = Math.max(0.5, Math.min(2.0, Number((state.zoom + d).toFixed(2))));
+      atualizarTransformacao();
+    }
+    function rotacionarFolha() {
+      state.rotacao = (state.rotacao + 90) % 360;
+      atualizarTransformacao();
+    }
+    function atualizarTransformacao() {
+      document.getElementById('zoomLabel').textContent = Math.round(state.zoom * 100) + '%';
+      document.getElementById('sheetStage').style.transform = `scale(${state.zoom}) rotate(${state.rotacao}deg)`;
+    }
+    function alternarFerramenta(t) {
+      state.ferramenta = state.ferramenta === t ? null : t;
+      document.getElementById('btnCanetaVermelha').classList.toggle('active', state.ferramenta === 'red');
+      document.getElementById('btnMarcaTexto').classList.toggle('active', state.ferramenta === 'yellow');
+      document.getElementById('drawCanvas').classList.toggle('drawing', !!state.ferramenta);
+    }
+    function redimensionarCanvas() {
+      const content = document.getElementById('sheetContent');
+      const c = document.getElementById('drawCanvas');
+      c.width = content.offsetWidth || 720;
+      c.height = content.offsetHeight || 960;
+      redesenharAnotacoes();
+    }
+    function redesenharAnotacoes() {
+      const c = document.getElementById('drawCanvas');
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, c.width, c.height);
+      state.anotacoes.forEach(tr => {
+        if (!tr.points || tr.points.length < 2) return;
+        ctx.save();
+        ctx.beginPath();
+        ctx.strokeStyle = tr.color;
+        ctx.lineWidth = tr.width;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        tr.points.forEach((p, i) => i === 0 ? ctx.moveTo(p.x * c.width, p.y * c.height) : ctx.lineTo(p.x * c.width, p.y * c.height));
+        ctx.stroke();
+        ctx.restore();
+      });
+    }
+    function inicializarCanvas() {
+      const c = document.getElementById('drawCanvas');
+      const pos = (e) => {
+        const rect = c.getBoundingClientRect();
+        const cx = e.touches ? e.touches[0].clientX : e.clientX;
+        const cy = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: (cx - rect.left) / rect.width, y: (cy - rect.top) / rect.height };
+      };
+      const start = (e) => {
+        if (!state.ferramenta) return;
+        e.preventDefault();
+        state.desenhando = true;
+        state.tracoAtual = {
+          color: state.ferramenta === 'yellow' ? 'rgba(250,204,21,0.42)' : 'rgba(220,38,38,0.88)',
+          width: state.ferramenta === 'yellow' ? 16 : 3,
+          points: [pos(e)]
+        };
+        state.anotacoes.push(state.tracoAtual);
+      };
+      const move = (e) => {
+        if (!state.desenhando || !state.tracoAtual) return;
+        e.preventDefault();
+        state.tracoAtual.points.push(pos(e));
+        redesenharAnotacoes();
+      };
+      const end = () => { state.desenhando = false; state.tracoAtual = null; };
+      c.addEventListener('mousedown', start);
+      c.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', end);
+      c.addEventListener('touchstart', start, { passive: false });
+      c.addEventListener('touchmove', move, { passive: false });
+      window.addEventListener('touchend', end);
+    }
+    function desfazerAnotacao() { state.anotacoes.pop(); redesenharAnotacoes(); }
+    function limparAnotacoes() { state.anotacoes = []; redesenharAnotacoes(); }
+
+    async function carregarImagemSegura(fileId, fallbackUrl) {
+      if (fileId && state.cacheImagens[fileId]) return state.cacheImagens[fileId];
+      if (fileId) {
+        try {
+          const res = await chamarAPI('obterImagemBase64', { token: state.token, fileId });
+          if (res.dataUri) { state.cacheImagens[fileId] = res.dataUri; return res.dataUri; }
+        } catch (e) {}
+      }
+      return fallbackUrl || '';
+    }
+
+    /* =========================================================================
+       PROPOSTAS E TURMAS
+       ========================================================================= */
+    function renderizarEditorPropostas() {
+      const box = document.getElementById('editorPropostas');
+      box.innerHTML = state.propostas.map((p, idx) => {
+        const permStr = String(p.turmas_permitidas || 'TODAS').trim();
+        const todas = !permStr || permStr.toUpperCase() === 'TODAS';
+        const selecionadas = todas ? [] : permStr.split(',').map(s => s.trim());
+
+        return `
+          <div style="border:1px solid #d1d5db; border-radius:8px; padding:14px; margin-bottom:12px; background:#f9fafb;">
+            <div class="grid-3">
+              <div class="field"><label>Proposta Nº</label><input type="number" value="${p.numero}" onchange="state.propostas[${idx}].numero=Number(this.value)"></div>
+              <div class="field"><label>Gênero</label><input type="text" value="${escapeHtml(p.genero || '')}" onchange="state.propostas[${idx}].genero=this.value"></div>
+              <div class="field">
+                <label>Critério D</label>
+                <select onchange="state.propostas[${idx}].criterio_d_label=this.value">
+                  <option value="Argumentação" ${p.criterio_d_label === 'Argumentação' ? 'selected' : ''}>Argumentação</option>
+                  <option value="Informatividade" ${p.criterio_d_label === 'Informatividade' ? 'selected' : ''}>Informatividade</option>
+                  <option value="Narratividade" ${p.criterio_d_label === 'Narratividade' ? 'selected' : ''}>Narratividade</option>
+                </select>
+              </div>
+            </div>
+            <div class="field"><label>Tema / Título</label><input type="text" value="${escapeHtml(p.titulo || '')}" onchange="state.propostas[${idx}].titulo=this.value"></div>
+            <div class="field"><label>Instrução</label><input type="text" value="${escapeHtml(p.descricao || '')}" onchange="state.propostas[${idx}].descricao=this.value"></div>
+            <div class="field">
+              <label>Turmas com acesso a esta proposta</label>
+              <div class="checkbox-turmas">
+                <label><input type="checkbox" ${todas ? 'checked' : ''} onchange="definirTurmaProposta(${idx}, 'TODAS', this.checked)"> <strong>Todas as turmas</strong></label>
+                ${state.turmas.map(t => `
+                  <label><input type="checkbox" ${!todas && selecionadas.includes(t.id) ? 'checked' : ''} onchange="definirTurmaProposta(${idx}, '${t.id}', this.checked)"> ${escapeHtml(t.nome)}</label>
+                `).join('')}
+              </div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <label style="font-size:13px;"><input type="checkbox" ${p.ativa !== false && String(p.ativa).toUpperCase() !== 'FALSE' ? 'checked' : ''} onchange="state.propostas[${idx}].ativa=this.checked"> Proposta ativa</label>
+              <button class="btn btn-danger btn-sm" onclick="state.propostas.splice(${idx},1); renderizarEditorPropostas()">Remover</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function definirTurmaProposta(idx, turmaId, marcado) {
+      if (turmaId === 'TODAS') {
+        state.propostas[idx].turmas_permitidas = marcado ? 'TODAS' : '';
+      } else {
+        const atual = String(state.propostas[idx].turmas_permitidas || '').trim();
+        let lista = (!atual || atual.toUpperCase() === 'TODAS') ? [] : atual.split(',').map(s => s.trim()).filter(Boolean);
+        if (marcado && !lista.includes(turmaId)) lista.push(turmaId);
+        if (!marcado) lista = lista.filter(x => x !== turmaId);
+        state.propostas[idx].turmas_permitidas = lista.length ? lista.join(',') : 'TODAS';
+      }
+      renderizarEditorPropostas();
+    }
+
+    function adicionarProposta() {
+      state.propostas.push({
+        id: 'prop-' + Date.now(),
+        numero: state.propostas.length + 1,
+        titulo: 'Nova Proposta',
+        genero: 'Dissertação-argumentativa',
+        criterio_d_label: 'Argumentação',
+        descricao: '',
+        turmas_permitidas: 'TODAS',
+        ativa: true
+      });
+      renderizarEditorPropostas();
+    }
+
+    async function salvarPropostasServidor() {
+      mostrarLoading(true);
+      try {
+        await chamarAPI('salvarPropostas', { token: state.token, propostas: state.propostas });
+        await carregarPainelProfessor();
+        mostrarToast('Propostas salvas na planilha!', 'success');
+      } catch (err) {
+        mostrarToast('Erro ao salvar propostas: ' + err.message, 'error');
+      } finally {
+        mostrarLoading(false);
+      }
+    }
+
+    function renderizarEditorTurmas() {
+      const box = document.getElementById('editorTurmas');
+      box.innerHTML = state.turmas.map((t, idx) => `
+        <div style="border:1px solid #d1d5db; border-radius:8px; padding:12px; margin-bottom:10px; background:#f9fafb;">
+          <div class="grid-3">
+            <div class="field"><label>Nome da Turma</label><input type="text" value="${escapeHtml(t.nome || '')}" onchange="state.turmas[${idx}].nome=this.value"></div>
+            <div class="field"><label>Escola / Instituição</label><input type="text" value="${escapeHtml(t.escola || '')}" onchange="state.turmas[${idx}].escola=this.value"></div>
+            <div class="field"><label>Código de Acesso (para alunos)</label><input type="text" value="${escapeHtml(t.codigo_acesso || '')}" style="text-transform:uppercase;" onchange="state.turmas[${idx}].codigo_acesso=this.value.toUpperCase()"></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <label style="font-size:13px;"><input type="checkbox" ${t.ativa !== false && String(t.ativa).toUpperCase() !== 'FALSE' ? 'checked' : ''} onchange="state.turmas[${idx}].ativa=this.checked"> Turma ativa para cadastros</label>
+            <button class="btn btn-danger btn-sm" onclick="state.turmas.splice(${idx},1); renderizarEditorTurmas()">Remover</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function adicionarTurma() {
+      const num = state.turmas.length + 1;
+      state.turmas.push({
+        id: 'turma-' + Date.now(),
+        nome: 'Nova Turma ' + num,
+        escola: '',
+        codigo_acesso: 'TURMA' + num,
+        ativa: true
+      });
+      renderizarEditorTurmas();
+    }
+
+    async function salvarTurmasServidor() {
+      mostrarLoading(true);
+      try {
+        await chamarAPI('salvarTurmas', { token: state.token, turmas: state.turmas });
+        await carregarPainelProfessor();
+        mostrarToast('Turmas salvas na planilha!', 'success');
+      } catch (err) {
+        mostrarToast('Erro ao salvar turmas: ' + err.message, 'error');
+      } finally {
+        mostrarLoading(false);
+      }
+    }
+
+    function renderizarAlunosCadastrados() {
+      const filtroTurma = document.getElementById('filtroAlunosTurma').value;
+      const lista = filtroTurma ? state.alunos.filter(a => a.turma_id === filtroTurma) : state.alunos;
+      const tbody = document.getElementById('tbodyAlunos');
+
+      if (lista.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#6b7280; padding:18px;">Nenhum aluno cadastrado nesta turma ainda.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = lista.map(a => `
+        <tr>
+          <td><strong>${escapeHtml(a.nome)}</strong></td>
+          <td>${escapeHtml(a.email)}</td>
+          <td>${escapeHtml(a.turma_nome)}</td>
+          <td>${escapeHtml(a.data_cadastro || '')}</td>
+          <td><button class="btn btn-outline btn-sm" onclick="resetarSenhaAluno('${a.id}', '${escapeHtml(a.nome)}')">Redefinir Senha</button></td>
+        </tr>
+      `).join('');
+    }
+
+    async function resetarSenhaAluno(alunoId, nome) {
+      const nova = prompt(`Digite uma nova senha provisória (mín. 4 caracteres) para ${nome}:`);
+      if (!nova) return;
+      mostrarLoading(true);
+      try {
+        await chamarAPI('redefinirSenhaAluno', { token: state.token, alunoId, novaSenha: nova });
+        mostrarToast('Senha redefinida com sucesso!', 'success');
+      } catch (err) {
+        mostrarToast(err.message, 'error');
+      } finally {
+        mostrarLoading(false);
+      }
+    }
+
+    /* =========================================================================
+       UTILITÁRIOS
+       ========================================================================= */
+    function formatarNota(n) {
+      const num = Number(String(n ?? 0).replace(',', '.'));
+      return isNaN(num) ? '0,0' : num.toFixed(1).replace('.', ',');
+    }
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    }
+    function mostrarLoading(ativo) {
+      document.getElementById('loadingOverlay').classList.toggle('show', ativo);
+    }
+    let toastTimer;
+    function mostrarToast(msg, tipo = '') {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = 'toast show ' + tipo;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 4500);
+    }
+  </script>
+</body>
+</html>
