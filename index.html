@@ -250,7 +250,7 @@
     }
 
     /* =========================================================================
-       ESPAÇO LÚDICO & MANUAL INTERATIVO DO ALUNO
+       ESPAÇO LÚDICO & MANUAIS INTERATIVOS (ALUNOS E PROFESSORES)
        ========================================================================= */
     .student-playground {
       margin-top: 26px;
@@ -276,7 +276,6 @@
       background: var(--border);
     }
 
-    /* Manual Interativo / Vídeo Simulado em Loop */
     .manual-player {
       background: linear-gradient(145deg, #1e242b 0%, #2a333d 100%);
       color: #fffaf5;
@@ -284,6 +283,10 @@
       overflow: hidden;
       border: 1px solid #374151;
       box-shadow: 0 14px 34px rgba(30, 36, 43, 0.16);
+    }
+    .manual-player.prof-theme {
+      background: linear-gradient(145deg, #27191a 0%, #382224 100%);
+      border-color: #5c3336;
     }
     .manual-topbar {
       background: rgba(0, 0, 0, 0.28);
@@ -315,7 +318,7 @@
       grid-template-columns: 1.15fr 0.85fr;
       gap: 20px;
       align-items: center;
-      min-height: 230px;
+      min-height: 235px;
     }
     @media (max-width: 820px) {
       .manual-stage { grid-template-columns: 1fr; }
@@ -403,7 +406,6 @@
       font-weight: 700;
     }
 
-    /* Conquistas & Ferramentas Lúdicas */
     .achievements-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -776,7 +778,6 @@
       <div class="student-playground">
         <div class="playground-divider">Guia Interativo &amp; Oficina de Escrita</div>
 
-        <!-- 1. MANUAL INTERATIVO ANIMADO EM LOOP (VÍDEO DEMONSTRATIVO) -->
         <div class="manual-player">
           <div class="manual-topbar">
             <div style="display:flex; align-items:center; gap:10px;">
@@ -806,7 +807,6 @@
           </div>
         </div>
 
-        <!-- 2. CONQUISTAS DO ALUNO + FERRAMENTAS LÚDICAS -->
         <div class="grid-2">
           <div class="card" style="margin-bottom:0;">
             <div class="card-title">
@@ -900,6 +900,40 @@
             </thead>
             <tbody id="tbodyRedacoes"></tbody>
           </table>
+        </div>
+      </div>
+
+      <!-- MANUAL INTERATIVO DO PROFESSOR -->
+      <div class="student-playground">
+        <div class="playground-divider">Guia Rápido do Docente &amp; Fluxo de Calibração</div>
+
+        <div class="manual-player prof-theme">
+          <div class="manual-topbar">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div class="manual-dots">
+                <span class="manual-dot"></span>
+                <span class="manual-dot"></span>
+                <span class="manual-dot"></span>
+              </div>
+              <strong style="font-size:13px;">Manual Interativo do Professor: Gestão, Correção e Calibração às Cegas</strong>
+            </div>
+            <span id="profManualStatusBadge" class="manual-live-pill">TUTORIAL DOCENTE</span>
+          </div>
+
+          <div id="profManualStageContent" class="manual-stage"></div>
+
+          <div class="manual-progress-track">
+            <div id="profManualProgressFill" class="manual-progress-fill"></div>
+          </div>
+
+          <div class="manual-controls">
+            <div class="manual-step-pills" id="profManualStepPills"></div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="m-step-btn" onclick="mudarPassoManualProf(-1)">◀ Anterior</button>
+              <button type="button" id="btnProfManualPlayPause" class="m-step-btn" onclick="alternarPlayManualProf()">❚❚ Pausar</button>
+              <button type="button" class="m-step-btn" onclick="mudarPassoManualProf(1)">Próximo ▶</button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -1222,6 +1256,83 @@
       }
     ];
 
+    /* =========================================================================
+       MANUAL INTERATIVO ANIMADO DO PROFESSOR
+       ========================================================================= */
+    const PASSOS_MANUAL_PROFESSOR = [
+      {
+        tag: 'Etapa 1 de 5 • Isolamento Docente',
+        titulo: 'Cadastre suas turmas e códigos de acesso',
+        descricao: 'Na aba "Turmas e Alunos", crie suas turmas com um código único (ex.: 3A2027). Todo aluno cadastrado com esse código fica vinculado exclusivamente ao seu painel.',
+        dica: 'Privacidade: Outros professores autorizados não enxergam suas turmas, propostas ou redações.',
+        mockHtml: `
+          <div style="font-size:11px; font-weight:700; color:#8f2d27; text-transform:uppercase; margin-bottom:6px;">Sua Turma Ativa</div>
+          <div style="background:#f4efe6; padding:9px; border-radius:6px; font-size:12px; margin-bottom:8px;">
+            <strong>3º Ano EM - Turma A</strong><br>
+            Código de acesso: <span class="badge badge-corrigida">3A2027</span>
+          </div>
+          <div style="font-size:11.5px; color:#525b66;">✓ Alunos entram automaticamente na sua fila</div>
+        `
+      },
+      {
+        tag: 'Etapa 2 de 5 • Propostas & Critério D',
+        titulo: 'Configure temas, gêneros e o Critério D',
+        descricao: 'Na aba "Propostas", cadastre os comandos de produção e escolha o foco do Critério D (Argumentação, Informatividade ou Narratividade) para cada gênero textual.',
+        dica: 'Flexibilidade: Libere uma proposta para todas as suas turmas ou restrinja a turmas específicas.',
+        mockHtml: `
+          <div style="font-size:12px; font-weight:700; margin-bottom:6px;">Proposta 2 • Texto Expositivo</div>
+          <div style="font-size:11.5px; background:#f4efe6; padding:8px; border-radius:6px; margin-bottom:8px;">
+            Critério D configurado: <strong>Informatividade</strong><br>
+            Turmas: <strong>1º Ano A, 1º Ano B</strong>
+          </div>
+          <span class="badge badge-corrigida">Ativa para envios</span>
+        `
+      },
+      {
+        tag: 'Etapa 3 de 5 • Leitura & Marcação Visual',
+        titulo: 'Corrija textos digitados ou fotos manuscritas',
+        descricao: 'No "Corretor", use zoom, rotação de 90°, caneta vermelha e marca-texto diretamente sobre a folha do aluno e assinale as notas de 0,0 a 2,5 nos 4 critérios.',
+        dica: 'Agilidade: Use "Salvar e Próxima" para avançar na fila sem voltar à listagem.',
+        mockHtml: `
+          <div style="display:flex; gap:6px; margin-bottom:8px; font-size:11px;">
+            <span style="background:#8f2d27; color:#fff; padding:3px 8px; border-radius:4px;">Caneta</span>
+            <span style="background:#fef3c7; color:#92400e; padding:3px 8px; border-radius:4px;">Marca-texto</span>
+            <span style="background:#e6dfd1; padding:3px 8px; border-radius:4px;">Girar 90°</span>
+          </div>
+          <div style="font-size:12px; background:#fffdf7; border:1px solid #d6d3d1; padding:8px; border-radius:6px;">
+            Critérios A + B + C + D = <strong>8,5 pts</strong>
+          </div>
+        `
+      },
+      {
+        tag: 'Etapa 4 de 5 • Cegueira Dupla (IA)',
+        titulo: 'Compare sua nota com o parecer técnico às cegas',
+        descricao: 'O parecer da IA só é desbloqueado após você preencher os 4 critérios. Ao clicar em "Comparar com minha avaliação", o sistema exibe um espelho técnico para reflexão.',
+        dica: 'Autonomia docente: Você decide se mantém 100% da sua nota ou se compõe a média ((Minha nota + Parecer) ÷ 2).',
+        mockHtml: `
+          <div style="font-size:11.5px; background:#fdf2f0; border:1px solid #e8c7c2; padding:8px; border-radius:6px; margin-bottom:6px;">
+            <strong>Sua nota:</strong> 8,0 &nbsp;|&nbsp; <strong>Parecer IA:</strong> 8,5
+          </div>
+          <div style="font-size:11.5px; color:#1f6f4a; font-weight:700;">
+            ☑ Compor nota final: 8,3 (ou manter 8,0)
+          </div>
+        `
+      },
+      {
+        tag: 'Etapa 5 de 5 • Recuperação & Boletim CSV',
+        titulo: 'Libere reescritas e exporte as notas da turma',
+        descricao: 'Redações abaixo da média (6,0) liberam recuperação automaticamente — ou você pode liberar manualmente na fila. O sistema preserva sempre a maior nota entre tentativas.',
+        dica: 'Fechamento: Clique em "Exportar CSV" para baixar a planilha completa da turma.',
+        mockHtml: `
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; background:#f4efe6; padding:8px; border-radius:6px; margin-bottom:8px;">
+            <span>Recuperação (Maior Nota)</span>
+            <span class="badge badge-corrigida">Liberada</span>
+          </div>
+          <div style="font-size:11.5px; color:#234f82; font-weight:700;">📊 Exportar CSV (notas_redacoes.csv)</div>
+        `
+      }
+    ];
+
     const BANCO_INSPIRACAO = {
       conectivo: [
         { titulo: 'Para introduzir o desenvolvimento', texto: '“Sob essa ótica, cabe analisar inicialmente como...” ou “Em primeiro plano, evidencia-se que...”' },
@@ -1243,6 +1354,11 @@
     let manualPausado = false;
     let manualProgresso = 0;
     let manualTimer = null;
+
+    let profManualIndice = 0;
+    let profManualPausado = false;
+    let profManualProgresso = 0;
+    let profManualTimer = null;
 
     function iniciarManualInterativo() {
       const pills = document.getElementById('manualStepPills');
@@ -1317,6 +1433,82 @@
       const badge = document.getElementById('manualStatusBadge');
       if (btn) btn.textContent = manualPausado ? '▶ Continuar' : '❚❚ Pausar';
       if (badge) badge.textContent = manualPausado ? 'PAUSADO' : 'DEMONSTRAÇÃO EM LOOP';
+    }
+
+    /* Controles do Manual Interativo do Professor */
+    function iniciarManualProfessor() {
+      const pills = document.getElementById('profManualStepPills');
+      if (!pills) return;
+
+      pills.innerHTML = PASSOS_MANUAL_PROFESSOR.map((p, i) => `
+        <button type="button" class="m-step-btn ${i === 0 ? 'active' : ''}" onclick="irParaPassoManualProf(${i})">
+          ${i + 1}. ${p.titulo.split(' ')[0]}
+        </button>
+      `).join('');
+
+      renderizarPassoManualProf();
+
+      if (profManualTimer) clearInterval(profManualTimer);
+      profManualTimer = setInterval(() => {
+        if (profManualPausado) return;
+        const viewListaAtiva = document.getElementById('view-lista')?.classList.contains('active');
+        if (!viewListaAtiva) return;
+
+        profManualProgresso += 2.5;
+        const bar = document.getElementById('profManualProgressFill');
+        if (bar) bar.style.width = Math.min(100, profManualProgresso) + '%';
+
+        if (profManualProgresso >= 100) {
+          profManualProgresso = 0;
+          profManualIndice = (profManualIndice + 1) % PASSOS_MANUAL_PROFESSOR.length;
+          renderizarPassoManualProf();
+        }
+      }, 150);
+    }
+
+    function renderizarPassoManualProf() {
+      const passo = PASSOS_MANUAL_PROFESSOR[profManualIndice];
+      const stage = document.getElementById('profManualStageContent');
+      if (!stage || !passo) return;
+
+      stage.innerHTML = `
+        <div>
+          <span class="manual-step-tag">${passo.tag}</span>
+          <h3>${passo.titulo}</h3>
+          <p>${passo.descricao}</p>
+          <div class="manual-tip-box">${passo.dica}</div>
+        </div>
+        <div class="manual-screen-mock">
+          ${passo.mockHtml}
+        </div>
+      `;
+
+      document.querySelectorAll('#profManualStepPills .m-step-btn').forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === profManualIndice);
+      });
+
+      const bar = document.getElementById('profManualProgressFill');
+      if (bar) bar.style.width = profManualProgresso + '%';
+    }
+
+    function irParaPassoManualProf(idx) {
+      profManualIndice = idx;
+      profManualProgresso = 0;
+      renderizarPassoManualProf();
+    }
+
+    function mudarPassoManualProf(delta) {
+      profManualIndice = (profManualIndice + delta + PASSOS_MANUAL_PROFESSOR.length) % PASSOS_MANUAL_PROFESSOR.length;
+      profManualProgresso = 0;
+      renderizarPassoManualProf();
+    }
+
+    function alternarPlayManualProf() {
+      profManualPausado = !profManualPausado;
+      const btn = document.getElementById('btnProfManualPlayPause');
+      const badge = document.getElementById('profManualStatusBadge');
+      if (btn) btn.textContent = profManualPausado ? '▶ Continuar' : '❚❚ Pausar';
+      if (badge) badge.textContent = profManualPausado ? 'PAUSADO' : 'TUTORIAL DOCENTE';
     }
 
     function renderizarConquistasAluno() {
@@ -1431,6 +1623,7 @@
       ['A', 'B', 'C', 'D'].forEach(l => construirGradeBotoes(l, 'grid' + l));
       inicializarCanvas();
       iniciarManualInterativo();
+      iniciarManualProfessor();
       renderizarConquistasAluno();
 
       if (!state.token) return;
