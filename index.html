@@ -1109,7 +1109,7 @@
     function ativarSessaoAluno() {
       document.getElementById('topbar').classList.add('visible');
       document.getElementById('navProfessor').style.display = 'none';
-      document.getElementById('topUserLabel').textContent = `${state.usuario.nome} •${state.usuario.turma_nome}`;
+      document.getElementById('topUserLabel').textContent = `${state.usuario.nome} • ${state.usuario.turma_nome}`;
       if (state.usuario && state.usuario.foto) state.userFoto = state.usuario.foto;
       if (state.usuario && state.usuario.googleLinked) state.googleLinked = true;
       renderizarAvatarTopo();
@@ -1157,7 +1157,7 @@
           sel.innerHTML = '<option value="">Nenhuma proposta ativa para sua turma</option>';
         } else {
           sel.innerHTML = state.propostas.map(p =>
-            `<option value="\${p.id}">Proposta ${p.numero}:${escapeHtml(p.titulo)} (${escapeHtml(p.genero)})</option>`
+            `<option value="${p.id}">Proposta ${p.numero}: ${escapeHtml(p.titulo)} (${escapeHtml(p.genero)})</option>`
           ).join('');
         }
         atualizarDescPropostaAluno();
@@ -1214,7 +1214,7 @@
       const id = document.getElementById('alunoProposta').value;
       const p = state.propostas.find(x => x.id === id);
       document.getElementById('alunoPropostaDesc').textContent = p
-        ? `${p.descricao || ''} • Critério D: \${p.criterio_d_label}`
+        ? `${p.descricao || ''} • Critério D: ${p.criterio_d_label}`
         : '';
     }
 
@@ -1310,26 +1310,26 @@
           <div style="border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:12px; background:#faf6ef;">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
               <div>
-                <strong>\${escapeHtml(r.proposta_titulo || 'Redação')}</strong>
-                \${ehRec ? `<span class="badge badge-rec" style="margin-left:6px;">Recuperação (Tentativa ${r.tentativa})</span>` : ''}
-                <div style="font-size:12px; color:var(--ink-muted);">Enviada em ${escapeHtml(r.data_envio)} •${r.tipo_envio === 'manuscrita' ? 'Manuscrita' : 'Digitada'}</div>
+                <strong>${escapeHtml(r.proposta_titulo || 'Redação')}</strong>
+                ${ehRec ? `<span class="badge badge-rec" style="margin-left:6px;">Recuperação (Tentativa ${r.tentativa})</span>` : ''}
+                <div style="font-size:12px; color:var(--ink-muted);">Enviada em ${escapeHtml(r.data_envio)} • ${r.tipo_envio === 'manuscrita' ? 'Manuscrita' : 'Digitada'}</div>
               </div>
-              <span class="badge \${corr ? (r.motivo_zero ? 'badge-zero' : 'badge-corrigida') : 'badge-pendente'}">
-                \${corr ? 'Nota: ' + formatarNota(r.nota_total) + ' / 10,0' : 'Aguardando correção'}
+              <span class="badge ${corr ? (r.motivo_zero ? 'badge-zero' : 'badge-corrigida') : 'badge-pendente'}">
+                ${corr ? 'Nota: ' + formatarNota(r.nota_total) + ' / 10,0' : 'Aguardando correção'}
               </span>
             </div>
-            \${corr ? `
+            ${corr ? `
               <div style="margin-top:10px; display:flex; gap:12px; flex-wrap:wrap; font-size:12px;">
                 <span><strong>Tema/Proposta:</strong> ${formatarNota(r.nota_a)}</span>
                 <span><strong>Norma-padrão:</strong> ${formatarNota(r.nota_b)}</span>
                 <span><strong>Coerência/Coesão:</strong> ${formatarNota(r.nota_c)}</span>
                 <span><strong>${escapeHtml(r.criterio_d_label || 'Argumentação')}:</strong> ${formatarNota(r.nota_d)}</span>
               </div>
-              ${r.motivo_zero ? `<div style="margin-top:6px; font-size:12px; color:#991b1b;"><strong>Motivo do zero:</strong> \${escapeHtml(r.motivo_zero)}</div>` : ''}
-              ${r.observacoes ? `<div style="margin-top:8px; background:#fff; border:1px solid var(--border); padding:10px; border-radius:8px; font-size:13px;"><strong>Observações do corretor:</strong><br>\${escapeHtml(r.observacoes).replace(/\n/g,'<br>')}</div>` : ''}
+              ${r.motivo_zero ? `<div style="margin-top:6px; font-size:12px; color:#991b1b;"><strong>Motivo do zero:</strong> ${escapeHtml(r.motivo_zero)}</div>` : ''}
+              ${r.observacoes ? `<div style="margin-top:8px; background:#fff; border:1px solid var(--border); padding:10px; border-radius:8px; font-size:13px;"><strong>Observações do corretor:</strong><br>${escapeHtml(r.observacoes).replace(/\n/g,'<br>')}</div>` : ''}
               <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
                 <button class="btn btn-outline btn-sm" onclick="abrirEspelho('${r.id}')">Ver Espelho da Redação</button>
-                ${podeRecuperar ? `<button class="btn btn-primary btn-sm" onclick="iniciarRecuperacao('\${r.id}')">Enviar Recuperação (Maior Nota)</button>` : ''}
+                ${podeRecuperar ? `<button class="btn btn-primary btn-sm" onclick="iniciarRecuperacao('${r.id}')">Enviar Recuperação (Maior Nota)</button>` : ''}
               </div>
             ` : ''}
           </div>
@@ -1348,23 +1348,23 @@
       let corpo = '';
       if (r.tipo_envio === 'manuscrita' && r.imagem_file_id) {
         const src = await carregarImagemSegura(r.imagem_file_id, r.imagem_url);
-        corpo = `<img src="\${src}" style="max-width:100%; border:1px solid var(--border); border-radius:8px;">`;
+        corpo = `<img src="${src}" style="max-width:100%; border:1px solid var(--border); border-radius:8px;">`;
       } else {
         corpo = `<div style="background:#fffdf7; border:1px solid #d6d3d1; padding:16px; border-radius:8px; white-space:pre-wrap; line-height:1.6; font-family:Georgia,serif;">
-          \${r.titulo_redacao ? `<h4 style="text-align:center; margin-bottom:10px;">${escapeHtml(r.titulo_redacao)}</h4>` : ''}
-          \${escapeHtml(r.texto)}
+          ${r.titulo_redacao ? `<h4 style="text-align:center; margin-bottom:10px;">${escapeHtml(r.titulo_redacao)}</h4>` : ''}
+          ${escapeHtml(r.texto)}
         </div>`;
       }
 
       div.innerHTML = `
         <div style="margin-bottom:12px; font-size:13px;">
-          <strong>A) Tema/Proposta:</strong> \${formatarNota(r.nota_a)} |
-          <strong>B) Norma-padrão:</strong> \${formatarNota(r.nota_b)} |
-          <strong>C) Coerência/Coesão:</strong> \${formatarNota(r.nota_c)} |
+          <strong>A) Tema/Proposta:</strong> ${formatarNota(r.nota_a)} |
+          <strong>B) Norma-padrão:</strong> ${formatarNota(r.nota_b)} |
+          <strong>C) Coerência/Coesão:</strong> ${formatarNota(r.nota_c)} |
           <strong>D) ${escapeHtml(r.criterio_d_label || 'Argumentação')}:</strong> ${formatarNota(r.nota_d)}
         </div>
-        \${r.observacoes ? `<div style="margin-bottom:12px; padding:10px; background:var(--accent-soft); border-radius:8px; font-size:13px;"><strong>Comentário:</strong> ${escapeHtml(r.observacoes).replace(/\n/g,'<br>')}</div>` : ''}
-        \${corpo}
+        ${r.observacoes ? `<div style="margin-bottom:12px; padding:10px; background:var(--accent-soft); border-radius:8px; font-size:13px;"><strong>Comentário:</strong> ${escapeHtml(r.observacoes).replace(/\n/g,'<br>')}</div>` : ''}
+        ${corpo}
       `;
     }
 
@@ -1409,8 +1409,8 @@
       const totalPend = state.redacoes.filter(r => r.status !== 'corrigida').length;
 
       let html = `
-        <button class="turma-pill \${state.turmaSelecionada === 'TODAS' ? 'active' : ''}" onclick="selecionarTurma('TODAS')">
-          Minhas Turmas <span class="pill-count">\${totalPend} pend.</span>
+        <button class="turma-pill ${state.turmaSelecionada === 'TODAS' ? 'active' : ''}" onclick="selecionarTurma('TODAS')">
+          Minhas Turmas <span class="pill-count">${totalPend} pend.</span>
         </button>
       `;
 
@@ -1418,8 +1418,8 @@
         const pend = state.redacoes.filter(r => r.turma_id === t.id && r.status !== 'corrigida').length;
         html += `
           <button class="turma-pill ${state.turmaSelecionada === t.id ? 'active' : ''}" onclick="selecionarTurma('${t.id}')">
-            ${escapeHtml(t.nome)}${t.escola ? `<small style="opacity:0.75;">(${escapeHtml(t.escola)})</small>` : ''}
-            <span class="pill-count">\${pend} pend.</span>
+            ${escapeHtml(t.nome)} ${t.escola ? `<small style="opacity:0.75;">(${escapeHtml(t.escola)})</small>` : ''}
+            <span class="pill-count">${pend} pend.</span>
           </button>
         `;
       });
@@ -1437,7 +1437,7 @@
       const selP = document.getElementById('filtroProposta');
       const valP = selP.value;
       selP.innerHTML = '<option value="">Todas as minhas propostas</option>' +
-        state.propostas.map(p => `<option value="\${p.id}">Proposta ${p.numero}:${escapeHtml(String(p.titulo || '').substring(0, 38))}</option>`).join('');
+        state.propostas.map(p => `<option value="${p.id}">Proposta ${p.numero}: ${escapeHtml(String(p.titulo || '').substring(0, 38))}</option>`).join('');
       selP.value = valP;
 
       const selAT = document.getElementById('filtroAlunosTurma');
@@ -1456,7 +1456,7 @@
       const baseTurma = obterRedacoesDaTurmaAtual();
       const turmaObj = state.turmas.find(t => t.id === state.turmaSelecionada);
       document.getElementById('tituloTabelaTurma').textContent = turmaObj
-        ? `Fila de Correção — \${turmaObj.nome}`
+        ? `Fila de Correção — ${turmaObj.nome}`
         : 'Fila de Correção — Minhas Turmas';
 
       const corr = baseTurma.filter(r => r.status === 'corrigida');
@@ -1488,25 +1488,26 @@
         const recOn = Boolean(r.recuperacao_habilitada);
         return `
           <tr>
-            <td>\${escapeHtml(r.data_envio || '')}</td>
+            <td>${escapeHtml(r.data_envio || '')}</td>
             <td>
               <div class="aluno-row-identity">
-                \${montarAvatarAlunoHtml(r.aluno_foto, r.aluno_nome)}
+                ${montarAvatarAlunoHtml(r.aluno_foto, r.aluno_nome)}
                 <div>
-                  <strong>\${escapeHtml(r.aluno_nome)}</strong><br>
-                  <small style="color:var(--ink-muted);">\${escapeHtml(r.aluno_email || '')}</small>
+                  <strong>${escapeHtml(r.aluno_nome)}</strong><br>
+                  <small style="color:var(--ink-muted);">${escapeHtml(r.aluno_email || '')}</small>
                 </div>
               </div>
             </td>
-            <td>\${escapeHtml(r.turma || '')}</td>
+            <td>${escapeHtml(r.turma || '')}</td>
             <td>
-              ${escapeHtml(r.proposta_titulo \vert{}\vert{} '')}${ehRec ? `<br><span class="badge badge-rec">Recuperação (T${r.tentativa})</span>` : ''}
+              ${escapeHtml(r.proposta_titulo || '')}
+              ${ehRec ? `<br><span class="badge badge-rec">Recuperação (T${r.tentativa})</span>` : ''}
             </td>
-            <td>\${r.tipo_envio === 'manuscrita' ? 'Manuscrita' : 'Digitada'}</td>
+            <td>${r.tipo_envio === 'manuscrita' ? 'Manuscrita' : 'Digitada'}</td>
             <td><span class="badge ${r.status === 'corrigida' ? 'badge-corrigida' : 'badge-pendente'}">${r.status === 'corrigida' ? 'Corrigida' : 'Pendente'}</span></td>
-            <td><strong>\${r.status === 'corrigida' ? formatarNota(r.nota_total) : '—'}</strong></td>
+            <td><strong>${r.status === 'corrigida' ? formatarNota(r.nota_total) : '—'}</strong></td>
             <td>
-              \${!ehRec ? `
+              ${!ehRec ? `
                 <button class="btn ${recOn ? 'btn-success' : 'btn-outline'} btn-sm" onclick="toggleRecuperacao('${r.id}', ${!recOn})">
                   ${recOn ? 'Liberada' : 'Liberar'}
                 </button>
@@ -1545,7 +1546,7 @@
         r.data_envio, r.aluno_nome, r.aluno_email, r.turma, r.proposta_titulo, r.tentativa || 1,
         r.status, r.nota_a, r.nota_b, r.nota_c, r.nota_d, r.criterio_d_label,
         r.nota_professor ?? r.nota_total, r.nota_ia, r.nota_total, r.motivo_zero, r.observacoes
-      ].map(v => `"\${String(v ?? '').replace(/"/g, '""')}"`).join(';'));
+      ].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';'));
 
       const blob = new Blob(['\uFEFF' + [headers.join(';'), ...linhas].join('\n')], { type: 'text/csv;charset=utf-8;' });
       const a = document.createElement('a');
@@ -1560,20 +1561,30 @@
     function construirGradeBotoes(letra, containerId) {
       document.getElementById(containerId).innerHTML = SCORES.map(val => `
         <label class="score-opt" data-crit="${letra}" data-val="${val}">
-          <span>\${val.toFixed(1).replace('.', ',')}</span>
-          <input type="radio" name="nota_${letra}" value="${val}" onchange="selecionarNota('${letra}',${val})">
+          <span>${val.toFixed(1).replace('.', ',')}</span>
+          <input type="radio" name="nota_${letra}" value="${val}" onchange="selecionarNota('${letra}', ${val})">
         </label>
       `).join('');
     }
 
     function selecionarNota(letra, val) {
-      document.querySelectorAll(`.score-opt[data-crit="${letra}"]`).forEach(el => { el.classList.toggle('selected', Number(el.dataset.val) === Number(val)); }); recalcularTotal(); }  function obterNota(letra) { const c = document.querySelector(`input[name="nota_${letra}"]:checked`);
+      document.querySelectorAll(`.score-opt[data-crit="${letra}"]`).forEach(el => {
+        el.classList.toggle('selected', Number(el.dataset.val) === Number(val));
+      });
+      recalcularTotal();
+    }
+
+    function obterNota(letra) {
+      const c = document.querySelector(`input[name="nota_${letra}"]:checked`);
       return c ? Number(c.value) : 0;
     }
 
     function definirNota(letra, val) {
       const valido = val !== '' && val !== null && val !== undefined;
-      document.querySelectorAll(`input[name="nota_${letra}"]`).forEach(i => { i.checked = valido && Number(i.value) === Number(val); }); document.querySelectorAll(`.score-opt[data-crit="${letra}"]`).forEach(el => {
+      document.querySelectorAll(`input[name="nota_${letra}"]`).forEach(i => {
+        i.checked = valido && Number(i.value) === Number(val);
+      });
+      document.querySelectorAll(`.score-opt[data-crit="${letra}"]`).forEach(el => {
         el.classList.toggle('selected', valido && Number(el.dataset.val) === Number(val));
       });
     }
@@ -1611,9 +1622,10 @@
       const p = r.parecer_ia || {};
       box.innerHTML = `
         <div style="margin-bottom:6px;">
-          <strong>Nota da IA:</strong> ${formatarNota(notaIA)} / 10,0${p.resumo ? `<div style="margin-top:4px; color:var(--ink-secondary);">${escapeHtml(p.resumo)}</div>` : ''}
-          \${p.pontos_fortes ? `<div style="margin-top:4px;"><strong>Pontos fortes:</strong> ${escapeHtml(p.pontos_fortes)}</div>` : ''}
-          \${p.pontos_melhoria ? `<div style="margin-top:4px;"><strong>Ajustes sugeridos:</strong> ${escapeHtml(p.pontos_melhoria)}</div>` : ''}
+          <strong>Nota da IA:</strong> ${formatarNota(notaIA)} / 10,0
+          ${p.resumo ? `<div style="margin-top:4px; color:var(--ink-secondary);">${escapeHtml(p.resumo)}</div>` : ''}
+          ${p.pontos_fortes ? `<div style="margin-top:4px;"><strong>Pontos fortes:</strong> ${escapeHtml(p.pontos_fortes)}</div>` : ''}
+          ${p.pontos_melhoria ? `<div style="margin-top:4px;"><strong>Ajustes sugeridos:</strong> ${escapeHtml(p.pontos_melhoria)}</div>` : ''}
         </div>
         <label style="display:flex; align-items:center; gap:6px; margin-top:8px; font-weight:700; cursor:pointer;">
           <input type="checkbox" id="chkMediaIA" onchange="recalcularTotal()">
@@ -1672,9 +1684,9 @@
       atualizarTransformacao();
       navegar('correcao');
 
-      document.getElementById('viewerTitle').textContent = `\${r.aluno_nome} (${r.turma}) —${r.proposta_titulo || ''}`;
+      document.getElementById('viewerTitle').textContent = `${r.aluno_nome} (${r.turma}) — ${r.proposta_titulo || ''}`;
       document.getElementById('corrAlunoNome').textContent = r.aluno_nome;
-      document.getElementById('corrAlunoMeta').textContent = `${r.turma} •${r.aluno_email || ''}`;
+      document.getElementById('corrAlunoMeta').textContent = `${r.turma} • ${r.aluno_email || ''}`;
 
       const av = document.getElementById('corrAlunoAvatar');
       if (r.aluno_foto) {
@@ -1688,15 +1700,15 @@
 
       document.getElementById('corrPropostaRadios').innerHTML = state.propostas.map(p => `
         <label style="display:flex; align-items:center; gap:5px; cursor:pointer; font-weight:600;">
-          <input type="radio" name="corrProposta" value="\${p.id}" ${p.id === r.proposta_id ? 'checked' : ''} onchange="trocarPropCorrecao('${p.id}')">
-          Prop. \${p.numero}
+          <input type="radio" name="corrProposta" value="${p.id}" ${p.id === r.proposta_id ? 'checked' : ''} onchange="trocarPropCorrecao('${p.id}')">
+          Prop. ${p.numero}
         </label>
       `).join('');
 
       document.getElementById('selectCriterioD').value = r.criterio_d_label || 'Argumentação';
       document.getElementById('corrObservacoes').value = r.observacoes || '';
 
-      const mRadio = document.querySelector(`input[name="motivoZero"][value="\${r.motivo_zero || ''}"]`)
+      const mRadio = document.querySelector(`input[name="motivoZero"][value="${r.motivo_zero || ''}"]`)
         || document.querySelector('input[name="motivoZero"][value=""]');
       mRadio.checked = true;
 
@@ -1715,17 +1727,17 @@
       if (r.tipo_envio === 'manuscrita' && (r.imagem_file_id || r.imagem_url)) {
         content.innerHTML = '<div style="padding:40px;">Carregando folha manuscrita...</div>';
         const src = await carregarImagemSegura(r.imagem_file_id, r.imagem_url);
-        content.innerHTML = `<img id="imgFolha" class="manuscrita-img" src="\${src}">`;
+        content.innerHTML = `<img id="imgFolha" class="manuscrita-img" src="${src}">`;
         document.getElementById('imgFolha').onload = redimensionarCanvas;
       } else {
         const nums = Array.from({ length: 30 }, (_, i) => String(i + 1).padStart(2, '0')).join('\n');
         content.innerHTML = `
           <div class="folha-pautada">
             <div class="folha-header">
-              <span><strong>ALUNO(A):</strong> \${escapeHtml(r.aluno_nome)}</span>
-              <span><strong>TURMA:</strong> \${escapeHtml(r.turma)}</span>
+              <span><strong>ALUNO(A):</strong> ${escapeHtml(r.aluno_nome)}</span>
+              <span><strong>TURMA:</strong> ${escapeHtml(r.turma)}</span>
             </div>
-            <div class="folha-titulo">\${escapeHtml(r.titulo_redacao || 'Sem título')}</div>
+            <div class="folha-titulo">${escapeHtml(r.titulo_redacao || 'Sem título')}</div>
             <div class="folha-linhas"><div class="folha-numeros">${nums}</div>${escapeHtml(r.texto || '')}</div>
           </div>
         `;
@@ -1742,7 +1754,7 @@
       if (!state.redacaoAtualId) return;
       const motivo_zero = document.querySelector('input[name="motivoZero"]:checked')?.value || '';
       if (!motivo_zero) {
-        const falta = ['A', 'B', 'C', 'D'].some(l => !document.querySelector(`input[name="nota_\${l}"]:checked`));
+        const falta = ['A', 'B', 'C', 'D'].some(l => !document.querySelector(`input[name="nota_${l}"]:checked`));
         if (falta) return mostrarToast('Assinale uma nota em todos os 4 critérios (ou marque Motivo do Zero).', 'error');
       }
 
@@ -1894,30 +1906,30 @@
           <div style="border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:12px; background:#faf6ef;">
             <div class="grid-3">
               <div class="field"><label>Proposta Nº</label><input type="number" value="${p.numero}" onchange="state.propostas[${idx}].numero=Number(this.value)"></div>
-              <div class="field"><label>Gênero</label><input type="text" value="${escapeHtml(p.genero \vert{}\vert{} '')}" onchange="state.propostas[${idx}].genero=this.value"></div>
+              <div class="field"><label>Gênero</label><input type="text" value="${escapeHtml(p.genero || '')}" onchange="state.propostas[${idx}].genero=this.value"></div>
               <div class="field">
                 <label>Critério D</label>
-                <select onchange="state.propostas[\${idx}].criterio_d_label=this.value">
-                  <option value="Argumentação" \${p.criterio_d_label === 'Argumentação' ? 'selected' : ''}>Argumentação</option>
-                  <option value="Informatividade" \${p.criterio_d_label === 'Informatividade' ? 'selected' : ''}>Informatividade</option>
-                  <option value="Narratividade" \${p.criterio_d_label === 'Narratividade' ? 'selected' : ''}>Narratividade</option>
+                <select onchange="state.propostas[${idx}].criterio_d_label=this.value">
+                  <option value="Argumentação" ${p.criterio_d_label === 'Argumentação' ? 'selected' : ''}>Argumentação</option>
+                  <option value="Informatividade" ${p.criterio_d_label === 'Informatividade' ? 'selected' : ''}>Informatividade</option>
+                  <option value="Narratividade" ${p.criterio_d_label === 'Narratividade' ? 'selected' : ''}>Narratividade</option>
                 </select>
               </div>
             </div>
-            <div class="field"><label>Tema / Título</label><input type="text" value="${escapeHtml(p.titulo \vert{}\vert{} '')}" onchange="state.propostas[${idx}].titulo=this.value"></div>
-            <div class="field"><label>Instrução</label><input type="text" value="${escapeHtml(p.descricao \vert{}\vert{} '')}" onchange="state.propostas[${idx}].descricao=this.value"></div>
+            <div class="field"><label>Tema / Título</label><input type="text" value="${escapeHtml(p.titulo || '')}" onchange="state.propostas[${idx}].titulo=this.value"></div>
+            <div class="field"><label>Instrução</label><input type="text" value="${escapeHtml(p.descricao || '')}" onchange="state.propostas[${idx}].descricao=this.value"></div>
             <div class="field">
               <label>Minhas turmas com acesso a esta proposta</label>
               <div class="checkbox-turmas">
                 <label><input type="checkbox" ${todas ? 'checked' : ''} onchange="definirTurmaProposta(${idx}, 'TODAS', this.checked)"> <strong>Todas as minhas turmas</strong></label>
-                \${state.turmas.map(t => `
+                ${state.turmas.map(t => `
                   <label><input type="checkbox" ${!todas && selecionadas.includes(t.id) ? 'checked' : ''} onchange="definirTurmaProposta(${idx}, '${t.id}', this.checked)"> ${escapeHtml(t.nome)}</label>
                 `).join('')}
               </div>
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <label style="font-size:13px;"><input type="checkbox" ${p.ativa !== false && String(p.ativa).toUpperCase() !== 'FALSE' ? 'checked' : ''} onchange="state.propostas[${idx}].ativa=this.checked"> Proposta ativa</label>
-              <button class="btn btn-danger btn-sm" onclick="state.propostas.splice(\${idx},1); renderizarEditorPropostas()">Remover</button>
+              <button class="btn btn-danger btn-sm" onclick="state.propostas.splice(${idx},1); renderizarEditorPropostas()">Remover</button>
             </div>
           </div>
         `;
@@ -1969,13 +1981,13 @@
       box.innerHTML = state.turmas.map((t, idx) => `
         <div style="border:1px solid var(--border); border-radius:10px; padding:12px; margin-bottom:10px; background:#faf6ef;">
           <div class="grid-3">
-            <div class="field"><label>Nome da Turma</label><input type="text" value="${escapeHtml(t.nome \vert{}\vert{} '')}" onchange="state.turmas[${idx}].nome=this.value"></div>
-            <div class="field"><label>Escola / Instituição</label><input type="text" value="${escapeHtml(t.escola \vert{}\vert{} '')}" onchange="state.turmas[${idx}].escola=this.value"></div>
-            <div class="field"><label>Código de Acesso (para alunos)</label><input type="text" value="${escapeHtml(t.codigo_acesso \vert{}\vert{} '')}" style="text-transform:uppercase;" onchange="state.turmas[${idx}].codigo_acesso=this.value.toUpperCase()"></div>
+            <div class="field"><label>Nome da Turma</label><input type="text" value="${escapeHtml(t.nome || '')}" onchange="state.turmas[${idx}].nome=this.value"></div>
+            <div class="field"><label>Escola / Instituição</label><input type="text" value="${escapeHtml(t.escola || '')}" onchange="state.turmas[${idx}].escola=this.value"></div>
+            <div class="field"><label>Código de Acesso (para alunos)</label><input type="text" value="${escapeHtml(t.codigo_acesso || '')}" style="text-transform:uppercase;" onchange="state.turmas[${idx}].codigo_acesso=this.value.toUpperCase()"></div>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <label style="font-size:13px;"><input type="checkbox" ${t.ativa !== false && String(t.ativa).toUpperCase() !== 'FALSE' ? 'checked' : ''} onchange="state.turmas[${idx}].ativa=this.checked"> Turma ativa para cadastros</label>
-            <button class="btn btn-danger btn-sm" onclick="state.turmas.splice(\${idx},1); renderizarEditorTurmas()">Remover</button>
+            <button class="btn btn-danger btn-sm" onclick="state.turmas.splice(${idx},1); renderizarEditorTurmas()">Remover</button>
           </div>
         </div>
       `).join('');
@@ -2020,20 +2032,20 @@
         <tr>
           <td>
             <div class="aluno-row-identity">
-              \${montarAvatarAlunoHtml(a.foto, a.nome)}
-              <strong>\${escapeHtml(a.nome)}</strong>
+              ${montarAvatarAlunoHtml(a.foto, a.nome)}
+              <strong>${escapeHtml(a.nome)}</strong>
             </div>
           </td>
-          <td>\${escapeHtml(a.email)}</td>
-          <td>\${escapeHtml(a.turma_nome)}</td>
-          <td>\${escapeHtml(a.data_cadastro || '')}</td>
+          <td>${escapeHtml(a.email)}</td>
+          <td>${escapeHtml(a.turma_nome)}</td>
+          <td>${escapeHtml(a.data_cadastro || '')}</td>
           <td><button class="btn btn-outline btn-sm" onclick="resetarSenhaAluno('${a.id}', '${escapeHtml(a.nome)}')">Redefinir Senha</button></td>
         </tr>
       `).join('');
     }
 
     async function resetarSenhaAluno(alunoId, nome) {
-      const nova = prompt(`Digite uma nova senha provisória (mín. 4 caracteres) para \${nome}:`);
+      const nova = prompt(`Digite uma nova senha provisória (mín. 4 caracteres) para ${nome}:`);
       if (!nova) return;
       mostrarLoading(true);
       try {
