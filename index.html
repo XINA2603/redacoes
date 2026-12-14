@@ -674,14 +674,14 @@
             <div class="score-grid" id="gridD"></div>
           </div>
 
-          <!-- AVALIAÇÃO ÀS CEGAS COM IA -->
+          <!-- PARECER TÉCNICO ÀS CEGAS (IA) -->
           <div class="crit-box">
             <div class="crit-header">
-              <span>2ª Avaliação às Cegas (IA)</span>
-              <button type="button" class="v-btn" onclick="rodarAvaliacaoIA()">Avaliar com IA</button>
+              <span>Parecer Técnico às Cegas (IA)</span>
+              <button type="button" class="v-btn" onclick="rodarAvaliacaoIA()">Gerar parecer às cegas</button>
             </div>
             <div id="painelIA" class="blind-box" style="margin:8px;">
-              Nenhuma avaliação da IA gerada ainda para esta redação.
+              Nenhum parecer técnico gerado ainda para esta redação.
             </div>
           </div>
 
@@ -1369,7 +1369,7 @@
     }
 
     /* =========================================================================
-       PROFESSOR — TURMAS, FILA, RECUPERAÇÃO E IA ÀS CEGAS
+       PROFESSOR — TURMAS, FILA, RECUPERAÇÃO E PARECER ÀS CEGAS
        ========================================================================= */
     async function carregarPainelProfessor() {
       mostrarLoading(true);
@@ -1541,7 +1541,7 @@
 
     function exportarCSV() {
       const lista = obterRedacoesDaTurmaAtual();
-      const headers = ['Data', 'Aluno', 'Email', 'Turma', 'Proposta', 'Tentativa', 'Status', 'Nota_A', 'Nota_B', 'Nota_C', 'Nota_D', 'Criterio_D', 'Nota_Professor', 'Nota_IA', 'Nota_Total', 'Motivo_Zero', 'Observacoes'];
+      const headers = ['Data', 'Aluno', 'Email', 'Turma', 'Proposta', 'Tentativa', 'Status', 'Nota_A', 'Nota_B', 'Nota_C', 'Nota_D', 'Criterio_D', 'Nota_Professor', 'Nota_Parecer_IA', 'Nota_Total', 'Motivo_Zero', 'Observacoes'];
       const linhas = lista.map(r => [
         r.data_envio, r.aluno_nome, r.aluno_email, r.turma, r.proposta_titulo, r.tentativa || 1,
         r.status, r.nota_a, r.nota_b, r.nota_c, r.nota_d, r.criterio_d_label,
@@ -1556,7 +1556,7 @@
     }
 
     /* =========================================================================
-       CORRETOR + AVALIAÇÃO ÀS CEGAS COM IA
+       CORRETOR + PARECER TÉCNICO ÀS CEGAS (IA)
        ========================================================================= */
     function construirGradeBotoes(letra, containerId) {
       document.getElementById(containerId).innerHTML = SCORES.map(val => `
@@ -1604,15 +1604,15 @@
       if (!box || !r) return;
       const temIA = r.nota_ia !== '' && r.nota_ia !== null && !isNaN(Number(r.nota_ia));
       if (!temIA) {
-        box.innerHTML = 'Nenhuma avaliação da IA gerada ainda para esta redação.';
+        box.innerHTML = 'Nenhum parecer técnico gerado ainda para esta redação.';
         return;
       }
 
       if (!state.iaReveladaSessao && !r.ia_revelada) {
         box.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-            <span><strong>Avaliação às cegas registrada</strong> (oculta para evitar viés antes da sua correção).</span>
-            <button type="button" class="btn btn-outline btn-sm" onclick="revelarAvaliacaoIA()">Revelar 2ª Avaliação</button>
+            <span><strong>Parecer às cegas registrado</strong> (oculto para não influenciar sua leitura).</span>
+            <button type="button" class="btn btn-outline btn-sm" onclick="revelarAvaliacaoIA()">Comparar com minha avaliação</button>
           </div>
         `;
         return;
@@ -1622,14 +1622,14 @@
       const p = r.parecer_ia || {};
       box.innerHTML = `
         <div style="margin-bottom:6px;">
-          <strong>Nota da IA:</strong> ${formatarNota(notaIA)} / 10,0
+          <strong>Nota de referência do parecer:</strong> ${formatarNota(notaIA)} / 10,0
           ${p.resumo ? `<div style="margin-top:4px; color:var(--ink-secondary);">${escapeHtml(p.resumo)}</div>` : ''}
           ${p.pontos_fortes ? `<div style="margin-top:4px;"><strong>Pontos fortes:</strong> ${escapeHtml(p.pontos_fortes)}</div>` : ''}
           ${p.pontos_melhoria ? `<div style="margin-top:4px;"><strong>Ajustes sugeridos:</strong> ${escapeHtml(p.pontos_melhoria)}</div>` : ''}
         </div>
         <label style="display:flex; align-items:center; gap:6px; margin-top:8px; font-weight:700; cursor:pointer;">
           <input type="checkbox" id="chkMediaIA" onchange="recalcularTotal()">
-          Somar e dividir com minha nota ((Professor + IA) ÷ 2)
+          Compor nota final com o parecer ((Minha nota + Parecer) ÷ 2)
         </label>
       `;
     }
@@ -1644,13 +1644,13 @@
       if (!state.redacaoAtualId) return;
       mostrarLoading(true);
       try {
-        await chamarAPI('avaliarComIA', { token: state.token, redacaoId: state.redacaoAtualId });
+        await chamarAPI('gerarParecerIA', { token: state.token, redacaoId: state.redacaoAtualId });
         await carregarPainelProfessor();
         const rAtual = state.redacoes.find(x => x.id === state.redacaoAtualId);
         renderizarPainelIA(rAtual);
-        mostrarToast('Avaliação às cegas da IA concluída!', 'success');
+        mostrarToast('Parecer técnico às cegas gerado!', 'success');
       } catch (err) {
-        mostrarToast('Erro na IA: ' + err.message, 'error');
+        mostrarToast('Erro ao gerar parecer: ' + err.message, 'error');
       } finally {
         mostrarLoading(false);
       }
