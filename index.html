@@ -24,6 +24,8 @@
       --forest-hover: #175739;
       --sapphire: #234f82;
       --sapphire-hover: #1b3d65;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
       --border: #dfd7c8;
       --shadow-soft: 0 6px 22px rgba(30, 36, 43, 0.06);
     }
@@ -245,6 +247,221 @@
     .blind-box {
       background: #faf6ef; border: 1px dashed #b9ae9b; border-radius: 8px;
       padding: 10px; font-size: 12px;
+    }
+
+    /* =========================================================================
+       ESPAÇO LÚDICO & MANUAL INTERATIVO DO ALUNO
+       ========================================================================= */
+    .student-playground {
+      margin-top: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .playground-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .playground-divider::before,
+    .playground-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Manual Interativo / Vídeo Simulado em Loop */
+    .manual-player {
+      background: linear-gradient(145deg, #1e242b 0%, #2a333d 100%);
+      color: #fffaf5;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #374151;
+      box-shadow: 0 14px 34px rgba(30, 36, 43, 0.16);
+    }
+    .manual-topbar {
+      background: rgba(0, 0, 0, 0.28);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .manual-dots { display: flex; align-items: center; gap: 6px; }
+    .manual-dot { width: 10px; height: 10px; border-radius: 999px; background: #ef4444; }
+    .manual-dot:nth-child(2) { background: #f59e0b; }
+    .manual-dot:nth-child(3) { background: #10b981; }
+    .manual-live-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(143, 45, 39, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      letter-spacing: 0.04em;
+    }
+
+    .manual-stage {
+      padding: 24px 22px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: center;
+      min-height: 230px;
+    }
+    @media (max-width: 820px) {
+      .manual-stage { grid-template-columns: 1fr; }
+    }
+    .manual-step-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #fca5a5;
+      margin-bottom: 6px;
+    }
+    .manual-stage h3 {
+      font-size: 21px;
+      color: #fffaf5;
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+    .manual-stage p {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #d1d5db;
+      margin-bottom: 12px;
+    }
+    .manual-tip-box {
+      background: rgba(255, 255, 255, 0.08);
+      border-left: 3px solid #f59e0b;
+      padding: 9px 12px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      color: #fef3c7;
+    }
+
+    .manual-screen-mock {
+      background: #fffdf9;
+      color: var(--ink-primary);
+      border-radius: 10px;
+      padding: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+      animation: fadeSlideIn 0.35s ease;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .manual-progress-track {
+      height: 4px;
+      background: rgba(255, 255, 255, 0.14);
+      width: 100%;
+    }
+    .manual-progress-fill {
+      height: 100%;
+      background: #f59e0b;
+      width: 0%;
+      transition: width 0.25s linear;
+    }
+
+    .manual-controls {
+      padding: 12px 18px;
+      background: rgba(0, 0, 0, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .manual-step-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .m-step-btn {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.06);
+      color: #e5e7eb;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .m-step-btn.active {
+      background: #fffaf5;
+      color: var(--accent-editorial);
+      border-color: #fffaf5;
+      font-weight: 700;
+    }
+
+    /* Conquistas & Ferramentas Lúdicas */
+    .achievements-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 760px) { .achievements-grid { grid-template-columns: 1fr; } }
+
+    .badge-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      background: #faf6ef;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      opacity: 0.55;
+      transition: all 0.2s ease;
+    }
+    .badge-card.unlocked {
+      opacity: 1;
+      background: #fffdf9;
+      border-color: #cbd5e1;
+      box-shadow: 0 3px 10px rgba(31, 111, 74, 0.08);
+    }
+    .badge-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: #e6dfd1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .badge-card.unlocked .badge-icon {
+      background: #dcfce7;
+    }
+
+    .inspira-box {
+      background: #faf6ef;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 8px;
+    }
+    .checklist-pre {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13px;
+      margin-top: 6px;
+    }
+    .checklist-pre label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
     }
 
     /* TELA DE CORREÇÃO */
@@ -554,6 +771,84 @@
         </div>
         <div id="listaRedacoesAluno"></div>
       </div>
+
+      <!-- SEÇÃO LÚDICA E MANUAL INTERATIVO PARA O ALUNO -->
+      <div class="student-playground">
+        <div class="playground-divider">Guia Interativo &amp; Oficina de Escrita</div>
+
+        <!-- 1. MANUAL INTERATIVO ANIMADO EM LOOP (VÍDEO DEMONSTRATIVO) -->
+        <div class="manual-player">
+          <div class="manual-topbar">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div class="manual-dots">
+                <span class="manual-dot"></span>
+                <span class="manual-dot"></span>
+                <span class="manual-dot"></span>
+              </div>
+              <strong style="font-size:13px;">Manual Interativo: Como funciona o Caderno de Redações</strong>
+            </div>
+            <span id="manualStatusBadge" class="manual-live-pill">DEMONSTRAÇÃO EM LOOP</span>
+          </div>
+
+          <div id="manualStageContent" class="manual-stage"></div>
+
+          <div class="manual-progress-track">
+            <div id="manualProgressFill" class="manual-progress-fill"></div>
+          </div>
+
+          <div class="manual-controls">
+            <div class="manual-step-pills" id="manualStepPills"></div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="m-step-btn" onclick="mudarPassoManual(-1)">◀ Anterior</button>
+              <button type="button" id="btnManualPlayPause" class="m-step-btn" onclick="alternarPlayManual()">❚❚ Pausar</button>
+              <button type="button" class="m-step-btn" onclick="mudarPassoManual(1)">Próximo ▶</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. CONQUISTAS DO ALUNO + FERRAMENTAS LÚDICAS -->
+        <div class="grid-2">
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-title">
+              <span>Minhas Conquistas de Escrita</span>
+              <span id="conquistasContador" class="badge badge-corrigida">0 / 6</span>
+            </div>
+            <p style="font-size:12.5px; color:var(--ink-secondary); margin-bottom:12px;">
+              Desbloqueie selos conforme envia seus textos, domina os critérios de correção e realiza reescritas.
+            </p>
+            <div id="gridConquistasAluno" class="achievements-grid"></div>
+          </div>
+
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-title">
+              <span>Inspira-Texto &amp; Checklist</span>
+            </div>
+            <p style="font-size:12.5px; color:var(--ink-secondary); margin-bottom:10px;">
+              Travou no meio do parágrafo? Sorteie um conectivo ou uma referência para enriquecer seu texto:
+            </p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="sortearInspiracao('conectivo')">Sortear Conectivo</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="sortearInspiracao('repertorio')">Sortear Repertório</button>
+            </div>
+            <div id="boxInspiracaoAluno" class="inspira-box">
+              <strong style="font-size:12px; color:var(--accent-editorial);">Dica rápida de coesão:</strong>
+              <p style="font-size:13px; margin-top:4px; line-height:1.5;">
+                Clique em um dos botões acima para gerar sugestões prontas de conectivos ou referências literárias e filosóficas.
+              </p>
+            </div>
+
+            <div style="margin-top:14px; border-top:1px solid var(--border); padding-top:12px;">
+              <strong style="font-size:12.5px;">Checklist antes de enviar:</strong>
+              <div class="checklist-pre">
+                <label><input type="checkbox"> Respondi integralmente ao tema e ao gênero pedidos?</label>
+                <label><input type="checkbox"> Cada parágrafo tem ideia principal e conectivo de ligação?</label>
+                <label><input type="checkbox"> Revisei acentuação, pontuação e concordância verbal?</label>
+                <label><input type="checkbox"> Se for foto manuscrita, a letra está nítida e bem iluminada?</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -851,6 +1146,229 @@
       cacheImagens: {}
     };
 
+    /* =========================================================================
+       MANUAL INTERATIVO ANIMADO & OFICINA LÚDICA DO ALUNO
+       ========================================================================= */
+    const PASSOS_MANUAL_ALUNO = [
+      {
+        tag: 'Passo 1 de 4 • Escolha da Proposta',
+        titulo: 'Leia o tema, o gênero e o Critério D',
+        descricao: 'Selecione a proposta ativa da sua turma. Observe se o Critério D exige Argumentação (texto dissertativo), Informatividade (texto expositivo) ou Narratividade (crônica/conto).',
+        dica: 'Dica: Antes de começar, sublinhe as palavras-chave do comando para não fugir do recorte temático.',
+        mockHtml: `
+          <div style="font-size:11px; font-weight:700; color:#8f2d27; text-transform:uppercase; margin-bottom:4px;">Proposta Selecionada</div>
+          <div style="font-weight:700; font-size:14px; margin-bottom:6px;">Proposta 1: Os impactos da IA na formação escolar</div>
+          <div style="font-size:12px; color:#525b66; background:#f4efe6; padding:8px; border-radius:6px; margin-bottom:8px;">
+            Gênero: <strong>Dissertação-argumentativa</strong><br>
+            Critério D avaliado: <strong>Argumentação (0,0 a 2,5)</strong>
+          </div>
+          <span class="badge badge-corrigida">✓ Tema compreendido</span>
+        `
+      },
+      {
+        tag: 'Passo 2 de 4 • Produção e Envio',
+        titulo: 'Digite na plataforma ou fotografe sua folha',
+        descricao: 'Você pode escrever diretamente na caixa de texto — acompanhando a contagem de palavras e linhas — ou enviar uma foto nítida da sua redação manuscrita no caderno.',
+        dica: 'Dica: Se enviar foto, apoie a folha em local bem iluminado e enquadre todas as margens.',
+        mockHtml: `
+          <div style="display:flex; gap:6px; margin-bottom:8px;">
+            <span style="flex:1; text-align:center; padding:5px; border-radius:5px; background:#fdf2f0; border:1px solid #8f2d27; color:#8f2d27; font-size:11px; font-weight:700;">Digitar Redação</span>
+            <span style="flex:1; text-align:center; padding:5px; border-radius:5px; background:#f4efe6; color:#525b66; font-size:11px; font-weight:600;">Foto Manuscrita</span>
+          </div>
+          <div style="font-family:Georgia, serif; font-size:12.5px; line-height:1.5; background:#fff; border:1px solid #dfd7c8; padding:8px; border-radius:6px; margin-bottom:6px;">
+            “Na contemporaneidade, o avanço das ferramentas digitais transforma as práticas de leitura e escrita na escola...”
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:11px; color:#76808c;">
+            <span>284 palavras</span>
+            <span>~26 linhas estimadas</span>
+          </div>
+        `
+      },
+      {
+        tag: 'Passo 3 de 4 • Devolutiva & Espelho',
+        titulo: 'Acompanhe os 4 critérios e o Espelho',
+        descricao: 'Na aba "Minhas Redações e Notas", você vê sua nota detalhada por critério (A, B, C e D), lê os comentários do professor e abre o Espelho com as marcações feitas no texto.',
+        dica: 'Dica: Leia cada apontamento no Espelho antes de iniciar uma nova produção.',
+        mockHtml: `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="font-size:13px;">Resultado da Correção</strong>
+            <span class="badge badge-corrigida">Nota: 8,5 / 10,0</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:11.5px; margin-bottom:8px;">
+            <div style="background:#f4efe6; padding:6px; border-radius:5px;">A) Tema: <strong>2,5</strong></div>
+            <div style="background:#f4efe6; padding:6px; border-radius:5px;">B) Norma: <strong>2,0</strong></div>
+            <div style="background:#f4efe6; padding:6px; border-radius:5px;">C) Coesão: <strong>2,0</strong></div>
+            <div style="background:#f4efe6; padding:6px; border-radius:5px;">D) Argum.: <strong>2,0</strong></div>
+          </div>
+          <div style="font-size:11.5px; color:#234f82; font-weight:600;">🔍 Clique em "Ver Espelho" para ver as anotações</div>
+        `
+      },
+      {
+        tag: 'Passo 4 de 4 • Recuperação por Maior Nota',
+        titulo: 'Reescreva e evolua sem risco de baixar a nota',
+        descricao: 'Quando a recuperação estiver disponível, clique em "Enviar Recuperação". Seu texto anterior é carregado como base para você aprimorar e o sistema mantém sempre a MAIOR NOTA.',
+        dica: 'Regra de ouro: Se você tirou 5,5 e na recuperação alcançar 8,0, sua nota final passa a ser 8,0!',
+        mockHtml: `
+          <div style="font-size:12px; margin-bottom:8px;">
+            <span class="badge badge-rec">Recuperação (Tentativa 2)</span>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; background:#f4efe6; padding:8px 10px; border-radius:6px; font-size:12px; margin-bottom:8px;">
+            <span>Tentativa 1: <strong>5,5</strong></span>
+            <span>➔</span>
+            <span style="color:#1f6f4a;">Tentativa 2: <strong>8,0</strong></span>
+          </div>
+          <div style="font-size:12px; font-weight:700; color:#1f6f4a;">🏆 Nota final registrada: 8,0 (Maior Nota)</div>
+        `
+      }
+    ];
+
+    const BANCO_INSPIRACAO = {
+      conectivo: [
+        { titulo: 'Para introduzir o desenvolvimento', texto: '“Sob essa ótica, cabe analisar inicialmente como...” ou “Em primeiro plano, evidencia-se que...”' },
+        { titulo: 'Para contrapor ideias (oposição)', texto: '“Entretanto, observa-se um entrave significativo...” ou “Em contrapartida, a realidade escolar revela...”' },
+        { titulo: 'Para aprofundar causa e consequência', texto: '“Por conseguinte, tal cenário acentua...” ou “Dessa maneira, torna-se evidente o impacto de...”' },
+        { titulo: 'Para iniciar a conclusão / síntese', texto: '“Portanto, medidas articuladas são indispensáveis para...” ou “Infere-se, pois, que a superação desse desafio exige...”' },
+        { titulo: 'Para somar argumentos', texto: '“Ademais, outro fator determinante reside em...” ou “Outrossim, vale ressaltar que...”' }
+      ],
+      repertorio: [
+        { titulo: 'Paulo Freire (Educação e autonomia)', texto: '“Se a educação sozinha não transforma a sociedade, sem ela tampouco a sociedade muda.” — útil para temas sobre cidadania, leitura crítica e escola.' },
+        { titulo: 'Machado de Assis (Olhar crítico social)', texto: 'Em crônicas e romances como Memórias Póstumas de Brás Cubas, Machado ironiza aparências sociais e desigualdades — ótimo gancho para temas éticos e culturais.' },
+        { titulo: 'Zygmunt Bauman (Modernidade Líquida)', texto: 'O conceito de relações e informações “líquidas” ajuda a discutir redes sociais, imediatismo digital e fragilidade dos vínculos.' },
+        { titulo: 'Constituição Federal de 1988 (Art. 6º e Art. 205)', texto: 'Garante a educação, a cultura e a dignidade humana como direitos fundamentais — excelente base para cobrar políticas públicas na conclusão.' },
+        { titulo: 'Graciliano Ramos (Vidas Secas)', texto: 'A dificuldade de Fabiano em articular palavras mostra como o acesso à linguagem e à leitura é instrumento de emancipação e cidadania.' }
+      ]
+    };
+
+    let manualIndice = 0;
+    let manualPausado = false;
+    let manualProgresso = 0;
+    let manualTimer = null;
+
+    function iniciarManualInterativo() {
+      const pills = document.getElementById('manualStepPills');
+      if (!pills) return;
+
+      pills.innerHTML = PASSOS_MANUAL_ALUNO.map((p, i) => `
+        <button type="button" class="m-step-btn ${i === 0 ? 'active' : ''}" onclick="irParaPassoManual(${i})">
+          ${i + 1}. ${p.titulo.split(' ')[0]}
+        </button>
+      `).join('');
+
+      renderizarPassoManual();
+
+      if (manualTimer) clearInterval(manualTimer);
+      manualTimer = setInterval(() => {
+        if (manualPausado) return;
+        const viewAlunoAtiva = document.getElementById('view-aluno')?.classList.contains('active');
+        if (!viewAlunoAtiva) return;
+
+        manualProgresso += 2.5;
+        const bar = document.getElementById('manualProgressFill');
+        if (bar) bar.style.width = Math.min(100, manualProgresso) + '%';
+
+        if (manualProgresso >= 100) {
+          manualProgresso = 0;
+          manualIndice = (manualIndice + 1) % PASSOS_MANUAL_ALUNO.length;
+          renderizarPassoManual();
+        }
+      }, 150);
+    }
+
+    function renderizarPassoManual() {
+      const passo = PASSOS_MANUAL_ALUNO[manualIndice];
+      const stage = document.getElementById('manualStageContent');
+      if (!stage || !passo) return;
+
+      stage.innerHTML = `
+        <div>
+          <span class="manual-step-tag">${passo.tag}</span>
+          <h3>${passo.titulo}</h3>
+          <p>${passo.descricao}</p>
+          <div class="manual-tip-box">${passo.dica}</div>
+        </div>
+        <div class="manual-screen-mock">
+          ${passo.mockHtml}
+        </div>
+      `;
+
+      document.querySelectorAll('#manualStepPills .m-step-btn').forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === manualIndice);
+      });
+
+      const bar = document.getElementById('manualProgressFill');
+      if (bar) bar.style.width = manualProgresso + '%';
+    }
+
+    function irParaPassoManual(idx) {
+      manualIndice = idx;
+      manualProgresso = 0;
+      renderizarPassoManual();
+    }
+
+    function mudarPassoManual(delta) {
+      manualIndice = (manualIndice + delta + PASSOS_MANUAL_ALUNO.length) % PASSOS_MANUAL_ALUNO.length;
+      manualProgresso = 0;
+      renderizarPassoManual();
+    }
+
+    function alternarPlayManual() {
+      manualPausado = !manualPausado;
+      const btn = document.getElementById('btnManualPlayPause');
+      const badge = document.getElementById('manualStatusBadge');
+      if (btn) btn.textContent = manualPausado ? '▶ Continuar' : '❚❚ Pausar';
+      if (badge) badge.textContent = manualPausado ? 'PAUSADO' : 'DEMONSTRAÇÃO EM LOOP';
+    }
+
+    function renderizarConquistasAluno() {
+      const grid = document.getElementById('gridConquistasAluno');
+      const contador = document.getElementById('conquistasContador');
+      if (!grid) return;
+
+      const redacoes = state.redacoes || [];
+      const corrigidas = redacoes.filter(r => r.status === 'corrigida');
+
+      const temPrimeira = redacoes.length >= 1;
+      const temConstancia = redacoes.length >= 3;
+      const temNorma = corrigidas.some(r => Number(r.nota_b || 0) >= 2.0);
+      const temCoesao = corrigidas.some(r => Number(r.nota_c || 0) >= 2.0);
+      const temDestaque = corrigidas.some(r => Number(r.nota_total || 0) >= 8.5);
+      const temFenix = redacoes.some(r => ((Number(r.tentativa) || 1) > 1 || Boolean(r.redacao_origem_id)) && r.status === 'corrigida');
+
+      const lista = [
+        { icone: '✍️', titulo: 'Primeira Pena', desc: 'Enviou a 1ª redação', ok: temPrimeira },
+        { icone: '📚', titulo: 'Escritor Constante', desc: '3 ou mais redações enviadas', ok: temConstancia },
+        { icone: '📐', titulo: 'Domínio da Norma', desc: 'Nota ≥ 2,0 no Critério B', ok: temNorma },
+        { icone: '🔗', titulo: 'Texto Coeso', desc: 'Nota ≥ 2,0 no Critério C', ok: temCoesao },
+        { icone: '🌟', titulo: 'Destaque da Turma', desc: 'Nota final ≥ 8,5', ok: temDestaque },
+        { icone: '🔄', titulo: 'Fênix da Reescrita', desc: 'Concluiu uma recuperação', ok: temFenix }
+      ];
+
+      const totalOk = lista.filter(x => x.ok).length;
+      if (contador) contador.textContent = `${totalOk} / ${lista.length}`;
+
+      grid.innerHTML = lista.map(item => `
+        <div class="badge-card ${item.ok ? 'unlocked' : ''}">
+          <div class="badge-icon">${item.icone}</div>
+          <div>
+            <div style="font-size:12.5px; font-weight:700;">${item.titulo}</div>
+            <div style="font-size:11px; color:var(--ink-muted); margin-top:2px;">${item.desc}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function sortearInspiracao(categoria) {
+      const lista = BANCO_INSPIRACAO[categoria] || [];
+      if (!lista.length) return;
+      const item = lista[Math.floor(Math.random() * lista.length)];
+      const box = document.getElementById('boxInspiracaoAluno');
+      if (!box) return;
+      box.innerHTML = `
+        <strong style="font-size:12px; color:var(--accent-editorial);">${escapeHtml(item.titulo)}</strong>
+        <p style="font-size:13px; margin-top:4px; line-height:1.5;">${escapeHtml(item.texto)}</p>
+      `;
+    }
+
     function renderizarAvatarTopo() {
       const img = document.getElementById('topUserAvatar');
       if (!img) return;
@@ -912,6 +1430,8 @@
     window.addEventListener('DOMContentLoaded', async () => {
       ['A', 'B', 'C', 'D'].forEach(l => construirGradeBotoes(l, 'grid' + l));
       inicializarCanvas();
+      iniciarManualInterativo();
+      renderizarConquistasAluno();
 
       if (!state.token) return;
 
@@ -1188,6 +1708,7 @@
         }
         atualizarDescPropostaAluno();
         renderizarRedacoesAluno();
+        renderizarConquistasAluno();
       } catch (err) {
         mostrarToast(err.message, 'error');
         if (err.message.includes('Sessão')) fazerLogout();
