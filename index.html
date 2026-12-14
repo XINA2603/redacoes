@@ -261,6 +261,7 @@
       background: rgba(0,0,0,0.22); color: #fff; border: 1px solid rgba(255,255,255,0.25);
       border-radius: 5px; padding: 4px 9px; font-size: 12px; font-weight: 600; cursor: pointer;
     }
+    .v-btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .v-btn.active { background: #fffaf5; color: var(--accent-editorial); }
 
     .viewer-canvas-area {
@@ -312,7 +313,7 @@
     .crit-box { background: var(--bg-paper); border: 1px solid #d5ccb9; border-radius: 8px; overflow: hidden; }
     .crit-header {
       background: #3d4752; color: #fffaf5; font-size: 12px; font-weight: 700; padding: 7px 10px;
-      display: flex; justify-content: space-between; align-items: center;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
     }
     .crit-d-select { background: #293038; color: #fff; border: 1px solid #6b7280; border-radius: 5px; font-size: 11px; padding: 2px 6px; width: auto; }
     .score-grid { display: grid; grid-template-columns: repeat(6, 1fr); padding: 8px 6px; gap: 4px; text-align: center; }
@@ -678,10 +679,10 @@
           <div class="crit-box">
             <div class="crit-header">
               <span>Parecer Técnico às Cegas (IA)</span>
-              <button type="button" class="v-btn" onclick="rodarAvaliacaoIA()">Gerar parecer às cegas</button>
+              <button type="button" id="btnGerarParecerIA" class="v-btn" onclick="rodarAvaliacaoIA()" disabled>Gerar parecer às cegas</button>
             </div>
             <div id="painelIA" class="blind-box" style="margin:8px;">
-              Nenhum parecer técnico gerado ainda para esta redação.
+              Atribua primeiro a sua nota nos 4 critérios acima para desbloquear o parecer às cegas.
             </div>
           </div>
 
@@ -784,6 +785,31 @@
         <button class="btn btn-outline btn-sm" onclick="document.getElementById('modalEspelho').classList.remove('open')">Fechar</button>
       </div>
       <div id="espelhoConteudo"></div>
+    </div>
+  </div>
+
+  <!-- MODAL AVISO PEDAGÓGICO DA IA -->
+  <div id="modalAvisoIA" class="modal-backdrop">
+    <div class="modal-box" style="max-width: 520px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="color: var(--accent-editorial);">Calibração às Cegas — Leitura Reflexiva</h3>
+        <button class="btn btn-outline btn-sm" onclick="fecharModalAvisoIA()">Fechar</button>
+      </div>
+      <div style="font-size: 14px; line-height: 1.6; color: var(--ink-primary); margin-bottom: 18px;">
+        <p style="margin-bottom: 10px;">
+          Você já registrou a sua avaliação inicial nos critérios da proposta.
+        </p>
+        <p style="margin-bottom: 10px;">
+          O parecer técnico gerado pela IA deve ser usado <strong>apenas como espelho de segunda leitura</strong> para apoiar sua reflexão docente — nunca como nota isolada ou substituta do seu julgamento pedagógico.
+        </p>
+        <p style="font-size: 13px; color: var(--ink-secondary);">
+          Ao avançar, você poderá comparar os apontamentos e decidir se mantém sua nota integral ou se compõe a média entre ambas.
+        </p>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn btn-outline" onclick="fecharModalAvisoIA()">Cancelar</button>
+        <button class="btn btn-danger" onclick="confirmarRevelacaoIA()">Entendi, comparar avaliações</button>
+      </div>
     </div>
   </div>
 
@@ -1556,7 +1582,7 @@
     }
 
     /* =========================================================================
-       CORRETOR + PARECER TÉCNICO ÀS CEGAS (IA)
+       CORRETOR + PARECER TÉCNICO ÀS CEGAS (IA) COM TRAVA DE CEGUEIRA DUPLA
        ========================================================================= */
     function construirGradeBotoes(letra, containerId) {
       document.getElementById(containerId).innerHTML = SCORES.map(val => `
@@ -1589,6 +1615,25 @@
       });
     }
 
+    function professorJaAvaliou() {
+      const motivo = document.querySelector('input[name="motivoZero"]:checked')?.value || '';
+      if (motivo) return true;
+      return ['A', 'B', 'C', 'D'].every(l => !!document.querySelector(`input[name="nota_${l}"]:checked`));
+    }
+
+    function atualizarEstadoBotaoIA() {
+      const pronto = professorJaAvaliou();
+      const btnGerar = document.getElementById('btnGerarParecerIA');
+      if (btnGerar) {
+        btnGerar.disabled = !pronto;
+        btnGerar.title = pronto
+          ? 'Gerar segunda leitura técnica às cegas'
+          : 'Assinale os 4 critérios (ou motivo do zero) antes de acionar a IA';
+      }
+      const r = state.redacoes.find(x => x.id === state.redacaoAtualId);
+      if (r) renderizarPainelIA(r);
+    }
+
     function recalcularTotal() {
       const motivo = document.querySelector('input[name="motivoZero"]:checked')?.value || '';
       const notaProf = motivo ? 0 : (obterNota('A') + obterNota('B') + obterNota('C') + obterNota('D'));
@@ -1597,22 +1642,31 @@
       const temIA = r && r.nota_ia !== '' && r.nota_ia !== null && !isNaN(Number(r.nota_ia));
       const finalExibido = (usarMedia && temIA) ? ((notaProf + Number(r.nota_ia)) / 2) : notaProf;
       document.getElementById('corrNotaTotal').textContent = formatarNota(finalExibido);
+      atualizarEstadoBotaoIA();
     }
 
     function renderizarPainelIA(r) {
       const box = document.getElementById('painelIA');
       if (!box || !r) return;
+
+      const pronto = professorJaAvaliou();
       const temIA = r.nota_ia !== '' && r.nota_ia !== null && !isNaN(Number(r.nota_ia));
+
+      if (!pronto && !state.iaReveladaSessao && !r.ia_revelada) {
+        box.innerHTML = '<span style="color:var(--ink-muted);">Atribua primeiro a sua nota nos 4 critérios acima para desbloquear o parecer às cegas.</span>';
+        return;
+      }
+
       if (!temIA) {
-        box.innerHTML = 'Nenhum parecer técnico gerado ainda para esta redação.';
+        box.innerHTML = 'Sua avaliação foi preenchida. Clique em <strong>Gerar parecer às cegas</strong> para obter uma segunda leitura de calibração.';
         return;
       }
 
       if (!state.iaReveladaSessao && !r.ia_revelada) {
         box.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-            <span><strong>Parecer às cegas registrado</strong> (oculto para não influenciar sua leitura).</span>
-            <button type="button" class="btn btn-outline btn-sm" onclick="revelarAvaliacaoIA()">Comparar com minha avaliação</button>
+            <span><strong>Parecer às cegas pronto</strong> (oculto para preservar sua leitura independente).</span>
+            <button type="button" class="btn btn-outline btn-sm" onclick="abrirModalAvisoIA()">Comparar com minha avaliação</button>
           </div>
         `;
         return;
@@ -1620,6 +1674,7 @@
 
       const notaIA = Number(r.nota_ia);
       const p = r.parecer_ia || {};
+      const chkAnterior = Boolean(document.getElementById('chkMediaIA')?.checked);
       box.innerHTML = `
         <div style="margin-bottom:6px;">
           <strong>Nota de referência do parecer:</strong> ${formatarNota(notaIA)} / 10,0
@@ -1628,13 +1683,25 @@
           ${p.pontos_melhoria ? `<div style="margin-top:4px;"><strong>Ajustes sugeridos:</strong> ${escapeHtml(p.pontos_melhoria)}</div>` : ''}
         </div>
         <label style="display:flex; align-items:center; gap:6px; margin-top:8px; font-weight:700; cursor:pointer;">
-          <input type="checkbox" id="chkMediaIA" onchange="recalcularTotal()">
+          <input type="checkbox" id="chkMediaIA" ${chkAnterior ? 'checked' : ''} onchange="recalcularTotal()">
           Compor nota final com o parecer ((Minha nota + Parecer) ÷ 2)
         </label>
       `;
     }
 
-    function revelarAvaliacaoIA() {
+    function abrirModalAvisoIA() {
+      if (!professorJaAvaliou()) {
+        return mostrarToast('Atribua sua nota nos 4 critérios antes de visualizar o parecer.', 'error');
+      }
+      document.getElementById('modalAvisoIA').classList.add('open');
+    }
+
+    function fecharModalAvisoIA() {
+      document.getElementById('modalAvisoIA').classList.remove('open');
+    }
+
+    function confirmarRevelacaoIA() {
+      fecharModalAvisoIA();
       state.iaReveladaSessao = true;
       const r = state.redacoes.find(x => x.id === state.redacaoAtualId);
       renderizarPainelIA(r);
@@ -1642,13 +1709,16 @@
 
     async function rodarAvaliacaoIA() {
       if (!state.redacaoAtualId) return;
+      if (!professorJaAvaliou()) {
+        return mostrarToast('Atribua sua nota nos 4 critérios antes de gerar o parecer às cegas.', 'error');
+      }
       mostrarLoading(true);
       try {
         await chamarAPI('gerarParecerIA', { token: state.token, redacaoId: state.redacaoAtualId });
         await carregarPainelProfessor();
         const rAtual = state.redacoes.find(x => x.id === state.redacaoAtualId);
         renderizarPainelIA(rAtual);
-        mostrarToast('Parecer técnico às cegas gerado!', 'success');
+        mostrarToast('Parecer às cegas gerado! Clique em "Comparar com minha avaliação".', 'success');
       } catch (err) {
         mostrarToast('Erro ao gerar parecer: ' + err.message, 'error');
       } finally {
