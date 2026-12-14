@@ -20,12 +20,6 @@
       --text-muted: #6b7280;
     }
 
-<footer style="margin-top:16px; text-align:center; font-size:12px; color:#d1d5db;">
-    <a href="privacidade.html" target="_blank" rel="noopener noreferrer" style="color:#ffffff; text-decoration:underline;">
-      Política de Privacidade
-    </a>
-  </footer>
-    
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
@@ -1645,15 +1639,6 @@
       document.getElementById('loadingOverlay').classList.toggle('show', ativo);
     }
     let toastTimer;
-    function mostrarToast(msg, tipo = '') {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.className = 'toast show ' + tipo;
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 4500);
-    }
-  </script>
-let toastTimer;
     function mostrarToast(msg, tipo = '') {
       const el = document.getElementById('toast');
       el.textContent = msg;
