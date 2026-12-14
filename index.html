@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sistema de Redações</title>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
     :root {
       --bg-app: #f3f4f6;
@@ -83,6 +84,9 @@
     .login-header { background: var(--accent-red); color: #fff; padding: 20px 22px; text-align: center; }
     .login-header h1 { font-size: 19px; margin-bottom: 4px; }
     .login-header p { font-size: 12px; opacity: 0.9; }
+    .google-login-box {
+      padding: 16px 22px 12px; border-bottom: 1px solid var(--border); text-align: center; background: #fafafa;
+    }
     .login-tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--border); background: #f9fafb; }
     .login-tab {
       padding: 12px; border: none; background: transparent; font-weight: 700; font-size: 13px;
@@ -321,6 +325,28 @@
       <div class="login-header">
         <h1>Sistema de Redações</h1>
         <p>Portal de envio e correção de textos</p>
+      </div>
+
+      <div class="google-login-box">
+        <div id="googleBtnWrap" style="display:flex; justify-content:center;"></div>
+        <p style="font-size:11px; color:#6b7280; margin-top:8px;">
+          Acesso rápido com conta Google para professor e alunos
+        </p>
+      </div>
+
+      <div id="boxGoogleTurma" class="login-body" style="display:none; background:#f9fafb; border-bottom:1px solid var(--border);">
+        <p style="font-size:13px; margin-bottom:10px;">
+          <strong>Quase lá!</strong> Conta Google conectada (<span id="googleEmailPreview"></span>). Informe o código da sua turma para concluir:
+        </p>
+        <div class="field">
+          <label for="googleNomeAluno">Nome completo *</label>
+          <input type="text" id="googleNomeAluno">
+        </div>
+        <div class="field">
+          <label for="googleCodigoTurma">Código da Turma *</label>
+          <input type="text" id="googleCodigoTurma" placeholder="Ex.: 3A2027" style="text-transform:uppercase;">
+        </div>
+        <button class="btn btn-success btn-full" onclick="finalizarCadastroGoogle()">Concluir e Entrar</button>
       </div>
 
       <div class="login-tabs">
@@ -668,7 +694,10 @@
   <script>
     const IS_GAS = typeof google !== 'undefined' && google.script && google.script.run;
     const API_URL = 'https://script.google.com/macros/s/AKfycbzFKszlCj1dmXbZeY6ypmqt7qUumibwYnnaa3GMfVzshv9Bu2T27IQokAyFfD7c8T2s/exec';
+    const GOOGLE_CLIENT_ID = '869625466636-mlrnl8ih7louqovsjdqccs4ffhjb9n17.apps.googleusercontent.com';
     const SCORES = [0, 0.5, 1.0, 1.5, 2.0, 2.5];
+
+    let googlePreToken = '';
 
     let state = {
       token: sessionStorage.getItem('redacao_token') || '',
@@ -724,7 +753,7 @@
     }
 
     /* =========================================================================
-       INICIALIZAÇÃO
+       INICIALIZAÇÃO & GOOGLE IDENTITY SERVICES
        ========================================================================= */
     window.addEventListener('DOMContentLoaded', async () => {
       ['A', 'B', 'C', 'D'].forEach(l => construirGradeBotoes(l, 'grid' + l));
@@ -755,6 +784,77 @@
         mostrarLoading(false);
       }
     });
+
+    window.addEventListener('load', () => {
+      if (
+        window.google &&
+        google.accounts &&
+        google.accounts.id &&
+        !IS_GAS &&
+        GOOGLE_CLIENT_ID &&
+        GOOGLE_CLIENT_ID.indexOf('.apps.googleusercontent.com') !== -1
+      ) {
+        google.accounts.id.initialize({
+          client_id: GOOGLE_CLIENT_ID,
+          callback: handleGoogleCredential
+        });
+        google.accounts.id.renderButton(
+          document.getElementById('googleBtnWrap'),
+          { theme: 'outline', size: 'large', text: 'continue_with', width: 320, locale: 'pt-BR' }
+        );
+      }
+    });
+
+    async function handleGoogleCredential(response) {
+      mostrarLoading(true);
+      try {
+        const res = await chamarAPI('loginGoogle', { credential: response.credential });
+
+        if (res.status === 'logado') {
+          salvarSessaoLocal(res.token, res.role);
+          if (res.role === 'professor') {
+            ativarSessaoProfessor();
+            await carregarPainelProfessor();
+          } else {
+            state.usuario = res.usuario;
+            ativarSessaoAluno();
+            await carregarPainelAluno();
+          }
+          mostrarToast('Login com Google realizado!', 'success');
+        } else if (res.status === 'precisa_turma') {
+          googlePreToken = res.preToken;
+          document.getElementById('googleEmailPreview').textContent = res.email;
+          document.getElementById('googleNomeAluno').value = res.nome || '';
+          document.getElementById('boxGoogleTurma').style.display = 'block';
+        }
+      } catch (err) {
+        mostrarToast(err.message, 'error');
+      } finally {
+        mostrarLoading(false);
+      }
+    }
+
+    async function finalizarCadastroGoogle() {
+      const nome = document.getElementById('googleNomeAluno').value.trim();
+      const codigo_turma = document.getElementById('googleCodigoTurma').value.trim();
+      mostrarLoading(true);
+      try {
+        const res = await chamarAPI('concluirCadastroGoogle', {
+          preToken: googlePreToken,
+          payload: { nome, codigo_turma }
+        });
+        document.getElementById('boxGoogleTurma').style.display = 'none';
+        salvarSessaoLocal(res.token, 'aluno');
+        state.usuario = res.usuario;
+        ativarSessaoAluno();
+        await carregarPainelAluno();
+        mostrarToast('Cadastro concluído!', 'success');
+      } catch (err) {
+        mostrarToast(err.message, 'error');
+      } finally {
+        mostrarLoading(false);
+      }
+    }
 
     /* =========================================================================
        LOGIN, CADASTRO E LOGOUT
