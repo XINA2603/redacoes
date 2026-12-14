@@ -3,40 +3,55 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sistema de Redações</title>
+  <title>Caderno de Redações — Escrita &amp; Correção</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
     :root {
-      --bg-app: #f3f4f6;
-      --bg-viewer: #26292e;
-      --accent-red: #c9302c;
-      --accent-red-dark: #a52420;
-      --blue-btn: #2563eb;
-      --blue-btn-hover: #1d4ed8;
-      --green-btn: #16a34a;
-      --green-btn-hover: #15803d;
-      --border: #d1d5db;
-      --panel-bg: #f8f9fa;
-      --text-main: #1f2937;
-      --text-muted: #6b7280;
+      --bg-app: #f4efe6;
+      --bg-paper: #fffdf9;
+      --bg-viewer: #23272d;
+      --accent-editorial: #8f2d27;
+      --accent-editorial-dark: #6e201b;
+      --accent-soft: #fdf2f0;
+      --accent-border: #e8c7c2;
+      --ink-primary: #1e242b;
+      --ink-secondary: #525b66;
+      --ink-muted: #76808c;
+      --forest: #1f6f4a;
+      --forest-hover: #175739;
+      --sapphire: #234f82;
+      --sapphire-hover: #1b3d65;
+      --border: #dfd7c8;
+      --shadow-soft: 0 6px 22px rgba(30, 36, 43, 0.06);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg-app);
-      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg-app);
+      background-image: radial-gradient(rgba(143, 45, 39, 0.05) 1px, transparent 0);
+      background-size: 22px 22px;
+      color: var(--ink-primary);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
 
+    h1, h2, h3, .font-editorial {
+      font-family: 'Fraunces', Georgia, serif;
+      letter-spacing: -0.015em;
+    }
+
     header.topbar {
-      background: #fff;
+      background: rgba(255, 253, 249, 0.96);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      min-height: 54px;
-      padding: 8px 18px;
+      min-height: 58px;
+      padding: 8px 20px;
       display: none;
       align-items: center;
       justify-content: space-between;
@@ -48,23 +63,50 @@
     }
     header.topbar.visible { display: flex; }
 
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; }
-    .brand-badge {
-      background: var(--accent-red); color: #fff; font-size: 11px;
-      font-weight: 700; padding: 3px 7px; border-radius: 4px;
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; }
+    .brand-mark {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: var(--accent-editorial); color: #fffaf5;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: 'Fraunces', Georgia, serif; font-size: 15px; font-weight: 700;
+      box-shadow: 0 2px 6px rgba(143, 45, 39, 0.25);
+    }
+    .brand-sub {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--ink-muted); font-weight: 700; display: block;
     }
 
     .nav-tabs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .nav-btn {
-      border: 1px solid transparent; background: transparent; color: #374151;
-      padding: 7px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer;
+      border: 1px solid transparent; background: transparent; color: var(--ink-secondary);
+      padding: 7px 13px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
+      transition: all 0.15s ease;
     }
-    .nav-btn:hover { background: #f3f4f6; }
-    .nav-btn.active { background: #fef2f2; color: var(--accent-red); border-color: #fecaca; }
+    .nav-btn:hover { background: #ece5d8; color: var(--ink-primary); }
+    .nav-btn.active {
+      background: var(--accent-soft); color: var(--accent-editorial); border-color: var(--accent-border);
+    }
 
+    .user-session-box {
+      display: flex; align-items: center; gap: 10px;
+    }
     .user-pill {
-      font-size: 12px; background: #f3f4f6; border: 1px solid #d1d5db;
-      padding: 5px 10px; border-radius: 999px; color: #374151; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; background: #efe9dc; border: 1px solid var(--border);
+      padding: 4px 11px 4px 5px; border-radius: 999px; color: var(--ink-primary); font-weight: 600;
+    }
+    .avatar-top {
+      width: 26px; height: 26px; border-radius: 999px; object-fit: cover;
+      border: 1.5px solid var(--accent-editorial); display: none;
+    }
+    .avatar-top.visible { display: block; }
+
+    .avatar-aluno {
+      width: 36px; height: 36px; border-radius: 999px; object-fit: cover;
+      border: 1.5px solid var(--border); flex-shrink: 0; background: #e8e0d2;
+    }
+    .aluno-row-identity {
+      display: flex; align-items: center; gap: 10px;
     }
 
     .view { display: none; flex: 1; }
@@ -74,39 +116,46 @@
     #view-login {
       align-items: center;
       justify-content: center;
-      padding: 24px 16px;
-      background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+      padding: 28px 16px;
+      background:
+        radial-gradient(circle at top left, rgba(143, 45, 39, 0.16), transparent 48%),
+        linear-gradient(155deg, #1d242b 0%, #2d3741 55%, #1d242b 100%);
     }
     .login-card {
-      background: #fff; width: 100%; max-width: 440px; border-radius: 12px;
-      overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+      background: var(--bg-paper); width: 100%; max-width: 445px; border-radius: 14px;
+      overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.38); border: 1px solid rgba(255,255,255,0.12);
     }
-    .login-header { background: var(--accent-red); color: #fff; padding: 20px 22px; text-align: center; }
-    .login-header h1 { font-size: 19px; margin-bottom: 4px; }
-    .login-header p { font-size: 12px; opacity: 0.9; }
+    .login-header {
+      background: linear-gradient(135deg, var(--accent-editorial) 0%, var(--accent-editorial-dark) 100%);
+      color: #fffaf5; padding: 22px 24px; text-align: center;
+    }
+    .login-header h1 { font-size: 22px; margin-bottom: 5px; font-weight: 700; }
+    .login-header p { font-size: 12.5px; opacity: 0.92; }
     .google-login-box {
-      padding: 16px 22px 12px; border-bottom: 1px solid var(--border); text-align: center; background: #fafafa;
+      padding: 16px 22px 13px; border-bottom: 1px solid var(--border); text-align: center; background: #faf6ef;
     }
-    .login-tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--border); background: #f9fafb; }
+    .login-tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--border); background: #f3ece0; }
     .login-tab {
       padding: 12px; border: none; background: transparent; font-weight: 700; font-size: 13px;
-      color: #6b7280; cursor: pointer; border-bottom: 3px solid transparent;
+      color: var(--ink-muted); cursor: pointer; border-bottom: 3px solid transparent;
     }
-    .login-tab.active { color: var(--accent-red); border-bottom-color: var(--accent-red); background: #fff; }
+    .login-tab.active {
+      color: var(--accent-editorial); border-bottom-color: var(--accent-editorial); background: var(--bg-paper);
+    }
     .login-body { padding: 20px 22px; }
     .link-btn {
-      background: none; border: none; color: var(--blue-btn); font-size: 13px;
-      font-weight: 600; cursor: pointer; text-decoration: underline;
+      background: none; border: none; color: var(--sapphire); font-size: 13px;
+      font-weight: 700; cursor: pointer; text-decoration: underline;
     }
 
     /* LAYOUT GERAL */
-    .container { max-width: 1180px; width: 100%; margin: 20px auto; padding: 0 16px 40px; }
+    .container { max-width: 1180px; width: 100%; margin: 22px auto; padding: 0 16px 40px; }
     .card {
-      background: #fff; border: 1px solid var(--border); border-radius: 8px;
-      padding: 18px 20px; box-shadow: 0 1px 2px rgba(0,0,0,0.04); margin-bottom: 16px;
+      background: var(--bg-paper); border: 1px solid var(--border); border-radius: 12px;
+      padding: 20px 22px; box-shadow: var(--shadow-soft); margin-bottom: 18px;
     }
     .card-title {
-      font-size: 16px; font-weight: 700; margin-bottom: 14px;
+      font-size: 17px; font-weight: 700; margin-bottom: 14px;
       display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     }
 
@@ -116,86 +165,95 @@
     @media (max-width: 860px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
 
     .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
-    .field label { font-size: 13px; font-weight: 600; color: #374151; }
+    .field label { font-size: 13px; font-weight: 600; color: var(--ink-primary); }
 
     input[type="text"], input[type="email"], input[type="password"], input[type="number"], select, textarea {
-      width: 100%; border: 1px solid #cbd5e1; border-radius: 6px; padding: 9px 11px;
-      font-size: 14px; font-family: inherit; background: #fff;
+      width: 100%; border: 1px solid #cfc5b4; border-radius: 8px; padding: 9px 12px;
+      font-size: 14px; font-family: inherit; background: #fff; color: var(--ink-primary);
     }
     input:focus, select:focus, textarea:focus {
-      outline: none; border-color: var(--blue-btn); box-shadow: 0 0 0 2px rgba(37,99,235,0.14);
+      outline: none; border-color: var(--accent-editorial); box-shadow: 0 0 0 3px rgba(143, 45, 39, 0.12);
     }
 
     .btn {
-      border: none; border-radius: 6px; padding: 9px 14px; font-size: 13px; font-weight: 600;
+      border: none; border-radius: 8px; padding: 9px 15px; font-size: 13px; font-weight: 700;
       cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: background-color 0.15s ease, transform 0.05s ease;
     }
+    .btn:active { transform: translateY(1px); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-primary { background: var(--blue-btn); color: #fff; }
-    .btn-primary:hover:not(:disabled) { background: var(--blue-btn-hover); }
-    .btn-success { background: var(--green-btn); color: #fff; }
-    .btn-success:hover:not(:disabled) { background: var(--green-btn-hover); }
-    .btn-danger { background: var(--accent-red); color: #fff; }
-    .btn-danger:hover:not(:disabled) { background: var(--accent-red-dark); }
-    .btn-outline { background: #fff; color: #374151; border: 1px solid #cbd5e1; }
-    .btn-outline:hover:not(:disabled) { background: #f3f4f6; }
+    .btn-primary { background: var(--sapphire); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--sapphire-hover); }
+    .btn-success { background: var(--forest); color: #fff; }
+    .btn-success:hover:not(:disabled) { background: var(--forest-hover); }
+    .btn-danger { background: var(--accent-editorial); color: #fff; }
+    .btn-danger:hover:not(:disabled) { background: var(--accent-editorial-dark); }
+    .btn-outline { background: var(--bg-paper); color: var(--ink-primary); border: 1px solid #cfc5b4; }
+    .btn-outline:hover:not(:disabled) { background: #efe9dc; }
     .btn-sm { padding: 5px 10px; font-size: 12px; }
     .btn-full { width: 100%; }
 
     .turma-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
     .turma-pill {
-      background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 9px 14px;
-      cursor: pointer; font-size: 13px; font-weight: 600; color: #374151;
+      background: var(--bg-paper); border: 1px solid #cfc5b4; border-radius: 9px; padding: 9px 14px;
+      cursor: pointer; font-size: 13px; font-weight: 600; color: var(--ink-primary);
       display: flex; align-items: center; gap: 8px;
     }
-    .turma-pill.active { background: #fef2f2; border-color: var(--accent-red); color: var(--accent-red); }
-    .pill-count { background: #e5e7eb; color: #111827; font-size: 11px; padding: 2px 7px; border-radius: 999px; }
-    .turma-pill.active .pill-count { background: var(--accent-red); color: #fff; }
+    .turma-pill.active {
+      background: var(--accent-soft); border-color: var(--accent-editorial); color: var(--accent-editorial);
+    }
+    .pill-count { background: #e6dfd1; color: var(--ink-primary); font-size: 11px; padding: 2px 7px; border-radius: 999px; font-weight: 700; }
+    .turma-pill.active .pill-count { background: var(--accent-editorial); color: #fff; }
 
-    .subtabs { display: flex; gap: 8px; margin-bottom: 16px; }
+    .subtabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
     .toggle-tipo { display: flex; gap: 8px; margin-bottom: 12px; }
     .toggle-tipo button {
-      flex: 1; padding: 10px; border: 1px solid #cbd5e1; background: #f9fafb;
-      border-radius: 6px; font-weight: 600; cursor: pointer;
+      flex: 1; padding: 10px; border: 1px solid #cfc5b4; background: #f7f3eb;
+      border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; color: var(--ink-secondary);
     }
-    .toggle-tipo button.active { background: #eff6ff; border-color: var(--blue-btn); color: var(--blue-btn); }
+    .toggle-tipo button.active {
+      background: var(--accent-soft); border-color: var(--accent-editorial); color: var(--accent-editorial);
+    }
 
     .dropzone {
-      border: 2px dashed #9ca3af; border-radius: 8px; padding: 22px;
-      text-align: center; background: #f9fafb; cursor: pointer;
+      border: 2px dashed #b9ae9b; border-radius: 10px; padding: 22px;
+      text-align: center; background: #faf6ef; cursor: pointer;
     }
-    .dropzone:hover { border-color: var(--blue-btn); background: #eff6ff; }
-    .preview-upload { max-height: 280px; max-width: 100%; margin-top: 10px; border-radius: 6px; border: 1px solid var(--border); }
+    .dropzone:hover { border-color: var(--accent-editorial); background: var(--accent-soft); }
+    .preview-upload { max-height: 280px; max-width: 100%; margin-top: 10px; border-radius: 8px; border: 1px solid var(--border); }
 
-    .kpi { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; }
-    .kpi-label { font-size: 12px; color: var(--text-muted); font-weight: 600; }
-    .kpi-value { font-size: 23px; font-weight: 800; margin-top: 4px; }
+    .kpi {
+      background: var(--bg-paper); border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px 16px; box-shadow: var(--shadow-soft);
+    }
+    .kpi-label { font-size: 12px; color: var(--ink-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 24px; font-weight: 800; margin-top: 4px; font-family: 'Fraunces', Georgia, serif; }
 
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 10px; border-bottom: 1px solid #e5e7eb; text-align: left; }
-    th { background: #f9fafb; font-weight: 700; color: #374151; }
+    th, td { padding: 11px 10px; border-bottom: 1px solid #eae3d5; text-align: left; vertical-align: middle; }
+    th { background: #f6f1e7; font-weight: 700; color: var(--ink-secondary); font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; }
 
-    .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
     .badge-pendente { background: #fef3c7; color: #92400e; }
     .badge-corrigida { background: #dcfce7; color: #166534; }
     .badge-zero { background: #fee2e2; color: #991b1b; }
 
     /* TELA DE CORREÇÃO */
-    #view-correcao { height: calc(100vh - 54px); overflow: hidden; }
+    #view-correcao { height: calc(100vh - 58px); overflow: hidden; }
     .grader-layout { display: flex; flex: 1; height: 100%; overflow: hidden; }
 
     .viewer-pane { flex: 1; display: flex; flex-direction: column; background: var(--bg-viewer); overflow: hidden; min-width: 0; }
     .viewer-redbar {
-      background: var(--accent-red); color: #fff; padding: 7px 14px;
+      background: var(--accent-editorial); color: #fffaf5; padding: 8px 14px;
       display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; flex-wrap: wrap;
     }
     .viewer-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .v-btn {
       background: rgba(0,0,0,0.22); color: #fff; border: 1px solid rgba(255,255,255,0.25);
-      border-radius: 4px; padding: 4px 9px; font-size: 12px; font-weight: 600; cursor: pointer;
+      border-radius: 5px; padding: 4px 9px; font-size: 12px; font-weight: 600; cursor: pointer;
     }
-    .v-btn.active { background: #fff; color: var(--accent-red); }
+    .v-btn.active { background: #fffaf5; color: var(--accent-editorial); }
 
     .viewer-canvas-area {
       flex: 1; overflow: auto; display: flex; justify-content: center; align-items: flex-start; padding: 24px;
@@ -214,7 +272,7 @@
     }
     .folha-titulo {
       text-align: center; font-size: 18px; font-weight: 700; margin-bottom: 16px;
-      border-bottom: 1px solid #cbd5e1; padding-bottom: 6px;
+      border-bottom: 1px solid #cbd5e1; padding-bottom: 6px; font-family: 'Fraunces', Georgia, serif;
     }
     .folha-linhas {
       position: relative;
@@ -231,45 +289,45 @@
     canvas.draw-layer.drawing { pointer-events: auto; cursor: crosshair; }
 
     .rubric-pane {
-      width: 390px; min-width: 350px; background: var(--panel-bg);
-      border-left: 1px solid #cbd5e1; display: flex; flex-direction: column; overflow-y: auto;
+      width: 390px; min-width: 350px; background: #f6f1e7;
+      border-left: 1px solid var(--border); display: flex; flex-direction: column; overflow-y: auto;
     }
     .rubric-top {
-      background: #e9ecef; border-bottom: 1px solid #ced4da; padding: 10px 14px;
-      display: flex; justify-content: space-between; align-items: center;
+      background: #ebe3d3; border-bottom: 1px solid var(--border); padding: 10px 14px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
-    .nota-badge { background: #111827; color: #fff; padding: 6px 10px; border-radius: 6px; text-align: center; min-width: 74px; }
+    .nota-badge { background: #1e242b; color: #fffaf5; padding: 6px 10px; border-radius: 8px; text-align: center; min-width: 74px; }
     .nota-badge span { display: block; font-size: 10px; opacity: 0.8; }
     .nota-badge strong { font-size: 18px; }
 
     .rubric-body { padding: 10px 12px 18px; display: flex; flex-direction: column; gap: 10px; }
-    .crit-box { background: #fff; border: 1px solid #cbd5e1; border-radius: 5px; overflow: hidden; }
+    .crit-box { background: var(--bg-paper); border: 1px solid #d5ccb9; border-radius: 8px; overflow: hidden; }
     .crit-header {
-      background: #4b5563; color: #fff; font-size: 12px; font-weight: 700; padding: 6px 10px;
+      background: #3d4752; color: #fffaf5; font-size: 12px; font-weight: 700; padding: 7px 10px;
       display: flex; justify-content: space-between; align-items: center;
     }
-    .crit-d-select { background: #374151; color: #fff; border: 1px solid #6b7280; border-radius: 4px; font-size: 11px; padding: 2px 5px; width: auto; }
+    .crit-d-select { background: #293038; color: #fff; border: 1px solid #6b7280; border-radius: 5px; font-size: 11px; padding: 2px 6px; width: auto; }
     .score-grid { display: grid; grid-template-columns: repeat(6, 1fr); padding: 8px 6px; gap: 4px; text-align: center; }
     .score-opt {
       display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer;
-      padding: 5px 2px; border-radius: 4px; border: 1px solid transparent; font-size: 12px; font-weight: 700;
+      padding: 5px 2px; border-radius: 6px; border: 1px solid transparent; font-size: 12px; font-weight: 700;
     }
-    .score-opt:hover { background: #f3f4f6; }
-    .score-opt.selected { background: #dbeafe; border-color: #3b82f6; color: #1d4ed8; }
+    .score-opt:hover { background: #f3ece0; }
+    .score-opt.selected { background: var(--accent-soft); border-color: var(--accent-editorial); color: var(--accent-editorial); }
     .crit-box.disabled-zero { opacity: 0.45; pointer-events: none; }
-    .zero-box .crit-header { background: #7f1d1d; }
+    .zero-box .crit-header { background: var(--accent-editorial-dark); }
     .zero-options { padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
     .proposta-radios { padding: 8px 10px; display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; }
     .rubric-actions {
       display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-      padding: 10px 12px; background: #e9ecef; border-top: 1px solid #ced4da;
+      padding: 10px 12px; background: #ebe3d3; border-top: 1px solid var(--border);
     }
 
     @media (max-width: 960px) {
       #view-correcao { height: auto; overflow: visible; }
       .grader-layout { flex-direction: column; overflow: visible; }
       .viewer-pane { min-height: 55vh; }
-      .rubric-pane { width: 100%; min-width: 0; border-left: none; border-top: 2px solid #cbd5e1; }
+      .rubric-pane { width: 100%; min-width: 0; border-left: none; border-top: 2px solid var(--border); }
       .folha-pautada { width: 100%; min-height: 600px; padding: 24px 18px 24px 44px; }
     }
 
@@ -278,21 +336,22 @@
       display: none; align-items: center; justify-content: center; z-index: 200; padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
-    .modal-box { background: #fff; border-radius: 10px; max-width: 780px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 20px; }
+    .modal-box { background: var(--bg-paper); border-radius: 12px; max-width: 780px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 22px; border: 1px solid var(--border); }
 
     .loading-overlay {
-      position: fixed; inset: 0; background: rgba(255,255,255,0.78);
-      display: none; align-items: center; justify-content: center; z-index: 250; font-weight: 700;
+      position: fixed; inset: 0; background: rgba(244, 239, 230, 0.84);
+      display: none; align-items: center; justify-content: center; z-index: 250; font-weight: 700; color: var(--ink-primary);
     }
     .loading-overlay.show { display: flex; }
 
     .toast {
-      position: fixed; bottom: 20px; right: 20px; background: #111827; color: #fff;
-      padding: 12px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; z-index: 300; display: none; max-width: 420px;
+      position: fixed; bottom: 20px; right: 20px; background: #1e242b; color: #fffaf5;
+      padding: 12px 16px; border-radius: 10px; font-size: 13px; font-weight: 600; z-index: 300; display: none; max-width: 420px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
     }
     .toast.show { display: block; }
-    .toast.error { background: var(--accent-red); }
-    .toast.success { background: #15803d; }
+    .toast.error { background: var(--accent-editorial); }
+    .toast.success { background: var(--forest); }
 
     .checkbox-turmas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
     .checkbox-turmas label { font-size: 12px; font-weight: 500; display: flex; align-items: center; gap: 5px; cursor: pointer; }
@@ -302,19 +361,25 @@
 
   <header id="topbar" class="topbar">
     <div class="brand">
-      <span class="brand-badge">REDAÇÃO</span>
-      <span>Sistema de Redações</span>
+      <span class="brand-mark">R</span>
+      <div>
+        <span>Caderno de Redações</span>
+        <span class="brand-sub">Atelier de Escrita &amp; Correção</span>
+      </div>
     </div>
 
     <nav class="nav-tabs" id="navProfessor" style="display:none;">
       <button class="nav-btn" data-view="lista" onclick="navegar('lista')">Turmas e Fila</button>
       <button class="nav-btn" data-view="correcao" onclick="abrirProximaPendente()">Corretor</button>
       <button class="nav-btn" data-view="propostas" onclick="navegar('propostas')">Propostas</button>
-      <button class="nav-btn" data-view="turmas" onclick="navegar('turmas')">Gerenciar Turmas e Alunos</button>
+      <button class="nav-btn" data-view="turmas" onclick="navegar('turmas')">Turmas e Alunos</button>
     </nav>
 
-    <div style="display:flex; align-items:center; gap:8px;">
-      <span id="userPill" class="user-pill"></span>
+    <div class="user-session-box">
+      <span id="userPill" class="user-pill">
+        <img id="topUserAvatar" class="avatar-top" alt="Foto do perfil">
+        <span id="topUserLabel"></span>
+      </span>
       <button class="btn btn-outline btn-sm" onclick="fazerLogout()">Sair</button>
     </div>
   </header>
@@ -323,18 +388,18 @@
   <section id="view-login" class="view active">
     <div class="login-card">
       <div class="login-header">
-        <h1>Sistema de Correções</h1>
-        <p>Portal de envio e correção de textos</p>
+        <h1>Caderno de Redações</h1>
+        <p>Espaço de produção textual, leitura crítica e devolutivas</p>
       </div>
 
       <div class="google-login-box">
         <div id="googleBtnWrap" style="display:flex; justify-content:center;"></div>
-        <p style="font-size:11px; color:#6b7280; margin-top:8px;">
-          Acesso rápido com conta Google para professor e alunos
+        <p style="font-size:11.5px; color:var(--ink-muted); margin-top:8px;">
+          Entre com sua conta Google para vincular seu perfil
         </p>
       </div>
 
-      <div id="boxGoogleTurma" class="login-body" style="display:none; background:#f9fafb; border-bottom:1px solid var(--border);">
+      <div id="boxGoogleTurma" class="login-body" style="display:none; background:#faf6ef; border-bottom:1px solid var(--border);">
         <p style="font-size:13px; margin-bottom:10px;">
           <strong>Quase lá!</strong> Conta Google conectada (<span id="googleEmailPreview"></span>). Informe o código da sua turma para concluir:
         </p>
@@ -366,7 +431,7 @@
           </div>
           <button class="btn btn-primary btn-full" onclick="entrarAluno()">Entrar no Portal do Aluno</button>
           <div style="text-align:center; margin-top:14px;">
-            <span style="font-size:13px; color:#6b7280;">Ainda não tem conta?</span>
+            <span style="font-size:13px; color:var(--ink-muted);">Ainda não tem conta?</span>
             <button type="button" class="link-btn" onclick="alternarCadastroAluno(true)">Primeiro acesso</button>
           </div>
         </div>
@@ -396,8 +461,8 @@
       </div>
 
       <div id="formLoginProfessor" class="login-body" style="display:none;">
-        <p style="font-size:13px; color:#4b5563; margin-bottom:14px;">
-          Área restrita ao corretor para avaliar redações, gerenciar turmas e configurar propostas.
+        <p style="font-size:13px; color:var(--ink-secondary); margin-bottom:14px;">
+          Área restrita ao corretor para avaliar redações, gerenciar suas turmas e configurar propostas.
         </p>
         <div class="field">
           <label for="loginEmailProf">E-mail do Professor (opcional)</label>
@@ -416,7 +481,7 @@
   <section id="view-aluno" class="view">
     <div class="container">
       <div class="subtabs">
-        <button id="btnAbaAlunoEnviar" class="btn btn-primary" onclick="trocarSubAbaAluno('enviar')">Nova Redação</button>
+        <button id="btnAbaAlunoEnviar" class="btn btn-danger" onclick="trocarSubAbaAluno('enviar')">Nova Redação</button>
         <button id="btnAbaAlunoNotas" class="btn btn-outline" onclick="trocarSubAbaAluno('notas')">Minhas Redações e Notas</button>
       </div>
 
@@ -429,7 +494,7 @@
         <div class="field">
           <label for="alunoProposta">Proposta disponível para a sua turma *</label>
           <select id="alunoProposta" onchange="atualizarDescPropostaAluno()"></select>
-          <small id="alunoPropostaDesc" style="color:#4b5563; margin-top:4px;"></small>
+          <small id="alunoPropostaDesc" style="color:var(--ink-secondary); margin-top:4px;"></small>
         </div>
 
         <div class="field">
@@ -445,7 +510,7 @@
         <div id="boxDigitada" class="field">
           <label for="alunoTexto">Texto da Redação *</label>
           <textarea id="alunoTexto" rows="13" placeholder="Escreva sua redação aqui..." oninput="atualizarContadores()"></textarea>
-          <div style="display:flex; justify-content:space-between; font-size:12px; color:#6b7280; margin-top:4px;">
+          <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--ink-muted); margin-top:4px;">
             <span id="contPalavras">0 palavras</span>
             <span id="contLinhas">~0 linhas estimadas</span>
           </div>
@@ -454,8 +519,8 @@
         <div id="boxManuscrita" class="field" style="display:none;">
           <label>Foto da folha manuscrita *</label>
           <div class="dropzone" onclick="document.getElementById('inputFoto').click()">
-            <p style="font-weight:600;">Clique para selecionar ou tirar foto da folha</p>
-            <p style="font-size:12px; color:#6b7280; margin-top:4px;">A imagem é reduzida automaticamente para envio rápido.</p>
+            <p style="font-weight:700;">Clique para selecionar ou tirar foto da folha</p>
+            <p style="font-size:12px; color:var(--ink-muted); margin-top:4px;">A imagem é reduzida automaticamente para envio rápido.</p>
             <input type="file" id="inputFoto" accept="image/*" style="display:none;" onchange="processarFotoUpload(event)">
             <img id="previewFoto" class="preview-upload" style="display:none;">
           </div>
@@ -484,7 +549,7 @@
       <div class="grid-4" style="margin-bottom:16px;">
         <div class="kpi"><div class="kpi-label">Redações na Turma</div><div class="kpi-value" id="kpiTotal">0</div></div>
         <div class="kpi"><div class="kpi-label">Pendentes</div><div class="kpi-value" id="kpiPendentes" style="color:#b45309;">0</div></div>
-        <div class="kpi"><div class="kpi-label">Corrigidas</div><div class="kpi-value" id="kpiCorrigidas" style="color:#15803d;">0</div></div>
+        <div class="kpi"><div class="kpi-label">Corrigidas</div><div class="kpi-value" id="kpiCorrigidas" style="color:var(--forest);">0</div></div>
         <div class="kpi"><div class="kpi-label">Média da Turma</div><div class="kpi-value" id="kpiMedia">0,0</div></div>
       </div>
 
@@ -555,9 +620,12 @@
 
       <aside class="rubric-pane">
         <div class="rubric-top">
-          <div>
-            <div style="font-size:13px; font-weight:700;" id="corrAlunoNome">Selecione uma prova</div>
-            <div style="font-size:11px; color:#4b5563;" id="corrAlunoMeta">—</div>
+          <div class="aluno-row-identity">
+            <img id="corrAlunoAvatar" class="avatar-aluno" style="display:none;" alt="Foto do aluno">
+            <div>
+              <div style="font-size:13px; font-weight:700;" id="corrAlunoNome">Selecione uma prova</div>
+              <div style="font-size:11px; color:var(--ink-secondary);" id="corrAlunoMeta">—</div>
+            </div>
           </div>
           <div class="nota-badge">
             <span>NOTA FINAL</span>
@@ -629,7 +697,7 @@
       <div class="card">
         <div class="card-title">
           <span>Minhas Propostas de Redação</span>
-          <button class="btn btn-primary btn-sm" onclick="adicionarProposta()">+ Nova Proposta</button>
+          <button class="btn btn-danger btn-sm" onclick="adicionarProposta()">+ Nova Proposta</button>
         </div>
         <div id="editorPropostas"></div>
         <div style="display:flex; justify-content:flex-end; margin-top:12px;">
@@ -645,9 +713,9 @@
       <div class="card">
         <div class="card-title">
           <span>Minhas Turmas Cadastradas</span>
-          <button class="btn btn-primary btn-sm" onclick="adicionarTurma()">+ Nova Turma</button>
+          <button class="btn btn-danger btn-sm" onclick="adicionarTurma()">+ Nova Turma</button>
         </div>
-        <p style="font-size:13px; color:#4b5563; margin-bottom:12px;">
+        <p style="font-size:13px; color:var(--ink-secondary); margin-bottom:12px;">
           Passe o <strong>Código de Acesso</strong> da turma para seus alunos usarem no primeiro cadastro.
         </p>
         <div id="editorTurmas"></div>
@@ -707,6 +775,8 @@
       token: sessionStorage.getItem('redacao_token') || '',
       role: sessionStorage.getItem('redacao_role') || '',
       professorEmail: sessionStorage.getItem('redacao_prof_email') || '',
+      userFoto: sessionStorage.getItem('redacao_user_foto') || '',
+      googleLinked: sessionStorage.getItem('redacao_google_linked') === '1',
       usuario: null,
       turmas: [],
       propostas: [],
@@ -724,6 +794,29 @@
       tracoAtual: null,
       cacheImagens: {}
     };
+
+    function renderizarAvatarTopo() {
+      const img = document.getElementById('topUserAvatar');
+      if (!img) return;
+      if (state.googleLinked && state.userFoto) {
+        img.src = state.userFoto;
+        img.onerror = () => {
+          img.classList.remove('visible');
+          img.removeAttribute('src');
+        };
+        img.classList.add('visible');
+      } else {
+        img.classList.remove('visible');
+        img.removeAttribute('src');
+      }
+    }
+
+    function montarAvatarAlunoHtml(fotoUrl, nome) {
+      if (!fotoUrl) return '';
+      const safeUrl = escapeHtml(fotoUrl);
+      const safeAlt = escapeHtml('Foto de ' + (nome || 'aluno'));
+      return `<img class="avatar-aluno" src="${safeUrl}" alt="${safeAlt}" referrerpolicy="no-referrer" onerror="this.style.display='none'">`;
+    }
 
     async function chamarAPI(action, data = {}) {
       const payload = { action, ...data };
@@ -773,6 +866,9 @@
           state.role = sess.role;
           state.usuario = sess.usuario;
           state.professorEmail = sess.professorEmail || state.professorEmail;
+          state.userFoto = sess.foto || (sess.usuario && sess.usuario.foto) || state.userFoto || '';
+          state.googleLinked = Boolean(sess.googleLinked || (sess.usuario && sess.usuario.googleLinked));
+
           if (sess.role === 'professor') {
             ativarSessaoProfessor();
             await carregarPainelProfessor();
@@ -817,7 +913,8 @@
         const res = await chamarAPI('loginGoogle', { credential: response.credential });
 
         if (res.status === 'logado') {
-          salvarSessaoLocal(res.token, res.role, res.professorEmail || '');
+          const foto = res.foto || (res.usuario && res.usuario.foto) || '';
+          salvarSessaoLocal(res.token, res.role, res.professorEmail || '', foto, true);
           if (res.role === 'professor') {
             ativarSessaoProfessor();
             await carregarPainelProfessor();
@@ -850,7 +947,8 @@
           payload: { nome, codigo_turma }
         });
         document.getElementById('boxGoogleTurma').style.display = 'none';
-        salvarSessaoLocal(res.token, 'aluno', '');
+        const foto = (res.usuario && res.usuario.foto) || '';
+        salvarSessaoLocal(res.token, 'aluno', '', foto, true);
         state.usuario = res.usuario;
         ativarSessaoAluno();
         await carregarPainelAluno();
@@ -883,11 +981,12 @@
       mostrarLoading(true);
       try {
         const res = await chamarAPI('loginAluno', { payload: { email, senha } });
-        salvarSessaoLocal(res.token, 'aluno', '');
-        state.usuario = res.usuario;
+        const u = res.usuario || {};
+        salvarSessaoLocal(res.token, 'aluno', '', u.foto || '', Boolean(u.googleLinked));
+        state.usuario = u;
         ativarSessaoAluno();
         await carregarPainelAluno();
-        mostrarToast('Bem-vindo(a), ' + res.usuario.nome + '!', 'success');
+        mostrarToast('Bem-vindo(a), ' + u.nome + '!', 'success');
       } catch (err) {
         mostrarToast(err.message, 'error');
       } finally {
@@ -905,8 +1004,9 @@
       mostrarLoading(true);
       try {
         const res = await chamarAPI('cadastrarAluno', { payload });
-        salvarSessaoLocal(res.token, 'aluno', '');
-        state.usuario = res.usuario;
+        const u = res.usuario || {};
+        salvarSessaoLocal(res.token, 'aluno', '', '', false);
+        state.usuario = u;
         ativarSessaoAluno();
         await carregarPainelAluno();
         mostrarToast('Conta criada com sucesso!', 'success');
@@ -923,7 +1023,7 @@
       mostrarLoading(true);
       try {
         const res = await chamarAPI('loginProfessor', { senha, email });
-        salvarSessaoLocal(res.token, 'professor', res.professorEmail || email);
+        salvarSessaoLocal(res.token, 'professor', res.professorEmail || email, '', false);
         ativarSessaoProfessor();
         await carregarPainelProfessor();
         mostrarToast('Acesso do corretor liberado!', 'success');
@@ -934,28 +1034,41 @@
       }
     }
 
-    function salvarSessaoLocal(token, role, professorEmail = '') {
+    function salvarSessaoLocal(token, role, professorEmail = '', foto = '', googleLinked = false) {
       state.token = token;
       state.role = role;
       state.professorEmail = professorEmail;
+      state.userFoto = foto || '';
+      state.googleLinked = Boolean(googleLinked);
+
       sessionStorage.setItem('redacao_token', token);
       sessionStorage.setItem('redacao_role', role);
       if (professorEmail) sessionStorage.setItem('redacao_prof_email', professorEmail);
       else sessionStorage.removeItem('redacao_prof_email');
+
+      if (foto) sessionStorage.setItem('redacao_user_foto', foto);
+      else sessionStorage.removeItem('redacao_user_foto');
+
+      sessionStorage.setItem('redacao_google_linked', state.googleLinked ? '1' : '0');
     }
 
     function limparSessaoLocal() {
       state.token = '';
       state.role = '';
       state.professorEmail = '';
+      state.userFoto = '';
+      state.googleLinked = false;
       state.usuario = null;
       sessionStorage.removeItem('redacao_token');
       sessionStorage.removeItem('redacao_role');
       sessionStorage.removeItem('redacao_prof_email');
+      sessionStorage.removeItem('redacao_user_foto');
+      sessionStorage.removeItem('redacao_google_linked');
     }
 
     function fazerLogout() {
       limparSessaoLocal();
+      renderizarAvatarTopo();
       document.getElementById('topbar').classList.remove('visible');
       document.getElementById('navProfessor').style.display = 'none';
       document.getElementById('loginSenhaProf').value = '';
@@ -966,7 +1079,10 @@
     function ativarSessaoAluno() {
       document.getElementById('topbar').classList.add('visible');
       document.getElementById('navProfessor').style.display = 'none';
-      document.getElementById('userPill').textContent = `${state.usuario.nome} • ${state.usuario.turma_nome}`;
+      document.getElementById('topUserLabel').textContent = `${state.usuario.nome} • ${state.usuario.turma_nome}`;
+      if (state.usuario && state.usuario.foto) state.userFoto = state.usuario.foto;
+      if (state.usuario && state.usuario.googleLinked) state.googleLinked = true;
+      renderizarAvatarTopo();
       document.getElementById('alunoTurmaTag').textContent = state.usuario.turma_nome;
       navegar('aluno');
     }
@@ -974,9 +1090,10 @@
     function ativarSessaoProfessor() {
       document.getElementById('topbar').classList.add('visible');
       document.getElementById('navProfessor').style.display = 'flex';
-      document.getElementById('userPill').textContent = state.professorEmail
+      document.getElementById('topUserLabel').textContent = state.professorEmail
         ? `Professor (${state.professorEmail})`
         : 'Professor Corretor';
+      renderizarAvatarTopo();
       navegar('lista');
     }
 
@@ -996,6 +1113,11 @@
       try {
         const res = await chamarAPI('obterPainelAluno', { token: state.token });
         state.usuario = res.usuario;
+        if (state.usuario && state.usuario.foto) {
+          state.userFoto = state.usuario.foto;
+          state.googleLinked = Boolean(state.usuario.googleLinked);
+          renderizarAvatarTopo();
+        }
         state.propostas = res.propostas || [];
         state.redacoes = res.redacoes || [];
 
@@ -1020,8 +1142,8 @@
     function trocarSubAbaAluno(aba) {
       document.getElementById('alunoBoxEnviar').style.display = aba === 'enviar' ? 'block' : 'none';
       document.getElementById('alunoBoxNotas').style.display = aba === 'notas' ? 'block' : 'none';
-      document.getElementById('btnAbaAlunoEnviar').className = aba === 'enviar' ? 'btn btn-primary' : 'btn btn-outline';
-      document.getElementById('btnAbaAlunoNotas').className = aba === 'notas' ? 'btn btn-primary' : 'btn btn-outline';
+      document.getElementById('btnAbaAlunoEnviar').className = aba === 'enviar' ? 'btn btn-danger' : 'btn btn-outline';
+      document.getElementById('btnAbaAlunoNotas').className = aba === 'notas' ? 'btn btn-danger' : 'btn btn-outline';
     }
 
     function atualizarDescPropostaAluno() {
@@ -1110,17 +1232,17 @@
     function renderizarRedacoesAluno() {
       const box = document.getElementById('listaRedacoesAluno');
       if (state.redacoes.length === 0) {
-        box.innerHTML = '<p style="color:#6b7280;">Você ainda não enviou nenhuma redação.</p>';
+        box.innerHTML = '<p style="color:var(--ink-muted);">Você ainda não enviou nenhuma redação.</p>';
         return;
       }
       box.innerHTML = state.redacoes.map(r => {
         const corr = r.status === 'corrigida';
         return `
-          <div style="border:1px solid #d1d5db; border-radius:8px; padding:14px; margin-bottom:12px; background:#f9fafb;">
+          <div style="border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:12px; background:#faf6ef;">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
               <div>
                 <strong>${escapeHtml(r.proposta_titulo || 'Redação')}</strong>
-                <div style="font-size:12px; color:#6b7280;">Enviada em ${escapeHtml(r.data_envio)} • ${r.tipo_envio === 'manuscrita' ? 'Manuscrita' : 'Digitada'}</div>
+                <div style="font-size:12px; color:var(--ink-muted);">Enviada em ${escapeHtml(r.data_envio)} • ${r.tipo_envio === 'manuscrita' ? 'Manuscrita' : 'Digitada'}</div>
               </div>
               <span class="badge ${corr ? (r.motivo_zero ? 'badge-zero' : 'badge-corrigida') : 'badge-pendente'}">
                 ${corr ? 'Nota: ' + formatarNota(r.nota_total) + ' / 10,0' : 'Aguardando correção'}
@@ -1134,7 +1256,7 @@
                 <span><strong>${escapeHtml(r.criterio_d_label || 'Argumentação')}:</strong> ${formatarNota(r.nota_d)}</span>
               </div>
               ${r.motivo_zero ? `<div style="margin-top:6px; font-size:12px; color:#991b1b;"><strong>Motivo do zero:</strong> ${escapeHtml(r.motivo_zero)}</div>` : ''}
-              ${r.observacoes ? `<div style="margin-top:8px; background:#fff; border:1px solid #e5e7eb; padding:10px; border-radius:6px; font-size:13px;"><strong>Observações do corretor:</strong><br>${escapeHtml(r.observacoes).replace(/\n/g,'<br>')}</div>` : ''}
+              ${r.observacoes ? `<div style="margin-top:8px; background:#fff; border:1px solid var(--border); padding:10px; border-radius:8px; font-size:13px;"><strong>Observações do corretor:</strong><br>${escapeHtml(r.observacoes).replace(/\n/g,'<br>')}</div>` : ''}
               <div style="margin-top:10px;">
                 <button class="btn btn-outline btn-sm" onclick="abrirEspelho('${r.id}')">Ver Espelho da Redação</button>
               </div>
@@ -1155,9 +1277,9 @@
       let corpo = '';
       if (r.tipo_envio === 'manuscrita' && r.imagem_file_id) {
         const src = await carregarImagemSegura(r.imagem_file_id, r.imagem_url);
-        corpo = `<img src="${src}" style="max-width:100%; border:1px solid #d1d5db; border-radius:6px;">`;
+        corpo = `<img src="${src}" style="max-width:100%; border:1px solid var(--border); border-radius:8px;">`;
       } else {
-        corpo = `<div style="background:#fffdf7; border:1px solid #d1d5db; padding:16px; border-radius:6px; white-space:pre-wrap; line-height:1.6; font-family:Georgia,serif;">
+        corpo = `<div style="background:#fffdf7; border:1px solid #d6d3d1; padding:16px; border-radius:8px; white-space:pre-wrap; line-height:1.6; font-family:Georgia,serif;">
           ${r.titulo_redacao ? `<h4 style="text-align:center; margin-bottom:10px;">${escapeHtml(r.titulo_redacao)}</h4>` : ''}
           ${escapeHtml(r.texto)}
         </div>`;
@@ -1170,7 +1292,7 @@
           <strong>C) Coerência/Coesão:</strong> ${formatarNota(r.nota_c)} |
           <strong>D) ${escapeHtml(r.criterio_d_label || 'Argumentação')}:</strong> ${formatarNota(r.nota_d)}
         </div>
-        ${r.observacoes ? `<div style="margin-bottom:12px; padding:10px; background:#eff6ff; border-radius:6px; font-size:13px;"><strong>Comentário:</strong> ${escapeHtml(r.observacoes).replace(/\n/g,'<br>')}</div>` : ''}
+        ${r.observacoes ? `<div style="margin-bottom:12px; padding:10px; background:var(--accent-soft); border-radius:8px; font-size:13px;"><strong>Comentário:</strong> ${escapeHtml(r.observacoes).replace(/\n/g,'<br>')}</div>` : ''}
         ${corpo}
       `;
     }
@@ -1183,6 +1305,10 @@
       try {
         const res = await chamarAPI('obterPainelProfessor', { token: state.token });
         state.professorEmail = res.professorEmail || state.professorEmail;
+        if (res.foto) {
+          state.userFoto = res.foto;
+          state.googleLinked = Boolean(res.googleLinked);
+        }
         state.turmas = res.turmas || [];
         state.propostas = res.propostas || [];
         state.redacoes = res.redacoes || [];
@@ -1282,20 +1408,28 @@
 
       const tbody = document.getElementById('tbodyRedacoes');
       if (filtradas.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:#6b7280; padding:24px;">Nenhuma redação encontrada neste filtro.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:var(--ink-muted); padding:24px;">Nenhuma redação encontrada neste filtro.</td></tr>';
         return;
       }
 
       tbody.innerHTML = filtradas.map(r => `
         <tr>
           <td>${escapeHtml(r.data_envio || '')}</td>
-          <td><strong>${escapeHtml(r.aluno_nome)}</strong><br><small style="color:#6b7280;">${escapeHtml(r.aluno_email || '')}</small></td>
+          <td>
+            <div class="aluno-row-identity">
+              ${montarAvatarAlunoHtml(r.aluno_foto, r.aluno_nome)}
+              <div>
+                <strong>${escapeHtml(r.aluno_nome)}</strong><br>
+                <small style="color:var(--ink-muted);">${escapeHtml(r.aluno_email || '')}</small>
+              </div>
+            </div>
+          </td>
           <td>${escapeHtml(r.turma || '')}</td>
           <td>${escapeHtml(r.proposta_titulo || '')}</td>
           <td>${r.tipo_envio === 'manuscrita' ? 'Manuscrita' : 'Digitada'}</td>
           <td><span class="badge ${r.status === 'corrigida' ? 'badge-corrigida' : 'badge-pendente'}">${r.status === 'corrigida' ? 'Corrigida' : 'Pendente'}</span></td>
           <td><strong>${r.status === 'corrigida' ? formatarNota(r.nota_total) : '—'}</strong></td>
-          <td><button class="btn btn-primary btn-sm" onclick="abrirCorrecao('${r.id}')">${r.status === 'corrigida' ? 'Revisar' : 'Corrigir'}</button></td>
+          <td><button class="btn btn-danger btn-sm" onclick="abrirCorrecao('${r.id}')">${r.status === 'corrigida' ? 'Revisar' : 'Corrigir'}</button></td>
         </tr>
       `).join('');
     }
@@ -1393,6 +1527,16 @@
       document.getElementById('viewerTitle').textContent = `${r.aluno_nome} (${r.turma}) — ${r.proposta_titulo || ''}`;
       document.getElementById('corrAlunoNome').textContent = r.aluno_nome;
       document.getElementById('corrAlunoMeta').textContent = `${r.turma} • ${r.aluno_email || ''}`;
+
+      const av = document.getElementById('corrAlunoAvatar');
+      if (r.aluno_foto) {
+        av.src = r.aluno_foto;
+        av.onerror = () => { av.style.display = 'none'; };
+        av.style.display = 'block';
+      } else {
+        av.style.display = 'none';
+        av.removeAttribute('src');
+      }
 
       document.getElementById('corrPropostaRadios').innerHTML = state.propostas.map(p => `
         <label style="display:flex; align-items:center; gap:5px; cursor:pointer; font-weight:600;">
@@ -1595,7 +1739,7 @@
         const selecionadas = todas ? [] : permStr.split(',').map(s => s.trim());
 
         return `
-          <div style="border:1px solid #d1d5db; border-radius:8px; padding:14px; margin-bottom:12px; background:#f9fafb;">
+          <div style="border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:12px; background:#faf6ef;">
             <div class="grid-3">
               <div class="field"><label>Proposta Nº</label><input type="number" value="${p.numero}" onchange="state.propostas[${idx}].numero=Number(this.value)"></div>
               <div class="field"><label>Gênero</label><input type="text" value="${escapeHtml(p.genero || '')}" onchange="state.propostas[${idx}].genero=this.value"></div>
@@ -1671,7 +1815,7 @@
     function renderizarEditorTurmas() {
       const box = document.getElementById('editorTurmas');
       box.innerHTML = state.turmas.map((t, idx) => `
-        <div style="border:1px solid #d1d5db; border-radius:8px; padding:12px; margin-bottom:10px; background:#f9fafb;">
+        <div style="border:1px solid var(--border); border-radius:10px; padding:12px; margin-bottom:10px; background:#faf6ef;">
           <div class="grid-3">
             <div class="field"><label>Nome da Turma</label><input type="text" value="${escapeHtml(t.nome || '')}" onchange="state.turmas[${idx}].nome=this.value"></div>
             <div class="field"><label>Escola / Instituição</label><input type="text" value="${escapeHtml(t.escola || '')}" onchange="state.turmas[${idx}].escola=this.value"></div>
@@ -1716,13 +1860,18 @@
       const tbody = document.getElementById('tbodyAlunos');
 
       if (lista.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#6b7280; padding:18px;">Nenhum aluno cadastrado nesta turma ainda.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--ink-muted); padding:18px;">Nenhum aluno cadastrado nesta turma ainda.</td></tr>';
         return;
       }
 
       tbody.innerHTML = lista.map(a => `
         <tr>
-          <td><strong>${escapeHtml(a.nome)}</strong></td>
+          <td>
+            <div class="aluno-row-identity">
+              ${montarAvatarAlunoHtml(a.foto, a.nome)}
+              <strong>${escapeHtml(a.nome)}</strong>
+            </div>
+          </td>
           <td>${escapeHtml(a.email)}</td>
           <td>${escapeHtml(a.turma_nome)}</td>
           <td>${escapeHtml(a.data_cadastro || '')}</td>
@@ -1768,8 +1917,8 @@
     }
   </script>
 
-  <footer style="width:100%; padding:14px 16px; text-align:center; font-size:12px; color:#6b7280; background:#f3f4f6; border-top:1px solid #e5e7eb;">
-    <a href="privacidade.html" target="_blank" rel="noopener noreferrer" style="color:#374151; text-decoration:underline; font-weight:600;">
+  <footer style="width:100%; padding:14px 16px; text-align:center; font-size:12px; color:var(--ink-muted); background:#ece5d8; border-top:1px solid var(--border);">
+    <a href="privacidade.html" target="_blank" rel="noopener noreferrer" style="color:var(--ink-primary); text-decoration:underline; font-weight:600;">
       Política de Privacidade
     </a>
   </footer>
