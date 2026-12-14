@@ -26,17 +26,17 @@
       --sapphire-hover: #1b3d65;
       --border: #dfd7c8;
       --shadow-soft: 0 6px 22px rgba(30, 36, 43, 0.06);
-      /* CURSOR PERSONALIZADO: PONTA DE CANETA-TINTEIRO */
+      /* CURSOR PADRÃO: TRIÂNGULO PRETO MINIMALISTA COM CANTOS ARREDONDADOS */
     body {
-      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M2 2 L13 6 L19 14 L14 19 L6 13 Z' fill='%231e242b' stroke='%23ffffff' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M15.5 20.5 L20.5 15.5 L24.5 19.5 L19.5 24.5 Z' fill='%231e242b' stroke='%23ffffff' stroke-width='1.4' stroke-linejoin='round'/%3E%3Cline x1='2.8' y1='2.8' x2='10.8' y2='10.8' stroke='%23ffffff' stroke-width='1.3' stroke-linecap='round'/%3E%3Ccircle cx='11.5' cy='11.5' r='1.7' fill='%23ffffff'/%3E%3C/svg%3E") 2 2, auto;
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M4 4 L19.5 11 L11 19.5 Z' fill='%23111111' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 4 4, auto;
     }
 
-    /* Ao passar em botões, links e abas, a pena fica bordô para indicar clique */
+    /* AO PASSAR EM CLICÁVEIS: MUDA PARA PONTA DE CANETA-TINTEIRO */
     a, button, label, select, .turma-pill, .dropzone, .score-opt, input[type="radio"], input[type="checkbox"] {
       cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M2 2 L13 6 L19 14 L14 19 L6 13 Z' fill='%238f2d27' stroke='%23ffffff' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M15.5 20.5 L20.5 15.5 L24.5 19.5 L19.5 24.5 Z' fill='%236e201b' stroke='%23ffffff' stroke-width='1.4' stroke-linejoin='round'/%3E%3Cline x1='2.8' y1='2.8' x2='10.8' y2='10.8' stroke='%23ffffff' stroke-width='1.3' stroke-linecap='round'/%3E%3Ccircle cx='11.5' cy='11.5' r='1.7' fill='%23ffffff'/%3E%3C/svg%3E") 2 2, pointer !important;
     }
 
-    /* Mantém o cursor de texto tradicional ao digitar nos campos */
+    /* MANTÉM O CURSOR DE TEXTO AO DIGITAR */
     input[type="text"], input[type="email"], input[type="password"], input[type="number"], textarea {
       cursor: text;
     }
