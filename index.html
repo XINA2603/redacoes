@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <title>Emendare — Escrita &amp; Correção</title>
+  <title>Emendare — Escrita &amp; Correção</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231e242b'/%3E%3Cpath d='M9 46.5 C19 39.5, 31 40.2, 43.5 40.8 C31 43.2, 20 46.2, 12.2 50.4 C9.4 51.6, 7.2 48.0, 9 46.5 Z' fill='%23c84b44'/%3E%3Cpath d='M44.2 40.6 L47.8 28.8 L53.4 23.2 L59.4 29.2 L53.8 34.8 Z' fill='%23ffffff'/%3E%3Cpath d='M54.8 21.8 L60.8 27.8 L63.2 25.4 L57.2 19.4 Z' fill='%23ffffff' opacity='0.85'/%3E%3Cline x1='44.4' y1='40.4' x2='50.8' y2='33.4' stroke='%231e242b' stroke-width='1.8' stroke-linecap='round'/%3E%3Ccircle cx='51.7' cy='32.4' r='1.8' fill='%231e242b'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
-   :root {
+    :root {
       --bg-app: #f4f6f8;
       --bg-paper: #ffffff;
       --bg-subtle: #f8fafc;
@@ -27,13 +27,9 @@
       --sapphire: #1e242b;
       --sapphire-hover: #334155;
       --border: #e2e8f0;
+      --border-strong: #cbd5e1;
       --shadow-soft: 0 6px 22px rgba(20, 24, 29, 0.05);
-    }
-
-    .brand-script {
-      font-family: 'Pinyon Script', Georgia, cursive;
-      font-weight: 400;
-      letter-spacing: 0.01em;
+      --ease-silky: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -41,7 +37,7 @@
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background-color: var(--bg-app);
-      background-image: radial-gradient(rgba(143, 45, 39, 0.05) 1px, transparent 0);
+      background-image: radial-gradient(rgba(30, 36, 43, 0.055) 1px, transparent 0);
       background-size: 22px 22px;
       color: var(--ink-primary);
       min-height: 100vh;
@@ -65,7 +61,7 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       background: var(--bg-paper);
-      box-shadow: 0 10px 28px rgba(30, 36, 43, 0.14);
+      box-shadow: 0 10px 28px rgba(20, 24, 29, 0.14);
       padding: 4px;
       margin-top: 4px;
       cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M2 2 L13 6 L19 14 L14 19 L6 13 Z' fill='%238f2d27' stroke='%23ffffff' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M15.5 20.5 L20.5 15.5 L24.5 19.5 L19.5 24.5 Z' fill='%236e201b' stroke='%23ffffff' stroke-width='1.4' stroke-linejoin='round'/%3E%3Cline x1='2.8' y1='2.8' x2='10.8' y2='10.8' stroke='%23ffffff' stroke-width='1.3' stroke-linecap='round'/%3E%3Ccircle cx='11.5' cy='11.5' r='1.7' fill='%23ffffff'/%3E%3C/svg%3E") 2 2, pointer !important;
@@ -85,11 +81,12 @@
 
     h1, h2, h3, .font-editorial { font-family: 'Fraunces', Georgia, serif; letter-spacing: -0.015em; }
 
+    /* BARRA SUPERIOR */
     header.topbar {
-      background: rgba(255, 253, 249, 0.96);
-      backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      min-height: 58px;
+      min-height: 60px;
       padding: 8px 20px;
       display: none;
       align-items: center;
@@ -102,40 +99,52 @@
     }
     header.topbar.visible { display: flex; }
 
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; }
+    .brand { display: flex; align-items: center; gap: 11px; }
     .brand-mark {
-      width: 34px; height: 34px; border-radius: 8px;
-      background: var(--accent-editorial); color: #fffaf5;
+      width: 36px; height: 36px; border-radius: 9px;
+      background: #1e242b; color: #ffffff;
       display: inline-flex; align-items: center; justify-content: center;
-      box-shadow: 0 2px 6px rgba(143, 45, 39, 0.25);
+      box-shadow: 0 2px 8px rgba(20, 24, 29, 0.2);
     }
-    .brand-mark svg { width: 22px; height: 22px; display: block; }
-    .brand-sub { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); font-weight: 700; display: block; }
+    .brand-mark svg { width: 23px; height: 23px; display: block; }
+    .brand-name-script {
+      font-family: 'Pinyon Script', Georgia, cursive;
+      font-size: 31px;
+      font-weight: 400;
+      line-height: 0.9;
+      color: #1e242b;
+      display: block;
+    }
+    .brand-sub { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); font-weight: 700; display: block; margin-top: 2px; }
 
     .nav-tabs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .nav-btn {
       border: 1px solid transparent; background: transparent; color: var(--ink-secondary);
-      padding: 7px 13px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
-      transition: all 0.15s ease;
+      padding: 7px 13px; border-radius: 8px; font-size: 13px; font-weight: 600;
+      transition: background-color 0.22s var(--ease-silky), color 0.22s var(--ease-silky), border-color 0.22s ease;
     }
-    .nav-btn:hover { background: #ece5d8; color: var(--ink-primary); }
+    .nav-btn:hover { background: #f1f5f9; color: var(--ink-primary); }
     .nav-btn.active { background: var(--accent-soft); color: var(--accent-editorial); border-color: var(--accent-border); }
 
     .user-session-box { display: flex; align-items: center; gap: 10px; }
     .user-pill {
       display: inline-flex; align-items: center; gap: 8px;
-      font-size: 12px; background: #efe9dc; border: 1px solid var(--border);
+      font-size: 12px; background: var(--bg-subtle); border: 1px solid var(--border);
       padding: 4px 11px 4px 5px; border-radius: 999px; color: var(--ink-primary); font-weight: 600;
     }
-    .avatar-top { width: 26px; height: 26px; border-radius: 999px; object-fit: cover; border: 1.5px solid var(--accent-editorial); display: none; }
+    .avatar-top { width: 26px; height: 26px; border-radius: 999px; object-fit: cover; border: 1.5px solid #1e242b; display: none; }
     .avatar-top.visible { display: block; }
-    .avatar-aluno { width: 36px; height: 36px; border-radius: 999px; object-fit: cover; border: 1.5px solid var(--border); flex-shrink: 0; background: #e8e0d2; }
+    .avatar-aluno { width: 36px; height: 36px; border-radius: 999px; object-fit: cover; border: 1.5px solid var(--border); flex-shrink: 0; background: #e2e8f0; }
     .aluno-row-identity { display: flex; align-items: center; gap: 10px; }
 
     .view { display: none; flex: 1; }
-    .view.active { display: flex; flex-direction: column; }
+    .view.active { display: flex; flex-direction: column; animation: viewFadeIn 0.34s var(--ease-silky); }
+    @keyframes viewFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-    /* TELA DE INÍCIO COM OBRAS CLÁSSICAS E MORPHING ELÁSTICO ("PLOP") */
+    /* TELA DE INÍCIO COM OBRAS CLÁSSICAS E MORPHING MACIO */
     #view-login {
       position: relative;
       align-items: center;
@@ -148,7 +157,7 @@
     .login-bg-slide {
       position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
       opacity: 0; transform: scale(1);
-      transition: opacity 1.6s ease-in-out, transform 12s ease-out;
+      transition: opacity 1.8s ease-in-out, transform 13s ease-out;
       filter: brightness(0.76) contrast(1.03);
     }
     .login-bg-slide.current { opacity: 1; transform: scale(1.05); }
@@ -159,27 +168,28 @@
       background: rgba(15, 19, 24, 0.55); padding: 5px 12px; border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.16); backdrop-filter: blur(4px);
       max-width: calc(100% - 32px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      transition: opacity 0.4s ease;
     }
 
     .login-shell {
       position: relative;
       z-index: 3;
-      width: 276px;
-      height: 276px;
-      border-radius: 138px;
+      width: 282px;
+      height: 282px;
+      border-radius: 141px;
       background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(14px);
       overflow: hidden;
       box-shadow: 0 22px 60px rgba(0, 0, 0, 0.36), 0 0 0 8px rgba(255, 255, 255, 0.16);
       transition:
-        width 0.52s cubic-bezier(0.34, 1.32, 0.64, 1),
-        height 0.52s cubic-bezier(0.34, 1.32, 0.64, 1),
-        border-radius 0.48s cubic-bezier(0.34, 1.25, 0.64, 1),
-        box-shadow 0.45s ease,
-        transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        width 0.58s var(--ease-silky),
+        height 0.58s var(--ease-silky),
+        border-radius 0.54s var(--ease-silky),
+        box-shadow 0.5s ease,
+        transform 0.38s var(--ease-silky);
       will-change: width, height, border-radius, transform;
     }
-    .login-shell:not(.expanded):hover { transform: scale(1.03); }
+    .login-shell:not(.expanded):hover { transform: scale(1.028); }
     .login-shell.expanded {
       border-radius: 22px;
       background: rgba(255, 255, 255, 0.97);
@@ -194,65 +204,79 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 28px;
+      padding: 26px;
       opacity: 1;
       transform: scale(1);
-      transition: opacity 0.26s ease 0.18s, transform 0.36s cubic-bezier(0.34, 1.4, 0.64, 1) 0.14s;
+      transition: opacity 0.32s ease 0.2s, transform 0.42s var(--ease-silky) 0.14s;
     }
     .login-shell.expanded .login-orb-content {
       opacity: 0;
-      transform: scale(0.86);
+      transform: scale(0.9);
       pointer-events: none;
-      transition: opacity 0.16s ease, transform 0.2s ease;
+      transition: opacity 0.18s ease, transform 0.24s ease;
     }
 
-    .orb-monogram { width: 68px; height: 46px; display: flex; align-items: center; justify-content: center; margin-bottom: 6px; }
+    .orb-monogram { width: 66px; height: 44px; display: flex; align-items: center; justify-content: center; margin-bottom: 4px; }
     .orb-monogram svg { width: 100%; height: 100%; overflow: visible; }
-    .login-orb-content h1 { font-size: 20px; color: #1e242b; line-height: 1.2; margin-bottom: 6px; }
+    .login-orb-content h1 {
+      font-family: 'Pinyon Script', Georgia, cursive;
+      font-size: 46px;
+      font-weight: 400;
+      color: #1e242b;
+      line-height: 0.98;
+      margin-bottom: 6px;
+    }
     .login-orb-content p { font-size: 11.5px; color: #64748b; margin-bottom: 16px; line-height: 1.4; }
     .orb-trigger-btn {
       background: #1e242b; color: #ffffff; border: none; border-radius: 999px;
-      padding: 10px 20px; font-size: 12.5px; font-weight: 700; letter-spacing: 0.02em;
+      padding: 10px 22px; font-size: 12.5px; font-weight: 700; letter-spacing: 0.02em;
       box-shadow: 0 6px 16px rgba(30, 36, 43, 0.22);
-      transition: transform 0.15s ease, background-color 0.15s ease;
+      transition: transform 0.22s var(--ease-silky), background-color 0.22s ease, box-shadow 0.22s ease;
     }
-    .orb-trigger-btn:hover { background: var(--accent-editorial); transform: translateY(-1px); }
+    .orb-trigger-btn:hover { background: var(--accent-editorial); transform: translateY(-1px); box-shadow: 0 8px 20px rgba(143, 45, 39, 0.28); }
 
     .login-card-content {
       width: 100%;
       display: none;
       opacity: 0;
-      transform: scale(0.95);
+      transform: translateY(6px) scale(0.97);
       pointer-events: none;
-      transition: opacity 0.15s ease, transform 0.2s ease;
+      transition: opacity 0.18s ease, transform 0.24s ease;
     }
     .login-shell.expanded .login-card-content {
       opacity: 1;
-      transform: scale(1);
+      transform: translateY(0) scale(1);
       pointer-events: auto;
-      transition: opacity 0.28s ease 0.16s, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.14s;
+      transition: opacity 0.34s ease 0.18s, transform 0.44s var(--ease-silky) 0.14s;
     }
 
     .login-header { position: relative; background: #ffffff; color: var(--ink-primary); padding: 20px 24px 14px; text-align: center; border-bottom: 1px solid #eceff3; }
-    .login-header h1 { font-size: 20px; margin-bottom: 3px; font-weight: 700; color: #1e242b; }
+    .login-header h1 {
+      font-family: 'Pinyon Script', Georgia, cursive;
+      font-size: 38px;
+      font-weight: 400;
+      line-height: 1;
+      color: #1e242b;
+      margin-bottom: 4px;
+    }
     .login-header p { font-size: 12px; color: var(--ink-muted); }
     .login-close-orb {
       position: absolute; top: 14px; right: 14px; width: 28px; height: 28px; border-radius: 50%;
-      border: 1px solid #e2e8f0; background: #f8fafc; color: #64748b; font-size: 14px; font-weight: 700;
+      border: 1px solid var(--border); background: var(--bg-subtle); color: var(--ink-muted); font-size: 14px; font-weight: 700;
       display: flex; align-items: center; justify-content: center;
-      transition: background-color 0.15s ease, color 0.15s ease;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-silky);
     }
-    .login-close-orb:hover { background: #fee2e2; color: var(--accent-editorial); border-color: #fecaca; }
+    .login-close-orb:hover { background: #fee2e2; color: var(--accent-editorial); border-color: #fecaca; transform: scale(1.06); }
 
     .google-login-box { padding: 14px 22px 12px; border-bottom: 1px solid #eceff3; text-align: center; background: #fafbfc; }
     #googleBtnWrap { min-height: 42px; display: flex; justify-content: center; align-items: center; }
     .login-tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid #eceff3; background: #f4f6f8; }
-    .login-tab { padding: 11px; border: none; background: transparent; font-weight: 700; font-size: 13px; color: var(--ink-muted); border-bottom: 2.5px solid transparent; }
+    .login-tab { padding: 11px; border: none; background: transparent; font-weight: 700; font-size: 13px; color: var(--ink-muted); border-bottom: 2.5px solid transparent; transition: color 0.2s ease, background-color 0.2s ease; }
     .login-tab.active { color: var(--accent-editorial); border-bottom-color: var(--accent-editorial); background: #ffffff; }
     .login-body { padding: 18px 22px 20px; background: #ffffff; }
-    .link-btn { background: none; border: none; color: var(--sapphire); font-size: 13px; font-weight: 700; text-decoration: underline; }
+    .link-btn { background: none; border: none; color: var(--accent-editorial); font-size: 13px; font-weight: 700; text-decoration: underline; }
 
-    /* LAYOUT GERAL */
+    /* LAYOUT GERAL — HARMONIZADO COM A TELA INICIAL */
     .container { max-width: 1180px; width: 100%; margin: 22px auto; padding: 0 16px 40px; }
     .card { background: var(--bg-paper); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; box-shadow: var(--shadow-soft); margin-bottom: 18px; }
     .card-title { font-size: 17px; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
@@ -266,15 +290,16 @@
     .field label { font-size: 13px; font-weight: 600; color: var(--ink-primary); }
 
     input[type="text"], input[type="email"], input[type="password"], input[type="number"], select, textarea {
-      width: 100%; border: 1px solid #cfc5b4; border-radius: 8px; padding: 9px 12px;
-      font-size: 14px; font-family: inherit; background: #fff; color: var(--ink-primary);
+      width: 100%; border: 1px solid var(--border-strong); border-radius: 8px; padding: 9px 12px;
+      font-size: 14px; font-family: inherit; background: #ffffff; color: var(--ink-primary);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent-editorial); box-shadow: 0 0 0 3px rgba(143, 45, 39, 0.12); }
 
     .btn {
       border: none; border-radius: 8px; padding: 9px 15px; font-size: 13px; font-weight: 700;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      transition: background-color 0.15s ease, transform 0.05s ease;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s var(--ease-silky), box-shadow 0.2s ease;
     }
     .btn:active { transform: translateY(1px); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
@@ -284,27 +309,29 @@
     .btn-success:hover:not(:disabled) { background: var(--forest-hover); }
     .btn-danger { background: var(--accent-editorial); color: #fff; }
     .btn-danger:hover:not(:disabled) { background: var(--accent-editorial-dark); }
-    .btn-outline { background: var(--bg-paper); color: var(--ink-primary); border: 1px solid #cfc5b4; }
-    .btn-outline:hover:not(:disabled) { background: #efe9dc; }
+    .btn-outline { background: #ffffff; color: var(--ink-primary); border: 1px solid var(--border-strong); }
+    .btn-outline:hover:not(:disabled) { background: #f1f5f9; }
     .btn-sm { padding: 5px 10px; font-size: 12px; }
     .btn-full { width: 100%; }
 
     .turma-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
     .turma-pill {
-      background: var(--bg-paper); border: 1px solid #cfc5b4; border-radius: 9px; padding: 9px 14px;
+      background: #ffffff; border: 1px solid var(--border-strong); border-radius: 9px; padding: 9px 14px;
       font-size: 13px; font-weight: 600; color: var(--ink-primary);
       display: flex; align-items: center; gap: 8px;
+      transition: all 0.22s var(--ease-silky);
     }
+    .turma-pill:hover { background: #f8fafc; }
     .turma-pill.active { background: var(--accent-soft); border-color: var(--accent-editorial); color: var(--accent-editorial); }
-    .pill-count { background: #e6dfd1; color: var(--ink-primary); font-size: 11px; padding: 2px 7px; border-radius: 999px; font-weight: 700; }
+    .pill-count { background: #e2e8f0; color: var(--ink-primary); font-size: 11px; padding: 2px 7px; border-radius: 999px; font-weight: 700; }
     .turma-pill.active .pill-count { background: var(--accent-editorial); color: #fff; }
 
     .subtabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
     .toggle-tipo { display: flex; gap: 8px; margin-bottom: 12px; }
-    .toggle-tipo button { flex: 1; padding: 10px; border: 1px solid #cfc5b4; background: #f7f3eb; border-radius: 8px; font-weight: 700; font-size: 13px; color: var(--ink-secondary); }
+    .toggle-tipo button { flex: 1; padding: 10px; border: 1px solid var(--border-strong); background: var(--bg-subtle); border-radius: 8px; font-weight: 700; font-size: 13px; color: var(--ink-secondary); transition: all 0.2s ease; }
     .toggle-tipo button.active { background: var(--accent-soft); border-color: var(--accent-editorial); color: var(--accent-editorial); }
 
-    .dropzone { border: 2px dashed #b9ae9b; border-radius: 10px; padding: 22px; text-align: center; background: #faf6ef; }
+    .dropzone { border: 2px dashed var(--border-strong); border-radius: 10px; padding: 22px; text-align: center; background: var(--bg-subtle); transition: border-color 0.2s ease, background-color 0.2s ease; }
     .dropzone:hover { border-color: var(--accent-editorial); background: var(--accent-soft); }
     .preview-upload { max-height: 280px; max-width: 100%; margin-top: 10px; border-radius: 8px; border: 1px solid var(--border); }
 
@@ -314,8 +341,8 @@
 
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 11px 10px; border-bottom: 1px solid #eae3d5; text-align: left; vertical-align: middle; }
-    th { background: #f6f1e7; font-weight: 700; color: var(--ink-secondary); font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; }
+    th, td { padding: 11px 10px; border-bottom: 1px solid #f1f5f9; text-align: left; vertical-align: middle; }
+    th { background: var(--bg-subtle); font-weight: 700; color: var(--ink-secondary); font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; border-bottom: 1px solid var(--border); }
 
     .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
     .badge-pendente { background: #fef3c7; color: #92400e; }
@@ -324,59 +351,60 @@
     .badge-rec { background: #e0e7ff; color: #1e3a8a; }
 
     .rec-banner { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; padding: 12px 14px; border-radius: 10px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-    .blind-box { background: #faf6ef; border: 1px dashed #b9ae9b; border-radius: 8px; padding: 10px; font-size: 12px; }
+    .blind-box { background: var(--bg-subtle); border: 1px dashed var(--border-strong); border-radius: 8px; padding: 10px; font-size: 12px; }
 
     /* ESPAÇO LÚDICO & MANUAIS INTERATIVOS */
     .student-playground { margin-top: 26px; display: flex; flex-direction: column; gap: 18px; }
     .playground-divider { display: flex; align-items: center; gap: 12px; color: var(--ink-muted); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
     .playground-divider::before, .playground-divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
 
-    .manual-player { background: linear-gradient(145deg, #1e242b 0%, #2a333d 100%); color: #fffaf5; border-radius: 14px; overflow: hidden; border: 1px solid #374151; box-shadow: 0 14px 34px rgba(30, 36, 43, 0.16); }
-    .manual-player.prof-theme { background: linear-gradient(145deg, #27191a 0%, #382224 100%); border-color: #5c3336; }
+    .manual-player { background: linear-gradient(145deg, #14181d 0%, #1e242b 100%); color: #ffffff; border-radius: 14px; overflow: hidden; border: 1px solid #2d3748; box-shadow: 0 14px 34px rgba(20, 24, 29, 0.14); }
+    .manual-player.prof-theme { background: linear-gradient(145deg, #1a1518 0%, #2b1d20 100%); border-color: #4a2a2e; }
     .manual-topbar { background: rgba(0, 0, 0, 0.28); padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
     .manual-dots { display: flex; align-items: center; gap: 6px; }
     .manual-dot { width: 10px; height: 10px; border-radius: 999px; background: #ef4444; }
     .manual-dot:nth-child(2) { background: #f59e0b; }
     .manual-dot:nth-child(3) { background: #10b981; }
-    .manual-live-pill { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: rgba(143, 45, 39, 0.85); border: 1px solid rgba(255, 255, 255, 0.2); letter-spacing: 0.04em; }
+    .manual-live-pill { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: rgba(143, 45, 39, 0.88); border: 1px solid rgba(255, 255, 255, 0.2); letter-spacing: 0.04em; }
 
     .manual-stage { padding: 24px 22px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; align-items: center; min-height: 235px; }
     @media (max-width: 820px) { .manual-stage { grid-template-columns: 1fr; } }
     .manual-step-tag { display: inline-block; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #fca5a5; margin-bottom: 6px; }
-    .manual-stage h3 { font-size: 21px; color: #fffaf5; margin-bottom: 10px; line-height: 1.25; }
-    .manual-stage p { font-size: 13.5px; line-height: 1.6; color: #d1d5db; margin-bottom: 12px; }
+    .manual-stage h3 { font-size: 21px; color: #ffffff; margin-bottom: 10px; line-height: 1.25; }
+    .manual-stage p { font-size: 13.5px; line-height: 1.6; color: #cbd5e1; margin-bottom: 12px; }
     .manual-tip-box { background: rgba(255, 255, 255, 0.08); border-left: 3px solid #f59e0b; padding: 9px 12px; border-radius: 6px; font-size: 12.5px; color: #fef3c7; }
-    .manual-screen-mock { background: #fffdf9; color: var(--ink-primary); border-radius: 10px; padding: 16px; border: 1px solid rgba(255, 255, 255, 0.25); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3); animation: fadeSlideIn 0.35s ease; }
+    .manual-screen-mock { background: #ffffff; color: var(--ink-primary); border-radius: 10px; padding: 16px; border: 1px solid rgba(255, 255, 255, 0.25); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3); animation: fadeSlideIn 0.4s var(--ease-silky); }
     @keyframes fadeSlideIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
     .manual-progress-track { height: 4px; background: rgba(255, 255, 255, 0.14); width: 100%; }
-    .manual-progress-fill { height: 100%; background: #f59e0b; width: 0%; transition: width 0.25s linear; }
+    .manual-progress-fill { height: 100%; background: #f59e0b; width: 0%; transition: width 0.2s linear; }
     .manual-controls { padding: 12px 18px; background: rgba(0, 0, 0, 0.22); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .manual-step-pills { display: flex; gap: 6px; flex-wrap: wrap; }
-    .m-step-btn { border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.06); color: #e5e7eb; padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; }
-    .m-step-btn.active { background: #fffaf5; color: var(--accent-editorial); border-color: #fffaf5; font-weight: 700; }
+    .m-step-btn { border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.06); color: #e5e7eb; padding: 5px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; transition: all 0.2s ease; }
+    .m-step-btn.active { background: #ffffff; color: var(--accent-editorial); border-color: #ffffff; font-weight: 700; }
 
     .achievements-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     @media (max-width: 760px) { .achievements-grid { grid-template-columns: 1fr; } }
-    .badge-card { border: 1px solid var(--border); border-radius: 10px; padding: 12px; background: #faf6ef; display: flex; align-items: flex-start; gap: 10px; opacity: 0.55; transition: all 0.2s ease; }
-    .badge-card.unlocked { opacity: 1; background: #fffdf9; border-color: #cbd5e1; box-shadow: 0 3px 10px rgba(31, 111, 74, 0.08); }
-    .badge-icon { width: 34px; height: 34px; border-radius: 8px; background: #e6dfd1; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+    .badge-card { border: 1px solid var(--border); border-radius: 10px; padding: 12px; background: var(--bg-subtle); display: flex; align-items: flex-start; gap: 10px; opacity: 0.55; transition: all 0.25s var(--ease-silky); }
+    .badge-card.unlocked { opacity: 1; background: #ffffff; border-color: var(--border-strong); box-shadow: 0 3px 10px rgba(31, 111, 74, 0.08); }
+    .badge-icon { width: 34px; height: 34px; border-radius: 8px; background: #e2e8f0; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
     .badge-card.unlocked .badge-icon { background: #dcfce7; }
-    .inspira-box { background: #faf6ef; border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-top: 8px; }
+    .inspira-box { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-top: 8px; }
     .checklist-pre { display: flex; flex-direction: column; gap: 7px; font-size: 13px; margin-top: 6px; }
     .checklist-pre label { display: flex; align-items: center; gap: 8px; }
 
     /* TELA DE CORREÇÃO */
-    #view-correcao { height: calc(100vh - 58px); overflow: hidden; }
+    #view-correcao { height: calc(100vh - 60px); overflow: hidden; }
     .grader-layout { display: flex; flex: 1; height: 100%; overflow: hidden; }
     .viewer-pane { flex: 1; display: flex; flex-direction: column; background: var(--bg-viewer); overflow: hidden; min-width: 0; }
-    .viewer-redbar { background: var(--accent-editorial); color: #fffaf5; padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; flex-wrap: wrap; }
+    .viewer-redbar { background: #1e242b; color: #ffffff; padding: 9px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; flex-wrap: wrap; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
     .viewer-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .v-btn { background: rgba(0,0,0,0.22); color: #fff; border: 1px solid rgba(255,255,255,0.25); border-radius: 5px; padding: 4px 9px; font-size: 12px; font-weight: 600; }
+    .v-btn { background: rgba(255, 255, 255, 0.08); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 6px; padding: 4px 9px; font-size: 12px; font-weight: 600; transition: all 0.2s ease; }
+    .v-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.16); }
     .v-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .v-btn.active { background: #fffaf5; color: var(--accent-editorial); }
+    .v-btn.active { background: var(--accent-editorial); color: #ffffff; border-color: var(--accent-editorial); }
     .viewer-canvas-area { flex: 1; overflow: auto; display: flex; justify-content: center; align-items: flex-start; padding: 24px; }
-    .sheet-stage { position: relative; transform-origin: top center; transition: transform 0.15s ease; box-shadow: 0 12px 32px rgba(0,0,0,0.45); background: #fff; }
+    .sheet-stage { position: relative; transform-origin: top center; transition: transform 0.22s var(--ease-silky); box-shadow: 0 12px 32px rgba(0,0,0,0.45); background: #fff; }
     .folha-pautada { width: 720px; min-height: 980px; background: #fffdf7; padding: 36px 42px 42px 58px; position: relative; color: #1e293b; border: 1px solid #d6d3d1; }
     .folha-header { border-bottom: 2px solid #1e293b; padding-bottom: 10px; margin-bottom: 18px; display: flex; justify-content: space-between; font-size: 12px; color: #475569; }
     .folha-titulo { text-align: center; font-size: 18px; font-weight: 700; margin-bottom: 16px; border-bottom: 1px solid #cbd5e1; padding-bottom: 6px; font-family: 'Fraunces', Georgia, serif; }
@@ -386,24 +414,24 @@
     canvas.draw-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 10; pointer-events: none; }
     canvas.draw-layer.drawing { pointer-events: auto; cursor: crosshair; }
 
-    .rubric-pane { width: 400px; min-width: 350px; background: #f6f1e7; border-left: 1px solid var(--border); display: flex; flex-direction: column; overflow-y: auto; }
-    .rubric-top { background: #ebe3d3; border-bottom: 1px solid var(--border); padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .nota-badge { background: #1e242b; color: #fffaf5; padding: 6px 10px; border-radius: 8px; text-align: center; min-width: 74px; }
+    .rubric-pane { width: 400px; min-width: 350px; background: var(--bg-app); border-left: 1px solid var(--border); display: flex; flex-direction: column; overflow-y: auto; }
+    .rubric-top { background: #ffffff; border-bottom: 1px solid var(--border); padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .nota-badge { background: #1e242b; color: #ffffff; padding: 6px 10px; border-radius: 8px; text-align: center; min-width: 74px; }
     .nota-badge span { display: block; font-size: 10px; opacity: 0.8; }
     .nota-badge strong { font-size: 18px; }
     .rubric-body { padding: 10px 12px 18px; display: flex; flex-direction: column; gap: 10px; }
-    .crit-box { background: var(--bg-paper); border: 1px solid #d5ccb9; border-radius: 8px; overflow: hidden; }
-    .crit-header { background: #3d4752; color: #fffaf5; font-size: 12px; font-weight: 700; padding: 7px 10px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-    .crit-d-select { background: #293038; color: #fff; border: 1px solid #6b7280; border-radius: 5px; font-size: 11px; padding: 2px 6px; width: auto; }
+    .crit-box { background: var(--bg-paper); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .crit-header { background: #1e242b; color: #ffffff; font-size: 12px; font-weight: 700; padding: 7px 10px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .crit-d-select { background: #14181d; color: #fff; border: 1px solid #475569; border-radius: 5px; font-size: 11px; padding: 2px 6px; width: auto; }
     .score-grid { display: grid; grid-template-columns: repeat(6, 1fr); padding: 8px 6px; gap: 4px; text-align: center; }
-    .score-opt { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 5px 2px; border-radius: 6px; border: 1px solid transparent; font-size: 12px; font-weight: 700; }
-    .score-opt:hover { background: #f3ece0; }
+    .score-opt { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 5px 2px; border-radius: 6px; border: 1px solid transparent; font-size: 12px; font-weight: 700; transition: all 0.18s ease; }
+    .score-opt:hover { background: #f1f5f9; }
     .score-opt.selected { background: var(--accent-soft); border-color: var(--accent-editorial); color: var(--accent-editorial); }
     .crit-box.disabled-zero { opacity: 0.45; pointer-events: none; }
     .zero-box .crit-header { background: var(--accent-editorial-dark); }
     .zero-options { padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
     .proposta-radios { padding: 8px 10px; display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; }
-    .rubric-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 12px; background: #ebe3d3; border-top: 1px solid var(--border); }
+    .rubric-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 12px; background: #ffffff; border-top: 1px solid var(--border); }
 
     @media (max-width: 960px) {
       #view-correcao { height: auto; overflow: visible; }
@@ -413,22 +441,35 @@
       .folha-pautada { width: 100%; min-height: 600px; padding: 24px 18px 24px 44px; }
     }
 
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(17,24,39,0.65); display: none; align-items: center; justify-content: center; z-index: 200; padding: 16px; }
-    .modal-backdrop.open { display: flex; }
-    .modal-box { background: var(--bg-paper); border-radius: 12px; max-width: 780px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 22px; border: 1px solid var(--border); }
+    /* MODAIS COM TRANSIÇÃO MACIA */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center; z-index: 200; padding: 16px;
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transition: opacity 0.26s ease, visibility 0.26s ease;
+    }
+    .modal-backdrop.open { opacity: 1; visibility: visible; pointer-events: auto; }
+    .modal-box {
+      background: var(--bg-paper); border-radius: 14px; max-width: 780px; width: 100%; max-height: 90vh;
+      overflow-y: auto; padding: 22px; border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+      transform: translateY(8px) scale(0.97);
+      transition: transform 0.3s var(--ease-silky);
+    }
+    .modal-backdrop.open .modal-box { transform: translateY(0) scale(1); }
     .modal-box.modal-compact { max-width: 400px; padding: 16px 18px; }
 
     /* DESCANSO DE TELA EM TELA CHEIA */
     .screensaver-overlay {
       position: fixed; inset: 0; z-index: 500; background: #0d1014;
-      display: none; opacity: 0; transition: opacity 0.8s ease; overflow: hidden;
+      display: none; opacity: 0; transition: opacity 0.9s ease; overflow: hidden;
     }
     .screensaver-overlay.active { display: block; }
     .screensaver-overlay.visible { opacity: 1; }
     .screensaver-slide {
       position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
       opacity: 0; transform: scale(1);
-      transition: opacity 1.5s ease-in-out, transform 14s ease-out;
+      transition: opacity 1.6s ease-in-out, transform 14s ease-out;
       user-select: none; pointer-events: none;
     }
     .screensaver-slide.current { opacity: 1; transform: scale(1.04); }
@@ -438,8 +479,8 @@
       background: linear-gradient(to top, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.45) 60%, rgba(0, 0, 0, 0) 100%);
       display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
     }
-    .screensaver-art-title { color: #fffaf5; font-family: 'Fraunces', Georgia, serif; font-size: 16px; font-weight: 600; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85); }
-    .screensaver-art-sub { color: rgba(255, 250, 245, 0.78); font-size: 11.5px; margin-top: 2px; }
+    .screensaver-art-title { color: #ffffff; font-family: 'Fraunces', Georgia, serif; font-size: 16px; font-weight: 600; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85); }
+    .screensaver-art-sub { color: rgba(255, 255, 255, 0.78); font-size: 11.5px; margin-top: 2px; }
     .screensaver-wake-card {
       background: rgba(255, 255, 255, 0.96); color: #1e242b;
       padding: 10px 14px 10px 18px; border-radius: 999px;
@@ -450,15 +491,60 @@
     .screensaver-wake-btn {
       background: var(--accent-editorial); color: #ffffff; border: none; border-radius: 999px;
       padding: 8px 16px; font-size: 12.5px; font-weight: 700;
-      transition: background-color 0.15s ease, transform 0.1s ease;
+      transition: background-color 0.2s ease, transform 0.2s var(--ease-silky);
     }
     .screensaver-wake-btn:hover { background: var(--accent-editorial-dark); transform: scale(1.03); }
 
-    .loading-overlay { position: fixed; inset: 0; background: rgba(244, 239, 230, 0.84); display: none; align-items: center; justify-content: center; z-index: 250; font-weight: 700; color: var(--ink-primary); }
-    .loading-overlay.show { display: flex; }
+    /* OVERLAY DE SINCRONIZAÇÃO COM CÍRCULO EM LOOPING */
+    .loading-overlay {
+      position: fixed; inset: 0;
+      background: rgba(244, 246, 248, 0.78);
+      backdrop-filter: blur(5px);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 250;
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transition: opacity 0.24s ease, visibility 0.24s ease;
+    }
+    .loading-overlay.show { opacity: 1; visibility: visible; pointer-events: auto; }
+    .loading-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 26px;
+      box-shadow: 0 16px 40px rgba(20, 24, 29, 0.12);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      transform: scale(0.95);
+      transition: transform 0.26s var(--ease-silky);
+    }
+    .loading-overlay.show .loading-card { transform: scale(1); }
+    .loading-spinner {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 3px solid #e2e8f0;
+      border-top-color: var(--accent-editorial);
+      border-right-color: #1e242b;
+      animation: spinLoop 0.78s linear infinite;
+      flex-shrink: 0;
+    }
+    @keyframes spinLoop {
+      to { transform: rotate(360deg); }
+    }
 
-    .toast { position: fixed; bottom: 20px; right: 20px; background: #1e242b; color: #fffaf5; padding: 12px 16px; border-radius: 10px; font-size: 13px; font-weight: 600; z-index: 300; display: none; max-width: 420px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
-    .toast.show { display: block; }
+    /* TOAST COM TRANSIÇÃO MACIA */
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; background: #1e242b; color: #ffffff;
+      padding: 12px 16px; border-radius: 10px; font-size: 13px; font-weight: 600; z-index: 300;
+      max-width: 420px; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+      opacity: 0; visibility: hidden; transform: translateY(10px);
+      transition: opacity 0.28s ease, transform 0.32s var(--ease-silky), visibility 0.28s ease;
+    }
+    .toast.show { opacity: 1; visibility: visible; transform: translateY(0); }
     .toast.error { background: var(--accent-editorial); }
     .toast.success { background: var(--forest); }
 
@@ -470,18 +556,18 @@
 
   <header id="topbar" class="topbar">
     <div class="brand">
-      <span class="brand-mark" aria-label="Caderno de Redações">
+      <span class="brand-mark" aria-label="Emendare">
         <svg viewBox="0 0 64 46" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M5 36.5 C15 29.5, 28 30.2, 41.5 30.8 C29 33.2, 17 36.2, 8.2 40.4 C5.4 41.6, 3.2 38.0, 5 36.5 Z" fill="#fffaf5"/>
-          <path d="M42.2 30.6 L45.8 18.8 L51.4 13.2 L57.4 19.2 L51.8 24.8 Z" fill="#fffaf5"/>
-          <path d="M52.8 11.8 L58.8 17.8 L61.2 15.4 L55.2 9.4 Z" fill="#fffaf5" opacity="0.88"/>
-          <line x1="42.4" y1="30.4" x2="48.8" y2="23.4" stroke="#8f2d27" stroke-width="1.6" stroke-linecap="round"/>
-          <circle cx="49.7" cy="22.4" r="1.7" fill="#8f2d27"/>
+          <path d="M5 36.5 C15 29.5, 28 30.2, 41.5 30.8 C29 33.2, 17 36.2, 8.2 40.4 C5.4 41.6, 3.2 38.0, 5 36.5 Z" fill="#c84b44"/>
+          <path d="M42.2 30.6 L45.8 18.8 L51.4 13.2 L57.4 19.2 L51.8 24.8 Z" fill="#ffffff"/>
+          <path d="M52.8 11.8 L58.8 17.8 L61.2 15.4 L55.2 9.4 Z" fill="#ffffff" opacity="0.88"/>
+          <line x1="42.4" y1="30.4" x2="48.8" y2="23.4" stroke="#1e242b" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="49.7" cy="22.4" r="1.7" fill="#1e242b"/>
         </svg>
       </span>
       <div>
-        <span>Caderno de Redações</span>
-        <span class="brand-sub">Atelier de Escrita &amp; Correção</span>
+        <span class="brand-name-script">Emendare</span>
+        <span class="brand-sub">Escrita &amp; Correção</span>
       </div>
     </div>
 
@@ -501,7 +587,7 @@
     </div>
   </header>
 
-  <!-- TELA DE LOGIN COM GALERIA CLÁSSICA DINÂMICA E MORPHING ELÁSTICO -->
+  <!-- TELA DE LOGIN COM GALERIA CLÁSSICA DINÂMICA E MORPHING MACIO -->
   <section id="view-login" class="view active">
     <div class="login-bg-layer">
       <img id="loginBgImgA" class="login-bg-slide" alt="Obra clássica de fundo">
@@ -512,7 +598,7 @@
 
     <div id="loginShell" class="login-shell">
       <div id="loginOrbContent" class="login-orb-content">
-        <div class="orb-monogram" aria-label="Caderno de Redações">
+        <div class="orb-monogram" aria-label="Emendare">
           <svg viewBox="0 0 64 46" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M4.5 36.8 C15 29.5, 28.5 30.2, 42 30.8 C29.5 33.2, 17 36.5, 7.8 40.6 C5.0 41.8, 2.8 38.2, 4.5 36.8 Z" fill="#8f2d27"/>
             <path d="M42.4 30.6 L46.0 18.6 L51.6 13.0 L57.6 19.0 L52.0 24.6 Z" fill="#1e242b"/>
@@ -521,7 +607,7 @@
             <circle cx="49.9" cy="22.4" r="1.6" fill="#ffffff"/>
           </svg>
         </div>
-        <h1>Caderno de Redações</h1>
+        <h1>Emendare</h1>
         <p>Escrita, leitura crítica e devolutivas</p>
         <button type="button" class="orb-trigger-btn" onclick="expandirLoginPlop()">Logar ou cadastrar</button>
       </div>
@@ -529,7 +615,7 @@
       <div id="loginCardContent" class="login-card-content">
         <div class="login-header">
           <button type="button" class="login-close-orb" title="Minimizar" onclick="recolherLoginParaCirculo()">×</button>
-          <h1>Caderno de Redações</h1>
+          <h1>Emendare</h1>
           <p>Escolha seu perfil para acessar o atelier</p>
         </div>
 
@@ -699,7 +785,7 @@
           <div class="manual-topbar">
             <div style="display:flex; align-items:center; gap:10px;">
               <div class="manual-dots"><span class="manual-dot"></span><span class="manual-dot"></span><span class="manual-dot"></span></div>
-              <strong style="font-size:13px;">Manual Interativo: Como funciona o Caderno de Redações</strong>
+              <strong style="font-size:13px;">Manual Interativo: Como funciona o Emendare</strong>
             </div>
             <span id="manualStatusBadge" class="manual-live-pill">DEMONSTRAÇÃO EM LOOP</span>
           </div>
@@ -1027,7 +1113,7 @@
     <div class="screensaver-bottom-bar">
       <div>
         <div id="ssCaptionTitle" class="screensaver-art-title">Acervo Clássico — Domínio Público</div>
-        <div class="screensaver-art-sub">Galeria literária e artística • Caderno de Redações</div>
+        <div class="screensaver-art-sub">Galeria literária e artística • Emendare</div>
       </div>
       <div class="screensaver-wake-card">
         <span class="screensaver-funny-msg">Ops, cochilaste? Haha, volte logo aqui!</span>
@@ -1036,7 +1122,13 @@
     </div>
   </div>
 
-  <div id="loadingOverlay" class="loading-overlay">Sincronizando...</div>
+  <!-- OVERLAY DE SINCRONIZAÇÃO COM SPINNER CIRCULAR -->
+  <div id="loadingOverlay" class="loading-overlay">
+    <div class="loading-card">
+      <div class="loading-spinner" aria-hidden="true"></div>
+      <span>Sincronizando...</span>
+    </div>
+  </div>
   <div id="toast" class="toast"></div>
 
   <script>
@@ -1077,7 +1169,7 @@
       zoom: 1, rotacao: 0, ferramenta: null, anotacoes: [], desenhando: false, tracoAtual: null, cacheImagens: {}
     };
 
-    /* MORPHING FLUIDO DO CÍRCULO PARA O QUADRO DE LOGIN */
+    /* MORPHING MACIO DO CÍRCULO PARA O QUADRO DE LOGIN */
     function expandirLoginPlop() {
       const shell = document.getElementById('loginShell');
       const card = document.getElementById('loginCardContent');
@@ -1090,8 +1182,8 @@
       const targetH = card.scrollHeight;
       card.style.width = '';
 
-      shell.style.width = '276px';
-      shell.style.height = '276px';
+      shell.style.width = '282px';
+      shell.style.height = '282px';
       shell.style.maxWidth = 'none';
       void shell.offsetWidth;
 
@@ -1106,7 +1198,7 @@
           shell.style.width = '100%';
           shell.style.maxWidth = '430px';
         }
-      }, 540);
+      }, 600);
     }
 
     function recolherLoginParaCirculo() {
@@ -1121,12 +1213,12 @@
       void shell.offsetWidth;
 
       shell.classList.remove('expanded');
-      shell.style.width = '276px';
-      shell.style.height = '276px';
+      shell.style.width = '282px';
+      shell.style.height = '282px';
 
       loginMorphTimer = setTimeout(() => {
         if (!shell.classList.contains('expanded')) card.style.display = 'none';
-      }, 540);
+      }, 600);
     }
 
     /* CARREGAMENTO BASE64 DAS OBRAS */
@@ -1215,24 +1307,24 @@
       ssAtivo = false;
       if (ssSlideshowTimer) { clearInterval(ssSlideshowTimer); ssSlideshowTimer = null; }
       const overlay = document.getElementById('screensaverOverlay');
-      if (overlay) { overlay.classList.remove('visible'); setTimeout(() => { if (!ssAtivo) overlay.classList.remove('active'); }, 800); }
+      if (overlay) { overlay.classList.remove('visible'); setTimeout(() => { if (!ssAtivo) overlay.classList.remove('active'); }, 900); }
       reiniciarTimerInatividade();
     }
 
     /* MANUAIS INTERATIVOS & OFICINA LÚDICA */
     const PASSOS_MANUAL_ALUNO = [
-      { tag: 'Passo 1 de 4 • Escolha da Proposta', titulo: 'Leia o tema, o gênero e o Critério D', descricao: 'Selecione a proposta ativa da sua turma. Observe se o Critério D exige Argumentação, Informatividade ou Narratividade.', dica: 'Dica: Sublinhe as palavras-chave do comando para não fugir do recorte temático.', mockHtml: '<div style="font-size:11px;font-weight:700;color:#8f2d27;margin-bottom:4px;">PROPOSTA SELECIONADA</div><div style="font-weight:700;font-size:14px;margin-bottom:6px;">Proposta 1: Os impactos da IA na formação escolar</div><div style="font-size:12px;color:#525b66;background:#f4efe6;padding:8px;border-radius:6px;margin-bottom:8px;">Gênero: <strong>Dissertação-argumentativa</strong><br>Critério D: <strong>Argumentação (0,0 a 2,5)</strong></div><span class="badge badge-corrigida">✓ Tema compreendido</span>' },
-      { tag: 'Passo 2 de 4 • Produção e Envio', titulo: 'Digite na plataforma ou fotografe sua folha', descricao: 'Escreva diretamente na caixa de texto — acompanhando palavras e linhas — ou envie uma foto nítida da sua redação manuscrita.', dica: 'Dica: Se enviar foto, apoie a folha em local bem iluminado e enquadre todas as margens.', mockHtml: '<div style="display:flex;gap:6px;margin-bottom:8px;"><span style="flex:1;text-align:center;padding:5px;border-radius:5px;background:#fdf2f0;border:1px solid #8f2d27;color:#8f2d27;font-size:11px;font-weight:700;">Digitar Redação</span><span style="flex:1;text-align:center;padding:5px;border-radius:5px;background:#f4efe6;color:#525b66;font-size:11px;font-weight:600;">Foto Manuscrita</span></div><div style="font-family:Georgia,serif;font-size:12.5px;line-height:1.5;background:#fff;border:1px solid #dfd7c8;padding:8px;border-radius:6px;margin-bottom:6px;">“Na contemporaneidade, o avanço das ferramentas digitais transforma as práticas de leitura...”</div><div style="display:flex;justify-content:space-between;font-size:11px;color:#76808c;"><span>284 palavras</span><span>~26 linhas</span></div>' },
-      { tag: 'Passo 3 de 4 • Devolutiva & Espelho', titulo: 'Acompanhe os 4 critérios e o Espelho', descricao: 'Na aba "Minhas Redações e Notas", veja sua nota por critério (A, B, C e D), leia os comentários e abra o Espelho.', dica: 'Dica: Leia cada apontamento no Espelho antes de iniciar uma nova produção.', mockHtml: '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><strong style="font-size:13px;">Resultado</strong><span class="badge badge-corrigida">Nota: 8,5 / 10,0</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:11.5px;margin-bottom:8px;"><div style="background:#f4efe6;padding:6px;border-radius:5px;">A) Tema: <strong>2,5</strong></div><div style="background:#f4efe6;padding:6px;border-radius:5px;">B) Norma: <strong>2,0</strong></div><div style="background:#f4efe6;padding:6px;border-radius:5px;">C) Coesão: <strong>2,0</strong></div><div style="background:#f4efe6;padding:6px;border-radius:5px;">D) Argum.: <strong>2,0</strong></div></div><div style="font-size:11.5px;color:#234f82;font-weight:600;">🔍 Clique em "Ver Espelho"</div>' },
-      { tag: 'Passo 4 de 4 • Recuperação por Maior Nota', titulo: 'Reescreva e evolua sem risco de baixar a nota', descricao: 'Quando a recuperação estiver disponível, clique em "Enviar Recuperação". O sistema mantém sempre a MAIOR NOTA.', dica: 'Regra de ouro: Se você tirou 5,5 e na recuperação alcançar 8,0, sua nota final passa a ser 8,0!', mockHtml: '<div style="font-size:12px;margin-bottom:8px;"><span class="badge badge-rec">Recuperação (Tentativa 2)</span></div><div style="display:flex;align-items:center;justify-content:space-between;background:#f4efe6;padding:8px 10px;border-radius:6px;font-size:12px;margin-bottom:8px;"><span>Tentativa 1: <strong>5,5</strong></span><span>➔</span><span style="color:#1f6f4a;">Tentativa 2: <strong>8,0</strong></span></div><div style="font-size:12px;font-weight:700;color:#1f6f4a;">🏆 Nota final: 8,0 (Maior Nota)</div>' }
+      { tag: 'Passo 1 de 4 • Escolha da Proposta', titulo: 'Leia o tema, o gênero e o Critério D', descricao: 'Selecione a proposta ativa da sua turma. Observe se o Critério D exige Argumentação, Informatividade ou Narratividade.', dica: 'Dica: Sublinhe as palavras-chave do comando para não fugir do recorte temático.', mockHtml: '<div style="font-size:11px;font-weight:700;color:#8f2d27;margin-bottom:4px;">PROPOSTA SELECIONADA</div><div style="font-weight:700;font-size:14px;margin-bottom:6px;">Proposta 1: Os impactos da IA na formação escolar</div><div style="font-size:12px;color:#475569;background:#f8fafc;padding:8px;border-radius:6px;margin-bottom:8px;">Gênero: <strong>Dissertação-argumentativa</strong><br>Critério D: <strong>Argumentação (0,0 a 2,5)</strong></div><span class="badge badge-corrigida">✓ Tema compreendido</span>' },
+      { tag: 'Passo 2 de 4 • Produção e Envio', titulo: 'Digite na plataforma ou fotografe sua folha', descricao: 'Escreva diretamente na caixa de texto — acompanhando palavras e linhas — ou envie uma foto nítida da sua redação manuscrita.', dica: 'Dica: Se enviar foto, apoie a folha em local bem iluminado e enquadre todas as margens.', mockHtml: '<div style="display:flex;gap:6px;margin-bottom:8px;"><span style="flex:1;text-align:center;padding:5px;border-radius:5px;background:#fdf2f0;border:1px solid #8f2d27;color:#8f2d27;font-size:11px;font-weight:700;">Digitar Redação</span><span style="flex:1;text-align:center;padding:5px;border-radius:5px;background:#f8fafc;color:#475569;font-size:11px;font-weight:600;">Foto Manuscrita</span></div><div style="font-family:Georgia,serif;font-size:12.5px;line-height:1.5;background:#fff;border:1px solid #e2e8f0;padding:8px;border-radius:6px;margin-bottom:6px;">“Na contemporaneidade, o avanço das ferramentas digitais transforma as práticas de leitura...”</div><div style="display:flex;justify-content:space-between;font-size:11px;color:#64748b;"><span>284 palavras</span><span>~26 linhas</span></div>' },
+      { tag: 'Passo 3 de 4 • Devolutiva & Espelho', titulo: 'Acompanhe os 4 critérios e o Espelho', descricao: 'Na aba "Minhas Redações e Notas", veja sua nota por critério (A, B, C e D), leia os comentários e abra o Espelho.', dica: 'Dica: Leia cada apontamento no Espelho antes de iniciar uma nova produção.', mockHtml: '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><strong style="font-size:13px;">Resultado</strong><span class="badge badge-corrigida">Nota: 8,5 / 10,0</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:11.5px;margin-bottom:8px;"><div style="background:#f8fafc;padding:6px;border-radius:5px;">A) Tema: <strong>2,5</strong></div><div style="background:#f8fafc;padding:6px;border-radius:5px;">B) Norma: <strong>2,0</strong></div><div style="background:#f8fafc;padding:6px;border-radius:5px;">C) Coesão: <strong>2,0</strong></div><div style="background:#f8fafc;padding:6px;border-radius:5px;">D) Argum.: <strong>2,0</strong></div></div><div style="font-size:11.5px;color:#1e242b;font-weight:600;">🔍 Clique em "Ver Espelho"</div>' },
+      { tag: 'Passo 4 de 4 • Recuperação por Maior Nota', titulo: 'Reescreva e evolua sem risco de baixar a nota', descricao: 'Quando a recuperação estiver disponível, clique em "Enviar Recuperação". O sistema mantém sempre a MAIOR NOTA.', dica: 'Regra de ouro: Se você tirou 5,5 e na recuperação alcançar 8,0, sua nota final passa a ser 8,0!', mockHtml: '<div style="font-size:12px;margin-bottom:8px;"><span class="badge badge-rec">Recuperação (Tentativa 2)</span></div><div style="display:flex;align-items:center;justify-content:space-between;background:#f8fafc;padding:8px 10px;border-radius:6px;font-size:12px;margin-bottom:8px;"><span>Tentativa 1: <strong>5,5</strong></span><span>➔</span><span style="color:#1f6f4a;">Tentativa 2: <strong>8,0</strong></span></div><div style="font-size:12px;font-weight:700;color:#1f6f4a;">🏆 Nota final: 8,0 (Maior Nota)</div>' }
     ];
 
     const PASSOS_MANUAL_PROFESSOR = [
-      { tag: 'Etapa 1 de 5 • Isolamento Docente', titulo: 'Cadastre suas turmas e códigos de acesso', descricao: 'Na aba "Turmas e Alunos", crie suas turmas com um código único (ex.: 3A2027). Todo aluno cadastrado fica vinculado ao seu painel.', dica: 'Privacidade: Outros professores não enxergam suas turmas, propostas ou redações.', mockHtml: '<div style="font-size:11px;font-weight:700;color:#8f2d27;margin-bottom:6px;">SUA TURMA ATIVA</div><div style="background:#f4efe6;padding:9px;border-radius:6px;font-size:12px;margin-bottom:8px;"><strong>3º Ano EM - Turma A</strong><br>Código: <span class="badge badge-corrigida">3A2027</span></div><div style="font-size:11.5px;color:#525b66;">✓ Alunos entram direto na sua fila</div>' },
-      { tag: 'Etapa 2 de 5 • Propostas & Critério D', titulo: 'Configure temas, gêneros e o Critério D', descricao: 'Na aba "Propostas", cadastre os comandos de produção e escolha o foco do Critério D para cada gênero.', dica: 'Flexibilidade: Libere uma proposta para todas as suas turmas ou restrinja a turmas específicas.', mockHtml: '<div style="font-size:12px;font-weight:700;margin-bottom:6px;">Proposta 2 • Texto Expositivo</div><div style="font-size:11.5px;background:#f4efe6;padding:8px;border-radius:6px;margin-bottom:8px;">Critério D: <strong>Informatividade</strong><br>Turmas: <strong>1º Ano A, 1º Ano B</strong></div><span class="badge badge-corrigida">Ativa para envios</span>' },
-      { tag: 'Etapa 3 de 5 • Leitura & Marcação Visual', titulo: 'Corrija textos digitados ou fotos manuscritas', descricao: 'No "Corretor", use zoom, rotação de 90°, caneta vermelha e marca-texto sobre a folha do aluno e assinale os 4 critérios.', dica: 'Agilidade: Use "Salvar e Próxima" para avançar na fila sem voltar à listagem.', mockHtml: '<div style="display:flex;gap:6px;margin-bottom:8px;font-size:11px;"><span style="background:#8f2d27;color:#fff;padding:3px 8px;border-radius:4px;">Caneta</span><span style="background:#fef3c7;color:#92400e;padding:3px 8px;border-radius:4px;">Marca-texto</span><span style="background:#e6dfd1;padding:3px 8px;border-radius:4px;">Girar 90°</span></div><div style="font-size:12px;background:#fffdf7;border:1px solid #d6d3d1;padding:8px;border-radius:6px;">Critérios A + B + C + D = <strong>8,5 pts</strong></div>' },
+      { tag: 'Etapa 1 de 5 • Isolamento Docente', titulo: 'Cadastre suas turmas e códigos de acesso', descricao: 'Na aba "Turmas e Alunos", crie suas turmas com um código único (ex.: 3A2027). Todo aluno cadastrado fica vinculado ao seu painel.', dica: 'Privacidade: Outros professores não enxergam suas turmas, propostas ou redações.', mockHtml: '<div style="font-size:11px;font-weight:700;color:#8f2d27;margin-bottom:6px;">SUA TURMA ATIVA</div><div style="background:#f8fafc;padding:9px;border-radius:6px;font-size:12px;margin-bottom:8px;"><strong>3º Ano EM - Turma A</strong><br>Código: <span class="badge badge-corrigida">3A2027</span></div><div style="font-size:11.5px;color:#475569;">✓ Alunos entram direto na sua fila</div>' },
+      { tag: 'Etapa 2 de 5 • Propostas & Critério D', titulo: 'Configure temas, gêneros e o Critério D', descricao: 'Na aba "Propostas", cadastre os comandos de produção e escolha o foco do Critério D para cada gênero.', dica: 'Flexibilidade: Libere uma proposta para todas as suas turmas ou restrinja a turmas específicas.', mockHtml: '<div style="font-size:12px;font-weight:700;margin-bottom:6px;">Proposta 2 • Texto Expositivo</div><div style="font-size:11.5px;background:#f8fafc;padding:8px;border-radius:6px;margin-bottom:8px;">Critério D: <strong>Informatividade</strong><br>Turmas: <strong>1º Ano A, 1º Ano B</strong></div><span class="badge badge-corrigida">Ativa para envios</span>' },
+      { tag: 'Etapa 3 de 5 • Leitura & Marcação Visual', titulo: 'Corrija textos digitados ou fotos manuscritas', descricao: 'No "Corretor", use zoom, rotação de 90°, caneta vermelha e marca-texto sobre a folha do aluno e assinale os 4 critérios.', dica: 'Agilidade: Use "Salvar e Próxima" para avançar na fila sem voltar à listagem.', mockHtml: '<div style="display:flex;gap:6px;margin-bottom:8px;font-size:11px;"><span style="background:#8f2d27;color:#fff;padding:3px 8px;border-radius:4px;">Caneta</span><span style="background:#fef3c7;color:#92400e;padding:3px 8px;border-radius:4px;">Marca-texto</span><span style="background:#e2e8f0;padding:3px 8px;border-radius:4px;">Girar 90°</span></div><div style="font-size:12px;background:#ffffff;border:1px solid #e2e8f0;padding:8px;border-radius:6px;">Critérios A + B + C + D = <strong>8,5 pts</strong></div>' },
       { tag: 'Etapa 4 de 5 • Cegueira Dupla (IA)', titulo: 'Compare sua nota com o parecer técnico às cegas', descricao: 'O parecer da IA só é desbloqueado após você preencher os 4 critérios, servindo de espelho técnico para reflexão.', dica: 'Autonomia docente: Você decide se mantém 100% da sua nota ou se compõe a média.', mockHtml: '<div style="font-size:11.5px;background:#fdf2f0;border:1px solid #e8c7c2;padding:8px;border-radius:6px;margin-bottom:6px;"><strong>Sua nota:</strong> 8,0 | <strong>Parecer IA:</strong> 8,5</div><div style="font-size:11.5px;color:#1f6f4a;font-weight:700;">☑ Compor nota final: 8,3 (ou manter 8,0)</div>' },
-      { tag: 'Etapa 5 de 5 • Recuperação & Boletim CSV', titulo: 'Libere reescritas e exporte as notas da turma', descricao: 'Redações abaixo da média (6,0) liberam recuperação automaticamente — ou manualmente na fila. O sistema preserva a maior nota.', dica: 'Fechamento: Clique em "Exportar CSV" para baixar a planilha completa da turma.', mockHtml: '<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;background:#f4efe6;padding:8px;border-radius:6px;margin-bottom:8px;"><span>Recuperação (Maior Nota)</span><span class="badge badge-corrigida">Liberada</span></div><div style="font-size:11.5px;color:#234f82;font-weight:700;">📊 Exportar CSV (notas_redacoes.csv)</div>' }
+      { tag: 'Etapa 5 de 5 • Recuperação & Boletim CSV', titulo: 'Libere reescritas e exporte as notas da turma', descricao: 'Redações abaixo da média (6,0) liberam recuperação automaticamente — ou manualmente na fila. O sistema preserva a maior nota.', dica: 'Fechamento: Clique em "Exportar CSV" para baixar a planilha completa da turma.', mockHtml: '<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;background:#f8fafc;padding:8px;border-radius:6px;margin-bottom:8px;"><span>Recuperação (Maior Nota)</span><span class="badge badge-corrigida">Liberada</span></div><div style="font-size:11.5px;color:#1e242b;font-weight:700;">📊 Exportar CSV (notas_redacoes.csv)</div>' }
     ];
 
     const BANCO_INSPIRACAO = {
@@ -1677,7 +1769,7 @@
         const jaTemRec = state.redacoes.some(x => String(x.redacao_origem_id) === String(r.id));
         const podeRecuperar = corr && !ehRec && !jaTemRec && (r.recuperacao_habilitada || Number(r.nota_total || 0) < state.notaCorteRecuperacao);
         return `
-          <div style="border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:12px; background:#faf6ef;">
+          <div style="border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:12px; background:var(--bg-subtle);">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
               <div><strong>${escapeHtml(r.proposta_titulo || 'Redação')}</strong>${ehRec ? `<span class="badge badge-rec" style="margin-left:6px;">Recuperação (Tentativa ${r.tentativa})</span>` : ''}<div style="font-size:12px; color:var(--ink-muted);">Enviada em ${escapeHtml(r.data_envio)} • ${r.tipo_envio === 'manuscrita' ? 'Manuscrita' : 'Digitada'}</div></div>
               <span class="badge ${corr ? (r.motivo_zero ? 'badge-zero' : 'badge-corrigida') : 'badge-pendente'}">${corr ? 'Nota: ' + formatarNota(r.nota_total) + ' / 10,0' : 'Aguardando correção'}</span>
@@ -1901,7 +1993,7 @@
 
       const content = document.getElementById('sheetContent');
       if (r.tipo_envio === 'manuscrita' && (r.imagem_file_id || r.imagem_url)) {
-        content.innerHTML = '<div style="padding:40px;">Carregando folha manuscrita...</div>';
+        content.innerHTML = '<div style="padding:40px; color:#64748b;">Carregando folha manuscrita...</div>';
         const src = await carregarImagemSegura(r.imagem_file_id, r.imagem_url);
         content.innerHTML = `<img id="imgFolha" class="manuscrita-img" src="${src}">`;
         document.getElementById('imgFolha').onload = redimensionarCanvas;
@@ -1976,7 +2068,7 @@
       box.innerHTML = state.propostas.map((p, idx) => {
         const permStr = String(p.turmas_permitidas || 'TODAS').trim(), todas = !permStr || permStr.toUpperCase() === 'TODAS', selecionadas = todas ? [] : permStr.split(',').map(s => s.trim());
         return `
-          <div style="border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:12px; background:#faf6ef;">
+          <div style="border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:12px; background:var(--bg-subtle);">
             <div class="grid-3">
               <div class="field"><label>Proposta Nº</label><input type="number" value="${p.numero}" onchange="state.propostas[${idx}].numero=Number(this.value)"></div>
               <div class="field"><label>Gênero</label><input type="text" value="${escapeHtml(p.genero || '')}" onchange="state.propostas[${idx}].genero=this.value"></div>
@@ -2024,7 +2116,7 @@
     function renderizarEditorTurmas() {
       const box = document.getElementById('editorTurmas');
       box.innerHTML = state.turmas.map((t, idx) => `
-        <div style="border:1px solid var(--border); border-radius:10px; padding:12px; margin-bottom:10px; background:#faf6ef;">
+        <div style="border:1px solid var(--border); border-radius:10px; padding:12px; margin-bottom:10px; background:var(--bg-subtle);">
           <div class="grid-3">
             <div class="field"><label>Nome da Turma</label><input type="text" value="${escapeHtml(t.nome || '')}" onchange="state.turmas[${idx}].nome=this.value"></div>
             <div class="field"><label>Escola / Instituição</label><input type="text" value="${escapeHtml(t.escola || '')}" onchange="state.turmas[${idx}].escola=this.value"></div>
@@ -2074,7 +2166,7 @@
     }
   </script>
 
-  <footer style="width:100%; padding:14px 16px; text-align:center; font-size:12px; color:var(--ink-muted); background:#ece5d8; border-top:1px solid var(--border); display:flex; justify-content:center; align-items:center; gap:14px; flex-wrap:wrap;">
+  <footer style="width:100%; padding:14px 16px; text-align:center; font-size:12px; color:var(--ink-muted); background:#ffffff; border-top:1px solid var(--border); display:flex; justify-content:center; align-items:center; gap:14px; flex-wrap:wrap;">
     <a href="privacidade.html" target="_blank" rel="noopener noreferrer" style="color:var(--ink-primary); text-decoration:underline; font-weight:600;">Política de Privacidade</a>
     <span>•</span>
     <button type="button" onclick="ativarDescansoTela()" style="background:none; border:none; color:var(--ink-secondary); text-decoration:underline; font-size:12px; font-weight:600;">Galeria em Tela Cheia</button>
