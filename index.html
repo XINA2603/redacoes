@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Emendare — Escrita &amp; Correção</title>
-  <meta name="google-site-verification" content="WKOtqcARtamxScr0o6D5F5MCvM3Ubgq9lP0LTInr-ak" />
   <meta name="theme-color" content="#1e242b">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -36,6 +35,27 @@
       --border-strong: #cbd5e1;
       --shadow-soft: 0 6px 22px rgba(20, 24, 29, 0.05);
       --ease-silky: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html.dark-mode {
+      --bg-app: #0f1318;
+      --bg-paper: #161b22;
+      --bg-subtle: #1d242d;
+      --bg-viewer: #0a0d11;
+      --accent-editorial: #d95d54;
+      --accent-editorial-dark: #b8423a;
+      --accent-soft: rgba(217, 93, 84, 0.14);
+      --accent-border: rgba(217, 93, 84, 0.35);
+      --ink-primary: #f1f5f9;
+      --ink-secondary: #cbd5e1;
+      --ink-muted: #94a3b8;
+      --forest: #248a5b;
+      --forest-hover: #1c6e48;
+      --sapphire: #26303d;
+      --sapphire-hover: #334155;
+      --border: #28313e;
+      --border-strong: #374354;
+      --shadow-soft: 0 8px 26px rgba(0, 0, 0, 0.32);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -87,12 +107,19 @@
 
     h1, h2, h3, .font-editorial { font-family: 'Fraunces', Georgia, serif; letter-spacing: -0.015em; }
 
-    /* BOTÃO INSTALAR APP WEB (CANTO SUPERIOR) */
-    .install-app-float {
+    /* CONTROLES FLUTUANTES SUPERIORES NA TELA INICIAL */
+    .login-top-actions {
       position: absolute;
       top: 16px;
       right: 16px;
       z-index: 6;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .install-app-float {
       display: inline-flex;
       align-items: center;
       gap: 7px;
@@ -105,13 +132,37 @@
       font-weight: 700;
       backdrop-filter: blur(8px);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
-      transition: transform 0.22s var(--ease-silky), background-color 0.2s ease, color 0.2s ease;
+      transition: transform 0.22s var(--ease-silky), background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
     .install-app-float:hover {
       background: #1e242b;
       color: #ffffff;
       border-color: rgba(255, 255, 255, 0.28);
       transform: translateY(-1px);
+    }
+    .icon-circle-float {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      justify-content: center;
+    }
+    html.dark-mode .install-app-float {
+      background: rgba(22, 27, 34, 0.9);
+      color: #f1f5f9;
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+    html.dark-mode .install-app-float:hover {
+      background: #ffffff;
+      color: #14181d;
+    }
+    .theme-toggle-btn {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
     .install-hidden { display: none !important; }
 
@@ -196,15 +247,6 @@
     }
     .login-bg-slide.current { opacity: 1; transform: scale(1.05); }
     .login-bg-vignette { position: absolute; inset: 0; background: radial-gradient(circle at center, rgba(15, 19, 24, 0.14) 0%, rgba(12, 15, 20, 0.58) 100%); }
-    .login-art-credit {
-      position: absolute; left: 16px; bottom: 14px; z-index: 2;
-      font-size: 11.5px; color: rgba(255, 255, 255, 0.9);
-      background: rgba(15, 19, 24, 0.55); padding: 5px 12px; border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.16); backdrop-filter: blur(4px);
-      max-width: calc(100% - 32px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-      transition: opacity 0.4s ease;
-    }
-
     .login-shell {
       position: relative;
       z-index: 3;
@@ -216,18 +258,21 @@
       overflow: hidden;
       box-shadow: 0 22px 60px rgba(0, 0, 0, 0.36), 0 0 0 8px rgba(255, 255, 255, 0.16);
       transition:
-        width 0.58s var(--ease-silky),
-        height 0.58s var(--ease-silky),
-        border-radius 0.54s var(--ease-silky),
+        width 0.62s cubic-bezier(0.32, 0.72, 0, 1),
+        height 0.62s cubic-bezier(0.32, 0.72, 0, 1),
+        border-radius 0.62s cubic-bezier(0.32, 0.72, 0, 1),
         box-shadow 0.5s ease,
         transform 0.38s var(--ease-silky);
       will-change: width, height, border-radius, transform;
     }
     .login-shell:not(.expanded):hover { transform: scale(1.028); }
     .login-shell.expanded {
-      border-radius: 22px;
+      border-radius: 24px;
       background: rgba(255, 255, 255, 0.97);
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(255, 255, 255, 0.65);
+    }
+    .login-shell.collapsing {
+      pointer-events: none;
     }
 
     .login-orb-content {
@@ -241,13 +286,13 @@
       padding: 26px;
       opacity: 1;
       transform: scale(1);
-      transition: opacity 0.32s ease 0.2s, transform 0.42s var(--ease-silky) 0.14s;
+      transition: opacity 0.36s ease 0.24s, transform 0.48s cubic-bezier(0.32, 0.72, 0, 1) 0.18s;
     }
     .login-shell.expanded .login-orb-content {
       opacity: 0;
-      transform: scale(0.9);
+      transform: scale(0.88);
       pointer-events: none;
-      transition: opacity 0.18s ease, transform 0.24s ease;
+      transition: opacity 0.16s ease, transform 0.22s ease;
     }
 
     .orb-monogram { width: 66px; height: 44px; display: flex; align-items: center; justify-content: center; margin-bottom: 4px; }
@@ -273,15 +318,15 @@
       width: 100%;
       display: none;
       opacity: 0;
-      transform: translateY(6px) scale(0.97);
+      transform: translateY(6px) scale(0.96);
       pointer-events: none;
-      transition: opacity 0.18s ease, transform 0.24s ease;
+      transition: opacity 0.2s ease, transform 0.26s cubic-bezier(0.32, 0.72, 0, 1);
     }
     .login-shell.expanded .login-card-content {
       opacity: 1;
       transform: translateY(0) scale(1);
       pointer-events: auto;
-      transition: opacity 0.34s ease 0.18s, transform 0.44s var(--ease-silky) 0.14s;
+      transition: opacity 0.34s ease 0.2s, transform 0.44s cubic-bezier(0.32, 0.72, 0, 1) 0.16s;
     }
 
     .login-header { position: relative; background: #ffffff; color: var(--ink-primary); padding: 20px 24px 14px; text-align: center; border-bottom: 1px solid #eceff3; }
@@ -493,28 +538,75 @@
     .modal-backdrop.open .modal-box { transform: translateY(0) scale(1); }
     .modal-box.modal-compact { max-width: 420px; padding: 18px 20px; }
 
-    /* DESCANSO DE TELA EM TELA CHEIA */
+    /* DESCANSO DE TELA EM TELA CHEIA + TELA DE CITAÇÃO LITERÁRIA */
     .screensaver-overlay {
-      position: fixed; inset: 0; z-index: 500; background: #0d1014;
+      position: fixed; inset: 0; z-index: 500; background: #090b0e;
       display: none; opacity: 0; transition: opacity 0.9s ease; overflow: hidden;
     }
     .screensaver-overlay.active { display: block; }
     .screensaver-overlay.visible { opacity: 1; }
     .screensaver-slide {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
-      opacity: 0; transform: scale(1);
-      transition: opacity 1.6s ease-in-out, transform 14s ease-out;
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center;
+      opacity: 0; transform: scale(1.01);
+      transition: opacity 1.5s ease-in-out, transform 14s ease-out;
       user-select: none; pointer-events: none;
+      filter: brightness(0.84) contrast(1.03);
     }
-    .screensaver-slide.current { opacity: 1; transform: scale(1.04); }
+    .screensaver-slide.current { opacity: 1; transform: scale(1.06); }
+    .screensaver-vignette {
+      position: absolute; inset: 0; z-index: 2; pointer-events: none;
+      background: radial-gradient(circle at center, rgba(9, 11, 14, 0.08) 0%, rgba(9, 11, 14, 0.55) 100%);
+    }
+
+    /* Tela de citação estilo Call of Duty entre as imagens */
+    .ss-quote-stage {
+      position: absolute; inset: 0; z-index: 3;
+      background: radial-gradient(circle at center, #141920 0%, #07090c 100%);
+      display: flex; align-items: center; justify-content: center;
+      padding: 32px 24px 100px;
+      opacity: 0; pointer-events: none;
+      transition: opacity 1.2s ease-in-out;
+    }
+    .ss-quote-stage.current { opacity: 1; }
+    .ss-quote-box {
+      max-width: 720px;
+      text-align: center;
+      transform: translateY(8px);
+      transition: transform 1.4s var(--ease-silky);
+    }
+    .ss-quote-stage.current .ss-quote-box { transform: translateY(0); }
+    .ss-quote-mark {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 46px;
+      line-height: 0.7;
+      color: #c84b44;
+      margin-bottom: 14px;
+      opacity: 0.85;
+    }
+    .ss-quote-text {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(20px, 2.8vw, 30px);
+      font-weight: 600;
+      line-height: 1.48;
+      color: #f8fafc;
+      letter-spacing: -0.01em;
+      text-shadow: 0 4px 22px rgba(0, 0, 0, 0.75);
+    }
+    .ss-quote-author {
+      margin-top: 18px;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #94a3b8;
+    }
+
     .screensaver-bottom-bar {
       position: absolute; left: 0; right: 0; bottom: 0; z-index: 5;
-      padding: 48px 28px 24px;
-      background: linear-gradient(to top, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.45) 60%, rgba(0, 0, 0, 0) 100%);
-      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+      padding: 44px 28px 24px;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.35) 60%, rgba(0, 0, 0, 0) 100%);
+      display: flex; align-items: center; justify-content: flex-end; gap: 18px; flex-wrap: wrap;
     }
-    .screensaver-art-title { color: #ffffff; font-family: 'Fraunces', Georgia, serif; font-size: 16px; font-weight: 600; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85); }
-    .screensaver-art-sub { color: rgba(255, 255, 255, 0.78); font-size: 11.5px; margin-top: 2px; }
     .screensaver-wake-card {
       background: rgba(255, 255, 255, 0.96); color: #1e242b;
       padding: 10px 14px 10px 18px; border-radius: 999px;
@@ -569,6 +661,220 @@
 
     .checkbox-turmas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
     .checkbox-turmas label { font-size: 12px; font-weight: 500; display: flex; align-items: center; gap: 5px; }
+
+    /* CRIADOR DE AVATAR INTERATIVO (ALUNO) */
+    .avatar-studio {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .avatar-studio-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .avatar-preview-ring {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--accent-editorial);
+      background: #e2e8f0;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+    .avatar-preview-ring svg { width: 100%; height: 100%; display: block; }
+    .avatar-controls-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .avatar-ctrl-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .avatar-ctrl-item span {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .avatar-ctrl-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-paper);
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      padding: 3px 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .avatar-ctrl-bar button {
+      background: transparent;
+      border: none;
+      color: var(--ink-primary);
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .avatar-ctrl-bar button:hover {
+      background: var(--accent-soft);
+      color: var(--accent-editorial);
+    }
+    .avatar-signature-box {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+    .avatar-signature-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1.5px solid var(--accent-editorial);
+      flex-shrink: 0;
+    }
+    .avatar-signature-badge svg { width: 100%; height: 100%; display: block; }
+
+    /* MODAL SOBRE O AUTOR */
+    .author-modal-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .author-photo-circle {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 3px solid var(--accent-editorial);
+      box-shadow: 0 10px 26px rgba(20, 24, 29, 0.22);
+      background: var(--bg-subtle);
+    }
+    .author-tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .author-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+    }
+    .author-contact-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* AJUSTES FINOS DO MODO ESCURO */
+    html.dark-mode header.topbar {
+      background: rgba(22, 27, 34, 0.94);
+    }
+    html.dark-mode .brand-mark {
+      background: #222a35;
+      border: 1px solid var(--border);
+    }
+    html.dark-mode .brand-name-script {
+      color: #f8fafc;
+    }
+    html.dark-mode .nav-btn:hover {
+      background: #222a35;
+    }
+    html.dark-mode input[type="text"],
+    html.dark-mode input[type="email"],
+    html.dark-mode input[type="password"],
+    html.dark-mode input[type="number"],
+    html.dark-mode select,
+    html.dark-mode textarea {
+      background: #0f1318;
+      color: var(--ink-primary);
+      border-color: var(--border-strong);
+    }
+    html.dark-mode ::picker(select) {
+      background: #161b22;
+      border-color: var(--border-strong);
+    }
+    html.dark-mode .btn-outline {
+      background: #1d242d;
+      color: var(--ink-primary);
+      border-color: var(--border-strong);
+    }
+    html.dark-mode .btn-outline:hover:not(:disabled) {
+      background: #27313d;
+    }
+    html.dark-mode .turma-pill {
+      background: #161b22;
+      border-color: var(--border-strong);
+    }
+    html.dark-mode .turma-pill:hover {
+      background: #1d242d;
+    }
+    html.dark-mode .pill-count {
+      background: #28313e;
+      color: #f1f5f9;
+    }
+    html.dark-mode th,
+    html.dark-mode td {
+      border-bottom-color: var(--border);
+    }
+    html.dark-mode .score-opt:hover {
+      background: #222a35;
+    }
+    html.dark-mode .rubric-top,
+    html.dark-mode .rubric-actions {
+      background: #161b22;
+    }
+    html.dark-mode .loading-overlay {
+      background: rgba(15, 19, 24, 0.8);
+    }
+    html.dark-mode .loading-card {
+      background: #161b22;
+      border-color: var(--border-strong);
+    }
+    html.dark-mode .loading-spinner {
+      border-color: #28313e;
+      border-top-color: var(--accent-editorial);
+      border-right-color: #f1f5f9;
+    }
+    html.dark-mode .manual-screen-mock {
+      background: #161b22;
+      color: #f1f5f9;
+      border-color: var(--border-strong);
+    }
+    html.dark-mode footer {
+      background: #161b22 !important;
+      border-top-color: var(--border) !important;
+    }
   </style>
 </head>
 <body>
@@ -598,6 +904,12 @@
     </nav>
 
     <div class="user-session-box">
+      <button type="button" id="btnThemeTopbar" class="btn btn-outline btn-sm theme-toggle-btn" onclick="alternarModoEscuro()" title="Alternar modo escuro" aria-label="Alternar modo escuro">
+        <svg class="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="abrirModalAutor()" title="Sobre o criador do Emendare">
+        <span>Sobre</span>
+      </button>
       <button type="button" id="btnInstallTopbar" class="btn btn-outline btn-sm" onclick="instalarAppWeb()" title="Instalar Emendare como aplicativo">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         <span>Instalar App</span>
@@ -617,11 +929,18 @@
       <img id="loginBgImgB" class="login-bg-slide" alt="Obra clássica de fundo">
       <div class="login-bg-vignette"></div>
     </div>
-    <button type="button" id="btnInstallLogin" class="install-app-float" onclick="instalarAppWeb()" title="Instalar Emendare como aplicativo">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      <span>Instalar App</span>
-    </button>
-    <div id="loginArtCredit" class="login-art-credit">Acervo Clássico • Domínio Público</div>
+    <div class="login-top-actions">
+      <button type="button" class="install-app-float icon-circle-float" onclick="alternarModoEscuro()" title="Alternar modo escuro" aria-label="Alternar modo escuro">
+        <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button type="button" class="install-app-float" onclick="abrirModalAutor()" title="Sobre o criador do Emendare">
+        <span>Sobre</span>
+      </button>
+      <button type="button" id="btnInstallLogin" class="install-app-float" onclick="instalarAppWeb()" title="Instalar Emendare como aplicativo">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Instalar App</span>
+      </button>
+    </div>
 
     <div id="loginShell" class="login-shell">
       <div id="loginOrbContent" class="login-orb-content">
@@ -669,6 +988,7 @@
             <label id="lblGoogleCodigo" for="googleCodigoTurma">Código da Turma *</label>
             <input type="text" id="googleCodigoTurma" placeholder="Ex.: 3A2027" style="text-transform:uppercase;">
           </div>
+          <div id="avatarStudioGoogleWrap"></div>
           <button class="btn btn-success btn-full" onclick="finalizarCadastroGoogle()">Concluir e Entrar</button>
         </div>
 
@@ -711,6 +1031,7 @@
               <label for="cadSenha">Crie uma senha (mín. 4 caracteres) *</label>
               <input type="password" id="cadSenha" placeholder="Crie uma senha fácil de lembrar">
             </div>
+            <div id="avatarStudioCadWrap"></div>
             <button class="btn btn-success btn-full" onclick="registrarAluno()">Criar Conta e Entrar</button>
             <div style="text-align:center; margin-top:14px;">
               <button type="button" class="link-btn" onclick="alternarCadastroAluno(false)">Já tenho conta — voltar ao login</button>
@@ -1157,15 +1478,62 @@
     </div>
   </div>
 
-  <!-- DESCANSO DE TELA EM TELA CHEIA -->
-  <div id="screensaverOverlay" class="screensaver-overlay">
-    <img id="ssImgA" class="screensaver-slide" alt="Obra clássica">
-    <img id="ssImgB" class="screensaver-slide" alt="Obra clássica">
-    <div class="screensaver-bottom-bar">
-      <div>
-        <div id="ssCaptionTitle" class="screensaver-art-title">Acervo Clássico — Domínio Público</div>
-        <div class="screensaver-art-sub">Galeria literária e artística • Emendare</div>
+  <!-- MODAL SOBRE O CRIADOR -->
+  <div id="modalAutor" class="modal-backdrop">
+    <div class="modal-box" style="max-width:540px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="font-size:17px; color:var(--accent-editorial);">Sobre o Emendare &amp; Seu Criador</h3>
+        <button class="btn btn-outline btn-sm" style="padding:3px 9px; font-size:11px;" onclick="fecharModalAutor()">Fechar</button>
       </div>
+
+      <div class="author-modal-hero">
+        <img id="authorPhotoImg" class="author-photo-circle" src="https://lh3.googleusercontent.com/d/1cMs6ke26v0Jz2lk2DIT4o4iF8I-hd68R=w600" alt="Foto de Leonardo de Oliveira Schneider" referrerpolicy="no-referrer">
+        <div>
+          <h2 style="font-size:21px; margin-bottom:3px;">Leonardo de Oliveira Schneider</h2>
+          <p style="font-size:12.5px; color:var(--ink-secondary); font-weight:600;">Idealizador &amp; Desenvolvedor do Emendare</p>
+          <div class="author-tag-list">
+            <span class="author-tag">Doutorando em Linguística (PPGLin/UFSC)</span>
+            <span class="author-tag">Pesquisador PHPB-SC</span>
+            <span class="author-tag">Professor de Língua Portuguesa &amp; Literatura</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="font-size:13.5px; line-height:1.65; color:var(--ink-primary);">
+        <p style="margin-bottom:10px;">
+          O <strong>Emendare</strong> nasceu da prática real em sala de aula com o ensino de Língua Portuguesa, Literatura e produção textual na rede pública de Santa Catarina (Florianópolis e Camboriú).
+        </p>
+        <p style="margin-bottom:10px; color:var(--ink-secondary);">
+          Sou licenciado em Letras – Língua Portuguesa e Literaturas e mestre em Linguística pela <strong>Universidade Federal de Santa Catarina (UFSC)</strong>, onde atualmente desenvolvo pesquisa de doutorado no <strong>PPGLin/UFSC</strong> e integro o <strong>Projeto para a História do Português Brasileiro em Santa Catarina (PHPB-SC)</strong>.
+        </p>
+        <p style="color:var(--ink-secondary);">
+          Além da docência e da pesquisa linguística, desenvolvo ferramentas digitais e aplicações web voltadas à educação, à organização de acervos acadêmicos e ao cotidiano escolar.
+        </p>
+      </div>
+
+      <div class="author-contact-card">
+        <div>
+          <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink-muted);">Contato para projetos &amp; parcerias</div>
+          <div style="font-size:13.5px; font-weight:700; color:var(--ink-primary); margin-top:2px;">leo.schneider.los@gmail.com</div>
+        </div>
+        <a href="mailto:leo.schneider.los@gmail.com?subject=Contato%20via%20Emendare" class="btn btn-danger btn-sm">Enviar e-mail</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESCANSO DE TELA EM TELA CHEIA COM CITAÇÕES LITERÁRIAS -->
+  <div id="screensaverOverlay" class="screensaver-overlay">
+    <img id="ssImgA" class="screensaver-slide" alt="">
+    <img id="ssImgB" class="screensaver-slide" alt="">
+    <div class="screensaver-vignette"></div>
+    <div id="ssQuoteStage" class="ss-quote-stage" aria-live="polite">
+      <div class="ss-quote-box">
+        <div class="ss-quote-mark">“</div>
+        <div id="ssQuoteText" class="ss-quote-text">Escrever é procurar entender, é procurar reproduzir o irreproduzível.</div>
+        <div id="ssQuoteAuthor" class="ss-quote-author">— Clarice Lispector</div>
+      </div>
+    </div>
+    <div class="screensaver-bottom-bar">
       <div class="screensaver-wake-card">
         <span class="screensaver-funny-msg">Ops, cochilaste? Haha, volte logo aqui!</span>
         <button type="button" class="screensaver-wake-btn" onclick="desativarDescansoTela()">Voltar ao trabalho</button>
@@ -1220,6 +1588,212 @@
       tipoEnvio: 'digitada', fotoBase64Upload: '', redacaoAtualId: null, iaReveladaSessao: false,
       zoom: 1, rotacao: 0, ferramenta: null, anotacoes: [], desenhando: false, tracoAtual: null, cacheImagens: {}
     };
+
+    /* MODO ESCURO (LUAZINHA MINIMALISTA) */
+    function aplicarTemaSalvo() {
+      const escuro = localStorage.getItem('emendare_dark_mode') === '1';
+      document.documentElement.classList.toggle('dark-mode', escuro);
+      atualizarIconesLua(escuro);
+    }
+
+    function alternarModoEscuro() {
+      const escuro = !document.documentElement.classList.contains('dark-mode');
+      document.documentElement.classList.toggle('dark-mode', escuro);
+      localStorage.setItem('emendare_dark_mode', escuro ? '1' : '0');
+      atualizarIconesLua(escuro);
+    }
+
+    function atualizarIconesLua(escuro) {
+      const moonSvg = '<svg class="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      const sunSvg = '<svg class="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+      document.querySelectorAll('.icon-moon').forEach(el => {
+        el.outerHTML = escuro ? sunSvg : moonSvg;
+      });
+    }
+
+    /* MODAL SOBRE O CRIADOR */
+    const AUTHOR_PHOTO_ID = '1cMs6ke26v0Jz2lk2DIT4o4iF8I-hd68R';
+    let authorPhotoCarregada = false;
+
+    async function abrirModalAutor() {
+      const modal = document.getElementById('modalAutor');
+      if (!modal) return;
+      modal.classList.add('open');
+      if (!authorPhotoCarregada) {
+        authorPhotoCarregada = true;
+        const img = document.getElementById('authorPhotoImg');
+        if (img) {
+          const dataUri = await obterDataUriObra({ id: AUTHOR_PHOTO_ID });
+          if (dataUri) img.src = dataUri;
+        }
+      }
+    }
+
+    function fecharModalAutor() {
+      const modal = document.getElementById('modalAutor');
+      if (modal) modal.classList.remove('open');
+    }
+
+    /* AVATAR INTERATIVO DO ALUNO (CRIADO NO PRIMEIRO ACESSO) */
+    const AVATAR_CORES_FUNDO = ['#e2e8f0', '#fde68a', '#fecaca', '#bfdbfe', '#bbf7d0', '#ddd6fe'];
+    const AVATAR_TONS_PELE = ['#f8d5c2', '#eeb99c', '#d5936f', '#a86847', '#6f422b'];
+    const AVATAR_CORES_CABELO = ['#1e242b', '#4a2c18', '#8f2d27', '#b45309', '#475569'];
+    const AVATAR_ESTILOS_CABELO = ['Curto clássico', 'Ondulado', 'Coque literário', 'Franja'];
+    const AVATAR_ACESSORIOS = ['Sem óculos', 'Óculos redondos', 'Óculos de leitura', 'Pena na orelha'];
+
+    let avatarConfigAtual = {
+      bg: 0,
+      pele: 1,
+      cabeloCor: 0,
+      cabeloEstilo: 0,
+      acessorio: 1
+    };
+
+    function gerarSvgAvatar(cfg) {
+      const c = Object.assign({ bg: 0, pele: 1, cabeloCor: 0, cabeloEstilo: 0, acessorio: 0 }, cfg || {});
+      const bg = AVATAR_CORES_FUNDO[c.bg % AVATAR_CORES_FUNDO.length];
+      const skin = AVATAR_TONS_PELE[c.pele % AVATAR_TONS_PELE.length];
+      const hair = AVATAR_CORES_CABELO[c.cabeloCor % AVATAR_CORES_CABELO.length];
+
+      let hairBack = '';
+      let hairFront = '';
+      if (c.cabeloEstilo === 1) {
+        hairBack = `<path d="M16 34 C14 50, 20 56, 24 56 L40 56 C44 56, 50 50, 48 34 Z" fill="${hair}"/>`;
+        hairFront = `<path d="M18 28 C18 15, 46 15, 46 28 C41 21, 23 21, 18 28 Z" fill="${hair}"/>`;
+      } else if (c.cabeloEstilo === 2) {
+        hairBack = `<circle cx="32" cy="12" r="8" fill="${hair}"/>`;
+        hairFront = `<path d="M18 28 C18 15, 46 15, 46 28 C40 22, 24 22, 18 28 Z" fill="${hair}"/>`;
+      } else if (c.cabeloEstilo === 3) {
+        hairFront = `<path d="M18 29 C18 14, 46 14, 46 29 L43 26 L36 27 L31 24 L25 27 L19 26 Z" fill="${hair}"/>`;
+      } else {
+        hairFront = `<path d="M18 28 C18 14, 46 14, 46 28 C43 20, 21 20, 18 28 Z" fill="${hair}"/>`;
+      }
+
+      let accSvg = '';
+      if (c.acessorio === 1) {
+        accSvg = `<circle cx="27" cy="31" r="4.3" fill="none" stroke="#1e242b" stroke-width="1.5"/><circle cx="37" cy="31" r="4.3" fill="none" stroke="#1e242b" stroke-width="1.5"/><line x1="31.3" y1="31" x2="32.7" y2="31" stroke="#1e242b" stroke-width="1.5"/>`;
+      } else if (c.acessorio === 2) {
+        accSvg = `<rect x="22.5" y="27.5" width="8.5" height="6.5" rx="1.8" fill="none" stroke="#8f2d27" stroke-width="1.5"/><rect x="33" y="27.5" width="8.5" height="6.5" rx="1.8" fill="none" stroke="#8f2d27" stroke-width="1.5"/><line x1="31" y1="30.5" x2="33" y2="30.5" stroke="#8f2d27" stroke-width="1.5"/>`;
+      } else if (c.acessorio === 3) {
+        accSvg = `<path d="M45 27 C50 18, 55 13, 58 11 C55 16, 52 21, 46 29 Z" fill="#8f2d27"/>`;
+      }
+
+      return `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+        <rect width="64" height="64" fill="${bg}"/>
+        ${hairBack}
+        <path d="M16 62 C18 49, 46 49, 48 62 Z" fill="#1e242b"/>
+        <rect x="28" y="41" width="8" height="9" rx="3" fill="${skin}"/>
+        <ellipse cx="32" cy="31" rx="13" ry="14.5" fill="${skin}"/>
+        ${hairFront}
+        <circle cx="27" cy="31" r="1.6" fill="#1e242b"/>
+        <circle cx="37" cy="31" r="1.6" fill="#1e242b"/>
+        <path d="M28.5 37.5 Q32 40.5 35.5 37.5" fill="none" stroke="#6e201b" stroke-width="1.6" stroke-linecap="round"/>
+        ${accSvg}
+      </svg>`;
+    }
+
+    function renderizarEstudiosAvatar() {
+      const studioHtml = `
+        <div class="avatar-studio">
+          <div class="avatar-studio-top">
+            <div class="avatar-preview-ring js-avatar-preview">${gerarSvgAvatar(avatarConfigAtual)}</div>
+            <div style="flex:1; min-width:0;">
+              <div style="font-size:12.5px; font-weight:700; color:var(--ink-primary);">Seu Avatar Literário</div>
+              <div style="font-size:11px; color:var(--ink-muted); line-height:1.35;">Personalize seu retrato — ele assinará o final de cada redação enviada.</div>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="aleatorizarAvatar()" title="Sortear visual">🎲</button>
+          </div>
+          <div class="avatar-controls-grid">
+            <div class="avatar-ctrl-item">
+              <span>Cabelo</span>
+              <div class="avatar-ctrl-bar">
+                <button type="button" onclick="mudarTracoAvatar('cabeloEstilo', -1, 4)">‹</button>
+                <small class="js-av-lbl-cabelo">${AVATAR_ESTILOS_CABELO[avatarConfigAtual.cabeloEstilo]}</small>
+                <button type="button" onclick="mudarTracoAvatar('cabeloEstilo', 1, 4)">›</button>
+              </div>
+            </div>
+            <div class="avatar-ctrl-item">
+              <span>Detalhe</span>
+              <div class="avatar-ctrl-bar">
+                <button type="button" onclick="mudarTracoAvatar('acessorio', -1, 4)">‹</button>
+                <small class="js-av-lbl-acc">${AVATAR_ACESSORIOS[avatarConfigAtual.acessorio]}</small>
+                <button type="button" onclick="mudarTracoAvatar('acessorio', 1, 4)">›</button>
+              </div>
+            </div>
+            <div class="avatar-ctrl-item">
+              <span>Tom de pele</span>
+              <div class="avatar-ctrl-bar">
+                <button type="button" onclick="mudarTracoAvatar('pele', -1, 5)">‹</button>
+                <small>Opção ${avatarConfigAtual.pele + 1}</small>
+                <button type="button" onclick="mudarTracoAvatar('pele', 1, 5)">›</button>
+              </div>
+            </div>
+            <div class="avatar-ctrl-item">
+              <span>Cor &amp; Fundo</span>
+              <div class="avatar-ctrl-bar">
+                <button type="button" onclick="mudarTracoAvatar('cabeloCor', 1, 5)">Cabelo</button>
+                <button type="button" onclick="mudarTracoAvatar('bg', 1, 6)">Fundo</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      ['avatarStudioCadWrap', 'avatarStudioGoogleWrap'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = studioHtml;
+      });
+    }
+
+    function mudarTracoAvatar(campo, delta, total) {
+      avatarConfigAtual[campo] = (avatarConfigAtual[campo] + delta + total) % total;
+      renderizarEstudiosAvatar();
+    }
+
+    function aleatorizarAvatar() {
+      avatarConfigAtual = {
+        bg: Math.floor(Math.random() * 6),
+        pele: Math.floor(Math.random() * 5),
+        cabeloCor: Math.floor(Math.random() * 5),
+        cabeloEstilo: Math.floor(Math.random() * 4),
+        acessorio: Math.floor(Math.random() * 4)
+      };
+      renderizarEstudiosAvatar();
+    }
+
+    function salvarAvatarAlunoLocal(email, cfg) {
+      if (!email) return;
+      try {
+        const mapa = JSON.parse(localStorage.getItem('emendare_avatares') || '{}');
+        mapa[String(email).toLowerCase().trim()] = cfg;
+        localStorage.setItem('emendare_avatares', JSON.stringify(mapa));
+      } catch (e) {}
+    }
+
+    function obterAvatarAlunoSalvo(email, usuarioObj) {
+      if (usuarioObj && usuarioObj.avatar_config) {
+        try {
+          return typeof usuarioObj.avatar_config === 'string' ? JSON.parse(usuarioObj.avatar_config) : usuarioObj.avatar_config;
+        } catch (e) {}
+      }
+      if (!email) return null;
+      try {
+        const mapa = JSON.parse(localStorage.getItem('emendare_avatares') || '{}');
+        return mapa[String(email).toLowerCase().trim()] || null;
+      } catch (e) { return null; }
+    }
+
+    function montarAssinaturaAvatarTextoHtml(email, nome, usuarioObj) {
+      const cfg = obterAvatarAlunoSalvo(email, usuarioObj) || { bg: 0, pele: 1, cabeloCor: 0, cabeloEstilo: 0, acessorio: 0 };
+      return `
+        <div class="avatar-signature-box">
+          <div style="text-align:right;">
+            <div style="font-size:10.5px; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-muted); font-weight:700;">Assinado por</div>
+            <div style="font-size:12.5px; font-weight:700; color:var(--ink-primary);">${escapeHtml(nome || 'Estudante')}</div>
+          </div>
+          <div class="avatar-signature-badge" aria-hidden="true">${gerarSvgAvatar(cfg)}</div>
+        </div>
+      `;
+    }
 
     /* INSTALAÇÃO COMO APP WEB (PWA) */
     function appJaInstalado() {
@@ -1307,18 +1881,28 @@
       if (!shell || !card || !shell.classList.contains('expanded')) return;
       clearTimeout(loginMorphTimer);
 
-      shell.style.width = shell.offsetWidth + 'px';
-      shell.style.height = shell.offsetHeight + 'px';
+      const currentW = shell.offsetWidth;
+      const currentH = shell.offsetHeight;
+      shell.style.width = currentW + 'px';
+      shell.style.height = currentH + 'px';
       shell.style.maxWidth = 'none';
+      shell.classList.add('collapsing');
       void shell.offsetWidth;
 
-      shell.classList.remove('expanded');
-      shell.style.width = '282px';
-      shell.style.height = '282px';
+      requestAnimationFrame(() => {
+        shell.classList.remove('expanded');
+        shell.style.width = '282px';
+        shell.style.height = '282px';
+        shell.style.borderRadius = '141px';
+      });
 
       loginMorphTimer = setTimeout(() => {
-        if (!shell.classList.contains('expanded')) card.style.display = 'none';
-      }, 600);
+        shell.classList.remove('collapsing');
+        if (!shell.classList.contains('expanded')) {
+          card.style.display = 'none';
+          shell.style.borderRadius = '';
+        }
+      }, 640);
     }
 
     /* CARREGAMENTO BASE64 DAS OBRAS */
@@ -1354,7 +1938,7 @@
     async function atualizarSlideFundoLogin(idx) {
       const obra = obrasGaleria[idx];
       if (!obra) return;
-      const imgA = document.getElementById('loginBgImgA'), imgB = document.getElementById('loginBgImgB'), credit = document.getElementById('loginArtCredit');
+      const imgA = document.getElementById('loginBgImgA'), imgB = document.getElementById('loginBgImgB');
       if (!imgA || !imgB) return;
       const src = await obterDataUriObra(obra);
       if (!src) return;
@@ -1363,7 +1947,6 @@
       prox.classList.remove('current');
       prox.onload = () => { void prox.offsetWidth; prox.classList.add('current'); atual.classList.remove('current'); };
       prox.src = src;
-      if (credit) credit.textContent = obra.titulo || 'Acervo Clássico • Domínio Público';
     }
 
     /* DESCANSO DE TELA */
@@ -1374,23 +1957,55 @@
     function registrarAtividadeUsuario() { if (ssAtivo) return; reiniciarTimerInatividade(); }
     function reiniciarTimerInatividade() { if (ssInatividadeTimer) clearTimeout(ssInatividadeTimer); ssInatividadeTimer = setTimeout(ativarDescansoTela, TEMPO_INATIVIDADE_MS); }
 
+    const CITACOES_LITERARIAS = [
+      { texto: 'Escrever é procurar entender, é procurar reproduzir o irreproduzível.', autor: 'Clarice Lispector' },
+      { texto: 'A palavra é o espelho do pensamento e a arquitetura da memória.', autor: 'Machado de Assis' },
+      { texto: 'Um livro deve ser o machado que quebra o mar gelado dentro de nós.', autor: 'Franz Kafka' },
+      { texto: 'Não há nada tão nosso quanto o texto que reescrevemos até encontrar a voz exata.', autor: 'Graciliano Ramos' },
+      { texto: 'A literatura é a maneira mais agradável de ignorar a vida — e a mais profunda de compreendê-la.', autor: 'Fernando Pessoa' },
+      { texto: 'Escrever é uma forma de falar sem ser interrompido.', autor: 'Jules Renard' },
+      { texto: 'Quem escreve constrói um abrigo contra o esquecimento.', autor: 'Jorge Luis Borges' },
+      { texto: 'O estilo é o próprio homem: cada escolha de palavra revela um modo de ver o mundo.', autor: 'Buffon' }
+    ];
+    let ssMostrandoCitacao = false, ssCitacaoIndice = 0;
+
     function ativarDescansoTela() {
       if (ssAtivo || !obrasGaleria.length) return;
       ssAtivo = true;
+      ssMostrandoCitacao = false;
       const overlay = document.getElementById('screensaverOverlay');
       if (!overlay) return;
       ssIndiceAtual = Math.floor(Math.random() * obrasGaleria.length);
+      ssCitacaoIndice = Math.floor(Math.random() * CITACOES_LITERARIAS.length);
+      const qStage = document.getElementById('ssQuoteStage');
+      if (qStage) qStage.classList.remove('current');
       exibirSlideScreensaver(ssIndiceAtual);
       overlay.classList.add('active');
       requestAnimationFrame(() => overlay.classList.add('visible'));
       if (ssSlideshowTimer) clearInterval(ssSlideshowTimer);
-      ssSlideshowTimer = setInterval(() => { if (!ssAtivo) return; ssIndiceAtual = (ssIndiceAtual + 1) % obrasGaleria.length; exibirSlideScreensaver(ssIndiceAtual); }, 12000);
+      ssSlideshowTimer = setInterval(() => {
+        if (!ssAtivo) return;
+        ssMostrandoCitacao = !ssMostrandoCitacao;
+        const quoteStage = document.getElementById('ssQuoteStage');
+        if (ssMostrandoCitacao) {
+          const item = CITACOES_LITERARIAS[ssCitacaoIndice % CITACOES_LITERARIAS.length];
+          ssCitacaoIndice++;
+          const qt = document.getElementById('ssQuoteText'), qa = document.getElementById('ssQuoteAuthor');
+          if (qt) qt.textContent = item.texto;
+          if (qa) qa.textContent = '— ' + item.autor;
+          if (quoteStage) quoteStage.classList.add('current');
+        } else {
+          if (quoteStage) quoteStage.classList.remove('current');
+          ssIndiceAtual = (ssIndiceAtual + 1) % obrasGaleria.length;
+          exibirSlideScreensaver(ssIndiceAtual);
+        }
+      }, 8500);
     }
 
     async function exibirSlideScreensaver(idx) {
       const obra = obrasGaleria[idx];
       if (!obra) return;
-      const imgA = document.getElementById('ssImgA'), imgB = document.getElementById('ssImgB'), titleEl = document.getElementById('ssCaptionTitle');
+      const imgA = document.getElementById('ssImgA'), imgB = document.getElementById('ssImgB');
       if (!imgA || !imgB) return;
       const src = await obterDataUriObra(obra);
       if (!src || !ssAtivo) return;
@@ -1399,7 +2014,6 @@
       prox.classList.remove('current');
       prox.onload = () => { void prox.offsetWidth; prox.classList.add('current'); atual.classList.remove('current'); };
       prox.src = src;
-      if (titleEl) titleEl.textContent = obra.titulo || 'Obra Clássica — Domínio Público';
     }
 
     function desativarDescansoTela() {
@@ -1589,6 +2203,8 @@
       iniciarManualInterativo();
       iniciarManualProfessor();
       renderizarConquistasAluno();
+      aplicarTemaSalvo();
+      renderizarEstudiosAvatar();
       iniciarMonitorInatividade();
       iniciarGaleriaObras();
       iniciarPWA();
@@ -1626,6 +2242,8 @@
       document.getElementById('btnGooglePerfilProf').classList.toggle('active', perfil === 'professor');
       document.getElementById('lblGoogleCodigo').textContent = perfil === 'professor' ? 'Código de Convite Docente *' : 'Código da Turma *';
       document.getElementById('googleCodigoTurma').placeholder = perfil === 'professor' ? 'Ex.: PROF2027' : 'Ex.: 3A2027';
+      const avWrap = document.getElementById('avatarStudioGoogleWrap');
+      if (avWrap) avWrap.style.display = perfil === 'aluno' ? 'block' : 'none';
     }
 
     async function handleGoogleCredential(response) {
@@ -1653,7 +2271,7 @@
       const nome = document.getElementById('googleNomeAluno').value.trim(), codigo_turma = document.getElementById('googleCodigoTurma').value.trim();
       mostrarLoading(true);
       try {
-        const res = await chamarAPI('concluirCadastroGoogle', { preToken: googlePreToken, payload: { nome, codigo_turma, perfil: googlePerfilEscolhido } });
+        const res = await chamarAPI('concluirCadastroGoogle', { preToken: googlePreToken, payload: { nome, codigo_turma, perfil: googlePerfilEscolhido, avatar_config: JSON.stringify(avatarConfigAtual) } });
         document.getElementById('boxGoogleTurma').style.display = 'none';
         if (res.role === 'professor') {
           salvarSessaoLocal(res.token, 'professor', res.professorEmail || '', res.foto || '', true);
@@ -1661,7 +2279,9 @@
           mostrarToast('Cadastro de professor concluído!', 'success');
         } else {
           salvarSessaoLocal(res.token, 'aluno', '', (res.usuario && res.usuario.foto) || '', true);
-          state.usuario = res.usuario; ativarSessaoAluno(); await carregarPainelAluno();
+          state.usuario = res.usuario;
+          if (state.usuario) { state.usuario.avatar_config = avatarConfigAtual; salvarAvatarAlunoLocal(state.usuario.email, avatarConfigAtual); }
+          ativarSessaoAluno(); await carregarPainelAluno();
           mostrarToast('Cadastro concluído!', 'success');
         }
       } catch (err) { mostrarToast(err.message, 'error'); }
@@ -1694,12 +2314,15 @@
     }
 
     async function registrarAluno() {
-      const payload = { nome: document.getElementById('cadNome').value.trim(), email: document.getElementById('cadEmail').value.trim(), codigo_turma: document.getElementById('cadCodigoTurma').value.trim(), senha: document.getElementById('cadSenha').value };
+      const payload = { nome: document.getElementById('cadNome').value.trim(), email: document.getElementById('cadEmail').value.trim(), codigo_turma: document.getElementById('cadCodigoTurma').value.trim(), senha: document.getElementById('cadSenha').value, avatar_config: JSON.stringify(avatarConfigAtual) };
       mostrarLoading(true);
       try {
         const res = await chamarAPI('cadastrarAluno', { payload });
         salvarSessaoLocal(res.token, 'aluno', '', '', false);
-        state.usuario = res.usuario || {}; ativarSessaoAluno(); await carregarPainelAluno();
+        state.usuario = res.usuario || {};
+        state.usuario.avatar_config = avatarConfigAtual;
+        salvarAvatarAlunoLocal(payload.email, avatarConfigAtual);
+        ativarSessaoAluno(); await carregarPainelAluno();
         mostrarToast('Conta criada com sucesso!', 'success');
       } catch (err) { mostrarToast(err.message, 'error'); }
       finally { mostrarLoading(false); }
@@ -1903,7 +2526,8 @@
         const src = await carregarImagemSegura(r.imagem_file_id, r.imagem_url);
         corpo = `<img src="${src}" style="max-width:100%; border:1px solid var(--border); border-radius:8px;">`;
       } else {
-        corpo = `<div style="background:#fffdf7; border:1px solid #d6d3d1; padding:16px; border-radius:8px; white-space:pre-wrap; line-height:1.6; font-family:Georgia,serif;">${r.titulo_redacao ? `<h4 style="text-align:center; margin-bottom:10px;">${escapeHtml(r.titulo_redacao)}</h4>` : ''}${escapeHtml(r.texto)}</div>`;
+        const assinaturaHtml = montarAssinaturaAvatarTextoHtml(r.aluno_email || (state.usuario && state.usuario.email), r.aluno_nome || (state.usuario && state.usuario.nome), state.usuario);
+        corpo = `<div style="background:#fffdf7; color:#1e293b; border:1px solid #d6d3d1; padding:16px; border-radius:8px; white-space:pre-wrap; line-height:1.6; font-family:Georgia,serif;">${r.titulo_redacao ? `<h4 style="text-align:center; margin-bottom:10px;">${escapeHtml(r.titulo_redacao)}</h4>` : ''}${escapeHtml(r.texto)}${assinaturaHtml}</div>`;
       }
       div.innerHTML = `<div style="margin-bottom:12px; font-size:13px;"><strong>A) Tema/Proposta:</strong> ${formatarNota(r.nota_a)} | <strong>B) Norma-padrão:</strong> ${formatarNota(r.nota_b)} | <strong>C) Coerência/Coesão:</strong> ${formatarNota(r.nota_c)} | <strong>D) ${escapeHtml(r.criterio_d_label || 'Argumentação')}:</strong> ${formatarNota(r.nota_d)}</div>${r.observacoes ? `<div style="margin-bottom:12px; padding:10px; background:var(--accent-soft); border-radius:8px; font-size:13px;"><strong>Comentário:</strong> ${escapeHtml(r.observacoes).replace(/\n/g,'<br>')}</div>` : ''}${corpo}`;
     }
@@ -2100,7 +2724,8 @@
         document.getElementById('imgFolha').onload = redimensionarCanvas;
       } else {
         const nums = Array.from({ length: 30 }, (_, i) => String(i + 1).padStart(2, '0')).join('\n');
-        content.innerHTML = `<div class="folha-pautada"><div class="folha-header"><span><strong>ALUNO(A):</strong> ${escapeHtml(r.aluno_nome)}</span><span><strong>TURMA:</strong> ${escapeHtml(r.turma)}</span></div><div class="folha-titulo">${escapeHtml(r.titulo_redacao || 'Sem título')}</div><div class="folha-linhas"><div class="folha-numeros">${nums}</div>${escapeHtml(r.texto || '')}</div></div>`;
+        const assinaturaCorr = montarAssinaturaAvatarTextoHtml(r.aluno_email, r.aluno_nome, r);
+        content.innerHTML = `<div class="folha-pautada"><div class="folha-header"><span><strong>ALUNO(A):</strong> ${escapeHtml(r.aluno_nome)}</span><span><strong>TURMA:</strong> ${escapeHtml(r.turma)}</span></div><div class="folha-titulo">${escapeHtml(r.titulo_redacao || 'Sem título')}</div><div class="folha-linhas"><div class="folha-numeros">${nums}</div>${escapeHtml(r.texto || '')}</div>${assinaturaCorr}</div>`;
         setTimeout(redimensionarCanvas, 50);
       }
     }
@@ -2268,6 +2893,8 @@
   </script>
 
   <footer style="width:100%; padding:14px 16px; text-align:center; font-size:12px; color:var(--ink-muted); background:#ffffff; border-top:1px solid var(--border); display:flex; justify-content:center; align-items:center; gap:14px; flex-wrap:wrap;">
+    <button type="button" onclick="abrirModalAutor()" style="background:none; border:none; color:var(--ink-primary); text-decoration:underline; font-size:12px; font-weight:600;">Sobre o Criador</button>
+    <span>•</span>
     <a href="privacidade.html" target="_blank" rel="noopener noreferrer" style="color:var(--ink-primary); text-decoration:underline; font-weight:600;">Política de Privacidade</a>
     <span>•</span>
     <button type="button" onclick="ativarDescansoTela()" style="background:none; border:none; color:var(--ink-secondary); text-decoration:underline; font-size:12px; font-weight:600;">Galeria em Tela Cheia</button>
