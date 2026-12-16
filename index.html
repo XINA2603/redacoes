@@ -663,7 +663,377 @@
     .checkbox-turmas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
     .checkbox-turmas label { font-size: 12px; font-weight: 500; display: flex; align-items: center; gap: 5px; }
 
+    /* ESTÚDIO DE CRIAÇÃO DE AVATAR (ESTILO CREATE-A-SIM) */
+    .cas-studio {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+    .cas-stage {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .cas-portrait-frame {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--accent-editorial);
+      background: #14181d;
+      flex-shrink: 0;
+      box-shadow: 0 8px 22px rgba(20, 24, 29, 0.22), 0 0 0 4px var(--accent-soft);
+      transition: transform 0.28s var(--ease-silky);
+    }
+    .cas-portrait-frame:hover { transform: scale(1.05); }
+    .cas-portrait-frame svg { width: 100%; height: 100%; display: block; }
+    .cas-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+    .cas-tab-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-paper);
+      color: var(--ink-secondary);
+      border-radius: 8px;
+      padding: 6px 4px;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      transition: all 0.18s ease;
+    }
+    .cas-tab-btn:hover { background: var(--accent-soft); color: var(--accent-editorial); }
+    .cas-tab-btn.active {
+      background: var(--accent-editorial);
+      color: #ffffff;
+      border-color: var(--accent-editorial);
+    }
+    .cas-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .cas-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .cas-row-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+    .cas-selector {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-paper);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+    .cas-selector button {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink-primary);
+      font-weight: 800;
+      width: 24px;
+      height: 22px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cas-selector button:hover {
+      background: var(--accent-editorial);
+      color: #ffffff;
+      border-color: var(--accent-editorial);
+    }
+    .cas-swatches {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .cas-swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.22);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .cas-swatch:hover { transform: scale(1.14); }
+    .cas-swatch.active {
+      border-color: #ffffff;
+      outline: 2px solid var(--accent-editorial);
+      transform: scale(1.12);
+    }
+    .avatar-signature-box {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 11px;
+    }
+    .avatar-signature-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--accent-editorial);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      flex-shrink: 0;
+    }
+    .avatar-signature-badge svg { width: 100%; height: 100%; display: block; }
 
+    /* MODAL SOBRE O AUTOR */
+    .author-modal-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .author-photo-circle {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 3px solid var(--accent-editorial);
+      box-shadow: 0 10px 26px rgba(20, 24, 29, 0.22);
+      background: var(--bg-subtle);
+    }
+    .author-tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .author-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+    }
+    .author-contact-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* AJUSTES FINOS DO MODO ESCURO */
+    html.dark-mode header.topbar {
+      background: rgba(22, 27, 34, 0.94);
+    }
+    html.dark-mode .brand-mark {
+      background: #222a35;
+      border: 1px solid var(--border);
+    }
+    html.dark-mode .brand-name-script {
+      color: #f8fafc;
+    }
+    html.dark-mode .nav-btn:hover {
+      background: #222a35;
+    }
+    html.dark-mode input[type="text"],
+    html.dark-mode input[type="email"],
+    html.dark-mode input[type="password"],
+    html.dark-mode input[type="number"],
+    html.dark-mode select,
+    html.dark-mode textarea {
+      background: #0f1318;
+      color: var(--ink-primary);
+      border-color: var(--border-strong);
+    }
+    html.dark-mode ::picker(select) {
+      background: #161b22;
+      border-color: var(--border-strong);
+    }
+    html.dark-mode .btn-outline {
+      background: #1d242d;
+      color: var(--ink-primary);
+      border-color: var(--border-strong);
+    }
+    html.dark-mode .btn-outline:hover:not(:disabled) {
+      background: #27313d;
+    }
+    html.dark-mode .turma-pill {
+      background: #161b22;
+      border-color: var(--border-strong);
+    }
+    html.dark-mode .turma-pill:hover {
+      background: #1d242d;
+    }
+    html.dark-mode .pill-count {
+      background: #28313e;
+      color: #f1f5f9;
+    }
+    html.dark-mode th,
+    html.dark-mode td {
+      border-bottom-color: var(--border);
+    }
+    html.dark-mode .score-opt:hover {
+      background: #222a35;
+    }
+    html.dark-mode .rubric-top,
+    html.dark-mode .rubric-actions {
+      background: #161b22;
+    }
+    html.dark-mode .loading-overlay {
+      background: rgba(15, 19, 24, 0.8);
+    }
+    html.dark-mode .loading-card {
+      background: #161b22;
+      border-color: var(--border-strong);
+    }
+    html.dark-mode .loading-spinner {
+      border-color: #28313e;
+      border-top-color: var(--accent-editorial);
+      border-right-color: #f1f5f9;
+    }
+    html.dark-mode .manual-screen-mock {
+      background: #161b22;
+      color: #f1f5f9;
+      border-color: var(--border-strong);
+    }
+    html.dark-mode footer {
+      background: #161b22 !important;
+      border-top-color: var(--border) !important;
+    }
+
+    /* PERSONAGEM ARTICULADO ESPIANDO DOS CANTOS A CADA 30s */
+    .avatar-peek-stage {
+      position: fixed;
+      z-index: 180;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.45s ease, transform 0.72s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    .avatar-peek-stage.corner-br {
+      right: 12px;
+      bottom: 56px;
+      transform: translate(92px, 72px) rotate(12deg);
+    }
+    .avatar-peek-stage.corner-bl {
+      left: 12px;
+      bottom: 56px;
+      transform: translate(-92px, 72px) rotate(-12deg);
+    }
+    .avatar-peek-stage.corner-tr {
+      right: 12px;
+      top: 68px;
+      transform: translate(92px, -62px) rotate(12deg);
+    }
+    .avatar-peek-stage.corner-tl {
+      left: 12px;
+      top: 68px;
+      transform: translate(-92px, -62px) rotate(-12deg);
+    }
+    .avatar-peek-stage.peeking {
+      opacity: 1;
+      transform: translate(0, 0) rotate(0deg);
+    }
+    .avatar-peek-character {
+      position: relative;
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2.5px solid var(--accent-editorial);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.34);
+      background: #14181d;
+    }
+    .avatar-peek-character svg { width: 100%; height: 100%; display: block; }
+
+    /* ARTICULAÇÕES DO CORPO E CABEÇA NO SVG */
+    .rig-head {
+      transform-box: fill-box;
+      transform-origin: 50% 92%;
+      animation: headCuriousTilt 3.6s ease-in-out infinite;
+    }
+    .rig-torso {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      animation: torsoBreathe 2.8s ease-in-out infinite;
+    }
+    .rig-eyelids {
+      transform-box: fill-box;
+      transform-origin: 50% 50%;
+      animation: eyeBlink 4.2s infinite;
+    }
+    .rig-arm-right {
+      transform-box: fill-box;
+      transform-origin: 18% 82%;
+    }
+    .avatar-peek-stage.peeking .rig-arm-right {
+      animation: articulatedArmWave 0.44s ease-in-out 0.2s 7 alternate;
+    }
+
+    @keyframes headCuriousTilt {
+      0%, 100% { transform: rotate(0deg) translateY(0); }
+      35% { transform: rotate(-5deg) translateY(-1px); }
+      70% { transform: rotate(4.5deg) translateY(0.5px); }
+    }
+    @keyframes torsoBreathe {
+      0%, 100% { transform: translateY(0) scaleY(1); }
+      50% { transform: translateY(-1.2px) scaleY(1.015); }
+    }
+    @keyframes eyeBlink {
+      0%, 94%, 100% { transform: scaleY(0); opacity: 0; }
+      96%, 98% { transform: scaleY(1); opacity: 1; }
+    }
+    @keyframes articulatedArmWave {
+      0% { transform: rotate(-16deg); }
+      100% { transform: rotate(24deg); }
+    }
+
+    .avatar-live-footer-card {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+  
     /* GESTOS PÓS-CORREÇÃO DO AVATAR (JOINHA OU AMÉM COM AS MÃOS) */
     .rig-arm-left {
       transform-box: fill-box;
@@ -691,6 +1061,783 @@
       0% { transform: rotate(0deg) translate(0, 0); }
       100% { transform: rotate(42deg) translate(13px, -14px); }
     }
+</style>
+</head>
+<body>
+
+  <header id="topbar" class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-label="Emendare">
+        <svg viewBox="0 0 64 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 36.5 C15 29.5, 28 30.2, 41.5 30.8 C29 33.2, 17 36.2, 8.2 40.4 C5.4 41.6, 3.2 38.0, 5 36.5 Z" fill="#c84b44"/>
+          <path d="M42.2 30.6 L45.8 18.8 L51.4 13.2 L57.4 19.2 L51.8 24.8 Z" fill="#ffffff"/>
+          <path d="M52.8 11.8 L58.8 17.8 L61.2 15.4 L55.2 9.4 Z" fill="#ffffff" opacity="0.88"/>
+          <line x1="42.4" y1="30.4" x2="48.8" y2="23.4" stroke="#1e242b" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="49.7" cy="22.4" r="1.7" fill="#1e242b"/>
+        </svg>
+      </span>
+      <div>
+        <span class="brand-name-script">Emendare</span>
+        <span class="brand-sub">Escrita &amp; Correção</span>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" id="navProfessor" style="display:none;">
+      <button class="nav-btn" data-view="lista" onclick="navegar('lista')">Turmas e Fila</button>
+      <button class="nav-btn" data-view="correcao" onclick="abrirProximaPendente()">Corretor</button>
+      <button class="nav-btn" data-view="propostas" onclick="navegar('propostas')">Propostas</button>
+      <button class="nav-btn" data-view="turmas" onclick="navegar('turmas')">Turmas e Alunos</button>
+    </nav>
+
+    <div class="user-session-box">
+      <button type="button" id="btnThemeTopbar" class="btn btn-outline btn-sm theme-toggle-btn" onclick="alternarModoEscuro()" title="Alternar modo escuro" aria-label="Alternar modo escuro">
+        <svg class="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="abrirModalAutor()" title="Sobre o criador do Emendare">
+        <span>Sobre</span>
+      </button>
+      <button type="button" id="btnInstallTopbar" class="btn btn-outline btn-sm" onclick="instalarAppWeb()" title="Instalar Emendare como aplicativo">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Instalar App</span>
+      </button>
+      <span id="userPill" class="user-pill">
+        <img id="topUserAvatar" class="avatar-top" alt="Foto do perfil">
+        <span id="topUserLabel"></span>
+      </span>
+      <button class="btn btn-outline btn-sm" onclick="fazerLogout()">Sair</button>
+    </div>
+  </header>
+
+  <!-- TELA DE LOGIN COM GALERIA CLÁSSICA DINÂMICA E MORPHING MACIO -->
+  <section id="view-login" class="view active">
+    <div class="login-bg-layer">
+      <img id="loginBgImgA" class="login-bg-slide" alt="Obra clássica de fundo">
+      <img id="loginBgImgB" class="login-bg-slide" alt="Obra clássica de fundo">
+      <div class="login-bg-vignette"></div>
+    </div>
+    <div class="login-top-actions">
+      <button type="button" class="install-app-float icon-circle-float" onclick="alternarModoEscuro()" title="Alternar modo escuro" aria-label="Alternar modo escuro">
+        <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button type="button" class="install-app-float" onclick="abrirModalAutor()" title="Sobre o criador do Emendare">
+        <span>Sobre</span>
+      </button>
+      <button type="button" id="btnInstallLogin" class="install-app-float" onclick="instalarAppWeb()" title="Instalar Emendare como aplicativo">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Instalar App</span>
+      </button>
+    </div>
+
+    <div id="loginShell" class="login-shell">
+      <div id="loginOrbContent" class="login-orb-content">
+        <div class="orb-monogram" aria-label="Emendare">
+          <svg viewBox="0 0 64 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4.5 36.8 C15 29.5, 28.5 30.2, 42 30.8 C29.5 33.2, 17 36.5, 7.8 40.6 C5.0 41.8, 2.8 38.2, 4.5 36.8 Z" fill="#8f2d27"/>
+            <path d="M42.4 30.6 L46.0 18.6 L51.6 13.0 L57.6 19.0 L52.0 24.6 Z" fill="#1e242b"/>
+            <path d="M53.0 11.6 L59.0 17.6 L61.5 15.1 L55.5 9.1 Z" fill="#1e242b" opacity="0.82"/>
+            <line x1="42.6" y1="30.4" x2="49.0" y2="23.4" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="49.9" cy="22.4" r="1.6" fill="#ffffff"/>
+          </svg>
+        </div>
+        <h1>Emendare</h1>
+        <p>Escrita, leitura crítica e devolutivas</p>
+        <button type="button" class="orb-trigger-btn" onclick="expandirLoginPlop()">Logar ou cadastrar</button>
+      </div>
+
+      <div id="loginCardContent" class="login-card-content">
+        <div class="login-header">
+          <button type="button" class="login-close-orb" title="Minimizar" onclick="recolherLoginParaCirculo()">×</button>
+          <h1>Emendare</h1>
+          <p>Escolha seu perfil para acessar o atelier</p>
+        </div>
+
+        <div class="login-tabs">
+          <button id="tabLoginAluno" class="login-tab active" onclick="trocarAbaLogin('aluno')">Sou Aluno</button>
+          <button id="tabLoginProf" class="login-tab" onclick="trocarAbaLogin('professor')">Sou Professor</button>
+        </div>
+
+        <div id="formLoginAluno" class="login-body">
+          <div id="subAlunoEntrar">
+            <div class="field">
+              <label for="loginEmailAluno">E-mail</label>
+              <input type="email" id="loginEmailAluno" placeholder="ex: seu.email@gmail.com">
+            </div>
+            <div class="field">
+              <label for="loginSenhaAluno">Senha</label>
+              <input type="password" id="loginSenhaAluno" placeholder="Sua senha cadastrada" onkeydown="if(event.key==='Enter') entrarAluno()">
+            </div>
+            <button class="btn btn-primary btn-full" onclick="entrarAluno()">Entrar no Portal do Aluno</button>
+            <div style="text-align:center; margin-top:14px;">
+              <span style="font-size:13px; color:var(--ink-muted);">Ainda não tem conta?</span>
+              <button type="button" class="link-btn" onclick="alternarCadastroAluno(true)">Primeiro acesso &amp; Criar Avatar</button>
+            </div>
+          </div>
+
+          <div id="subAlunoCadastrar" style="display:none;">
+            <div class="field">
+              <label for="cadNome">Nome completo *</label>
+              <input type="text" id="cadNome" placeholder="Ex.: Maria Eduarda Silva">
+            </div>
+            <div class="field">
+              <label for="cadEmail">Seu e-mail *</label>
+              <input type="email" id="cadEmail" placeholder="ex: seu.email@gmail.com">
+            </div>
+            <div class="field">
+              <label for="cadCodigoTurma">Código da Turma (fornecido pelo professor) *</label>
+              <input type="text" id="cadCodigoTurma" placeholder="Ex.: 3A2027" style="text-transform:uppercase;">
+            </div>
+            <div class="field">
+              <label for="cadSenha">Crie uma senha (mín. 4 caracteres) *</label>
+              <input type="password" id="cadSenha" placeholder="Crie uma senha fácil de lembrar">
+            </div>
+            <div id="avatarStudioCadWrap"></div>
+            <button class="btn btn-success btn-full" onclick="registrarAluno()">Criar Conta e Entrar</button>
+            <div style="text-align:center; margin-top:14px;">
+              <button type="button" class="link-btn" onclick="alternarCadastroAluno(false)">Já tenho conta — voltar ao login</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="formLoginProfessor" class="login-body" style="display:none;">
+          <p style="font-size:13px; color:var(--ink-secondary); margin-bottom:12px;">
+            Área restrita ao corretor para avaliar redações, gerenciar suas turmas e configurar propostas.
+          </p>
+
+          <div class="google-login-box" style="margin:0 -22px 14px; border-top:1px solid #eceff3;">
+            <div id="googleBtnWrap"></div>
+            <p style="font-size:11.5px; color:var(--ink-muted); margin-top:8px;">
+              Acesso rápido com conta Google institucional ou pessoal do docente
+            </p>
+          </div>
+
+          <div id="boxGoogleTurma" style="display:none; background:var(--bg-subtle); border:1px solid var(--border); border-radius:10px; padding:12px; margin-bottom:14px;">
+            <p style="font-size:12.5px; margin-bottom:8px;">
+              <strong>Vincular conta docente:</strong> (<span id="googleEmailPreview"></span>)
+            </p>
+            <div class="field">
+              <label for="googleNomeAluno">Nome completo *</label>
+              <input type="text" id="googleNomeAluno">
+            </div>
+            <div class="field">
+              <label for="googleCodigoTurma">Código de Convite Docente *</label>
+              <input type="text" id="googleCodigoTurma" placeholder="Ex.: PROF2027" style="text-transform:uppercase;">
+            </div>
+            <button class="btn btn-success btn-full" onclick="finalizarCadastroGoogle()">Concluir Cadastro Docente</button>
+          </div>
+
+          <div class="field">
+            <label for="loginEmailProf">E-mail do Professor *</label>
+            <input type="email" id="loginEmailProf" placeholder="ex: seu.email@gmail.com">
+          </div>
+          <div class="field">
+            <label for="loginSenhaProf">Senha do Professor *</label>
+            <input type="password" id="loginSenhaProf" placeholder="Digite a senha do corretor" onkeydown="if(event.key==='Enter') entrarProfessor()">
+          </div>
+          <button class="btn btn-danger btn-full" onclick="entrarProfessor()">Acessar Painel de Correção</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTAL DO ALUNO -->
+  <section id="view-aluno" class="view">
+    <div class="container">
+      <div class="subtabs" style="justify-content:space-between; align-items:center;">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="btnAbaAlunoEnviar" class="btn btn-danger" onclick="trocarSubAbaAluno('enviar')">Nova Redação</button>
+          <button id="btnAbaAlunoNotas" class="btn btn-outline" onclick="trocarSubAbaAluno('notas')">Minhas Redações e Notas</button>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="abrirModalEditarAvatarAluno()" title="Personalizar seu avatar literário">
+          <span id="alunoMiniAvatarPill" style="width:20px; height:20px; border-radius:50%; overflow:hidden; display:inline-block; vertical-align:middle;"></span>
+          <span>Editar Meu Avatar</span>
+        </button>
+      </div>
+
+      <div id="alunoBoxEnviar" class="card">
+        <div class="card-title">
+          <span id="tituloFormAluno">Enviar Redação</span>
+          <span id="alunoTurmaTag" class="badge badge-corrigida"></span>
+        </div>
+
+        <div id="bannerRecuperacaoAtiva" class="rec-banner" style="display:none;">
+          <div>
+            <strong>Modo de Recuperação de Nota:</strong> Você está enviando uma nova versão para melhorar sua nota. A regra mantém a <strong>maior nota</strong> obtida.
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="cancelarModoRecuperacao()">Cancelar recuperação</button>
+        </div>
+
+        <div class="field">
+          <label for="alunoProposta">Proposta disponível para a sua turma *</label>
+          <select id="alunoProposta" onchange="atualizarDescPropostaAluno()"></select>
+          <small id="alunoPropostaDesc" style="color:var(--ink-secondary); margin-top:4px;"></small>
+        </div>
+
+        <div class="field">
+          <label for="alunoTitulo">Título da Redação (opcional)</label>
+          <input type="text" id="alunoTitulo" placeholder="Digite o título do seu texto">
+        </div>
+
+        <div class="toggle-tipo">
+          <button type="button" id="btnTipoDigitada" class="active" onclick="selecionarTipoEnvio('digitada')">Digitar Redação</button>
+          <button type="button" id="btnTipoManuscrita" onclick="selecionarTipoEnvio('manuscrita')">Enviar Foto (Manuscrita)</button>
+        </div>
+
+        <div id="boxDigitada" class="field">
+          <label for="alunoTexto">Texto da Redação *</label>
+          <textarea id="alunoTexto" rows="13" placeholder="Escreva sua redação aqui..." oninput="atualizarContadores()"></textarea>
+          <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--ink-muted); margin-top:4px;">
+            <span id="contPalavras">0 palavras</span>
+            <span id="contLinhas">~0 linhas estimadas</span>
+          </div>
+          <div id="alunoEditorAvatarAssinatura"></div>
+        </div>
+
+        <div id="boxManuscrita" class="field" style="display:none;">
+          <label>Foto da folha manuscrita *</label>
+          <div class="dropzone" onclick="document.getElementById('inputFoto').click()">
+            <p style="font-weight:700;">Clique para selecionar ou tirar foto da folha</p>
+            <p style="font-size:12px; color:var(--ink-muted); margin-top:4px;">A imagem é reduzida automaticamente para envio rápido.</p>
+            <input type="file" id="inputFoto" accept="image/*" style="display:none;" onchange="processarFotoUpload(event)">
+            <img id="previewFoto" class="preview-upload" style="display:none;">
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end;">
+          <button class="btn btn-success" onclick="enviarRedacaoAluno()">Enviar Redação</button>
+        </div>
+      </div>
+
+      <div id="alunoBoxNotas" class="card" style="display:none;">
+        <div class="card-title">
+          <span>Minhas Redações e Notas</span>
+          <button class="btn btn-outline btn-sm" onclick="carregarPainelAluno()">Atualizar</button>
+        </div>
+        <div id="listaRedacoesAluno"></div>
+      </div>
+
+      <div class="student-playground">
+        <div class="playground-divider">Guia Interativo &amp; Oficina de Escrita</div>
+
+        <div class="manual-player">
+          <div class="manual-topbar">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div class="manual-dots"><span class="manual-dot"></span><span class="manual-dot"></span><span class="manual-dot"></span></div>
+              <strong style="font-size:13px;">Manual Interativo: Como funciona o Emendare</strong>
+            </div>
+            <span id="manualStatusBadge" class="manual-live-pill">DEMONSTRAÇÃO EM LOOP</span>
+          </div>
+          <div id="manualStageContent" class="manual-stage"></div>
+          <div class="manual-progress-track"><div id="manualProgressFill" class="manual-progress-fill"></div></div>
+          <div class="manual-controls">
+            <div class="manual-step-pills" id="manualStepPills"></div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="m-step-btn" onclick="mudarPassoManual(-1)">◀ Anterior</button>
+              <button type="button" id="btnManualPlayPause" class="m-step-btn" onclick="alternarPlayManual()">❚❚ Pausar</button>
+              <button type="button" class="m-step-btn" onclick="mudarPassoManual(1)">Próximo ▶</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-title">
+              <span>Minhas Conquistas de Escrita</span>
+              <span id="conquistasContador" class="badge badge-corrigida">0 / 6</span>
+            </div>
+            <p style="font-size:12.5px; color:var(--ink-secondary); margin-bottom:12px;">
+              Desbloqueie selos conforme envia seus textos, domina os critérios de correção e realiza reescritas.
+            </p>
+            <div id="gridConquistasAluno" class="achievements-grid"></div>
+          </div>
+
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-title"><span>Inspira-Texto &amp; Checklist</span></div>
+            <p style="font-size:12.5px; color:var(--ink-secondary); margin-bottom:10px;">
+              Travou no meio do parágrafo? Sorteie um conectivo ou uma referência para enriquecer seu texto:
+            </p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="sortearInspiracao('conectivo')">Sortear Conectivo</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="sortearInspiracao('repertorio')">Sortear Repertório</button>
+            </div>
+            <div id="boxInspiracaoAluno" class="inspira-box">
+              <strong style="font-size:12px; color:var(--accent-editorial);">Dica rápida de coesão:</strong>
+              <p style="font-size:13px; margin-top:4px; line-height:1.5;">
+                Clique em um dos botões acima para gerar sugestões prontas de conectivos ou referências literárias e filosóficas.
+              </p>
+            </div>
+            <div style="margin-top:14px; border-top:1px solid var(--border); padding-top:12px;">
+              <strong style="font-size:12.5px;">Checklist antes de enviar:</strong>
+              <div class="checklist-pre">
+                <label><input type="checkbox"> Respondi integralmente ao tema e ao gênero pedidos?</label>
+                <label><input type="checkbox"> Cada parágrafo tem ideia principal e conectivo de ligação?</label>
+                <label><input type="checkbox"> Revisei acentuação, pontuação e concordância verbal?</label>
+                <label><input type="checkbox"> Se for foto manuscrita, a letra está nítida e bem iluminada?</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFESSOR: TURMAS E FILA -->
+  <section id="view-lista" class="view">
+    <div class="container">
+      <div class="turma-pills" id="turmaPillsContainer"></div>
+
+      <div class="grid-4" style="margin-bottom:16px;">
+        <div class="kpi"><div class="kpi-label">Redações na Turma</div><div class="kpi-value" id="kpiTotal">0</div></div>
+        <div class="kpi"><div class="kpi-label">Pendentes</div><div class="kpi-value" id="kpiPendentes" style="color:#b45309;">0</div></div>
+        <div class="kpi"><div class="kpi-label">Corrigidas</div><div class="kpi-value" id="kpiCorrigidas" style="color:var(--forest);">0</div></div>
+        <div class="kpi"><div class="kpi-label">Média da Turma</div><div class="kpi-value" id="kpiMedia">0,0</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span id="tituloTabelaTurma">Fila de Correção</span>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-outline btn-sm" onclick="carregarPainelProfessor()">Atualizar</button>
+            <button class="btn btn-outline btn-sm" onclick="exportarCSV()">Exportar CSV (desta turma)</button>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:14px;">
+          <input type="text" id="filtroBusca" placeholder="Buscar por nome ou e-mail..." oninput="renderizarTabelaProfessor()">
+          <select id="filtroProposta" onchange="renderizarTabelaProfessor()"><option value="">Todas as propostas</option></select>
+          <select id="filtroStatus" onchange="renderizarTabelaProfessor()">
+            <option value="">Todos os status</option>
+            <option value="pendente">Pendentes</option>
+            <option value="corrigida">Corrigidas</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Data</th><th>Aluno</th><th>Turma</th><th>Proposta</th>
+                <th>Formato</th><th>Status</th><th>Nota</th><th>Recuperação</th><th>Ação</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyRedacoes"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="student-playground">
+        <div class="playground-divider">Guia Rápido do Docente &amp; Fluxo de Calibração</div>
+
+        <div class="manual-player prof-theme">
+          <div class="manual-topbar">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div class="manual-dots"><span class="manual-dot"></span><span class="manual-dot"></span><span class="manual-dot"></span></div>
+              <strong style="font-size:13px;">Manual Interativo do Professor: Gestão, Correção e Calibração às Cegas</strong>
+            </div>
+            <span id="profManualStatusBadge" class="manual-live-pill">TUTORIAL DOCENTE</span>
+          </div>
+          <div id="profManualStageContent" class="manual-stage"></div>
+          <div class="manual-progress-track"><div id="profManualProgressFill" class="manual-progress-fill"></div></div>
+          <div class="manual-controls">
+            <div class="manual-step-pills" id="profManualStepPills"></div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="m-step-btn" onclick="mudarPassoManualProf(-1)">◀ Anterior</button>
+              <button type="button" id="btnProfManualPlayPause" class="m-step-btn" onclick="alternarPlayManualProf()">❚❚ Pausar</button>
+              <button type="button" class="m-step-btn" onclick="mudarPassoManualProf(1)">Próximo ▶</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFESSOR: CORRETOR -->
+  <section id="view-correcao" class="view">
+    <div class="grader-layout">
+      <div class="viewer-pane">
+        <div class="viewer-redbar">
+          <div id="viewerTitle" style="font-weight:700;">Nenhuma redação selecionada</div>
+          <div class="viewer-controls">
+            <button class="v-btn" onclick="ajustarZoom(-0.1)">Zoom -</button>
+            <span id="zoomLabel" style="font-size:12px;">100%</span>
+            <button class="v-btn" onclick="ajustarZoom(0.1)">Zoom +</button>
+            <button class="v-btn" onclick="rotacionarFolha()">Girar 90°</button>
+            <button id="btnCanetaVermelha" class="v-btn" onclick="alternarFerramenta('red')">Caneta</button>
+            <button id="btnMarcaTexto" class="v-btn" onclick="alternarFerramenta('yellow')">Marca-texto</button>
+            <button class="v-btn" onclick="desfazerAnotacao()">Desfazer</button>
+            <button class="v-btn" onclick="limparAnotacoes()">Limpar</button>
+          </div>
+        </div>
+        <div class="viewer-canvas-area">
+          <div id="sheetStage" class="sheet-stage">
+            <div id="sheetContent"></div>
+            <canvas id="drawCanvas" class="draw-layer"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <aside class="rubric-pane">
+        <div class="rubric-top">
+          <div class="aluno-row-identity">
+            <img id="corrAlunoAvatar" class="avatar-aluno" style="display:none;" alt="Foto do aluno">
+            <div>
+              <div style="font-size:13px; font-weight:700;" id="corrAlunoNome">Selecione uma prova</div>
+              <div style="font-size:11px; color:var(--ink-secondary);" id="corrAlunoMeta">—</div>
+            </div>
+          </div>
+          <div class="nota-badge">
+            <span>NOTA FINAL</span>
+            <strong id="corrNotaTotal">0,0</strong>
+          </div>
+        </div>
+
+        <div class="rubric-body">
+          <div class="crit-box" id="boxCritA">
+            <div class="crit-header">A) Adequação ao tema e à proposta</div>
+            <div class="score-grid" id="gridA"></div>
+          </div>
+          <div class="crit-box" id="boxCritB">
+            <div class="crit-header">B) Modalidade escrita na variedade padrão</div>
+            <div class="score-grid" id="gridB"></div>
+          </div>
+          <div class="crit-box" id="boxCritC">
+            <div class="crit-header">C) Coerência e Coesão</div>
+            <div class="score-grid" id="gridC"></div>
+          </div>
+          <div class="crit-box" id="boxCritD">
+            <div class="crit-header">
+              <span>D) Nível de</span>
+              <select id="selectCriterioD" class="crit-d-select">
+                <option value="Argumentação">Argumentação</option>
+                <option value="Informatividade">Informatividade</option>
+                <option value="Narratividade">Narratividade</option>
+              </select>
+            </div>
+            <div class="score-grid" id="gridD"></div>
+          </div>
+
+          <div class="crit-box">
+            <div class="crit-header">
+              <span>Parecer Técnico às Cegas (IA)</span>
+              <button type="button" id="btnGerarParecerIA" class="v-btn" onclick="rodarAvaliacaoIA()" disabled>Gerar parecer às cegas</button>
+            </div>
+            <div id="painelIA" class="blind-box" style="margin:8px;">
+              Atribua primeiro a sua nota nos 4 critérios acima para desbloquear o parecer às cegas.
+            </div>
+          </div>
+
+          <div class="crit-box zero-box">
+            <div class="crit-header">Motivo do Zero (opcional)</div>
+            <div class="zero-options">
+              <label><input type="radio" name="motivoZero" value="" checked onchange="aplicarMotivoZero()"> Nenhum (pontuação normal)</label>
+              <label><input type="radio" name="motivoZero" value="Fuga do tema" onchange="aplicarMotivoZero()"> Fuga do tema</label>
+              <label><input type="radio" name="motivoZero" value="Texto curto" onchange="aplicarMotivoZero()"> Texto curto</label>
+              <label><input type="radio" name="motivoZero" value="Redação em branco" onchange="aplicarMotivoZero()"> Redação em branco</label>
+            </div>
+          </div>
+
+          <div class="crit-box">
+            <div class="crit-header">Proposta Assinalada</div>
+            <div class="proposta-radios" id="corrPropostaRadios"></div>
+          </div>
+
+          <div class="crit-box">
+            <div class="crit-header">Observações ao Aluno</div>
+            <div style="padding:8px;">
+              <textarea id="corrObservacoes" rows="4" placeholder="Comentário construtivo para o aluno..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="rubric-actions">
+          <button class="btn btn-primary" onclick="salvarCorrecaoAtual(false)">Salvar Correção</button>
+          <button class="btn btn-success" onclick="salvarCorrecaoAtual(true)">Salvar e Próxima</button>
+          <button class="btn btn-outline" onclick="navegar('lista')">Voltar à Fila</button>
+          <button class="btn btn-danger" onclick="limparNotasFormulario()">Zerar Campos</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- PROFESSOR: PROPOSTAS -->
+  <section id="view-propostas" class="view">
+    <div class="container">
+      <div class="card">
+        <div class="card-title">
+          <span>Minhas Propostas de Redação</span>
+          <button class="btn btn-danger btn-sm" onclick="adicionarProposta()">+ Nova Proposta</button>
+        </div>
+        <div id="editorPropostas"></div>
+        <div style="display:flex; justify-content:flex-end; margin-top:12px;">
+          <button class="btn btn-success" onclick="salvarPropostasServidor()">Salvar Propostas na Planilha</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFESSOR: TURMAS E ALUNOS -->
+  <section id="view-turmas" class="view">
+    <div class="container">
+      <div class="card">
+        <div class="card-title">
+          <span>Minhas Turmas Cadastradas</span>
+          <button class="btn btn-danger btn-sm" onclick="adicionarTurma()">+ Nova Turma</button>
+        </div>
+        <p style="font-size:13px; color:var(--ink-secondary); margin-bottom:12px;">
+          Passe o <strong>Código de Acesso</strong> da turma para seus alunos usarem no primeiro cadastro.
+        </p>
+        <div id="editorTurmas"></div>
+        <div style="display:flex; justify-content:flex-end; margin-top:12px;">
+          <button class="btn btn-success" onclick="salvarTurmasServidor()">Salvar Turmas na Planilha</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Alunos das Minhas Turmas</span>
+          <select id="filtroAlunosTurma" style="width:auto;" onchange="renderizarAlunosCadastrados()">
+            <option value="">Todas as turmas</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Nome</th><th>E-mail</th><th>Turma</th><th>Cadastro</th><th>Ação</th></tr>
+            </thead>
+            <tbody id="tbodyAlunos"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL ESPELHO -->
+  <div id="modalEspelho" class="modal-backdrop">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 id="espelhoTitulo">Espelho da Redação</h3>
+        <button class="btn btn-outline btn-sm" onclick="document.getElementById('modalEspelho').classList.remove('open')">Fechar</button>
+      </div>
+      <div id="espelhoConteudo"></div>
+    </div>
+  </div>
+
+  <!-- MODAL AVISO PEDAGÓGICO DA IA -->
+  <div id="modalAvisoIA" class="modal-backdrop">
+    <div class="modal-box modal-compact">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h3 style="color: var(--accent-editorial); font-size: 16px;">Calibração às Cegas</h3>
+        <button class="btn btn-outline btn-sm" style="padding:3px 8px; font-size:11px;" onclick="fecharModalAvisoIA()">Fechar</button>
+      </div>
+      <div style="font-size: 13px; line-height: 1.5; color: var(--ink-primary); margin-bottom: 14px;">
+        <p style="margin-bottom: 8px;">
+          O parecer da IA serve <strong>apenas como espelho de segunda leitura</strong> para apoiar sua reflexão docente — nunca como nota isolada ou substituta do seu julgamento.
+        </p>
+        <p style="font-size: 12px; color: var(--ink-secondary);">
+          Compare os critérios e decida se mantém sua nota ou se compõe a média.
+        </p>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn btn-outline btn-sm" onclick="fecharModalAvisoIA()">Cancelar</button>
+        <button class="btn btn-danger btn-sm" onclick="confirmarRevelacaoIA()">Entendi, comparar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL INSTRUÇÕES DE INSTALAÇÃO (FALLBACK IOS / OUTROS NAVEGADORES) -->
+  <div id="modalInstalarApp" class="modal-backdrop">
+    <div class="modal-box modal-compact">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="font-size:17px;">Instalar Emendare</h3>
+        <button class="btn btn-outline btn-sm" style="padding:3px 8px; font-size:11px;" onclick="fecharModalInstalarApp()">Fechar</button>
+      </div>
+      <div style="font-size:13px; line-height:1.55; color:var(--ink-primary);">
+        <p style="margin-bottom:10px;">Você pode fixar o <strong>Emendare</strong> na sua tela inicial ou área de trabalho como um aplicativo:</p>
+        <div style="background:var(--bg-subtle); border:1px solid var(--border); border-radius:8px; padding:10px 12px; margin-bottom:8px;">
+          <strong>Chrome / Edge (PC ou Android):</strong><br>
+          Clique no ícone de instalação na barra de endereço ou abra o menu <strong>⋮ → Instalar Emendare</strong>.
+        </div>
+        <div style="background:var(--bg-subtle); border:1px solid var(--border); border-radius:8px; padding:10px 12px;">
+          <strong>iPhone / iPad (Safari):</strong><br>
+          Toque no botão <strong>Compartilhar</strong> (quadrado com seta para cima) e escolha <strong>Adicionar à Tela de Início</strong>.
+        </div>
+      </div>
+      <div style="display:flex; justify-content:flex-end; margin-top:14px;">
+        <button class="btn btn-primary btn-sm" onclick="fecharModalInstalarApp()">Entendi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL EDITAR AVATAR DO ALUNO -->
+  <div id="modalEditarAvatar" class="modal-backdrop">
+    <div class="modal-box" style="max-width:480px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="font-size:17px; color:var(--accent-editorial);">Estúdio de Avatar • Criar Personagem</h3>
+        <button class="btn btn-outline btn-sm" style="padding:3px 9px; font-size:11px;" onclick="fecharModalEditarAvatarAluno()">Fechar</button>
+      </div>
+      <div id="avatarStudioModalWrap"></div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:10px;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="fecharModalEditarAvatarAluno()">Cancelar</button>
+        <button type="button" class="btn btn-success btn-sm" onclick="salvarAvatarEditadoAluno()">Salvar Avatar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL SOBRE O CRIADOR -->
+  <div id="modalAutor" class="modal-backdrop">
+    <div class="modal-box" style="max-width:540px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="font-size:17px; color:var(--accent-editorial);">Sobre o Emendare &amp; Seu Criador</h3>
+        <button class="btn btn-outline btn-sm" style="padding:3px 9px; font-size:11px;" onclick="fecharModalAutor()">Fechar</button>
+      </div>
+
+      <div class="author-modal-hero">
+        <img id="authorPhotoImg" class="author-photo-circle" src="https://lh3.googleusercontent.com/d/1m6jaTyjASj1BVp1KTB-h1oUBlyXEWhOA=w600" alt="Foto de Leonardo de Oliveira Schneider" referrerpolicy="no-referrer">
+        <div>
+          <h2 style="font-size:21px; margin-bottom:3px;">Leonardo de Oliveira Schneider</h2>
+          <p style="font-size:12.5px; color:var(--ink-secondary); font-weight:600;">Idealizador &amp; Desenvolvedor do Emendare</p>
+          <div class="author-tag-list">
+            <span class="author-tag">Doutorando em Linguística (PPGLin/UFSC)</span>
+            <span class="author-tag">Pesquisador PHPB-SC</span>
+            <span class="author-tag">Professor de Língua Portuguesa &amp; Literatura</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="font-size:13.5px; line-height:1.65; color:var(--ink-primary);">
+        <p style="margin-bottom:10px;">
+          O <strong>Emendare</strong> nasceu da prática real em sala de aula com o ensino de Língua Portuguesa, Literatura e produção textual na rede pública de Santa Catarina (Florianópolis e Camboriú).
+        </p>
+        <p style="margin-bottom:10px; color:var(--ink-secondary);">
+          Sou licenciado em Letras – Língua Portuguesa e Literaturas e mestre em Linguística pela <strong>Universidade Federal de Santa Catarina (UFSC)</strong>, onde atualmente desenvolvo pesquisa de doutorado no <strong>PPGLin/UFSC</strong> e integro o <strong>Projeto para a História do Português Brasileiro em Santa Catarina (PHPB-SC)</strong>.
+        </p>
+        <p style="color:var(--ink-secondary);">
+          Além da docência e da pesquisa linguística, desenvolvo ferramentas digitais e aplicações web voltadas à educação, à organização de acervos acadêmicos e ao cotidiano escolar.
+        </p>
+      </div>
+
+      <div class="author-contact-card">
+        <div>
+          <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink-muted);">Contato para projetos &amp; parcerias</div>
+          <div style="font-size:13.5px; font-weight:700; color:var(--ink-primary); margin-top:2px;">leo.schneider.los@gmail.com</div>
+        </div>
+        <a href="mailto:leo.schneider.los@gmail.com?subject=Contato%20via%20Emendare" class="btn btn-danger btn-sm">Enviar e-mail</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESCANSO DE TELA EM TELA CHEIA COM CITAÇÕES LITERÁRIAS -->
+  <div id="screensaverOverlay" class="screensaver-overlay">
+    <img id="ssImgA" class="screensaver-slide" alt="">
+    <img id="ssImgB" class="screensaver-slide" alt="">
+    <div class="screensaver-vignette"></div>
+    <div id="ssQuoteStage" class="ss-quote-stage" aria-live="polite">
+      <div class="ss-quote-box">
+        <div class="ss-quote-mark">“</div>
+        <div id="ssQuoteText" class="ss-quote-text">Escrever é procurar entender, é procurar reproduzir o irreproduzível.</div>
+        <div id="ssQuoteAuthor" class="ss-quote-author">— Clarice Lispector</div>
+      </div>
+    </div>
+    <div class="screensaver-bottom-bar">
+      <div class="screensaver-wake-card">
+        <span class="screensaver-funny-msg">Ops, cochilaste? Haha, volte logo aqui!</span>
+        <button type="button" class="screensaver-wake-btn" onclick="desativarDescansoTela()">Voltar ao trabalho</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERLAY DE SINCRONIZAÇÃO COM SPINNER CIRCULAR -->
+  <div id="loadingOverlay" class="loading-overlay">
+    <div class="loading-card">
+      <div class="loading-spinner" aria-hidden="true"></div>
+      <span>Sincronizando...</span>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const IS_GAS = typeof google !== 'undefined' && google.script && google.script.run;
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzFKszlCj1dmXbZeY6ypmqt7qUumibwYnnaa3GMfVzshv9Bu2T27IQokAyFfD7c8T2s/exec';
+    const GOOGLE_CLIENT_ID = '869625466636-g7ar5kplpsl0qhmi7ok8au480ea5ivlc.apps.googleusercontent.com';
+    const SCORES = [0, 0.5, 1.0, 1.5, 2.0, 2.5];
+    const TEMPO_INATIVIDADE_MS = 90000;
+
+    const OBRAS_INICIAIS = [
+      { id: '1FVVYyMTidCqzNngokpzzSDnWdOPswml_', titulo: 'Pierre-Auguste Renoir — Luncheon of the Boating Party' },
+      { id: '1uhHaXcQa5j2LBn1Y5_Q-vfejT-MLcz6a', titulo: 'Jean-Honoré Fragonard — The Swing' },
+      { id: '18u_aqireU2w11sy3MkX2lmqqgnL1hLMi', titulo: 'Diego Velázquez — Las Meninas' },
+      { id: '1oDZstLDQeE3aF4Z_xyBS2oDkkhOt1EvH', titulo: 'Henri Rousseau — La Bohémienne endormie' },
+      { id: '1P8pO_bExXEu8ovKOshlq3YwBAIqt6Lz3', titulo: 'Claude Monet — Impression, Sunrise' },
+      { id: '1gPiV9CwF8vG1Xgh457--Xulfyi1SNpZv', titulo: 'Rembrandt — The Night Watch' },
+      { id: '1ubJEjzQMvb65YROVdIDkZigygIxLKrNM', titulo: 'Giovanni Segantini — Spring in the Alps' },
+      { id: '16JGlpOgjRGJJn-G_FjuQv0ULoc-Kd3WG', titulo: 'Jean-Baptiste Raguenet — A View of Paris with the Ile de la Cité' },
+      { id: '1h5SWaIO8ma8T_zkK3nYF36Gm0X1CRLNu', titulo: 'Paul Gauguin — Arii Matamoe (The Royal End)' }
+    ];
+
+    let obrasGaleria = OBRAS_INICIAIS.slice();
+    let cacheObrasBase64 = {};
+    let loginBgTimer = null, loginBgIndice = 0, loginBgSlot = 'A';
+    let ssInatividadeTimer = null, ssSlideshowTimer = null, ssAtivo = false, ssIndiceAtual = 0, ssSlotAtivo = 'A';
+    let googlePreToken = '', googlePerfilEscolhido = 'aluno', googleBtnRenderizado = false;
+    let loginMorphTimer = null;
+    let deferredInstallPrompt = null;
+
+    let state = {
+      token: sessionStorage.getItem('redacao_token') || '',
+      role: sessionStorage.getItem('redacao_role') || '',
+      professorEmail: sessionStorage.getItem('redacao_prof_email') || '',
+      userFoto: sessionStorage.getItem('redacao_user_foto') || '',
+      googleLinked: sessionStorage.getItem('redacao_google_linked') === '1',
+      usuario: null, turmas: [], propostas: [], redacoes: [], alunos: [],
+      notaCorteRecuperacao: 6.0, recuperacaoOrigemId: '', turmaSelecionada: 'TODAS',
+      tipoEnvio: 'digitada', fotoBase64Upload: '', redacaoAtualId: null, iaReveladaSessao: false,
+      zoom: 1, rotacao: 0, ferramenta: null, anotacoes: [], desenhando: false, tracoAtual: null, cacheImagens: {}
+    };
+
+    /* MODO ESCURO (LUAZINHA MINIMALISTA) */
+    function aplicarTemaSalvo() {
+      const escuro = localStorage.getItem('emendare_dark_mode') === '1';
+      document.documentElement.classList.toggle('dark-mode', escuro);
+      atualizarIconesLua(escuro);
+    }
+
+    function alternarModoEscuro() {
+      const escuro = !document.documentElement.classList.contains('dark-mode');
+      document.documentElement.classList.toggle('dark-mode', escuro);
+      localStorage.setItem('emendare_dark_mode', escuro ? '1' : '0');
+      atualizarIconesLua(escuro);
+    }
+
+    function atualizarIconesLua(escuro) {
+      const moonSvg = '<svg class="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      const sunSvg = '<svg class="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+      document.querySelectorAll('.icon-moon').forEach(el => {
+        el.outerHTML = escuro ? sunSvg : moonSvg;
+      });
+    }
+
+    /* MODAL SOBRE O CRIADOR */
+    const AUTHOR_PHOTO_ID = '1m6jaTyjASj1BVp1KTB-h1oUBlyXEWhOA';
+    let authorPhotoCarregada = false;
+
+    async function abrirModalAutor() {
+      const modal = document.getElementById('modalAutor');
+      if (!modal) return;
+      modal.classList.add('open');
+      if (!authorPhotoCarregada) {
+        authorPhotoCarregada = true;
+        const img = document.getElementById('authorPhotoImg');
+        if (img) {
+          const dataUri = await obterDataUriObra({ id: AUTHOR_PHOTO_ID });
+          if (dataUri) img.src = dataUri;
+        }
+      }
+    }
+
+    function fecharModalAutor() {
+      const modal = document.getElementById('modalAutor');
+      if (modal) modal.classList.remove('open');
+    }
+
     /* ESTÚDIO DE CRIAÇÃO DE AVATAR (ESTILO CREATE-A-SIM • CAMADAS DE PERSONALIDADE) */
     const CAS_PALETAS = {
       fundo: [
@@ -792,7 +1939,7 @@
         fundo: 0, pele: 1, rosto: 0, cabeloEstilo: 0, cabeloCor: 1,
         sobrancelha: 0, olhosEstilo: 0, olhosCor: 0, boca: 0,
         detalheFacial: 0, acessorio: 0, roupaEstilo: 0, roupaCor: 0,
-        personalidade: 0, aura: 0
+        personalidade: 0, aura: 0, gesto: ''
       }, cfg || {});
 
       const bg = CAS_PALETAS.fundo[c.fundo % CAS_PALETAS.fundo.length];
@@ -845,10 +1992,10 @@
           hairBack = `<path d="M9 42 L8 72 L24 72 L22 52 Z" fill="${hair.main}"/>`;
           hairFront = `<path d="M8 41 C8 18, 52 18, 52 41 L42 33 L27 39 L15 32 Z" fill="${hair.main}"/>`;
           break;
-        case 10: // Cachos Curtos
+        case 10:
           hairFront = `<circle cx="15" cy="28" r="6" fill="${hair.main}"/><circle cx="24" cy="22" r="6.5" fill="${hair.main}"/><circle cx="35" cy="22" r="6.5" fill="${hair.main}"/><circle cx="45" cy="28" r="6" fill="${hair.main}"/><path d="M12 34 C14 23, 46 23, 48 34 Z" fill="${hair.main}"/>`;
           break;
-        case 11: // Franja Lateral
+        case 11:
           hairFront = `<path d="M8 41 C8 18, 52 18, 52 41 C45 29, 32 33, 18 42 C14 36, 11 35, 8 41 Z" fill="${hair.main}"/>`;
           break;
         default:
@@ -979,13 +2126,7 @@
         auraSvg = `<path d="M-10 56 Q0 50 10 56" stroke="#ffffff" stroke-width="1.2" fill="none" opacity="0.55"/><path d="M52 52 Q62 46 72 52" stroke="#ffffff" stroke-width="1.2" fill="none" opacity="0.55"/>`;
       }
 
-      const wavingArmSvg = `
-        <g class="rig-arm-right">
-          <path d="M45 81 Q52 72 55 62" fill="none" stroke="${outfit.main}" stroke-width="6.5" stroke-linecap="round"/>
-          <circle cx="55.5" cy="60.5" r="3.4" fill="${skin.base}" stroke="#1e242b" stroke-width="1.2"/>
-        </g>`;
-
-      const gesto = (cfg && cfg.gesto) || '';
+      const gesto = c.gesto || '';
       const joinhaHandSvg = gesto === 'joinha' ? `
         <g transform="translate(52, 52)">
           <rect x="0" y="5" width="9" height="8" rx="2.2" fill="${skin.base}" stroke="#1e242b" stroke-width="1.35"/>
@@ -1004,7 +2145,7 @@
           <circle cx="4.5" cy="60.5" r="3.4" fill="${skin.base}" stroke="#1e242b" stroke-width="1.2"/>
         </g>`;
 
-      const wavingArmSvgUpdated = `
+      const wavingArmSvg = `
         <g class="rig-arm-right">
           <path d="M45 81 Q52 72 55 62" fill="none" stroke="${outfit.main}" stroke-width="6.5" stroke-linecap="round"/>
           <circle cx="55.5" cy="60.5" r="3.4" fill="${skin.base}" stroke="#1e242b" stroke-width="1.2"/>
@@ -1027,7 +2168,7 @@
             <rect x="23" y="66" width="14" height="15" rx="5" fill="${skin.sombra}"/>
             ${outfitSvg}
             ${leftArmSvg}
-            ${wavingArmSvgUpdated}
+            ${wavingArmSvg}
             ${amemHandsSvg}
           </g>
           <g class="rig-head">
@@ -1300,7 +2441,6 @@
       } catch (e) { return null; }
     }
 
-
     function atualizarAssinaturaEditorAluno() {
       const box = document.getElementById('alunoEditorAvatarAssinatura');
       if (!box) return;
@@ -1358,7 +2498,6 @@
       }, 30000);
     }
 
-    /* GESTOS DO AVATAR AO PROFESSOR APÓS A CORREÇÃO (JOINHA OU AMÉM) */
     function obterGestosPosCorrecao() {
       try {
         return JSON.parse(localStorage.getItem('emendare_gestos_pos_correcao') || '{}');
