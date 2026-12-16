@@ -1061,6 +1061,241 @@
       0% { transform: translate(-3px, 2px); }
       100% { transform: translate(0px, -1px); }
     }
+
+    /* AVATAR ESPIÃO CLICÁVEL PARA ABRIR O JOGO (APENAS ALUNO) */
+    .avatar-peek-stage.peeking.aluno-clickable {
+      pointer-events: auto;
+      cursor: pointer;
+    }
+    .avatar-peek-stage.peeking.aluno-clickable .avatar-peek-character {
+      transition: transform 0.22s var(--ease-silky), box-shadow 0.22s ease;
+    }
+    .avatar-peek-stage.peeking.aluno-clickable:hover .avatar-peek-character {
+      transform: scale(1.09);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45), 0 0 0 4px var(--accent-soft);
+    }
+    .avatar-peek-play-pill {
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent-editorial);
+      color: #ffffff;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+      border: 1.5px solid #ffffff;
+      display: none;
+    }
+    .avatar-peek-stage.aluno-clickable .avatar-peek-play-pill {
+      display: inline-block;
+    }
+
+    /* MINIJOGO TEMATIZADO COM AS CORES DO AVATAR */
+    .game-modal-box {
+      --game-bg1: #334155;
+      --game-bg2: #0f172a;
+      --game-outfit: #1e242b;
+      --game-outfit-sec: #8f2d27;
+      --game-hair: #3b2314;
+      --game-hair-hi: #5e3a24;
+      max-width: 540px;
+      padding: 0;
+      overflow: hidden;
+      border: 2px solid var(--game-bg1);
+      background: var(--bg-paper);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45), 0 0 0 4px color-mix(in srgb, var(--game-bg1) 30%, transparent);
+    }
+    .game-hero-header {
+      background: radial-gradient(circle at 50% 25%, var(--game-bg1) 0%, var(--game-bg2) 100%);
+      padding: 16px 20px 18px;
+      color: #ffffff;
+      position: relative;
+      border-bottom: 3px solid var(--game-outfit);
+    }
+    .game-hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .game-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      backdrop-filter: blur(6px);
+    }
+    .game-close-btn {
+      background: rgba(15, 23, 42, 0.55);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .game-close-btn:hover {
+      background: rgba(15, 23, 42, 0.82);
+    }
+    .game-stage-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .game-avatar-stage {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid #ffffff;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+      flex-shrink: 0;
+      background: var(--game-bg2);
+      transition: transform 0.25s var(--ease-silky);
+    }
+    .game-avatar-stage.pop {
+      transform: scale(1.1);
+    }
+    .game-avatar-stage svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .game-hud-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      flex: 1;
+    }
+    .game-hud-card {
+      background: rgba(15, 23, 42, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 10px;
+      padding: 7px 8px;
+      text-align: center;
+      backdrop-filter: blur(6px);
+    }
+    .game-hud-label {
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.82);
+      font-weight: 700;
+    }
+    .game-hud-val {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-top: 2px;
+      font-family: 'Fraunces', Georgia, serif;
+    }
+    .game-timer-track {
+      height: 6px;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.35);
+      overflow: hidden;
+    }
+    .game-timer-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--game-bg1), var(--game-outfit-sec));
+      transition: width 0.25s linear;
+    }
+    .game-body {
+      padding: 18px 20px 20px;
+      background: var(--bg-paper);
+    }
+    .game-cat-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--game-bg2);
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+    .game-question-text {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--ink-primary);
+      margin-bottom: 14px;
+    }
+    .game-options-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .game-opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1.5px solid color-mix(in srgb, var(--game-bg2) 28%, var(--border));
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: transform 0.14s ease, border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+    }
+    .game-opt-btn:hover:not(:disabled) {
+      border-color: var(--game-bg2);
+      background: color-mix(in srgb, var(--game-bg1) 24%, var(--bg-paper));
+      transform: translateY(-1px);
+    }
+    .game-opt-btn.correct {
+      background: #dcfce7 !important;
+      border-color: #15803d !important;
+      color: #14532d !important;
+    }
+    .game-opt-btn.wrong {
+      background: #fee2e2 !important;
+      border-color: #b91c1c !important;
+      color: #7f1d1d !important;
+    }
+    .game-feedback-strip {
+      margin-top: 12px;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: color-mix(in srgb, var(--game-bg1) 20%, var(--bg-subtle));
+      border-left: 3.5px solid var(--game-bg2);
+      color: var(--ink-primary);
+      min-height: 38px;
+      display: flex;
+      align-items: center;
+    }
+    .game-primary-btn {
+      background: var(--game-bg2);
+      color: #ffffff;
+      border: 1px solid var(--game-bg1);
+      border-radius: 9px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .game-primary-btn:hover {
+      filter: brightness(1.12);
+    }
 </style>
 </head>
 <body>
@@ -2472,8 +2707,10 @@
 
     const CANTOS_ESPIAR = ['corner-br', 'corner-bl', 'corner-tr', 'corner-tl'];
     let peekIntervalId = null, peekHideTimeoutId = null, peekCantoIdx = 0;
+    let jogoAvatarAtivo = false;
 
     function dispararEspiadaNoCanto() {
+      if (jogoAvatarAtivo) return;
       const stage = document.getElementById('avatarPeekStage');
       const portrait = document.getElementById('avatarPeekPortrait');
       if (!stage || !portrait) return;
@@ -2483,6 +2720,7 @@
         ? (obterAvatarAlunoSalvo(state.usuario && state.usuario.email, state.usuario) || avatarConfigAtual)
         : avatarConfigAtual;
 
+      stage.classList.toggle('aluno-clickable', Boolean(isAluno));
       portrait.innerHTML = gerarSvgAvatar(Object.assign({}, cfg, { gesto: 'acenar' }));
 
       CANTOS_ESPIAR.forEach(c => stage.classList.remove(c));
@@ -2496,15 +2734,238 @@
 
       peekHideTimeoutId = setTimeout(() => {
         stage.classList.remove('peeking');
-      }, 4200);
+      }, 4800);
+    }
+
+    function pausarOcultarEspiada() {
+      const stage = document.getElementById('avatarPeekStage');
+      if (stage && stage.classList.contains('peeking') && stage.classList.contains('aluno-clickable')) {
+        clearTimeout(peekHideTimeoutId);
+      }
+    }
+
+    function retomarOcultarEspiada() {
+      const stage = document.getElementById('avatarPeekStage');
+      if (stage && stage.classList.contains('peeking') && !jogoAvatarAtivo) {
+        clearTimeout(peekHideTimeoutId);
+        peekHideTimeoutId = setTimeout(() => stage.classList.remove('peeking'), 1600);
+      }
     }
 
     function iniciarEspiadaPeriodica30s() {
       if (peekIntervalId) clearInterval(peekIntervalId);
       peekIntervalId = setInterval(() => {
-        if (ssAtivo) return;
+        if (ssAtivo || jogoAvatarAtivo) return;
         dispararEspiadaNoCanto();
       }, 30000);
+    }
+
+    /* MINIJOGO DO AVATAR (EXCLUSIVO AO CLICAR NO AVATAR DE 30s • CORES DO AVATAR) */
+    const PERGUNTAS_JOGO_AVATAR = [
+      { cat: 'Coesão • Oposição', q: 'Qual conectivo expressa corretamente uma ideia de oposição ou contraste?', opts: ['Entretanto', 'Portanto', 'Ademais', 'Por conseguinte'], ans: 0, exp: '"Entretanto" introduz contraste/oposição entre argumentos.' },
+      { cat: 'Coesão • Conclusão', q: 'Para iniciar o parágrafo de conclusão retomando a tese, qual conectivo é mais adequado?', opts: ['Embora', 'Portanto', 'Contudo', 'Outrossim'], ans: 1, exp: '"Portanto" marca fechamento lógico e síntese.' },
+      { cat: 'Norma-padrão • Crase', q: 'Em qual frase o acento indicativo de crase está empregado corretamente?', opts: ['Chegou à escola antes do sinal.', 'Começou à escrever a redação.', 'Entregou o texto à um colega.', 'Falou à respeito do tema.'], ans: 0, exp: 'Usa-se crase antes de substantivo feminino determinado ("a + a escola").' },
+      { cat: 'Coesão • Adição', q: 'Qual expressão soma um novo argumento no mesmo sentido do anterior?', opts: ['Todavia', 'Ademais', 'Conquanto', 'Apesar disso'], ans: 1, exp: '"Ademais" equivale a "além disso", somando ideias.' },
+      { cat: 'Norma-padrão • Porquês', q: 'Complete: "É essencial compreender ___ a leitura crítica fortalece a cidadania."', opts: ['por que', 'porque', 'por quê', 'porquê'], ans: 0, exp: '"Por que" separado e sem acento equivale a "por qual motivo".' },
+      { cat: 'Coesão • Consequência', q: 'Qual conectivo indica consequência direta de um problema apresentado?', opts: ['Por conseguinte', 'Ainda que', 'Porém', 'Em vez de'], ans: 0, exp: '"Por conseguinte" liga uma causa à sua consequência.' },
+      { cat: 'Norma-padrão • Concordância', q: 'Qual frase está de acordo com a variedade padrão escrita?', opts: ['Fazem dois anos que estudo redação.', 'Houveram muitos debates na turma.', 'Há diversos fatores que explicam o cenário.', 'Existe várias formas de argumentar.'], ans: 2, exp: 'O verbo "haver" no sentido de existir é impessoal (fica no singular).' },
+      { cat: 'Coesão • Concessão', q: 'Qual conectivo introduz uma ressalva sem anular o argumento principal?', opts: ['Embora', 'Logo', 'Pois', 'Assim'], ans: 0, exp: '"Embora" marca concessão (ex.: "Embora haja avanços, persistem desafios").' },
+      { cat: 'Norma-padrão • Ortografia', q: 'Complete corretamente: "O excesso de telas faz ___ à concentração nos estudos."', opts: ['mau', 'mal', 'má', 'maus'], ans: 1, exp: '"Mal" é o oposto de "bem"; "mau" é o oposto de "bom".' },
+      { cat: 'Repertório & Gênero', q: 'Na dissertação-argumentativa, qual é a principal função da tese na introdução?', opts: ['Contar uma história pessoal sem opinião.', 'Apresentar o posicionamento central que será defendido.', 'Listar apenas datas históricas soltas.', 'Substituir a conclusão do texto.'], ans: 1, exp: 'A tese orienta todo o desenvolvimento argumentativo.' },
+      { cat: 'Norma-padrão • Regência', q: 'Complete: "A proposta de intervenção visa ___ ampliar o acesso à cultura."', opts: ['em', 'a', 'para com', 'sob'], ans: 1, exp: '"Visar" no sentido de ter como objetivo rege a preposição "a".' },
+      { cat: 'Coesão • Referenciação', q: 'Para evitar repetir "a educação pública" na frase seguinte, qual recurso funciona melhor?', opts: ['Repetir a expressão três vezes.', 'Usar um termo retomador como "esse direito fundamental".', 'Apagar o sujeito e deixar a frase sem sentido.', 'Trocar de assunto abruptamente.'], ans: 1, exp: 'A substituição lexical mantém a fluidez e evita repetições.' },
+      { cat: 'Norma-padrão • Tempo', q: 'Complete: "___ décadas a literatura brasileira debate desigualdades sociais."', opts: ['A', 'Há', 'À', 'Ah'], ans: 1, exp: 'Para tempo decorrido no passado, usa-se o verbo "há".' },
+      { cat: 'Coesão • Explicação', q: 'Qual conectivo introduz uma justificativa ou explicação para a afirmação anterior?', opts: ['Haja vista que', 'No entanto', 'Contudo', 'Apesar de'], ans: 0, exp: '"Haja vista que" introduz causa/justificativa formal.' }
+    ];
+
+    let jogoEstado = {
+      ativo: false,
+      fila: [],
+      idx: 0,
+      pontos: 0,
+      combo: 1,
+      vidas: 3,
+      acertos: 0,
+      tempoRestante: 45,
+      timerId: null,
+      bloqueado: false,
+      cfgAvatar: null
+    };
+
+    function aoClicarNoAvatarEspiao() {
+      const stage = document.getElementById('avatarPeekStage');
+      const isAluno = state.role === 'aluno' || document.getElementById('view-aluno')?.classList.contains('active');
+      if (!isAluno || !stage || !stage.classList.contains('peeking')) return;
+      clearTimeout(peekHideTimeoutId);
+      stage.classList.remove('peeking');
+      abrirJogoDoAvatar();
+    }
+
+    function aplicarCoresAvatarNoJogo(cfg) {
+      const box = document.getElementById('gameModalBox');
+      if (!box) return;
+      const bg = CAS_PALETAS.fundo[(Number(cfg.fundo) || 0) % CAS_PALETAS.fundo.length];
+      const roupa = CAS_PALETAS.roupa[(Number(cfg.roupaCor) || 0) % CAS_PALETAS.roupa.length];
+      const cabelo = CAS_PALETAS.cabelo[(Number(cfg.cabeloCor) || 0) % CAS_PALETAS.cabelo.length];
+      box.style.setProperty('--game-bg1', bg.c1);
+      box.style.setProperty('--game-bg2', bg.c2);
+      box.style.setProperty('--game-outfit', roupa.main);
+      box.style.setProperty('--game-outfit-sec', roupa.sec);
+      box.style.setProperty('--game-hair', cabelo.main);
+      box.style.setProperty('--game-hair-hi', cabelo.hi);
+    }
+
+    function atualizarAvatarNoJogo(gesto) {
+      const stage = document.getElementById('gameAvatarStage');
+      if (!stage || !jogoEstado.cfgAvatar) return;
+      const cfg = Object.assign({}, jogoEstado.cfgAvatar, { gesto: gesto || '' });
+      stage.className = 'game-avatar-stage' + (gesto ? (' gesture-' + gesto) : '');
+      stage.innerHTML = gerarSvgAvatar(cfg);
+      if (gesto === 'joinha' || gesto === 'amem') {
+        stage.classList.add('pop');
+        setTimeout(() => stage.classList.remove('pop'), 320);
+      }
+    }
+
+    function abrirJogoDoAvatar() {
+      const cfg = obterAvatarAlunoSalvo(state.usuario && state.usuario.email, state.usuario) || avatarConfigAtual;
+      jogoEstado.cfgAvatar = Object.assign({}, cfg);
+      jogoAvatarAtivo = true;
+      aplicarCoresAvatarNoJogo(jogoEstado.cfgAvatar);
+      document.getElementById('modalJogoAvatar').classList.add('open');
+      iniciarPartidaJogoAvatar();
+    }
+
+    function fecharJogoDoAvatar() {
+      jogoAvatarAtivo = false;
+      jogoEstado.ativo = false;
+      clearInterval(jogoEstado.timerId);
+      document.getElementById('modalJogoAvatar').classList.remove('open');
+    }
+
+    function iniciarPartidaJogoAvatar() {
+      clearInterval(jogoEstado.timerId);
+      const embaralhadas = PERGUNTAS_JOGO_AVATAR.slice().sort(() => Math.random() - 0.5);
+      jogoEstado.ativo = true;
+      jogoEstado.fila = embaralhadas;
+      jogoEstado.idx = 0;
+      jogoEstado.pontos = 0;
+      jogoEstado.combo = 1;
+      jogoEstado.vidas = 3;
+      jogoEstado.acertos = 0;
+      jogoEstado.tempoRestante = 45;
+      jogoEstado.bloqueado = false;
+
+      atualizarHudJogoAvatar();
+      atualizarAvatarNoJogo('acenar');
+      renderizarPerguntaJogoAvatar();
+
+      jogoEstado.timerId = setInterval(() => {
+        if (!jogoEstado.ativo) return;
+        jogoEstado.tempoRestante--;
+        const fill = document.getElementById('gameTimerFill');
+        if (fill) fill.style.width = Math.max(0, (jogoEstado.tempoRestante / 45) * 100) + '%';
+        if (jogoEstado.tempoRestante <= 0) finalizarJogoAvatar('Tempo esgotado!');
+      }, 1000);
+    }
+
+    function atualizarHudJogoAvatar() {
+      const s = document.getElementById('gameScoreVal');
+      const c = document.getElementById('gameComboVal');
+      const l = document.getElementById('gameLivesVal');
+      const f = document.getElementById('gameTimerFill');
+      if (s) s.textContent = String(jogoEstado.pontos);
+      if (c) c.textContent = 'x' + jogoEstado.combo;
+      if (l) l.textContent = '❤️'.repeat(Math.max(0, jogoEstado.vidas)) + '🖤'.repeat(Math.max(0, 3 - jogoEstado.vidas));
+      if (f) f.style.width = Math.max(0, (jogoEstado.tempoRestante / 45) * 100) + '%';
+    }
+
+    function renderizarPerguntaJogoAvatar() {
+      const body = document.getElementById('gameBodyContent');
+      if (!body) return;
+      if (jogoEstado.idx >= jogoEstado.fila.length) {
+        finalizarJogoAvatar('Você completou todos os desafios!');
+        return;
+      }
+      const item = jogoEstado.fila[jogoEstado.idx];
+      jogoEstado.bloqueado = false;
+      body.innerHTML = `
+        <span class="game-cat-tag">${escapeHtml(item.cat)}</span>
+        <div class="game-question-text">${escapeHtml(item.q)}</div>
+        <div class="game-options-list">
+          ${item.opts.map((opt, i) => `<button type="button" class="game-opt-btn" id="gameOptBtn_${i}" onclick="responderJogoAvatar(${i})">${escapeHtml(opt)}</button>`).join('')}
+        </div>
+        <div id="gameFeedbackStrip" class="game-feedback-strip">Escolha a melhor alternativa antes do tempo acabar!</div>
+      `;
+    }
+
+    function responderJogoAvatar(escolhaIdx) {
+      if (!jogoEstado.ativo || jogoEstado.bloqueado) return;
+      jogoEstado.bloqueado = true;
+      const item = jogoEstado.fila[jogoEstado.idx];
+      const acertou = escolhaIdx === item.ans;
+      const fb = document.getElementById('gameFeedbackStrip');
+
+      document.querySelectorAll('.game-opt-btn').forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === item.ans) btn.classList.add('correct');
+        else if (i === escolhaIdx && !acertou) btn.classList.add('wrong');
+      });
+
+      if (acertou) {
+        const ganho = 10 * jogoEstado.combo;
+        jogoEstado.pontos += ganho;
+        jogoEstado.acertos++;
+        jogoEstado.combo = Math.min(4, jogoEstado.combo + 1);
+        atualizarAvatarNoJogo('joinha');
+        if (fb) fb.textContent = `✓ +${ganho} pts! ${item.exp}`;
+      } else {
+        jogoEstado.vidas--;
+        jogoEstado.combo = 1;
+        atualizarAvatarNoJogo('');
+        if (fb) fb.textContent = `✕ ${item.exp}`;
+      }
+
+      atualizarHudJogoAvatar();
+
+      setTimeout(() => {
+        if (!jogoEstado.ativo) return;
+        if (jogoEstado.vidas <= 0) {
+          finalizarJogoAvatar('Suas vidas acabaram!');
+        } else {
+          jogoEstado.idx++;
+          renderizarPerguntaJogoAvatar();
+        }
+      }, 1150);
+    }
+
+    function finalizarJogoAvatar(motivo) {
+      jogoEstado.ativo = false;
+      clearInterval(jogoEstado.timerId);
+      const recordeAnt = Number(localStorage.getItem('emendare_jogo_recorde') || 0);
+      const novoRecorde = jogoEstado.pontos > recordeAnt;
+      const recorde = Math.max(recordeAnt, jogoEstado.pontos);
+      try { localStorage.setItem('emendare_jogo_recorde', String(recorde)); } catch (e) {}
+
+      atualizarAvatarNoJogo(jogoEstado.pontos >= 50 || novoRecorde ? 'amem' : 'joinha');
+
+      const body = document.getElementById('gameBodyContent');
+      if (!body) return;
+      body.innerHTML = `
+        <div style="text-align:center; padding:6px 0;">
+          <span class="game-cat-tag">${escapeHtml(motivo)}</span>
+          <h3 style="font-size:22px; margin:6px 0 8px; color:var(--ink-primary);">
+            ${jogoEstado.pontos} pontos ${novoRecorde ? '🏆' : ''}
+          </h3>
+          <p style="font-size:13px; color:var(--ink-secondary); margin-bottom:14px;">
+            Acertos: <strong>${jogoEstado.acertos}</strong> • Seu recorde pessoal: <strong>${recorde} pts</strong>
+          </p>
+          <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="game-primary-btn" onclick="iniciarPartidaJogoAvatar()">Jogar novamente</button>
+            <button type="button" class="btn btn-outline" onclick="fecharJogoDoAvatar()">Voltar à redação</button>
+          </div>
+        </div>
+      `;
     }
 
     function obterGestosPosCorrecao() {
@@ -3684,11 +4145,43 @@
     <span>•</span>
     <button type="button" onclick="ativarDescansoTela()" style="background:none; border:none; color:var(--ink-secondary); text-decoration:underline; font-size:12px; font-weight:600;">Galeria em Tela Cheia</button>
   </footer>
+  <!-- MODAL MINIJOGO DO AVATAR (ABERTO APENAS AO CLICAR NO AVATAR DE 30s) -->
+  <div id="modalJogoAvatar" class="modal-backdrop">
+    <div id="gameModalBox" class="modal-box game-modal-box">
+      <div class="game-hero-header">
+        <div class="game-hero-top">
+          <span class="game-badge-pill">✦ Desafio do Atelier</span>
+          <button type="button" class="game-close-btn" onclick="fecharJogoDoAvatar()">Fechar</button>
+        </div>
+        <div class="game-stage-row">
+          <div id="gameAvatarStage" class="game-avatar-stage"></div>
+          <div class="game-hud-grid">
+            <div class="game-hud-card">
+              <div class="game-hud-label">Pontos</div>
+              <div id="gameScoreVal" class="game-hud-val">0</div>
+            </div>
+            <div class="game-hud-card">
+              <div class="game-hud-label">Combo</div>
+              <div id="gameComboVal" class="game-hud-val">x1</div>
+            </div>
+            <div class="game-hud-card">
+              <div class="game-hud-label">Vidas</div>
+              <div id="gameLivesVal" class="game-hud-val">❤️❤️❤️</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="game-timer-track"><div id="gameTimerFill" class="game-timer-fill"></div></div>
+      <div id="gameBodyContent" class="game-body"></div>
+    </div>
+  </div>
+
   <!-- PERSONAGEM ARTICULADO ESPIANDO DOS CANTOS A CADA 30s -->
-  <div id="avatarPeekStage" class="avatar-peek-stage corner-br" aria-hidden="true">
+  <div id="avatarPeekStage" class="avatar-peek-stage corner-br" role="button" tabindex="0" title="Clique no seu avatar para jogar!" onclick="aoClicarNoAvatarEspiao()" onmouseenter="pausarOcultarEspiada()" onmouseleave="retomarOcultarEspiada()">
     <div class="avatar-peek-character">
       <div id="avatarPeekPortrait" style="width:100%;height:100%;"></div>
     </div>
+    <span class="avatar-peek-play-pill">Jogar!</span>
   </div>
 
 </body>
