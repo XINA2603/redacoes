@@ -663,86 +663,143 @@
     .checkbox-turmas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
     .checkbox-turmas label { font-size: 12px; font-weight: 500; display: flex; align-items: center; gap: 5px; }
 
-    /* CRIADOR DE AVATAR INTERATIVO (ALUNO) */
-    .avatar-studio {
+    /* ESTÚDIO DE CRIAÇÃO DE AVATAR (ESTILO CREATE-A-SIM) */
+    .cas-studio {
       background: var(--bg-subtle);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 12px;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
     }
-    .avatar-studio-top {
+    .cas-stage {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
       margin-bottom: 10px;
     }
-    .avatar-preview-ring {
-      width: 62px;
-      height: 62px;
+    .cas-portrait-frame {
+      width: 86px;
+      height: 86px;
       border-radius: 50%;
       overflow: hidden;
-      border: 2px solid var(--accent-editorial);
-      background: #e2e8f0;
+      border: 3px solid var(--accent-editorial);
+      background: #1e242b;
       flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 8px 20px rgba(20, 24, 29, 0.18), 0 0 0 4px var(--accent-soft);
+      transition: transform 0.25s var(--ease-silky);
     }
-    .avatar-preview-ring svg { width: 100%; height: 100%; display: block; }
-    .avatar-controls-grid {
+    .cas-portrait-frame:hover { transform: scale(1.04); }
+    .cas-portrait-frame svg { width: 100%; height: 100%; display: block; }
+    .cas-tabs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      margin-bottom: 10px;
     }
-    .avatar-ctrl-item {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-    .avatar-ctrl-item span {
+    .cas-tab-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-paper);
+      color: var(--ink-secondary);
+      border-radius: 8px;
+      padding: 6px 4px;
       font-size: 11px;
       font-weight: 700;
-      color: var(--ink-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      text-align: center;
+      transition: all 0.18s ease;
     }
-    .avatar-ctrl-bar {
+    .cas-tab-btn:hover { background: var(--accent-soft); color: var(--accent-editorial); }
+    .cas-tab-btn.active {
+      background: var(--accent-editorial);
+      color: #ffffff;
+      border-color: var(--accent-editorial);
+    }
+    .cas-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .cas-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .cas-row-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+    .cas-selector {
       display: flex;
       align-items: center;
       justify-content: space-between;
       background: var(--bg-paper);
       border: 1px solid var(--border-strong);
-      border-radius: 7px;
-      padding: 3px 6px;
+      border-radius: 8px;
+      padding: 4px 8px;
       font-size: 12px;
       font-weight: 600;
+      color: var(--ink-primary);
     }
-    .avatar-ctrl-bar button {
-      background: transparent;
-      border: none;
+    .cas-selector button {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
       color: var(--ink-primary);
       font-weight: 800;
-      padding: 2px 6px;
-      border-radius: 4px;
+      width: 24px;
+      height: 22px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
-    .avatar-ctrl-bar button:hover {
-      background: var(--accent-soft);
-      color: var(--accent-editorial);
+    .cas-selector button:hover {
+      background: var(--accent-editorial);
+      color: #ffffff;
+      border-color: var(--accent-editorial);
+    }
+    .cas-swatches {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .cas-swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.22);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .cas-swatch:hover { transform: scale(1.14); }
+    .cas-swatch.active {
+      border-color: #ffffff;
+      outline: 2px solid var(--accent-editorial);
+      transform: scale(1.12);
     }
     .avatar-signature-box {
-      margin-top: 14px;
+      margin-top: 16px;
       padding-top: 12px;
       border-top: 1px dashed var(--border-strong);
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      gap: 10px;
+      gap: 11px;
     }
     .avatar-signature-badge {
-      width: 40px;
-      height: 40px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       overflow: hidden;
-      border: 1.5px solid var(--accent-editorial);
+      border: 2px solid var(--accent-editorial);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
       flex-shrink: 0;
     }
     .avatar-signature-badge svg { width: 100%; height: 100%; display: block; }
@@ -966,33 +1023,6 @@
           <p>Escolha seu perfil para acessar o atelier</p>
         </div>
 
-        <div class="google-login-box">
-          <div id="googleBtnWrap"></div>
-          <p style="font-size:11.5px; color:var(--ink-muted); margin-top:8px;">
-            Entre com sua conta Google para vincular seu perfil
-          </p>
-        </div>
-
-        <div id="boxGoogleTurma" class="login-body" style="display:none; background:#fafbfc; border-bottom:1px solid #eceff3;">
-          <p style="font-size:13px; margin-bottom:10px;">
-            <strong>Quase lá!</strong> Conta Google conectada (<span id="googleEmailPreview"></span>). Escolha seu perfil e informe o código para concluir:
-          </p>
-          <div class="toggle-tipo" style="margin-bottom:10px;">
-            <button type="button" id="btnGooglePerfilAluno" class="active" onclick="selecionarPerfilGoogle('aluno')">Sou Aluno</button>
-            <button type="button" id="btnGooglePerfilProf" onclick="selecionarPerfilGoogle('professor')">Sou Professor</button>
-          </div>
-          <div class="field">
-            <label for="googleNomeAluno">Nome completo *</label>
-            <input type="text" id="googleNomeAluno">
-          </div>
-          <div class="field">
-            <label id="lblGoogleCodigo" for="googleCodigoTurma">Código da Turma *</label>
-            <input type="text" id="googleCodigoTurma" placeholder="Ex.: 3A2027" style="text-transform:uppercase;">
-          </div>
-          <div id="avatarStudioGoogleWrap"></div>
-          <button class="btn btn-success btn-full" onclick="finalizarCadastroGoogle()">Concluir e Entrar</button>
-        </div>
-
         <div class="login-tabs">
           <button id="tabLoginAluno" class="login-tab active" onclick="trocarAbaLogin('aluno')">Sou Aluno</button>
           <button id="tabLoginProf" class="login-tab" onclick="trocarAbaLogin('professor')">Sou Professor</button>
@@ -1011,7 +1041,7 @@
             <button class="btn btn-primary btn-full" onclick="entrarAluno()">Entrar no Portal do Aluno</button>
             <div style="text-align:center; margin-top:14px;">
               <span style="font-size:13px; color:var(--ink-muted);">Ainda não tem conta?</span>
-              <button type="button" class="link-btn" onclick="alternarCadastroAluno(true)">Primeiro acesso</button>
+              <button type="button" class="link-btn" onclick="alternarCadastroAluno(true)">Primeiro acesso &amp; Criar Avatar</button>
             </div>
           </div>
 
@@ -1041,9 +1071,32 @@
         </div>
 
         <div id="formLoginProfessor" class="login-body" style="display:none;">
-          <p style="font-size:13px; color:var(--ink-secondary); margin-bottom:14px;">
+          <p style="font-size:13px; color:var(--ink-secondary); margin-bottom:12px;">
             Área restrita ao corretor para avaliar redações, gerenciar suas turmas e configurar propostas.
           </p>
+
+          <div class="google-login-box" style="margin:0 -22px 14px; border-top:1px solid #eceff3;">
+            <div id="googleBtnWrap"></div>
+            <p style="font-size:11.5px; color:var(--ink-muted); margin-top:8px;">
+              Acesso rápido com conta Google institucional ou pessoal do docente
+            </p>
+          </div>
+
+          <div id="boxGoogleTurma" style="display:none; background:var(--bg-subtle); border:1px solid var(--border); border-radius:10px; padding:12px; margin-bottom:14px;">
+            <p style="font-size:12.5px; margin-bottom:8px;">
+              <strong>Vincular conta docente:</strong> (<span id="googleEmailPreview"></span>)
+            </p>
+            <div class="field">
+              <label for="googleNomeAluno">Nome completo *</label>
+              <input type="text" id="googleNomeAluno">
+            </div>
+            <div class="field">
+              <label for="googleCodigoTurma">Código de Convite Docente *</label>
+              <input type="text" id="googleCodigoTurma" placeholder="Ex.: PROF2027" style="text-transform:uppercase;">
+            </div>
+            <button class="btn btn-success btn-full" onclick="finalizarCadastroGoogle()">Concluir Cadastro Docente</button>
+          </div>
+
           <div class="field">
             <label for="loginEmailProf">E-mail do Professor *</label>
             <input type="email" id="loginEmailProf" placeholder="ex: seu.email@gmail.com">
@@ -1061,9 +1114,15 @@
   <!-- PORTAL DO ALUNO -->
   <section id="view-aluno" class="view">
     <div class="container">
-      <div class="subtabs">
-        <button id="btnAbaAlunoEnviar" class="btn btn-danger" onclick="trocarSubAbaAluno('enviar')">Nova Redação</button>
-        <button id="btnAbaAlunoNotas" class="btn btn-outline" onclick="trocarSubAbaAluno('notas')">Minhas Redações e Notas</button>
+      <div class="subtabs" style="justify-content:space-between; align-items:center;">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="btnAbaAlunoEnviar" class="btn btn-danger" onclick="trocarSubAbaAluno('enviar')">Nova Redação</button>
+          <button id="btnAbaAlunoNotas" class="btn btn-outline" onclick="trocarSubAbaAluno('notas')">Minhas Redações e Notas</button>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="abrirModalEditarAvatarAluno()" title="Personalizar seu avatar literário">
+          <span id="alunoMiniAvatarPill" style="width:20px; height:20px; border-radius:50%; overflow:hidden; display:inline-block; vertical-align:middle;"></span>
+          <span>Editar Meu Avatar</span>
+        </button>
       </div>
 
       <div id="alunoBoxEnviar" class="card">
@@ -1479,6 +1538,21 @@
     </div>
   </div>
 
+  <!-- MODAL EDITAR AVATAR DO ALUNO -->
+  <div id="modalEditarAvatar" class="modal-backdrop">
+    <div class="modal-box" style="max-width:480px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="font-size:17px; color:var(--accent-editorial);">Estúdio de Avatar • Criar Personagem</h3>
+        <button class="btn btn-outline btn-sm" style="padding:3px 9px; font-size:11px;" onclick="fecharModalEditarAvatarAluno()">Fechar</button>
+      </div>
+      <div id="avatarStudioModalWrap"></div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:10px;">
+        <button type="button" class="btn btn-outline btn-sm" onclick="fecharModalEditarAvatarAluno()">Cancelar</button>
+        <button type="button" class="btn btn-success btn-sm" onclick="salvarAvatarEditadoAluno()">Salvar Avatar</button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL SOBRE O CRIADOR -->
   <div id="modalAutor" class="modal-backdrop">
     <div class="modal-box" style="max-width:540px;">
@@ -1488,7 +1562,7 @@
       </div>
 
       <div class="author-modal-hero">
-        <img id="authorPhotoImg" class="author-photo-circle" src="https://lh3.googleusercontent.com/d/1PKgFLxi-i2Nxdd7YYX4jGCHpLUXwqmcZ=w600" alt="Foto de Leonardo de Oliveira Schneider" referrerpolicy="no-referrer">
+        <img id="authorPhotoImg" class="author-photo-circle" src="https://lh3.googleusercontent.com/d/1m6jaTyjASj1BVp1KTB-h1oUBlyXEWhOA=w600" alt="Foto de Leonardo de Oliveira Schneider" referrerpolicy="no-referrer">
         <div>
           <h2 style="font-size:21px; margin-bottom:3px;">Leonardo de Oliveira Schneider</h2>
           <p style="font-size:12.5px; color:var(--ink-secondary); font-weight:600;">Idealizador &amp; Desenvolvedor do Emendare</p>
@@ -1613,7 +1687,7 @@
     }
 
     /* MODAL SOBRE O CRIADOR */
-    const AUTHOR_PHOTO_ID = '1PKgFLxi-i2Nxdd7YYX4jGCHpLUXwqmcZ';
+    const AUTHOR_PHOTO_ID = '1m6jaTyjASj1BVp1KTB-h1oUBlyXEWhOA';
     let authorPhotoCarregada = false;
 
     async function abrirModalAutor() {
@@ -1635,114 +1709,384 @@
       if (modal) modal.classList.remove('open');
     }
 
-    /* AVATAR INTERATIVO DO ALUNO (CRIADO NO PRIMEIRO ACESSO) */
-    const AVATAR_CORES_FUNDO = ['#e2e8f0', '#fde68a', '#fecaca', '#bfdbfe', '#bbf7d0', '#ddd6fe'];
-    const AVATAR_TONS_PELE = ['#f8d5c2', '#eeb99c', '#d5936f', '#a86847', '#6f422b'];
-    const AVATAR_CORES_CABELO = ['#1e242b', '#4a2c18', '#8f2d27', '#b45309', '#475569'];
-    const AVATAR_ESTILOS_CABELO = ['Curto clássico', 'Ondulado', 'Coque literário', 'Franja'];
-    const AVATAR_ACESSORIOS = ['Sem óculos', 'Óculos redondos', 'Óculos de leitura', 'Pena na orelha'];
+    /* ESTÚDIO DE CRIAÇÃO DE AVATAR (ESTILO CREATE-A-SIM) */
+    const CAS_PALETAS = {
+      fundo: [
+        { nome: 'Ardósia', c1: '#334155', c2: '#0f172a' },
+        { nome: 'Pergaminho', c1: '#fef3c7', c2: '#d97706' },
+        { nome: 'Carmim', c1: '#fecdd3', c2: '#9f1239' },
+        { nome: 'Safira', c1: '#bfdbfe', c2: '#1d4ed8' },
+        { nome: 'Esmeralda', c1: '#bbf7d0', c2: '#15803d' },
+        { nome: 'Lavanda', c1: '#ddd6fe', c2: '#5b21b6' },
+        { nome: 'Ouro Velho', c1: '#fde68a', c2: '#92400e' },
+        { nome: 'Névoa', c1: '#e2e8f0', c2: '#64748b' }
+      ],
+      pele: [
+        { nome: 'Porcelana', base: '#fde2d2', sombra: '#e5b89e', blush: '#f29f97' },
+        { nome: 'Marfim', base: '#f5cbb0', sombra: '#d99e7c', blush: '#e68c82' },
+        { nome: 'Mel Dourado', base: '#e2a679', sombra: '#bd7c4e', blush: '#cf7064' },
+        { nome: 'Canela', base: '#c48357', sombra: '#9b5c34', blush: '#b0564a' },
+        { nome: 'Bronze', base: '#9c5f3b', sombra: '#753f20', blush: '#873d33' },
+        { nome: 'Ébano', base: '#6a3e26', sombra: '#472513', blush: '#592720' }
+      ],
+      cabelo: [
+        { nome: 'Preto Ébano', main: '#181c22', hi: '#384152' },
+        { nome: 'Castanho Escuro', main: '#3b2314', hi: '#5e3a24' },
+        { nome: 'Castanho Mel', main: '#6f4222', hi: '#9c6238' },
+        { nome: 'Ruivo Acobreado', main: '#8f2d27', hi: '#c24d42' },
+        { nome: 'Loiro Dourado', main: '#c8963e', hi: '#ecc26b' },
+        { nome: 'Platinado', main: '#cbd5e1', hi: '#f1f5f9' },
+        { nome: 'Azul Noturno', main: '#1e3a8a', hi: '#3b82f6' },
+        { nome: 'Vinho', main: '#6b1d3a', hi: '#a6335d' }
+      ],
+      olhos: ['#2b1d14', '#1e40af', '#15803d', '#6b4423', '#475569', '#7c2d12'],
+      roupa: [
+        { nome: 'Blazer Carvão', main: '#1e242b', sec: '#8f2d27' },
+        { nome: 'Suéter Bordô', main: '#7f1d1d', sec: '#fef3c7' },
+        { nome: 'Camisa Marinho', main: '#1e3a8a', sec: '#e2e8f0' },
+        { nome: 'Cardigã Musgo', main: '#14532d', sec: '#fde68a' },
+        { nome: 'Gola Alta Creme', main: '#f1f5f9', sec: '#334155' },
+        { nome: 'Jaqueta Ameixa', main: '#4c1d95', sec: '#ddd6fe' }
+      ]
+    };
 
+    const CAS_OPCOES = {
+      rosto: ['Oval Clássico', 'Angular Marcado', 'Suave Arredondado', 'Alongado'],
+      cabeloEstilo: ['Curto Moderno', 'Ondulado Longo', 'Coque Literário', 'Franja Reta', 'Cacheado Volumoso', 'Raspado / Fade', 'Tranças Laterais', 'Topete Clássico'],
+      sobrancelha: ['Natural', 'Arqueada', 'Espessa', 'Fina Delicada'],
+      olhosEstilo: ['Expressivos', 'Amendoados', 'Serenos', 'Curiosos'],
+      boca: ['Sorriso Leve', 'Sorriso Aberto', 'Sério Pensativo', 'Canto Irônico'],
+      detalheFacial: ['Nenhum', 'Sardas', 'Cavanhaque', 'Barba Cheia', 'Pinta Charmosa'],
+      acessorio: ['Nenhum', 'Óculos Redondos', 'Óculos Retangulares', 'Monóculo Clássico', 'Fone de Ouvido', 'Pena de Escrita'],
+      roupaEstilo: ['Blazer & Camisa', 'Suéter Gola V', 'Gola Alta', 'Camisa Social']
+    };
+
+    let casAbaAtiva = 'rosto';
     let avatarConfigAtual = {
-      bg: 0,
+      fundo: 0,
       pele: 1,
-      cabeloCor: 0,
+      rosto: 0,
       cabeloEstilo: 0,
-      acessorio: 1
+      cabeloCor: 1,
+      sobrancelha: 0,
+      olhosEstilo: 0,
+      olhosCor: 0,
+      boca: 0,
+      detalheFacial: 0,
+      acessorio: 1,
+      roupaEstilo: 0,
+      roupaCor: 0
     };
 
     function gerarSvgAvatar(cfg) {
-      const c = Object.assign({ bg: 0, pele: 1, cabeloCor: 0, cabeloEstilo: 0, acessorio: 0 }, cfg || {});
-      const bg = AVATAR_CORES_FUNDO[c.bg % AVATAR_CORES_FUNDO.length];
-      const skin = AVATAR_TONS_PELE[c.pele % AVATAR_TONS_PELE.length];
-      const hair = AVATAR_CORES_CABELO[c.cabeloCor % AVATAR_CORES_CABELO.length];
+      const c = Object.assign({
+        fundo: 0, pele: 1, rosto: 0, cabeloEstilo: 0, cabeloCor: 1,
+        sobrancelha: 0, olhosEstilo: 0, olhosCor: 0, boca: 0,
+        detalheFacial: 0, acessorio: 0, roupaEstilo: 0, roupaCor: 0
+      }, cfg || {});
 
+      const bg = CAS_PALETAS.fundo[c.fundo % CAS_PALETAS.fundo.length];
+      const skin = CAS_PALETAS.pele[c.pele % CAS_PALETAS.pele.length];
+      const hair = CAS_PALETAS.cabelo[c.cabeloCor % CAS_PALETAS.cabelo.length];
+      const eyeColor = CAS_PALETAS.olhos[c.olhosCor % CAS_PALETAS.olhos.length];
+      const outfit = CAS_PALETAS.roupa[c.roupaCor % CAS_PALETAS.roupa.length];
+      const uid = 'av' + Math.random().toString(36).slice(2, 7);
+
+      // Face shape path
+      let facePath = 'M30 22 C45 22, 54 31, 54 46 C54 62, 43 72, 30 72 C17 72, 6 62, 6 46 C6 31, 15 22, 30 22 Z';
+      if (c.rosto === 1) facePath = 'M30 22 C45 22, 54 30, 53 46 L48 63 L30 73 L12 63 L7 46 C6 30, 15 22, 30 22 Z';
+      else if (c.rosto === 2) facePath = 'M30 23 C47 23, 56 32, 56 47 C56 62, 45 71, 30 71 C15 71, 4 62, 4 47 C4 32, 13 23, 30 23 Z';
+      else if (c.rosto === 3) facePath = 'M30 20 C44 20, 52 30, 52 47 C52 64, 42 75, 30 75 C18 75, 8 64, 8 47 C8 30, 16 20, 30 20 Z';
+
+      // Hair back & front layers
       let hairBack = '';
       let hairFront = '';
-      if (c.cabeloEstilo === 1) {
-        hairBack = `<path d="M16 34 C14 50, 20 56, 24 56 L40 56 C44 56, 50 50, 48 34 Z" fill="${hair}"/>`;
-        hairFront = `<path d="M18 28 C18 15, 46 15, 46 28 C41 21, 23 21, 18 28 Z" fill="${hair}"/>`;
-      } else if (c.cabeloEstilo === 2) {
-        hairBack = `<circle cx="32" cy="12" r="8" fill="${hair}"/>`;
-        hairFront = `<path d="M18 28 C18 15, 46 15, 46 28 C40 22, 24 22, 18 28 Z" fill="${hair}"/>`;
-      } else if (c.cabeloEstilo === 3) {
-        hairFront = `<path d="M18 29 C18 14, 46 14, 46 29 L43 26 L36 27 L31 24 L25 27 L19 26 Z" fill="${hair}"/>`;
-      } else {
-        hairFront = `<path d="M18 28 C18 14, 46 14, 46 28 C43 20, 21 20, 18 28 Z" fill="${hair}"/>`;
+      switch (c.cabeloEstilo % 8) {
+        case 1: // Ondulado Longo
+          hairBack = `<path d="M8 42 C4 62, 8 84, 16 90 L44 90 C52 84, 56 62, 52 42 Z" fill="${hair.main}"/>`;
+          hairFront = `<path d="M7 42 C7 19, 53 19, 53 42 C47 28, 34 27, 29 33 C23 27, 13 29, 7 42 Z" fill="${hair.main}"/><path d="M14 27 C22 21, 38 21, 46 27" stroke="${hair.hi}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+          break;
+        case 2: // Coque Literário
+          hairBack = `<circle cx="30" cy="14" r="11" fill="${hair.main}"/><circle cx="28" cy="12" r="4" fill="${hair.hi}" opacity="0.55"/>`;
+          hairFront = `<path d="M8 40 C8 20, 52 20, 52 40 C45 28, 15 28, 8 40 Z" fill="${hair.main}"/>`;
+          break;
+        case 3: // Franja Reta
+          hairBack = `<path d="M9 42 L9 68 L51 68 L51 42 Z" fill="${hair.main}"/>`;
+          hairFront = `<path d="M8 42 C8 18, 52 18, 52 42 L47 36 L39 38 L30 35 L21 38 L13 36 Z" fill="${hair.main}"/><path d="M15 26 C24 22, 36 22, 45 26" stroke="${hair.hi}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+          break;
+        case 4: // Cacheado Volumoso
+          hairBack = `<circle cx="12" cy="34" r="10" fill="${hair.main}"/><circle cx="48" cy="34" r="10" fill="${hair.main}"/><circle cx="10" cy="48" r="9" fill="${hair.main}"/><circle cx="50" cy="48" r="9" fill="${hair.main}"/>`;
+          hairFront = `<path d="M10 36 C8 22, 20 14, 30 16 C40 14, 52 22, 50 36 C44 26, 16 26, 10 36 Z" fill="${hair.main}"/><circle cx="22" cy="21" r="4" fill="${hair.hi}" opacity="0.45"/><circle cx="38" cy="21" r="4" fill="${hair.hi}" opacity="0.45"/>`;
+          break;
+        case 5: // Raspado / Fade
+          hairFront = `<path d="M9 39 C9 21, 51 21, 51 39 C47 26, 13 26, 9 39 Z" fill="${hair.main}" opacity="0.82"/>`;
+          break;
+        case 6: // Tranças Laterais
+          hairBack = `<rect x="8" y="42" width="6" height="44" rx="3" fill="${hair.main}"/><rect x="46" y="42" width="6" height="44" rx="3" fill="${hair.main}"/>`;
+          hairFront = `<path d="M8 40 C8 19, 52 19, 52 40 C44 28, 16 28, 8 40 Z" fill="${hair.main}"/><path d="M30 20 L30 28" stroke="${skin.base}" stroke-width="1.6"/>`;
+          break;
+        case 7: // Topete Clássico
+          hairFront = `<path d="M8 40 C7 22, 19 12, 34 14 C46 15, 53 24, 52 40 C45 27, 17 27, 8 40 Z" fill="${hair.main}"/><path d="M18 19 C26 15, 36 16, 42 21" stroke="${hair.hi}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+          break;
+        default: // Curto Moderno
+          hairFront = `<path d="M8 41 C8 19, 52 19, 52 41 C46 27, 29 26, 22 32 C16 28, 11 32, 8 41 Z" fill="${hair.main}"/><path d="M16 25 C24 20, 36 20, 44 25" stroke="${hair.hi}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
       }
 
+      // Eyebrows
+      let browL = 'M16 39 Q21 37 26 39';
+      let browR = 'M34 39 Q39 37 44 39';
+      let browW = '2.1';
+      if (c.sobrancelha === 1) { browL = 'M16 40 Q21 35 26 39'; browR = 'M34 39 Q39 35 44 40'; }
+      else if (c.sobrancelha === 2) { browW = '3.1'; }
+      else if (c.sobrancelha === 3) { browW = '1.4'; }
+
+      // Eyes
+      let eyesSvg = '';
+      if (c.olhosEstilo === 1) { // Amendoados
+        eyesSvg = `
+          <ellipse cx="21" cy="45" rx="4.2" ry="2.7" fill="#ffffff"/>
+          <circle cx="21" cy="45" r="2.2" fill="${eyeColor}"/><circle cx="21.7" cy="44.3" r="0.8" fill="#ffffff"/>
+          <ellipse cx="39" cy="45" rx="4.2" ry="2.7" fill="#ffffff"/>
+          <circle cx="39" cy="45" r="2.2" fill="${eyeColor}"/><circle cx="39.7" cy="44.3" r="0.8" fill="#ffffff"/>`;
+      } else if (c.olhosEstilo === 2) { // Serenos
+        eyesSvg = `
+          <path d="M17 45 Q21 48 25 45" fill="none" stroke="#1e242b" stroke-width="2" stroke-linecap="round"/>
+          <path d="M35 45 Q39 48 43 45" fill="none" stroke="#1e242b" stroke-width="2" stroke-linecap="round"/>`;
+      } else {
+        const rEye = c.olhosEstilo === 3 ? 3.2 : 2.7;
+        eyesSvg = `
+          <circle cx="21" cy="45" r="4.3" fill="#ffffff"/>
+          <circle cx="21" cy="45" r="${rEye}" fill="${eyeColor}"/><circle cx="22" cy="44" r="1" fill="#ffffff"/>
+          <circle cx="39" cy="45" r="4.3" fill="#ffffff"/>
+          <circle cx="39" cy="45" r="${rEye}" fill="${eyeColor}"/><circle cx="40" cy="44" r="1" fill="#ffffff"/>`;
+      }
+
+      // Mouth
+      let mouthSvg = `<path d="M24 59 Q30 63.5 36 59" fill="none" stroke="#7f1d1d" stroke-width="2" stroke-linecap="round"/>`;
+      if (c.boca === 1) mouthSvg = `<path d="M23 58 Q30 66 37 58 Z" fill="#ffffff" stroke="#7f1d1d" stroke-width="1.6"/>`;
+      else if (c.boca === 2) mouthSvg = `<line x1="25" y1="60" x2="35" y2="60" stroke="#7f1d1d" stroke-width="2" stroke-linecap="round"/>`;
+      else if (c.boca === 3) mouthSvg = `<path d="M24 60 Q30 62 37 57.5" fill="none" stroke="#7f1d1d" stroke-width="2" stroke-linecap="round"/>`;
+
+      // Facial details
+      let detailSvg = '';
+      if (c.detalheFacial === 1) {
+        detailSvg = `<circle cx="16" cy="51" r="0.9" fill="#9a5b3c"/><circle cx="19" cy="53" r="0.9" fill="#9a5b3c"/><circle cx="14" cy="53" r="0.9" fill="#9a5b3c"/><circle cx="44" cy="51" r="0.9" fill="#9a5b3c"/><circle cx="41" cy="53" r="0.9" fill="#9a5b3c"/><circle cx="46" cy="53" r="0.9" fill="#9a5b3c"/>`;
+      } else if (c.detalheFacial === 2) {
+        detailSvg = `<path d="M24 56 Q30 54 36 56 L35 65 Q30 69 25 65 Z" fill="none" stroke="${hair.main}" stroke-width="2.2" stroke-linecap="round"/>`;
+      } else if (c.detalheFacial === 3) {
+        detailSvg = `<path d="M11 49 C11 66, 20 73, 30 73 C40 73, 49 66, 49 49 L45 50 C44 61, 37 64, 30 64 C23 64, 16 61, 15 50 Z" fill="${hair.main}" opacity="0.92"/>`;
+      } else if (c.detalheFacial === 4) {
+        detailSvg = `<circle cx="42" cy="57" r="1.2" fill="#3b2314"/>`;
+      }
+
+      // Accessories
       let accSvg = '';
       if (c.acessorio === 1) {
-        accSvg = `<circle cx="27" cy="31" r="4.3" fill="none" stroke="#1e242b" stroke-width="1.5"/><circle cx="37" cy="31" r="4.3" fill="none" stroke="#1e242b" stroke-width="1.5"/><line x1="31.3" y1="31" x2="32.7" y2="31" stroke="#1e242b" stroke-width="1.5"/>`;
+        accSvg = `<circle cx="21" cy="45" r="6.2" fill="rgba(255,255,255,0.14)" stroke="#1e242b" stroke-width="1.8"/><circle cx="39" cy="45" r="6.2" fill="rgba(255,255,255,0.14)" stroke="#1e242b" stroke-width="1.8"/><line x1="27.2" y1="45" x2="32.8" y2="45" stroke="#1e242b" stroke-width="1.8"/>`;
       } else if (c.acessorio === 2) {
-        accSvg = `<rect x="22.5" y="27.5" width="8.5" height="6.5" rx="1.8" fill="none" stroke="#8f2d27" stroke-width="1.5"/><rect x="33" y="27.5" width="8.5" height="6.5" rx="1.8" fill="none" stroke="#8f2d27" stroke-width="1.5"/><line x1="31" y1="30.5" x2="33" y2="30.5" stroke="#8f2d27" stroke-width="1.5"/>`;
+        accSvg = `<rect x="14.5" y="40" width="12.5" height="9.5" rx="2.4" fill="rgba(255,255,255,0.12)" stroke="#8f2d27" stroke-width="1.8"/><rect x="33" y="40" width="12.5" height="9.5" rx="2.4" fill="rgba(255,255,255,0.12)" stroke="#8f2d27" stroke-width="1.8"/><line x1="27" y1="44.5" x2="33" y2="44.5" stroke="#8f2d27" stroke-width="1.8"/>`;
       } else if (c.acessorio === 3) {
-        accSvg = `<path d="M45 27 C50 18, 55 13, 58 11 C55 16, 52 21, 46 29 Z" fill="#8f2d27"/>`;
+        accSvg = `<circle cx="39" cy="45" r="6.5" fill="rgba(255,255,255,0.16)" stroke="#d97706" stroke-width="1.9"/><path d="M45.5 46 Q49 56 46 68" fill="none" stroke="#d97706" stroke-width="1.2" stroke-dasharray="2 1.5"/>`;
+      } else if (c.acessorio === 4) {
+        accSvg = `<path d="M6 42 C6 20, 54 20, 54 42" fill="none" stroke="#1e242b" stroke-width="3.2"/><rect x="3" y="39" width="5" height="12" rx="2.5" fill="#8f2d27"/><rect x="52" y="39" width="5" height="12" rx="2.5" fill="#8f2d27"/>`;
+      } else if (c.acessorio === 5) {
+        accSvg = `<path d="M49 36 C56 22, 62 15, 66 12 C62 19, 57 27, 50 39 Z" fill="#c84b44"/><line x1="48" y1="41" x2="62" y2="16" stroke="#fef3c7" stroke-width="1.2"/>`;
       }
 
-      return `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-        <rect width="64" height="64" fill="${bg}"/>
+      // Outfit
+      let outfitSvg = `<path d="M6 96 C9 76, 51 76, 54 96 Z" fill="${outfit.main}"/>`;
+      if (c.roupaEstilo === 0) {
+        outfitSvg += `<path d="M22 78 L30 92 L38 78 Z" fill="#ffffff"/><path d="M20 78 L27 94 L23 96 L17 81 Z" fill="${outfit.sec}"/><path d="M40 78 L33 94 L37 96 L43 81 Z" fill="${outfit.sec}"/>`;
+      } else if (c.roupaEstilo === 1) {
+        outfitSvg += `<path d="M21 78 L30 90 L39 78 Z" fill="${outfit.sec}"/>`;
+      } else if (c.roupaEstilo === 2) {
+        outfitSvg += `<rect x="22" y="72" width="16" height="9" rx="3" fill="${outfit.main}" stroke="${outfit.sec}" stroke-width="1.2"/>`;
+      } else {
+        outfitSvg += `<path d="M23 77 L30 85 L37 77" fill="none" stroke="${outfit.sec}" stroke-width="2.2"/>`;
+      }
+
+      return `<svg viewBox="0 0 60 96" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="${uid}" cx="35%" cy="28%" r="75%">
+            <stop offset="0%" stop-color="${bg.c1}"/>
+            <stop offset="100%" stop-color="${bg.c2}"/>
+          </radialGradient>
+        </defs>
+        <rect width="60" height="96" fill="url(#${uid})"/>
         ${hairBack}
-        <path d="M16 62 C18 49, 46 49, 48 62 Z" fill="#1e242b"/>
-        <rect x="28" y="41" width="8" height="9" rx="3" fill="${skin}"/>
-        <ellipse cx="32" cy="31" rx="13" ry="14.5" fill="${skin}"/>
+        <rect x="23" y="66" width="14" height="15" rx="5" fill="${skin.sombra}"/>
+        ${outfitSvg}
+        <circle cx="7" cy="47" r="4.2" fill="${skin.sombra}"/>
+        <circle cx="53" cy="47" r="4.2" fill="${skin.sombra}"/>
+        <path d="${facePath}" fill="${skin.base}"/>
+        <ellipse cx="16" cy="52" rx="4" ry="2.2" fill="${skin.blush}" opacity="0.35"/>
+        <ellipse cx="44" cy="52" rx="4" ry="2.2" fill="${skin.blush}" opacity="0.35"/>
         ${hairFront}
-        <circle cx="27" cy="31" r="1.6" fill="#1e242b"/>
-        <circle cx="37" cy="31" r="1.6" fill="#1e242b"/>
-        <path d="M28.5 37.5 Q32 40.5 35.5 37.5" fill="none" stroke="#6e201b" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="${browL}" fill="none" stroke="${hair.main}" stroke-width="${browW}" stroke-linecap="round"/>
+        <path d="${browR}" fill="none" stroke="${hair.main}" stroke-width="${browW}" stroke-linecap="round"/>
+        ${eyesSvg}
+        <path d="M30 46 L28.5 53 L31.5 53.5" fill="none" stroke="${skin.sombra}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        ${detailSvg}
+        ${mouthSvg}
         ${accSvg}
       </svg>`;
     }
 
+    function construirSwatchesHtml(lista, campoAtivo, extrairCorFn) {
+      return `<div class="cas-swatches">` + lista.map((item, idx) => {
+        const cor = extrairCorFn(item);
+        const active = Number(avatarConfigAtual[campoAtivo]) === idx ? 'active' : '';
+        return `<button type="button" class="cas-swatch ${active}" style="background:${cor};" onclick="definirValorAvatar('${campoAtivo}', ${idx})" title="${escapeHtml(item.nome || ('Cor ' + (idx + 1)))}"></button>`;
+      }).join('') + `</div>`;
+    }
+
     function renderizarEstudiosAvatar() {
+      const abas = [
+        { id: 'rosto', label: 'Rosto' },
+        { id: 'cabelo', label: 'Cabelo' },
+        { id: 'olhos', label: 'Olhos/Boca' },
+        { id: 'estilo', label: 'Estilo' },
+        { id: 'roupa', label: 'Traje' }
+      ];
+
+      let painelHtml = '';
+      if (casAbaAtiva === 'rosto') {
+        painelHtml = `
+          <div class="cas-row">
+            <div class="cas-row-label"><span>Formato do Rosto</span></div>
+            <div class="cas-selector">
+              <button type="button" onclick="mudarTracoAvatar('rosto', -1, 4)">‹</button>
+              <span>${CAS_OPCOES.rosto[avatarConfigAtual.rosto]}</span>
+              <button type="button" onclick="mudarTracoAvatar('rosto', 1, 4)">›</button>
+            </div>
+          </div>
+          <div class="cas-row">
+            <div class="cas-row-label"><span>Tom de Pele</span><span>${CAS_PALETAS.pele[avatarConfigAtual.pele].nome}</span></div>
+            ${construirSwatchesHtml(CAS_PALETAS.pele, 'pele', x => x.base)}
+          </div>
+          <div class="cas-row">
+            <div class="cas-row-label"><span>Traços &amp; Barba</span></div>
+            <div class="cas-selector">
+              <button type="button" onclick="mudarTracoAvatar('detalheFacial', -1, 5)">‹</button>
+              <span>${CAS_OPCOES.detalheFacial[avatarConfigAtual.detalheFacial]}</span>
+              <button type="button" onclick="mudarTracoAvatar('detalheFacial', 1, 5)">›</button>
+            </div>
+          </div>`;
+      } else if (casAbaAtiva === 'cabelo') {
+        painelHtml = `
+          <div class="cas-row">
+            <div class="cas-row-label"><span>Corte &amp; Penteado</span></div>
+            <div class="cas-selector">
+              <button type="button" onclick="mudarTracoAvatar('cabeloEstilo', -1, 8)">‹</button>
+              <span>${CAS_OPCOES.cabeloEstilo[avatarConfigAtual.cabeloEstilo]}</span>
+              <button type="button" onclick="mudarTracoAvatar('cabeloEstilo', 1, 8)">›</button>
+            </div>
+          </div>
+          <div class="cas-row">
+            <div class="cas-row-label"><span>Cor do Cabelo</span><span>${CAS_PALETAS.cabelo[avatarConfigAtual.cabeloCor].nome}</span></div>
+            ${construirSwatchesHtml(CAS_PALETAS.cabelo, 'cabeloCor', x => x.main)}
+          </div>
+          <div class="cas-row">
+            <div class="cas-row-label"><span>Sobrancelhas</span></div>
+            <div class="cas-selector">
+              <button type="button" onclick="mudarTracoAvatar('sobrancelha', -1, 4)">‹</button>
+              <span>${CAS_OPCOES.sobrancelha[avatarConfigAtual.sobrancelha]}</span>
+              <button type="button" onclick="mudarTracoAvatar('sobrancelha', 1, 4)">›</button>
+            </div>
+          </div>`;
+      } else if (casAbaAtiva === 'olhos') {
+        painelHtml = `
+          <div class="cas-row">
+            <div class="cas-row-label"><span>Expressão dos Olhos</span></div>
+            <div class="cas-selector">
+              <button type="button" onclick="mudarTracoAvatar('olhosEstilo', -1, 4)">‹</button>
+              <span>${CAS_OPCOES.olhosEstilo[avatarConfigAtual.olhosEstilo]}</span>
+              <button type="button" onclick="mudarTracoAvatar('olhosEstilo', 1, 4)">›</button>
+            </div>
+          </div>
+          <div class="cas-row">
+            <div class="cas-row-label"><span>Cor da Íris</span></div>
+            ${construirSwatchesHtml(CAS_PALETAS.olhos.map((cor, i) => ({ cor, nome: 'Íris ' + (i + 1) })), 'olhosCor', x => x.cor)}
+          </div>
+          <div class="cas-row">
+            <div class="cas-row-label"><span>Expressão da Boca</span></div>
+            <div class="cas-selector">
+              <button type="button" onclick="mudarTracoAvatar('boca', -1, 4)">‹</button>
+              <span>${CAS_OPCOES.boca[avatarConfigAtual.boca]}</span>
+              <button type="button" onclick="mudarTracoAvatar('boca', 1, 4)">›</button>
+            </div>
+          </div>`;
+      } else if (casAbaAtiva === 'estilo') {
+        painelHtml = `
+          <div class="cas-row">
+            <div class="cas-row-label"><span>Acessório</span></div>
+            <div class="cas-selector">
+              <button type="button" onclick="mudarTracoAvatar('acessorio', -1, 6)">‹</button>
+              <span>${CAS_OPCOES.acessorio[avatarConfigAtual.acessorio]}</span>
+              <button type="button" onclick="mudarTracoAvatar('acessorio', 1, 6)">›</button>
+            </div>
+          </div>
+          <div class="cas-row">
+            <div class="cas-row-label"><span>Cenário de Fundo</span><span>${CAS_PALETAS.fundo[avatarConfigAtual.fundo].nome}</span></div>
+            ${construirSwatchesHtml(CAS_PALETAS.fundo, 'fundo', x => x.c2)}
+          </div>`;
+      } else if (casAbaAtiva === 'roupa') {
+        painelHtml = `
+          <div class="cas-row">
+            <div class="cas-row-label"><span>Vestuário</span></div>
+            <div class="cas-selector">
+              <button type="button" onclick="mudarTracoAvatar('roupaEstilo', -1, 4)">‹</button>
+              <span>${CAS_OPCOES.roupaEstilo[avatarConfigAtual.roupaEstilo]}</span>
+              <button type="button" onclick="mudarTracoAvatar('roupaEstilo', 1, 4)">›</button>
+            </div>
+          </div>
+          <div class="cas-row">
+            <div class="cas-row-label"><span>Paleta do Traje</span><span>${CAS_PALETAS.roupa[avatarConfigAtual.roupaCor].nome}</span></div>
+            ${construirSwatchesHtml(CAS_PALETAS.roupa, 'roupaCor', x => x.main)}
+          </div>`;
+      }
+
       const studioHtml = `
-        <div class="avatar-studio">
-          <div class="avatar-studio-top">
-            <div class="avatar-preview-ring js-avatar-preview">${gerarSvgAvatar(avatarConfigAtual)}</div>
+        <div class="cas-studio">
+          <div class="cas-stage">
+            <div class="cas-portrait-frame">${gerarSvgAvatar(avatarConfigAtual)}</div>
             <div style="flex:1; min-width:0;">
-              <div style="font-size:12.5px; font-weight:700; color:var(--ink-primary);">Seu Avatar Literário</div>
-              <div style="font-size:11px; color:var(--ink-muted); line-height:1.35;">Personalize seu retrato — ele assinará o final de cada redação enviada.</div>
-            </div>
-            <button type="button" class="btn btn-outline btn-sm" onclick="aleatorizarAvatar()" title="Sortear visual">🎲</button>
-          </div>
-          <div class="avatar-controls-grid">
-            <div class="avatar-ctrl-item">
-              <span>Cabelo</span>
-              <div class="avatar-ctrl-bar">
-                <button type="button" onclick="mudarTracoAvatar('cabeloEstilo', -1, 4)">‹</button>
-                <small class="js-av-lbl-cabelo">${AVATAR_ESTILOS_CABELO[avatarConfigAtual.cabeloEstilo]}</small>
-                <button type="button" onclick="mudarTracoAvatar('cabeloEstilo', 1, 4)">›</button>
+              <div style="font-size:13px; font-weight:800; color:var(--ink-primary);">Criar Avatar Literário</div>
+              <div style="font-size:11px; color:var(--ink-muted); line-height:1.4; margin-top:2px;">
+                Personalize rosto, cabelo, olhos, acessórios e traje. Seu personagem assinará cada texto enviado.
               </div>
-            </div>
-            <div class="avatar-ctrl-item">
-              <span>Detalhe</span>
-              <div class="avatar-ctrl-bar">
-                <button type="button" onclick="mudarTracoAvatar('acessorio', -1, 4)">‹</button>
-                <small class="js-av-lbl-acc">${AVATAR_ACESSORIOS[avatarConfigAtual.acessorio]}</small>
-                <button type="button" onclick="mudarTracoAvatar('acessorio', 1, 4)">›</button>
-              </div>
-            </div>
-            <div class="avatar-ctrl-item">
-              <span>Tom de pele</span>
-              <div class="avatar-ctrl-bar">
-                <button type="button" onclick="mudarTracoAvatar('pele', -1, 5)">‹</button>
-                <small>Opção ${avatarConfigAtual.pele + 1}</small>
-                <button type="button" onclick="mudarTracoAvatar('pele', 1, 5)">›</button>
-              </div>
-            </div>
-            <div class="avatar-ctrl-item">
-              <span>Cor &amp; Fundo</span>
-              <div class="avatar-ctrl-bar">
-                <button type="button" onclick="mudarTracoAvatar('cabeloCor', 1, 5)">Cabelo</button>
-                <button type="button" onclick="mudarTracoAvatar('bg', 1, 6)">Fundo</button>
+              <div style="margin-top:8px;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="aleatorizarAvatar()">🎲 Sortear Personagem</button>
               </div>
             </div>
           </div>
+          <div class="cas-tabs">
+            ${abas.map(a => `<button type="button" class="cas-tab-btn ${casAbaAtiva === a.id ? 'active' : ''}" onclick="trocarAbaCAS('${a.id}')">${a.label}</button>`).join('')}
+          </div>
+          <div class="cas-panel">${painelHtml}</div>
         </div>
       `;
-      ['avatarStudioCadWrap', 'avatarStudioGoogleWrap'].forEach(id => {
+
+      ['avatarStudioCadWrap', 'avatarStudioModalWrap'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.innerHTML = studioHtml;
       });
+
+      const miniPill = document.getElementById('alunoMiniAvatarPill');
+      if (miniPill && state.usuario) {
+        const cfgSalvo = obterAvatarAlunoSalvo(state.usuario.email, state.usuario) || avatarConfigAtual;
+        miniPill.innerHTML = gerarSvgAvatar(cfgSalvo);
+      }
+    }
+
+    function trocarAbaCAS(aba) {
+      casAbaAtiva = aba;
+      renderizarEstudiosAvatar();
+    }
+
+    function definirValorAvatar(campo, valor) {
+      avatarConfigAtual[campo] = valor;
+      renderizarEstudiosAvatar();
     }
 
     function mudarTracoAvatar(campo, delta, total) {
@@ -1752,13 +2096,44 @@
 
     function aleatorizarAvatar() {
       avatarConfigAtual = {
-        bg: Math.floor(Math.random() * 6),
-        pele: Math.floor(Math.random() * 5),
-        cabeloCor: Math.floor(Math.random() * 5),
-        cabeloEstilo: Math.floor(Math.random() * 4),
-        acessorio: Math.floor(Math.random() * 4)
+        fundo: Math.floor(Math.random() * CAS_PALETAS.fundo.length),
+        pele: Math.floor(Math.random() * CAS_PALETAS.pele.length),
+        rosto: Math.floor(Math.random() * 4),
+        cabeloEstilo: Math.floor(Math.random() * 8),
+        cabeloCor: Math.floor(Math.random() * CAS_PALETAS.cabelo.length),
+        sobrancelha: Math.floor(Math.random() * 4),
+        olhosEstilo: Math.floor(Math.random() * 4),
+        olhosCor: Math.floor(Math.random() * CAS_PALETAS.olhos.length),
+        boca: Math.floor(Math.random() * 4),
+        detalheFacial: Math.floor(Math.random() * 5),
+        acessorio: Math.floor(Math.random() * 6),
+        roupaEstilo: Math.floor(Math.random() * 4),
+        roupaCor: Math.floor(Math.random() * CAS_PALETAS.roupa.length)
       };
       renderizarEstudiosAvatar();
+    }
+
+    function abrirModalEditarAvatarAluno() {
+      if (state.usuario) {
+        const existente = obterAvatarAlunoSalvo(state.usuario.email, state.usuario);
+        if (existente) avatarConfigAtual = Object.assign({}, avatarConfigAtual, existente);
+      }
+      renderizarEstudiosAvatar();
+      document.getElementById('modalEditarAvatar').classList.add('open');
+    }
+
+    function fecharModalEditarAvatarAluno() {
+      document.getElementById('modalEditarAvatar').classList.remove('open');
+    }
+
+    function salvarAvatarEditadoAluno() {
+      if (state.usuario && state.usuario.email) {
+        state.usuario.avatar_config = Object.assign({}, avatarConfigAtual);
+        salvarAvatarAlunoLocal(state.usuario.email, avatarConfigAtual);
+        renderizarEstudiosAvatar();
+      }
+      fecharModalEditarAvatarAluno();
+      mostrarToast('Avatar atualizado com sucesso!', 'success');
     }
 
     function salvarAvatarAlunoLocal(email, cfg) {
@@ -2237,29 +2612,22 @@
       } finally { mostrarLoading(false); }
     });
 
-    function selecionarPerfilGoogle(perfil) {
-      googlePerfilEscolhido = perfil;
-      document.getElementById('btnGooglePerfilAluno').classList.toggle('active', perfil === 'aluno');
-      document.getElementById('btnGooglePerfilProf').classList.toggle('active', perfil === 'professor');
-      document.getElementById('lblGoogleCodigo').textContent = perfil === 'professor' ? 'Código de Convite Docente *' : 'Código da Turma *';
-      document.getElementById('googleCodigoTurma').placeholder = perfil === 'professor' ? 'Ex.: PROF2027' : 'Ex.: 3A2027';
-      const avWrap = document.getElementById('avatarStudioGoogleWrap');
-      if (avWrap) avWrap.style.display = perfil === 'aluno' ? 'block' : 'none';
-    }
-
     async function handleGoogleCredential(response) {
       mostrarLoading(true);
       try {
         const res = await chamarAPI('loginGoogle', { credential: response.credential });
         if (res.status === 'logado') {
-          const foto = res.foto || (res.usuario && res.usuario.foto) || '';
-          salvarSessaoLocal(res.token, res.role, res.professorEmail || '', foto, true);
-          if (res.role === 'professor') { ativarSessaoProfessor(); await carregarPainelProfessor(); }
-          else { state.usuario = res.usuario; ativarSessaoAluno(); await carregarPainelAluno(); }
-          mostrarToast('Login com Google realizado!', 'success');
+          if (res.role !== 'professor') {
+            mostrarToast('O acesso com conta Google está habilitado apenas para professores. Alunos devem entrar com e-mail e senha na aba "Sou Aluno".', 'error');
+            return;
+          }
+          const foto = res.foto || '';
+          salvarSessaoLocal(res.token, 'professor', res.professorEmail || '', foto, true);
+          ativarSessaoProfessor(); await carregarPainelProfessor();
+          mostrarToast('Login docente com Google realizado!', 'success');
         } else if (res.status === 'precisa_turma') {
           googlePreToken = res.preToken;
-          selecionarPerfilGoogle('aluno');
+          googlePerfilEscolhido = 'professor';
           document.getElementById('googleEmailPreview').textContent = res.email;
           document.getElementById('googleNomeAluno').value = res.nome || '';
           document.getElementById('boxGoogleTurma').style.display = 'block';
@@ -2272,19 +2640,11 @@
       const nome = document.getElementById('googleNomeAluno').value.trim(), codigo_turma = document.getElementById('googleCodigoTurma').value.trim();
       mostrarLoading(true);
       try {
-        const res = await chamarAPI('concluirCadastroGoogle', { preToken: googlePreToken, payload: { nome, codigo_turma, perfil: googlePerfilEscolhido, avatar_config: JSON.stringify(avatarConfigAtual) } });
+        const res = await chamarAPI('concluirCadastroGoogle', { preToken: googlePreToken, payload: { nome, codigo_turma, perfil: 'professor' } });
         document.getElementById('boxGoogleTurma').style.display = 'none';
-        if (res.role === 'professor') {
-          salvarSessaoLocal(res.token, 'professor', res.professorEmail || '', res.foto || '', true);
-          ativarSessaoProfessor(); await carregarPainelProfessor();
-          mostrarToast('Cadastro de professor concluído!', 'success');
-        } else {
-          salvarSessaoLocal(res.token, 'aluno', '', (res.usuario && res.usuario.foto) || '', true);
-          state.usuario = res.usuario;
-          if (state.usuario) { state.usuario.avatar_config = avatarConfigAtual; salvarAvatarAlunoLocal(state.usuario.email, avatarConfigAtual); }
-          ativarSessaoAluno(); await carregarPainelAluno();
-          mostrarToast('Cadastro concluído!', 'success');
-        }
+        salvarSessaoLocal(res.token, 'professor', res.professorEmail || '', res.foto || '', true);
+        ativarSessaoProfessor(); await carregarPainelProfessor();
+        mostrarToast('Cadastro de professor concluído!', 'success');
       } catch (err) { mostrarToast(err.message, 'error'); }
       finally { mostrarLoading(false); }
     }
@@ -2370,6 +2730,7 @@
       if (state.usuario && state.usuario.foto) state.userFoto = state.usuario.foto;
       if (state.usuario && state.usuario.googleLinked) state.googleLinked = true;
       renderizarAvatarTopo();
+      renderizarEstudiosAvatar();
       document.getElementById('alunoTurmaTag').textContent = state.usuario.turma_nome;
       navegar('aluno');
     }
