@@ -2165,8 +2165,11 @@
           </g>`;
       }
 
-      return `<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg" style="background: radial-gradient(circle at 50% 42%, ${bg.c1} 0%, ${bg.c2} 100%);">
-        <circle cx="48" cy="48" r="44" fill="none" stroke="${bg.c1}" stroke-width="1.2" opacity="0.25"/>
+      return `<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="96" height="96" fill="${bg.c2}"/>
+        <circle cx="48" cy="40" r="44" fill="${bg.c1}" opacity="0.38"/>
+        <circle cx="48" cy="38" r="28" fill="${bg.c1}" opacity="0.28"/>
+        <circle cx="48" cy="48" r="44" fill="none" stroke="${bg.c1}" stroke-width="1.2" opacity="0.35"/>
         <g transform="translate(18, 0)">
           ${auraSvg}
           <g class="rig-torso">
@@ -2332,7 +2335,7 @@
       const studioHtml = `
         <div class="cas-studio">
           <div class="cas-stage">
-            <div class="cas-portrait-frame">${gerarSvgAvatar(avatarConfigAtual)}</div>
+            <div class="cas-portrait-frame" style="background: radial-gradient(circle at 50% 42%, ${CAS_PALETAS.fundo[avatarConfigAtual.fundo % CAS_PALETAS.fundo.length].c1} 0%, ${CAS_PALETAS.fundo[avatarConfigAtual.fundo % CAS_PALETAS.fundo.length].c2} 100%);">${gerarSvgAvatar(avatarConfigAtual)}</div>
             <div style="flex:1; min-width:0;">
               <div style="font-size:13px; font-weight:800; color:var(--ink-primary);">Criar Avatar Literário</div>
               <div style="font-size:11px; color:var(--accent-editorial); font-weight:700; margin-top:2px;">Arquétipo: ${escapeHtml(arquetipoAtual)}</div>
