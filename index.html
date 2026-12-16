@@ -1944,7 +1944,6 @@
       const hair = CAS_PALETAS.cabelo[c.cabeloCor % CAS_PALETAS.cabelo.length];
       const eyeColor = CAS_PALETAS.olhos[c.olhosCor % CAS_PALETAS.olhos.length];
       const outfit = CAS_PALETAS.roupa[c.roupaCor % CAS_PALETAS.roupa.length];
-      const uid = 'av' + Math.random().toString(36).slice(2, 7);
 
       let facePath = 'M30 22 C45 22, 54 31, 54 46 C54 62, 43 72, 30 72 C17 72, 6 62, 6 46 C6 31, 15 22, 30 22 Z';
       if (c.rosto === 1) facePath = 'M30 22 C45 22, 54 30, 53 46 L48 63 L30 73 L12 63 L7 46 C6 30, 15 22, 30 22 Z';
@@ -1974,8 +1973,10 @@
         case 5:
           hairFront = `<path d="M9 39 C9 21, 51 21, 51 39 C47 26, 13 26, 9 39 Z" fill="${hair.main}" opacity="0.82"/>`;
           break;
-        case 6:
-          hairBack = `<rect x="8" y="42" width="6" height="44" rx="3" fill="${hair.main}"/><rect x="46" y="42" width="6" height="44" rx="3" fill="${hair.main}"/>`;
+        case 6: // Tranças Laterais (gomos arredondados com amarrador)
+          hairBack = `
+            <circle cx="9.5" cy="54" r="3.6" fill="${hair.main}"/><circle cx="9.5" cy="61" r="3.4" fill="${hair.main}"/><circle cx="10.2" cy="68" r="3.1" fill="${hair.main}"/><rect x="8.2" y="70.5" width="4" height="1.8" rx="0.9" fill="${hair.hi}"/>
+            <circle cx="50.5" cy="54" r="3.6" fill="${hair.main}"/><circle cx="50.5" cy="61" r="3.4" fill="${hair.main}"/><circle cx="49.8" cy="68" r="3.1" fill="${hair.main}"/><rect x="47.8" y="70.5" width="4" height="1.8" rx="0.9" fill="${hair.hi}"/>`;
           hairFront = `<path d="M8 40 C8 19, 52 19, 52 40 C44 28, 16 28, 8 40 Z" fill="${hair.main}"/><path d="M30 20 L30 28" stroke="${skin.base}" stroke-width="1.5"/>`;
           break;
         case 7:
@@ -2091,23 +2092,24 @@
         accSvg = `<polygon points="43,80 44.3,82.6 47.2,83 45.1,85 45.6,87.8 43,86.5 40.4,87.8 40.9,85 38.8,83 41.7,82.6" fill="#f59e0b"/>`;
       }
 
-      let outfitSvg = `<path d="M7 96 C10 77, 50 77, 53 96 Z" fill="${outfit.main}"/>`;
+      let outfitSvg = `<path d="M5 96 C7 78, 16 74, 30 74 C44 74, 53 78, 55 96 Z" fill="${outfit.main}"/>`;
+      outfitSvg += `<path d="M14 84 Q12.5 90 12.5 96 M46 84 Q47.5 90 47.5 96" fill="none" stroke="rgba(0,0,0,0.22)" stroke-width="1.4" stroke-linecap="round"/>`;
       if (c.roupaEstilo === 0) {
-        outfitSvg += `<path d="M22 78 L30 92 L38 78 Z" fill="#ffffff"/><path d="M20 78 L27 94 L23 96 L17 81 Z" fill="${outfit.sec}"/><path d="M40 78 L33 94 L37 96 L43 81 Z" fill="${outfit.sec}"/>`;
+        outfitSvg += `<path d="M22 76 L30 91 L38 76 Z" fill="#ffffff"/><path d="M20 76 L27 93 L23 96 L17 80 Z" fill="${outfit.sec}"/><path d="M40 76 L33 93 L37 96 L43 80 Z" fill="${outfit.sec}"/>`;
       } else if (c.roupaEstilo === 1) {
-        outfitSvg += `<path d="M21 78 L30 90 L39 78 Z" fill="${outfit.sec}"/>`;
+        outfitSvg += `<path d="M21 76 L30 89 L39 76 Z" fill="${outfit.sec}"/>`;
       } else if (c.roupaEstilo === 2) {
-        outfitSvg += `<rect x="22" y="72" width="16" height="9" rx="3" fill="${outfit.main}" stroke="${outfit.sec}" stroke-width="1.2"/>`;
+        outfitSvg += `<rect x="22" y="71" width="16" height="9" rx="3" fill="${outfit.main}" stroke="${outfit.sec}" stroke-width="1.2"/>`;
       } else if (c.roupaEstilo === 3) {
-        outfitSvg += `<path d="M23 77 L30 85 L37 77" fill="none" stroke="${outfit.sec}" stroke-width="2.2"/>`;
+        outfitSvg += `<path d="M23 76 L30 84 L37 76" fill="none" stroke="${outfit.sec}" stroke-width="2.2"/>`;
       } else if (c.roupaEstilo === 4) {
-        outfitSvg += `<path d="M18 77 L30 88 L42 77" fill="none" stroke="${outfit.sec}" stroke-width="2.4" stroke-linecap="round"/>`;
+        outfitSvg += `<path d="M18 76 L30 87 L42 76" fill="none" stroke="${outfit.sec}" stroke-width="2.4" stroke-linecap="round"/>`;
       } else if (c.roupaEstilo === 5) {
-        outfitSvg += `<path d="M15 76 Q30 84 45 76 L43 84 Q30 90 17 84 Z" fill="${outfit.sec}"/>`;
+        outfitSvg += `<path d="M15 75 Q30 83 45 75 L43 83 Q30 89 17 83 Z" fill="${outfit.sec}"/>`;
       } else if (c.roupaEstilo === 6) {
-        outfitSvg += `<polygon points="24,77 36,77 30,84" fill="#ffffff"/><polygon points="28.5,84 31.5,84 32.5,95 27.5,95" fill="${outfit.sec}"/>`;
+        outfitSvg += `<polygon points="24,76 36,76 30,83" fill="#ffffff"/><polygon points="28.5,83 31.5,83 32.5,95 27.5,95" fill="${outfit.sec}"/>`;
       } else if (c.roupaEstilo === 7) {
-        outfitSvg += `<path d="M22 77 L22 96 M38 77 L38 96" stroke="${outfit.sec}" stroke-width="1.6" stroke-dasharray="3 3"/>`;
+        outfitSvg += `<path d="M22 76 L22 96 M38 76 L38 96" stroke="${outfit.sec}" stroke-width="1.6" stroke-dasharray="3 3"/>`;
       }
 
       let auraSvg = '';
@@ -2124,64 +2126,50 @@
       }
 
       const gesto = c.gesto || '';
-      const joinhaHandSvg = gesto === 'joinha' ? `
-        <g transform="translate(50, 52)">
-          <rect x="0" y="5" width="9" height="8" rx="2.2" fill="${skin.base}" stroke="#1e242b" stroke-width="1.35"/>
-          <path d="M2.2 5 L2.2 1.2 C2.2 -0.3, 5.4 -0.3, 5.4 1.2 L5.4 5" fill="none" stroke="${skin.base}" stroke-width="2.3" stroke-linecap="round"/>
-          <path d="M2.2 5 L2.2 1.2 C2.2 -0.3, 5.4 -0.3, 5.4 1.2 L5.4 5" fill="none" stroke="#1e242b" stroke-width="1.2" stroke-linecap="round"/>
-        </g>` : '';
-
-      const amemHandsSvg = gesto === 'amem' ? `
-        <g transform="translate(22, 69)">
-          <path d="M4 16 L4 6 C4 4.5, 6 4.5, 6 6 L6 10.5 L6.5 4.5 C6.5 3, 8.6 3, 8.5 4.6 L8.2 10.5 L9.4 5.5 C9.6 4.1, 11.6 4.4, 11.3 5.9 L10.3 11.5 L11.8 8.2 C12.4 7, 14 7.8, 13.3 9.2 L11.2 14.8 C10.2 17, 8.4 18, 6 18 Z" fill="${skin.base}" stroke="#1e242b" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
-        </g>` : '';
-
-      let leftArmSvg = `
-        <g class="rig-arm-left">
-          <path d="M12 82 Q8 89 8 96" fill="none" stroke="${outfit.main}" stroke-width="6.5" stroke-linecap="round"/>
-        </g>`;
-
-      let wavingArmSvg = `
-        <g class="rig-arm-right">
-          <path d="M48 82 Q52 89 52 96" fill="none" stroke="${outfit.main}" stroke-width="6.5" stroke-linecap="round"/>
-        </g>`;
+      let leftArmSvg = '';
+      let wavingArmSvg = '';
+      let amemHandsSvg = '';
 
       if (gesto === 'acenar') {
         wavingArmSvg = `
           <g class="rig-arm-right">
-            <path d="M46 82 Q52 73 55 63" fill="none" stroke="${outfit.main}" stroke-width="6.5" stroke-linecap="round"/>
-            <circle cx="55.5" cy="61.5" r="3.4" fill="${skin.base}" stroke="#1e242b" stroke-width="1.2"/>
+            <path d="M48 84 Q56 80 58 69" fill="none" stroke="${outfit.main}" stroke-width="6.2" stroke-linecap="round"/>
+            <g transform="translate(53.5, 60)">
+              <rect x="1.5" y="4.5" width="7.2" height="6.2" rx="2.6" fill="${skin.base}" stroke="#1e242b" stroke-width="1.15"/>
+              <path d="M2.6 4.8 L2.2 1.8 M4.8 4.4 L4.8 1.2 M7.2 4.6 L7.6 1.8" stroke="${skin.base}" stroke-width="2" stroke-linecap="round"/>
+              <path d="M2.6 4.8 L2.2 1.8 M4.8 4.4 L4.8 1.2 M7.2 4.6 L7.6 1.8" stroke="#1e242b" stroke-width="0.95" stroke-linecap="round"/>
+            </g>
           </g>`;
       } else if (gesto === 'joinha') {
         wavingArmSvg = `
           <g class="rig-arm-right">
-            <path d="M46 82 Q52 73 54 63" fill="none" stroke="${outfit.main}" stroke-width="6.5" stroke-linecap="round"/>
-            ${joinhaHandSvg}
+            <path d="M48 84 Q55 80 56 71" fill="none" stroke="${outfit.main}" stroke-width="6.2" stroke-linecap="round"/>
+            <g transform="translate(51.5, 61)">
+              <rect x="0.5" y="4.5" width="8.5" height="7.5" rx="2.2" fill="${skin.base}" stroke="#1e242b" stroke-width="1.2"/>
+              <path d="M2.5 4.5 L2.5 1.1 C2.5 -0.2, 5.4 -0.2, 5.4 1.1 L5.4 4.5" fill="${skin.base}" stroke="#1e242b" stroke-width="1.2" stroke-linecap="round"/>
+            </g>
           </g>`;
       } else if (gesto === 'amem') {
         leftArmSvg = `
           <g class="rig-arm-left">
-            <path d="M13 83 Q17 79 25 81" fill="none" stroke="${outfit.main}" stroke-width="6.2" stroke-linecap="round"/>
+            <path d="M12 85 Q18 82 25 83" fill="none" stroke="${outfit.main}" stroke-width="5.8" stroke-linecap="round"/>
           </g>`;
         wavingArmSvg = `
           <g class="rig-arm-right">
-            <path d="M47 83 Q43 79 35 81" fill="none" stroke="${outfit.main}" stroke-width="6.2" stroke-linecap="round"/>
+            <path d="M48 85 Q42 82 35 83" fill="none" stroke="${outfit.main}" stroke-width="5.8" stroke-linecap="round"/>
+          </g>`;
+        amemHandsSvg = `
+          <g transform="translate(24, 71)">
+            <path d="M6 1.5 L9.8 9.2 C10.4 10.6, 9.6 12.2, 8.2 12.6 L6 13 L3.8 12.6 C2.4 12.2, 1.6 10.6, 2.2 9.2 Z" fill="${skin.base}" stroke="#1e242b" stroke-width="1.2" stroke-linejoin="round"/>
+            <line x1="6" y1="2.2" x2="6" y2="12.6" stroke="#1e242b" stroke-width="1.05" stroke-linecap="round"/>
           </g>`;
       }
 
-      return `<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <radialGradient id="${uid}" cx="50%" cy="42%" r="65%">
-            <stop offset="0%" stop-color="${bg.c1}"/>
-            <stop offset="100%" stop-color="${bg.c2}"/>
-          </radialGradient>
-        </defs>
-        <rect x="0" y="0" width="96" height="96" fill="url(#${uid})"/>
+      return `<svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg" style="background: radial-gradient(circle at 50% 42%, ${bg.c1} 0%, ${bg.c2} 100%);">
         <circle cx="48" cy="48" r="44" fill="none" stroke="${bg.c1}" stroke-width="1.2" opacity="0.25"/>
         <g transform="translate(18, 0)">
           ${auraSvg}
           <g class="rig-torso">
-            ${hairBack}
             <rect x="23" y="66" width="14" height="15" rx="5" fill="${skin.sombra}"/>
             ${outfitSvg}
             ${leftArmSvg}
@@ -2189,6 +2177,7 @@
             ${amemHandsSvg}
           </g>
           <g class="rig-head">
+            ${hairBack}
             <circle cx="7" cy="47" r="4.2" fill="${skin.sombra}"/>
             <circle cx="53" cy="47" r="4.2" fill="${skin.sombra}"/>
             <path d="${facePath}" fill="${skin.base}"/>
