@@ -1,0 +1,19 @@
+{
+  "name": "Emendare — Escrita & Correção",
+  "short_name": "Emendare",
+  "description": "Plataforma de escrita, leitura crítica e correção de redações.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#14181d",
+  "theme_color": "#1e242b",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%231e242b'/%3E%3Cpath d='M72 372 C152 316, 248 322, 348 326 C248 346, 160 370, 98 403 C75 413, 58 384, 72 372 Z' fill='%23c84b44'/%3E%3Cpath d='M354 325 L382 230 L427 186 L475 234 L430 278 Z' fill='%23ffffff'/%3E%3Cpath d='M438 174 L486 222 L505 203 L458 155 Z' fill='%23ffffff' opacity='0.85'/%3E%3Cline x1='355' y1='323' x2='406' y2='267' stroke='%231e242b' stroke-width='14' stroke-linecap='round'/%3E%3Ccircle cx='414' cy='259' r='14' fill='%231e242b'/%3E%3C/svg%3E",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
