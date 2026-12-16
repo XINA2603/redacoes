@@ -933,6 +933,86 @@
       background: #161b22 !important;
       border-top-color: var(--border) !important;
     }
+
+    /* PERSONAGEM ESPIANDO DOS CANTOS A CADA 30s MANDANDO TCHAUZINHO */
+    .avatar-peek-stage {
+      position: fixed;
+      z-index: 180;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.45s ease, transform 0.65s var(--ease-silky);
+    }
+    .avatar-peek-stage.corner-br {
+      right: 18px;
+      bottom: 64px;
+      transform: translate(34px, 28px) rotate(6deg);
+    }
+    .avatar-peek-stage.corner-bl {
+      left: 18px;
+      bottom: 64px;
+      transform: translate(-34px, 28px) rotate(-6deg);
+    }
+    .avatar-peek-stage.corner-tr {
+      right: 18px;
+      top: 74px;
+      transform: translate(34px, -24px) rotate(6deg);
+    }
+    .avatar-peek-stage.corner-tl {
+      left: 18px;
+      top: 74px;
+      transform: translate(-34px, -24px) rotate(-6deg);
+    }
+    .avatar-peek-stage.peeking {
+      opacity: 1;
+      transform: translate(0, 0) rotate(0deg);
+    }
+    .avatar-peek-bubble {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--bg-paper);
+      border: 1.5px solid var(--accent-editorial);
+      border-radius: 999px;
+      padding: 6px 12px 6px 6px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+      color: var(--ink-primary);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .avatar-peek-portrait {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--accent-editorial);
+      flex-shrink: 0;
+    }
+    .avatar-peek-portrait svg { width: 100%; height: 100%; display: block; }
+    .avatar-peek-hand {
+      display: inline-block;
+      font-size: 15px;
+      transform-origin: 70% 70%;
+    }
+    .avatar-peek-stage.peeking .avatar-peek-hand {
+      animation: waveHand 0.55s ease-in-out 0.25s 4 alternate;
+    }
+    @keyframes waveHand {
+      from { transform: rotate(-18deg); }
+      to { transform: rotate(22deg); }
+    }
+    .avatar-live-footer-card {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
   </style>
 </head>
 <body>
@@ -1161,6 +1241,7 @@
             <span id="contPalavras">0 palavras</span>
             <span id="contLinhas">~0 linhas estimadas</span>
           </div>
+          <div id="alunoEditorAvatarAssinatura"></div>
         </div>
 
         <div id="boxManuscrita" class="field" style="display:none;">
@@ -1757,7 +1838,7 @@
       olhosEstilo: ['Expressivos', 'Amendoados', 'Serenos', 'Curiosos'],
       boca: ['Sorriso Leve', 'Sorriso Aberto', 'Sério Pensativo', 'Canto Irônico'],
       detalheFacial: ['Nenhum', 'Sardas', 'Cavanhaque', 'Barba Cheia', 'Pinta Charmosa'],
-      acessorio: ['Nenhum', 'Óculos Redondos', 'Óculos Retangulares', 'Monóculo Clássico', 'Fone de Ouvido', 'Pena de Escrita'],
+      acessorio: ['Nenhum', 'Óculos Redondos', 'Óculos Retangulares', 'Monóculo Clássico', 'Fone de Ouvido', 'Pena de Escrita', 'Mandando Joinha 👍'],
       roupaEstilo: ['Blazer & Camisa', 'Suéter Gola V', 'Gola Alta', 'Camisa Social']
     };
 
@@ -1891,6 +1972,8 @@
         accSvg = `<path d="M6 42 C6 20, 54 20, 54 42" fill="none" stroke="#1e242b" stroke-width="3.2"/><rect x="3" y="39" width="5" height="12" rx="2.5" fill="#8f2d27"/><rect x="52" y="39" width="5" height="12" rx="2.5" fill="#8f2d27"/>`;
       } else if (c.acessorio === 5) {
         accSvg = `<path d="M49 36 C56 22, 62 15, 66 12 C62 19, 57 27, 50 39 Z" fill="#c84b44"/><line x1="48" y1="41" x2="62" y2="16" stroke="#fef3c7" stroke-width="1.2"/>`;
+      } else if (c.acessorio === 6) {
+        accSvg = `<g transform="translate(43, 62)"><rect x="0" y="6" width="12" height="10" rx="2.5" fill="#fde68a" stroke="#1e242b" stroke-width="1.5"/><path d="M3 6 L3 1.5 C3 0, 6.5 0, 6.5 1.5 L6.5 6" fill="none" stroke="#1e242b" stroke-width="1.6" stroke-linecap="round"/></g>`;
       }
 
       // Outfit
@@ -2021,9 +2104,9 @@
           <div class="cas-row">
             <div class="cas-row-label"><span>Acessório</span></div>
             <div class="cas-selector">
-              <button type="button" onclick="mudarTracoAvatar('acessorio', -1, 6)">‹</button>
+              <button type="button" onclick="mudarTracoAvatar('acessorio', -1, 7)">‹</button>
               <span>${CAS_OPCOES.acessorio[avatarConfigAtual.acessorio]}</span>
-              <button type="button" onclick="mudarTracoAvatar('acessorio', 1, 6)">›</button>
+              <button type="button" onclick="mudarTracoAvatar('acessorio', 1, 7)">›</button>
             </div>
           </div>
           <div class="cas-row">
@@ -2077,6 +2160,7 @@
         const cfgSalvo = obterAvatarAlunoSalvo(state.usuario.email, state.usuario) || avatarConfigAtual;
         miniPill.innerHTML = gerarSvgAvatar(cfgSalvo);
       }
+      atualizarAssinaturaEditorAluno();
     }
 
     function trocarAbaCAS(aba) {
@@ -2106,7 +2190,7 @@
         olhosCor: Math.floor(Math.random() * CAS_PALETAS.olhos.length),
         boca: Math.floor(Math.random() * 4),
         detalheFacial: Math.floor(Math.random() * 5),
-        acessorio: Math.floor(Math.random() * 6),
+        acessorio: Math.floor(Math.random() * 7),
         roupaEstilo: Math.floor(Math.random() * 4),
         roupaCor: Math.floor(Math.random() * CAS_PALETAS.roupa.length)
       };
@@ -2132,8 +2216,10 @@
         salvarAvatarAlunoLocal(state.usuario.email, avatarConfigAtual);
         renderizarEstudiosAvatar();
       }
+      renderizarRedacoesAluno();
       fecharModalEditarAvatarAluno();
       mostrarToast('Avatar atualizado com sucesso!', 'success');
+      dispararEspiadaNoCanto();
     }
 
     function salvarAvatarAlunoLocal(email, cfg) {
@@ -2156,6 +2242,71 @@
         const mapa = JSON.parse(localStorage.getItem('emendare_avatares') || '{}');
         return mapa[String(email).toLowerCase().trim()] || null;
       } catch (e) { return null; }
+    }
+
+
+    function atualizarAssinaturaEditorAluno() {
+      const box = document.getElementById('alunoEditorAvatarAssinatura');
+      if (!box) return;
+      const email = state.usuario && state.usuario.email ? state.usuario.email : '';
+      const nome = state.usuario && state.usuario.nome ? state.usuario.nome : 'Estudante';
+      const cfg = obterAvatarAlunoSalvo(email, state.usuario) || avatarConfigAtual;
+      box.innerHTML = `
+        <div class="avatar-live-footer-card">
+          <div style="font-size:11.5px; color:var(--ink-secondary);">
+            <strong>Assinatura ao final do texto:</strong> ${escapeHtml(nome)}
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="abrirModalEditarAvatarAluno()">Personalizar</button>
+            <div class="avatar-signature-badge" style="width:36px; height:36px;">${gerarSvgAvatar(cfg)}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    const CANTOS_ESPIAR = ['corner-br', 'corner-bl', 'corner-tr', 'corner-tl'];
+    const FALAS_TCHAU = [
+      'Passando só pra mandar um tchauzinho! 👋',
+      'Foco na escrita! Tchauzinho! 👋',
+      'Espiando por aqui... manda ver no texto! 👋',
+      'Tudo certo por aí? Tchauzinho! 👋'
+    ];
+    let peekIntervalId = null, peekHideTimeoutId = null, peekCantoIdx = 0;
+
+    function dispararEspiadaNoCanto() {
+      const stage = document.getElementById('avatarPeekStage');
+      const portrait = document.getElementById('avatarPeekPortrait');
+      const txtEl = document.getElementById('avatarPeekText');
+      if (!stage || !portrait) return;
+
+      const isAluno = state.role === 'aluno' || document.getElementById('view-aluno')?.classList.contains('active');
+      const cfg = isAluno
+        ? (obterAvatarAlunoSalvo(state.usuario && state.usuario.email, state.usuario) || avatarConfigAtual)
+        : avatarConfigAtual;
+
+      portrait.innerHTML = gerarSvgAvatar(cfg);
+      if (txtEl) {
+        txtEl.textContent = FALAS_TCHAU[Math.floor(Math.random() * FALAS_TCHAU.length)];
+      }
+
+      CANTOS_ESPIAR.forEach(c => stage.classList.remove(c));
+      stage.classList.add(CANTOS_ESPIAR[peekCantoIdx % CANTOS_ESPIAR.length]);
+      peekCantoIdx++;
+
+      clearTimeout(peekHideTimeoutId);
+      requestAnimationFrame(() => stage.classList.add('peeking'));
+
+      peekHideTimeoutId = setTimeout(() => {
+        stage.classList.remove('peeking');
+      }, 4500);
+    }
+
+    function iniciarEspiadaPeriodica30s() {
+      if (peekIntervalId) clearInterval(peekIntervalId);
+      peekIntervalId = setInterval(() => {
+        if (ssAtivo) return;
+        dispararEspiadaNoCanto();
+      }, 30000);
     }
 
     function montarAssinaturaAvatarTextoHtml(email, nome, usuarioObj) {
@@ -2583,6 +2734,7 @@
       renderizarEstudiosAvatar();
       iniciarMonitorInatividade();
       iniciarGaleriaObras();
+      iniciarEspiadaPeriodica30s();
       iniciarPWA();
 
       inicializarBotaoGoogle();
@@ -2867,11 +3019,12 @@
               </div>
               ${r.motivo_zero ? `<div style="margin-top:6px; font-size:12px; color:#991b1b;"><strong>Motivo do zero:</strong> ${escapeHtml(r.motivo_zero)}</div>` : ''}
               ${r.observacoes ? `<div style="margin-top:8px; background:#fff; border:1px solid var(--border); padding:10px; border-radius:8px; font-size:13px;"><strong>Observações do corretor:</strong><br>${escapeHtml(r.observacoes).replace(/\n/g,'<br>')}</div>` : ''}
+              ${r.tipo_envio !== 'manuscrita' ? montarAssinaturaAvatarTextoHtml(r.aluno_email || (state.usuario && state.usuario.email), r.aluno_nome || (state.usuario && state.usuario.nome), state.usuario) : ''}
               <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
                 <button class="btn btn-outline btn-sm" onclick="abrirEspelho('${r.id}')">Ver Espelho da Redação</button>
                 ${podeRecuperar ? `<button class="btn btn-primary btn-sm" onclick="iniciarRecuperacao('${r.id}')">Enviar Recuperação (Maior Nota)</button>` : ''}
               </div>
-            ` : ''}
+            ` : (r.tipo_envio !== 'manuscrita' ? montarAssinaturaAvatarTextoHtml(r.aluno_email || (state.usuario && state.usuario.email), r.aluno_nome || (state.usuario && state.usuario.nome), state.usuario) : '')}
           </div>
         `;
       }).join('');
@@ -3261,5 +3414,16 @@
     <span>•</span>
     <button type="button" onclick="ativarDescansoTela()" style="background:none; border:none; color:var(--ink-secondary); text-decoration:underline; font-size:12px; font-weight:600;">Galeria em Tela Cheia</button>
   </footer>
+  <!-- AVATAR ESPIANDO DOS CANTOS A CADA 30s MANDANDO TCHAUZINHO -->
+  <div id="avatarPeekStage" class="avatar-peek-stage corner-br" aria-hidden="true">
+    <div class="avatar-peek-bubble">
+      <div id="avatarPeekPortrait" class="avatar-peek-portrait"></div>
+      <div>
+        <div id="avatarPeekText">Oi! Bora escrever?</div>
+      </div>
+      <span id="avatarPeekHand" class="avatar-peek-hand">👋</span>
+    </div>
+  </div>
+
 </body>
 </html>
