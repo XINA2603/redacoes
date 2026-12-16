@@ -1214,7 +1214,10 @@
       height: 100%;
       width: 100%;
       background: linear-gradient(90deg, var(--game-bg1), var(--game-outfit-sec));
-      transition: width 0.25s linear;
+      transition: width 0.35s var(--ease-silky), filter 0.25s ease;
+    }
+    .game-timer-fill.regen {
+      filter: brightness(1.45);
     }
     .game-body {
       padding: 18px 20px 20px;
@@ -2861,7 +2864,7 @@
       renderizarPerguntaJogoAvatar();
 
       jogoEstado.timerId = setInterval(() => {
-        if (!jogoEstado.ativo) return;
+        if (!jogoEstado.ativo || jogoEstado.bloqueado) return;
         jogoEstado.tempoRestante--;
         const fill = document.getElementById('gameTimerFill');
         if (fill) fill.style.width = Math.max(0, (jogoEstado.tempoRestante / 45) * 100) + '%';
@@ -2914,11 +2917,20 @@
 
       if (acertou) {
         const ganho = 10 * jogoEstado.combo;
+        const tempoAntes = jogoEstado.tempoRestante;
+        jogoEstado.tempoRestante = Math.min(45, jogoEstado.tempoRestante + 6);
+        const tempoGanho = jogoEstado.tempoRestante - tempoAntes;
         jogoEstado.pontos += ganho;
         jogoEstado.acertos++;
         jogoEstado.combo = Math.min(4, jogoEstado.combo + 1);
         atualizarAvatarNoJogo('joinha');
-        if (fb) fb.textContent = `✓ +${ganho} pts! ${item.exp}`;
+        const fill = document.getElementById('gameTimerFill');
+        if (fill) {
+          fill.classList.add('regen');
+          setTimeout(() => fill.classList.remove('regen'), 380);
+        }
+        const txtTempo = tempoGanho > 0 ? ` (+${tempoGanho}s)` : '';
+        if (fb) fb.textContent = `✓ +${ganho} pts${txtTempo}! ${item.exp}`;
       } else {
         jogoEstado.vidas--;
         jogoEstado.combo = 1;
