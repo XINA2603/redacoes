@@ -2370,6 +2370,253 @@
     .gabarito-q-card.errada {
       border-left-color: var(--accent-editorial);
     }
+
+    /* POPUP MINIMALISTA E LÚDICO DO ALUNO (DOIS CÍRCULOS INTERATIVOS) */
+    .arena-hub-minimal-box {
+      max-width: 470px;
+      padding: 20px 22px 18px;
+    }
+    .arena-hub-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .arena-hub-top-id {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .arena-icon-mini-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      transition: background-color 0.18s ease, color 0.18s ease, transform 0.2s var(--ease-silky);
+    }
+    .arena-icon-mini-btn:hover {
+      background: var(--accent-soft);
+      color: var(--accent-editorial);
+      border-color: var(--accent-border);
+      transform: scale(1.06);
+    }
+    .arena-orbs-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 38px;
+      padding: 18px 8px 16px;
+    }
+    .play-orb-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+    }
+    .play-orb {
+      position: relative;
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      border: none;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease, filter 0.22s ease;
+      overflow: visible;
+    }
+    .play-orb::before {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 1.5px dashed transparent;
+      transition: border-color 0.25s ease, transform 0.35s ease;
+      pointer-events: none;
+    }
+    .play-orb:hover {
+      transform: translateY(-5px) scale(1.08);
+    }
+    .play-orb:active {
+      transform: translateY(-1px) scale(0.95);
+    }
+    .play-orb-arena {
+      background: radial-gradient(circle at 32% 28%, #2fa36c 0%, #1b6b45 68%, #12492f 100%);
+      box-shadow: 0 12px 26px rgba(31, 111, 74, 0.28), inset 0 1.5px 1px rgba(255, 255, 255, 0.32);
+    }
+    .play-orb-arena:hover {
+      box-shadow: 0 16px 34px rgba(31, 111, 74, 0.38), inset 0 1.5px 1px rgba(255, 255, 255, 0.4);
+    }
+    .play-orb-arena:hover::before {
+      border-color: rgba(31, 111, 74, 0.45);
+      animation: orbOrbitSpin 7s linear infinite;
+    }
+    .play-orb-arena.locked {
+      background: radial-gradient(circle at 32% 28%, #94a3b8 0%, #64748b 72%, #475569 100%);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.14);
+      opacity: 0.84;
+    }
+    .play-orb-arena.locked:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.2);
+    }
+    .play-orb-arena.locked:hover::before {
+      border-color: rgba(100, 116, 139, 0.4);
+      animation: none;
+    }
+    .play-orb-quiz {
+      --quiz-orb-c1: #d45d54;
+      --quiz-orb-c2: #7f241f;
+      background: radial-gradient(circle at 32% 28%, var(--quiz-orb-c1) 0%, var(--quiz-orb-c2) 100%);
+      box-shadow: 0 12px 26px rgba(143, 45, 39, 0.26), inset 0 1.5px 1px rgba(255, 255, 255, 0.32);
+    }
+    .play-orb-quiz:hover {
+      box-shadow: 0 16px 34px rgba(143, 45, 39, 0.36), inset 0 1.5px 1px rgba(255, 255, 255, 0.42);
+    }
+    .play-orb-quiz:hover::before {
+      border-color: color-mix(in srgb, var(--quiz-orb-c1) 60%, transparent);
+      animation: orbOrbitSpin 6s linear infinite reverse;
+    }
+    @keyframes orbOrbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .orb-svg-snake {
+      transition: transform 0.3s var(--ease-silky);
+    }
+    .play-orb-arena:not(.locked):hover .orb-svg-snake {
+      animation: orbSnakeWiggle 0.9s ease-in-out infinite;
+    }
+    @keyframes orbSnakeWiggle {
+      0%, 100% { transform: rotate(0deg) translateY(0); }
+      35% { transform: rotate(-7deg) translateY(-1.5px); }
+      70% { transform: rotate(6deg) translateY(1px); }
+    }
+    .orb-svg-spark {
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .play-orb-quiz:hover .orb-svg-spark {
+      transform: rotate(18deg) scale(1.12);
+    }
+    .orb-corner-badge {
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: #16a34a;
+      color: #ffffff;
+      border: 2px solid var(--bg-paper);
+      font-size: 10.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+    }
+    .orb-corner-badge.dot-only {
+      min-width: 13px;
+      width: 13px;
+      height: 13px;
+      padding: 0;
+      top: 3px;
+      right: 3px;
+    }
+    .orb-corner-badge.is-lock {
+      background: #1e242b;
+      color: #f8fafc;
+      padding: 0;
+      width: 23px;
+      height: 23px;
+    }
+    .play-orb-caption {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+    .play-orb-wrap:hover .play-orb-caption {
+      color: var(--ink-primary);
+      transform: translateY(-1px);
+    }
+    .arena-lock-minimal {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      margin: 0 auto 14px;
+      width: fit-content;
+    }
+    .arena-lock-minimal button {
+      background: none;
+      border: none;
+      color: var(--accent-editorial);
+      font-size: 11.5px;
+      font-weight: 800;
+      text-decoration: underline;
+      padding: 0;
+    }
+    .arena-seg-bar {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .arena-seg-pill {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .arena-seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      border-radius: 999px;
+      padding: 5px 16px;
+      font-size: 12px;
+      font-weight: 700;
+      transition: all 0.18s ease;
+    }
+    .arena-seg-btn.active {
+      background: #1e242b;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(20, 24, 29, 0.18);
+    }
+    html.dark-mode .arena-seg-btn.active {
+      background: var(--accent-editorial);
+    }
+    .arena-rank-table.compact th,
+    .arena-rank-table.compact td {
+      padding: 8px 8px;
+    }
+    .arena-rank-table.compact th:last-child,
+    .arena-rank-table.compact td:last-child {
+      text-align: right;
+    }
 </style>
 </head>
 <body>
@@ -7117,11 +7364,40 @@
       return (idx + 1) + 'º';
     }
 
-    function montarTabelaRankingTurmaHtml(lista, meuEmail) {
+    function montarTabelaRankingTurmaHtml(lista, meuEmail, compacto = false) {
       if (!lista || lista.length === 0) {
-        return '<p style="font-size:12.5px; color:var(--ink-muted); padding:8px 2px;">Nenhuma partida registrada nesta turma ainda. Seja o primeiro a entrar na Arena e inaugurar o placar!</p>';
+        return '<p style="font-size:12.5px; color:var(--ink-muted); padding:10px 4px; text-align:center;">Nenhuma pontuação registrada nesta turma ainda.</p>';
       }
       const me = String(meuEmail || '').toLowerCase().trim();
+      if (compacto) {
+        return `
+          <table class="arena-rank-table compact">
+            <thead>
+              <tr>
+                <th style="width:44px;">#</th>
+                <th>Estudante</th>
+                <th style="width:88px;">Recorde</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${lista.slice(0, 10).map((r, idx) => {
+                const isMe = me && String(r.aluno_email || '').toLowerCase().trim() === me;
+                return `
+                  <tr class="${isMe ? 'is-me' : ''}">
+                    <td><strong>${medalhaPosicao(idx)}</strong></td>
+                    <td>
+                      <span class="arena-color-dot" style="background:${escapeHtml(r.cor_principal || '#8f2d27')};"></span>
+                      ${escapeHtml(r.aluno_nome || 'Estudante')}
+                      ${isMe ? '<span class="badge badge-rec" style="margin-left:5px;">Você</span>' : ''}
+                    </td>
+                    <td><strong style="color:var(--accent-editorial); font-size:13.5px;">${Number(r.melhor_pontuacao || 0)}</strong></td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        `;
+      }
       return `
         <table class="arena-rank-table">
           <thead>
@@ -7157,9 +7433,39 @@
       `;
     }
 
-    function montarTabelaRankingSalasHtml(salas, minhaTurmaId) {
+    function montarTabelaRankingSalasHtml(salas, minhaTurmaId, compacto = false) {
       if (!salas || salas.length === 0) {
-        return '<p style="font-size:12.5px; color:var(--ink-muted); padding:8px 2px;">Nenhuma sala registrada para comparação ainda.</p>';
+        return '<p style="font-size:12.5px; color:var(--ink-muted); padding:10px 4px; text-align:center;">Nenhuma sala registrada ainda.</p>';
+      }
+      if (compacto) {
+        return `
+          <table class="arena-rank-table compact">
+            <thead>
+              <tr>
+                <th style="width:44px;">#</th>
+                <th>Sala</th>
+                <th style="width:92px;">Pontos</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${salas.map((s, idx) => {
+                const isMyClass = minhaTurmaId && String(s.turma_id) === String(minhaTurmaId);
+                const on = Number(s.online_agora || 0);
+                return `
+                  <tr class="${isMyClass ? 'is-me' : ''}">
+                    <td><strong>${medalhaPosicao(idx)}</strong></td>
+                    <td>
+                      <strong>${escapeHtml(s.turma_nome)}</strong>
+                      ${isMyClass ? '<span class="badge badge-corrigida" style="margin-left:5px;">Sua</span>' : ''}
+                      ${on > 0 ? `<span style="font-size:11px; color:var(--forest); font-weight:700; margin-left:6px;">● ${on}</span>` : ''}
+                    </td>
+                    <td><strong style="color:var(--accent-editorial); font-size:13.5px;">${Number(s.pontos_totais || 0)}</strong></td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        `;
       }
       return `
         <table class="arena-rank-table">
@@ -7202,37 +7508,49 @@
     function renderizarPainelArenaAluno() {
       const foco = obterTurmaFocoArena();
       const nomeEl = document.getElementById('arenaAlunoTurmaNome');
-      const onlineEl = document.getElementById('arenaAlunoOnlinePill');
       const btnEntrar = document.getElementById('btnEntrarArenaAluno');
+      const cornerBadge = document.getElementById('arenaOrbCornerBadge');
+      const quizOrb = document.getElementById('btnQuizOrbAluno');
       const statusStrip = document.getElementById('arenaAlunoStatusStrip');
-      const syncTag = document.getElementById('arenaAlunoSyncTag');
+      const refreshBtn = document.getElementById('btnRefreshArenaAluno');
       const cont = document.getElementById('arenaAlunoRankConteudo');
       if (!cont) return;
 
       if (nomeEl) nomeEl.textContent = foco.nome;
       const online = Number(arenaRankState.onlinePorTurma[foco.id] || 0);
-      if (onlineEl) {
-        onlineEl.innerHTML = `<span class="arena-live-dot"></span> ${online} ${online === 1 ? 'colega na sala' : 'colegas na sala'}`;
+      const st = verificarDesbloqueioArenaAluno();
+
+      if (btnEntrar) {
+        btnEntrar.classList.toggle('locked', !st.liberada);
+        btnEntrar.title = st.liberada
+          ? (online > 0 ? `Arena — ${online} na sala agora` : 'Entrar na Arena')
+          : st.texto;
       }
 
-      const st = verificarDesbloqueioArenaAluno();
-      if (btnEntrar) {
-        if (st.liberada) {
-          btnEntrar.className = 'btn btn-success btn-sm';
-          btnEntrar.textContent = '▶ Entrar na Arena Online';
-        } else if (st.motivo === 'provas_pendentes') {
-          btnEntrar.className = 'btn btn-outline btn-sm';
-          btnEntrar.textContent = `🔒 Falta${st.pendentes > 1 ? 'm' : ''} ${st.pendentes} prova${st.pendentes > 1 ? 's' : ''}`;
-        } else if (st.motivo === 'atividades_pendentes') {
-          btnEntrar.className = 'btn btn-outline btn-sm';
-          btnEntrar.textContent = `🔒 Falta${st.pendentes > 1 ? 'm' : ''} ${st.pendentes} atividade${st.pendentes > 1 ? 's' : ''}`;
-        } else if (st.motivo === 'pausada') {
-          btnEntrar.className = 'btn btn-outline btn-sm';
-          btnEntrar.textContent = '⏸ Pausada pelo professor';
+      if (cornerBadge) {
+        if (!st.liberada) {
+          cornerBadge.className = 'orb-corner-badge is-lock';
+          cornerBadge.innerHTML = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+        } else if (online > 0) {
+          cornerBadge.className = 'orb-corner-badge';
+          cornerBadge.textContent = String(online);
         } else {
-          btnEntrar.className = 'btn btn-outline btn-sm';
-          btnEntrar.textContent = '🔒 Conclua a redação';
+          cornerBadge.className = 'orb-corner-badge dot-only';
+          cornerBadge.textContent = '';
         }
+      }
+
+      if (quizOrb) {
+        const cfg = obterAvatarAlunoSalvo(state.usuario && state.usuario.email, state.usuario) || avatarConfigAtual;
+        const bg = CAS_PALETAS.fundo[(Number(cfg.fundo) || 0) % CAS_PALETAS.fundo.length];
+        if (bg) {
+          quizOrb.style.setProperty('--quiz-orb-c1', bg.c1);
+          quizOrb.style.setProperty('--quiz-orb-c2', bg.c2);
+        }
+      }
+
+      if (refreshBtn) {
+        refreshBtn.title = arenaRankState.backendOk ? 'Atualizar (sincronizado em nuvem)' : 'Atualizar (modo local)';
       }
 
       const dotAluno = document.getElementById('arenaTrophyDotAluno');
@@ -7240,18 +7558,26 @@
       const btnTrophyA = document.getElementById('btnArenaTrophyAluno');
       if (btnTrophyA) {
         btnTrophyA.title = online > 0
-          ? `Ranking e Arena da Turma (${online} na sala)`
-          : (st.liberada ? 'Ranking e Arena da Turma (liberada)' : 'Ranking da Turma');
+          ? `Ranking e Arena (${online} na sala)`
+          : (st.liberada ? 'Ranking e Arena' : 'Ranking');
       }
 
       if (statusStrip) {
-        statusStrip.innerHTML = st.liberada
-          ? `<div class="arena-unlock-strip"><span>✅ <strong>${escapeHtml(st.texto)}</strong></span></div>`
-          : `<div class="arena-lock-strip"><span>🔒 ${escapeHtml(st.texto)}</span>${st.motivo === 'provas_pendentes' ? '<button type="button" class="btn btn-danger btn-sm" onclick="fecharModalArenaHubAluno(); trocarSubAbaAluno(\'provas\')">Ir para Provas</button>' : (st.motivo === 'atividades_pendentes' ? '<button type="button" class="btn btn-danger btn-sm" onclick="fecharModalArenaHubAluno(); trocarSubAbaAluno(\'atividades\')">Ir para Atividades</button>' : '')}</div>`;
-      }
-
-      if (syncTag) {
-        syncTag.textContent = arenaRankState.backendOk ? '🟢 Ranking sincronizado em nuvem' : '🟡 Modo local (salvo neste navegador)';
+        if (st.liberada) {
+          statusStrip.innerHTML = '';
+        } else {
+          const acaoHtml = st.motivo === 'provas_pendentes'
+            ? `<button type="button" onclick="fecharModalArenaHubAluno(); trocarSubAbaAluno('provas')">Ir às provas →</button>`
+            : (st.motivo === 'atividades_pendentes'
+              ? `<button type="button" onclick="fecharModalArenaHubAluno(); trocarSubAbaAluno('atividades')">Ir às atividades →</button>`
+              : '');
+          const textoCurto = st.motivo === 'provas_pendentes'
+            ? `Falta${st.pendentes > 1 ? 'm' : ''} ${st.pendentes} prova${st.pendentes > 1 ? 's' : ''}`
+            : (st.motivo === 'atividades_pendentes'
+              ? `Falta${st.pendentes > 1 ? 'm' : ''} ${st.pendentes} atividade${st.pendentes > 1 ? 's' : ''}`
+              : (st.motivo === 'pausada' ? 'Arena pausada' : 'Envie uma redação para liberar'));
+          statusStrip.innerHTML = `<div class="arena-lock-minimal"><span>🔒 ${escapeHtml(textoCurto)}</span>${acaoHtml}</div>`;
+        }
       }
 
       document.getElementById('btnRankTabTurma')?.classList.toggle('active', arenaRankState.abaAluno === 'turma');
@@ -7259,9 +7585,9 @@
 
       const meuEmail = state.usuario && state.usuario.email ? state.usuario.email : '';
       if (arenaRankState.abaAluno === 'turma') {
-        cont.innerHTML = montarTabelaRankingTurmaHtml(arenaRankState.rankingTurma, meuEmail);
+        cont.innerHTML = montarTabelaRankingTurmaHtml(arenaRankState.rankingTurma, meuEmail, true);
       } else {
-        cont.innerHTML = montarTabelaRankingSalasHtml(arenaRankState.rankingSalas, foco.id);
+        cont.innerHTML = montarTabelaRankingSalasHtml(arenaRankState.rankingSalas, foco.id, true);
       }
     }
 
@@ -9752,41 +10078,58 @@
   </div>
 
   <!-- MODAL MINIMALISTA: TROFÉU / RANKING & JOGOS (ALUNO) -->
-  <div id="modalArenaHubAluno" class="modal-backdrop">
-    <div class="modal-box" style="max-width:680px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
-        <div style="display:flex; align-items:center; gap:9px; flex-wrap:wrap;">
-          <span class="trophy-circle-btn" style="pointer-events:none; width:32px; height:32px; color:var(--accent-editorial); border-color:var(--accent-border); background:var(--accent-soft);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>
-          <div>
-            <h3 style="font-size:17px; margin:0;">Ranking &amp; Arena — <span id="arenaAlunoTurmaNome">Sua Turma</span></h3>
-            <span id="arenaAlunoOnlinePill" class="arena-live-pill" style="margin-top:3px;"><span class="arena-live-dot"></span> 0 na sala agora</span>
-          </div>
+  <div id="modalArenaHubAluno" class="modal-backdrop" onclick="if(event.target===this) fecharModalArenaHubAluno()">
+    <div class="modal-box arena-hub-minimal-box">
+      <div class="arena-hub-top">
+        <div class="arena-hub-top-id">
+          <span class="trophy-circle-btn" style="pointer-events:none; width:30px; height:30px; color:var(--accent-editorial); border-color:var(--accent-border); background:var(--accent-soft);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>
+          <h3 id="arenaAlunoTurmaNome" style="font-size:17px; margin:0;">Sua Turma</h3>
         </div>
         <div style="display:flex; gap:6px; align-items:center;">
-          <button type="button" class="btn btn-outline btn-sm" onclick="carregarRankingArena(false)" title="Atualizar ranking">↻</button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="fecharModalArenaHubAluno()">Fechar</button>
+          <button type="button" id="btnRefreshArenaAluno" class="arena-icon-mini-btn" onclick="carregarRankingArena(false)" title="Atualizar ranking" aria-label="Atualizar ranking">↻</button>
+          <button type="button" class="arena-icon-mini-btn" onclick="fecharModalArenaHubAluno()" title="Fechar" aria-label="Fechar">×</button>
+        </div>
+      </div>
+
+      <!-- DOIS CÍRCULOS LÚDICOS E INTERATIVOS (ARENA & QUIZ) -->
+      <div class="arena-orbs-stage">
+        <div class="play-orb-wrap">
+          <button type="button" id="btnEntrarArenaAluno" class="play-orb play-orb-arena" onclick="acionarBotaoArenaAluno()" title="Arena multiplayer da turma" aria-label="Jogar Arena da turma">
+            <svg class="orb-svg-snake" width="38" height="38" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9 28 C9 22, 16 22, 16 17 C16 12, 23 11, 27 14 C30 16.2, 30.5 21, 27.5 23.5" stroke="#ffffff" stroke-width="5.2" stroke-linecap="round"/>
+              <circle cx="29" cy="15.5" r="4.8" fill="#ffffff"/>
+              <circle cx="30.5" cy="14.6" r="1.25" fill="#12492f"/>
+              <path d="M33.5 16.2 L36.2 15.2 M33.5 16.2 L35.9 17.5" stroke="#fde68a" stroke-width="1.3" stroke-linecap="round"/>
+              <circle cx="11" cy="12" r="2.6" fill="#fde047"/>
+            </svg>
+            <span id="arenaOrbCornerBadge" class="orb-corner-badge dot-only" aria-hidden="true"></span>
+          </button>
+          <span class="play-orb-caption">Arena</span>
+        </div>
+
+        <div class="play-orb-wrap">
+          <button type="button" id="btnQuizOrbAluno" class="play-orb play-orb-quiz" onclick="abrirQuizDoHubAluno()" title="Desafio rápido de língua portuguesa" aria-label="Jogar Quiz rápido">
+            <svg class="orb-svg-spark" width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 6 L23.4 16.6 L34 20 L23.4 23.4 L20 34 L16.6 23.4 L6 20 L16.6 16.6 Z" fill="#ffffff"/>
+              <circle cx="30.5" cy="10" r="2.2" fill="#fde68a"/>
+              <circle cx="10.5" cy="29.5" r="1.7" fill="#fde68a" opacity="0.85"/>
+            </svg>
+          </button>
+          <span class="play-orb-caption">Quiz</span>
         </div>
       </div>
 
       <div id="arenaAlunoStatusStrip"></div>
 
-      <div class="arena-hub-actions-row">
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" id="btnEntrarArenaAluno" class="btn btn-success btn-sm" onclick="acionarBotaoArenaAluno()">▶ Entrar na Arena Online</button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="abrirQuizDoHubAluno()">✦ Desafio Rápido (Quiz)</button>
-        </div>
-        <span id="arenaAlunoSyncTag" style="font-size:11px; color:var(--ink-muted); font-weight:600;"></span>
-      </div>
-
-      <div class="arena-rank-tabs">
-        <div class="arena-rank-tab-group">
-          <button type="button" id="btnRankTabTurma" class="arena-rank-tab active" onclick="trocarAbaRankingAluno('turma')">Ranking da Minha Turma</button>
-          <button type="button" id="btnRankTabSalas" class="arena-rank-tab" onclick="trocarAbaRankingAluno('salas')">Ranking entre Salas</button>
+      <div class="arena-seg-bar">
+        <div class="arena-seg-pill">
+          <button type="button" id="btnRankTabTurma" class="arena-seg-btn active" onclick="trocarAbaRankingAluno('turma')">Turma</button>
+          <button type="button" id="btnRankTabSalas" class="arena-seg-btn" onclick="trocarAbaRankingAluno('salas')">Salas</button>
         </div>
       </div>
 
       <div id="arenaAlunoRankConteudo" class="table-wrap">
-        <p style="font-size:12.5px; color:var(--ink-muted);">Carregando ranking da turma...</p>
+        <p style="font-size:12.5px; color:var(--ink-muted); text-align:center;">Carregando...</p>
       </div>
     </div>
   </div>
