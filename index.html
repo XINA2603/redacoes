@@ -1622,6 +1622,382 @@
       align-items: center;
       gap: 8px;
     }
+
+    /* =====================================================================
+       ARENA EMENDARE (SERPENTE.IO MULTIPLAYER + RANKINGS FIXADOS)
+       ===================================================================== */
+    .arena-pinned-card {
+      background: linear-gradient(135deg, var(--bg-paper) 0%, var(--bg-subtle) 100%);
+      border: 1.5px solid var(--border-strong);
+      border-top: 3.5px solid var(--accent-editorial);
+      border-radius: 13px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-soft);
+    }
+    .arena-pinned-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .arena-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+    }
+    html.dark-mode .arena-live-pill {
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.35);
+    }
+    .arena-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #16a34a;
+      box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.65);
+      animation: arenaPulseDot 1.8s infinite;
+    }
+    @keyframes arenaPulseDot {
+      0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.65); }
+      70% { box-shadow: 0 0 0 6px rgba(22, 163, 74, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+    }
+    .arena-rank-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .arena-rank-tab-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .arena-rank-tab {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-paper);
+      color: var(--ink-secondary);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      transition: all 0.18s ease;
+    }
+    .arena-rank-tab.active {
+      background: #1e242b;
+      color: #ffffff;
+      border-color: #1e242b;
+    }
+    html.dark-mode .arena-rank-tab.active {
+      background: var(--accent-editorial);
+      border-color: var(--accent-editorial);
+    }
+    .arena-rank-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    .arena-rank-table th, .arena-rank-table td {
+      padding: 8px 9px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    .arena-rank-table tr.is-me {
+      background: var(--accent-soft);
+      font-weight: 700;
+    }
+    .arena-color-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 6px;
+      vertical-align: middle;
+      border: 1px solid rgba(0, 0, 0, 0.2);
+    }
+    .arena-lock-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 13px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      font-size: 12.5px;
+      color: var(--ink-primary);
+      margin-bottom: 12px;
+    }
+    .arena-unlock-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 13px;
+      border-radius: 9px;
+      background: rgba(31, 111, 74, 0.1);
+      border: 1px solid rgba(31, 111, 74, 0.32);
+      font-size: 12.5px;
+      color: var(--ink-primary);
+      margin-bottom: 12px;
+    }
+    .arena-mode-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+
+    /* MODAL FULLSCREEN DO JOGO SNAKE.IO */
+    .arena-modal-backdrop {
+      padding: 10px;
+      z-index: 320;
+    }
+    .arena-modal-shell {
+      position: relative;
+      width: min(1160px, 97vw);
+      height: min(740px, 92vh);
+      max-height: 94vh;
+      max-width: none;
+      padding: 0;
+      overflow: hidden;
+      border-radius: 16px;
+      background: #0b0f14;
+      border: 2px solid #283241;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+    }
+    .arena-canvas-stage {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0b0f14;
+      user-select: none;
+      touch-action: none;
+    }
+    #arenaSnakeCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+    }
+    .arena-hud-top-left {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 8;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      pointer-events: none;
+      max-width: 310px;
+    }
+    .arena-hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 20, 28, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f8fafc;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      backdrop-filter: blur(8px);
+      width: fit-content;
+    }
+    .arena-killfeed {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .arena-killfeed-item {
+      background: rgba(15, 20, 28, 0.74);
+      border-left: 3px solid #f59e0b;
+      color: #f1f5f9;
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      backdrop-filter: blur(6px);
+      animation: fadeSlideIn 0.25s ease;
+    }
+    .arena-hud-top-right {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 8;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+    .arena-hud-actions {
+      display: flex;
+      gap: 6px;
+    }
+    .arena-live-board {
+      background: rgba(15, 20, 28, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 11px;
+      padding: 9px 12px;
+      min-width: 196px;
+      color: #f8fafc;
+      backdrop-filter: blur(8px);
+      pointer-events: none;
+    }
+    .arena-live-board-title {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #94a3b8;
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .arena-live-board-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      padding: 2px 0;
+    }
+    .arena-live-board-row.me {
+      color: #fde68a;
+      font-weight: 800;
+    }
+    .arena-hud-bottom-left {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      z-index: 8;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .arena-stats-strip {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .arena-stat-chip {
+      background: rgba(15, 20, 28, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #f8fafc;
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      backdrop-filter: blur(6px);
+    }
+    .arena-stat-chip strong {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 15px;
+      margin-left: 4px;
+      color: #fde68a;
+    }
+    .arena-controls-hint {
+      font-size: 11px;
+      color: rgba(226, 232, 240, 0.76);
+      background: rgba(15, 20, 28, 0.62);
+      padding: 4px 9px;
+      border-radius: 6px;
+      width: fit-content;
+    }
+    .arena-touch-boost {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9;
+      background: rgba(200, 75, 68, 0.86);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      border-radius: 999px;
+      padding: 9px 20px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      display: none;
+    }
+    @media (hover: none) and (pointer: coarse) {
+      .arena-touch-boost { display: inline-flex; }
+    }
+    .arena-overlay-panel {
+      position: absolute;
+      inset: 0;
+      z-index: 14;
+      background: rgba(9, 13, 19, 0.76);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .arena-overlay-panel.show { display: flex; }
+    .arena-gameover-card {
+      background: #161b22;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 24px 26px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .arena-gameover-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0 16px;
+    }
+    .arena-gameover-kpi {
+      background: #0f1318;
+      border: 1px solid #28313e;
+      border-radius: 10px;
+      padding: 9px 6px;
+    }
+    .arena-gameover-kpi span {
+      display: block;
+      font-size: 10px;
+      text-transform: uppercase;
+      color: #94a3b8;
+      font-weight: 700;
+    }
+    .arena-gameover-kpi strong {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 20px;
+      color: #fde68a;
+    }
 </style>
 </head>
 <body>
@@ -1817,6 +2193,42 @@
 
       </div>
 
+      <!-- ARENA EMENDARE (SNAKE.IO DA TURMA) + RANKING FIXADO NA ABA DE INÍCIO -->
+      <div id="arenaStudentPinnedCard" class="arena-pinned-card">
+        <div class="arena-pinned-header">
+          <div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <h2 style="font-size:17px; margin:0;">🐍 Arena Emendare — <span id="arenaAlunoTurmaNome">Sua Turma</span></h2>
+              <span id="arenaAlunoOnlinePill" class="arena-live-pill"><span class="arena-live-dot"></span> 0 na sala agora</span>
+            </div>
+            <p style="font-size:12px; color:var(--ink-secondary); margin-top:3px;">
+              Conclua suas atividades no laboratório para entrar na sala multiplayer (estilo Snake.io) com seus colegas e somar pontos para a turma.
+            </p>
+          </div>
+          <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+            <button type="button" id="btnEntrarArenaAluno" class="btn btn-success btn-sm" onclick="acionarBotaoArenaAluno()">▶ Entrar na Arena Online</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="carregarRankingArena(false)" title="Atualizar ranking">↻</button>
+            <button type="button" id="btnToggleArenaCard" class="btn btn-outline btn-sm" onclick="alternarRecolherArenaAluno()">Recolher</button>
+          </div>
+        </div>
+
+        <div id="arenaStudentCardBody">
+          <div id="arenaAlunoStatusStrip"></div>
+
+          <div class="arena-rank-tabs">
+            <div class="arena-rank-tab-group">
+              <button type="button" id="btnRankTabTurma" class="arena-rank-tab active" onclick="trocarAbaRankingAluno('turma')">🏆 Ranking da Minha Turma</button>
+              <button type="button" id="btnRankTabSalas" class="arena-rank-tab" onclick="trocarAbaRankingAluno('salas')">🏫 Ranking entre Salas</button>
+            </div>
+            <span id="arenaAlunoSyncTag" style="font-size:11px; color:var(--ink-muted); font-weight:600;"></span>
+          </div>
+
+          <div id="arenaAlunoRankConteudo" class="table-wrap">
+            <p style="font-size:12.5px; color:var(--ink-muted);">Carregando ranking da turma...</p>
+          </div>
+        </div>
+      </div>
+
       <div id="alunoBoxEnviar" class="card">
         <div class="card-title">
           <span id="tituloFormAluno">Enviar Redação</span>
@@ -1994,6 +2406,34 @@
             </thead>
             <tbody id="tbodyRedacoes"></tbody>
           </table>
+        </div>
+      </div>
+
+      <!-- ARENA EMENDARE (CONTROLE DE LABORATÓRIO & RANKING COMPARATIVO ENTRE SALAS) -->
+      <div id="arenaProfPanelCard" class="card" style="border-top: 3.5px solid var(--accent-editorial);">
+        <div class="card-title">
+          <div style="display:flex; align-items:center; gap:9px; flex-wrap:wrap;">
+            <span>🐍 Arena Emendare (Laboratório) — Rankings &amp; Controle de Sala</span>
+            <span id="arenaProfOnlineTotalPill" class="arena-live-pill"><span class="arena-live-dot"></span> 0 online nas salas</span>
+          </div>
+          <div style="display:flex; gap:7px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="entrarArenaComoProfessor()">▶ Entrar na Sala</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="carregarRankingArena(false)">↻ Atualizar</button>
+          </div>
+        </div>
+
+        <div id="arenaProfModeBar" class="arena-mode-bar"></div>
+
+        <div class="arena-rank-tabs">
+          <div class="arena-rank-tab-group">
+            <button type="button" id="btnProfRankSalas" class="arena-rank-tab active" onclick="trocarAbaRankingProf('salas')">🏫 Comparativo entre Salas</button>
+            <button type="button" id="btnProfRankTurma" class="arena-rank-tab" onclick="trocarAbaRankingProf('turma')">🏆 Ranking da Turma Selecionada</button>
+          </div>
+          <span id="arenaProfSyncTag" style="font-size:11px; color:var(--ink-muted); font-weight:600;"></span>
+        </div>
+
+        <div id="arenaProfRankConteudo" class="table-wrap">
+          <p style="font-size:12.5px; color:var(--ink-muted);">Carregando rankings da Arena...</p>
         </div>
       </div>
 
@@ -4087,6 +4527,7 @@
     }
 
     function fazerLogout() {
+      fecharArenaSnake(true); pararPollRankingArena();
       limparSessaoLocal(); renderizarAvatarTopo();
       document.getElementById('topbar').classList.remove('visible');
       document.getElementById('navProfessor').style.display = 'none';
@@ -4133,7 +4574,7 @@
         state.propostas = res.propostas || []; state.redacoes = res.redacoes || []; state.notaCorteRecuperacao = Number(res.notaCorteRecuperacao ?? 6.0);
         const sel = document.getElementById('alunoProposta');
         sel.innerHTML = state.propostas.length === 0 ? '<option value="">Nenhuma proposta ativa para sua turma</option>' : state.propostas.map(p => `<option value="${p.id}">Proposta ${p.numero}: ${escapeHtml(p.titulo)} (${escapeHtml(p.genero)})</option>`).join('');
-        atualizarDescPropostaAluno(); renderizarRedacoesAluno(); renderizarConquistasAluno(); carregarAtividadesServidor(true);
+        atualizarDescPropostaAluno(); renderizarRedacoesAluno(); renderizarConquistasAluno(); await carregarAtividadesServidor(true); carregarRankingArena(true); iniciarPollRankingArena();
       } catch (err) { mostrarToast(err.message, 'error'); if (err.message.includes('Sessão')) fazerLogout(); }
       finally { mostrarLoading(false); }
     }
@@ -4223,7 +4664,7 @@
         await chamarAPI('enviarRedacao', { token: state.token, payload: { proposta_id, titulo_redacao, tipo_envio: state.tipoEnvio, redacao_origem_id: state.recuperacaoOrigemId || '', texto: state.tipoEnvio === 'digitada' ? texto : '', imagem_base64: state.tipoEnvio === 'manuscrita' ? state.fotoBase64Upload : '' } });
         cancelarModoRecuperacao(); document.getElementById('inputFoto').value = ''; document.getElementById('previewFoto').style.display = 'none'; state.fotoBase64Upload = '';
         await carregarPainelAluno(); trocarSubAbaAluno('notas');
-        mostrarToast('Redação enviada e salva com sucesso!', 'success');
+        mostrarToast('Redação enviada e salva com sucesso!', 'success'); verificarENotificarDesbloqueioArena();
       } catch (err) { mostrarToast('Erro ao enviar: ' + err.message, 'error'); }
       finally { mostrarLoading(false); }
     }
@@ -4287,7 +4728,7 @@
         state.turmas = res.turmas || []; state.propostas = res.propostas || []; state.redacoes = res.redacoes || []; state.alunos = res.alunos || [];
         if (!state.turmas.some(t => t.id === state.turmaSelecionada)) state.turmaSelecionada = 'TODAS';
         ativarSessaoProfessor(); renderizarPillsTurmas(); preencherFiltrosProfessor(); renderizarTabelaProfessor();
-        renderizarEditorPropostas(); renderizarEditorTurmas(); renderizarAlunosCadastrados(); renderizarTurmasChecksAtividade(); carregarAtividadesServidor(true);
+        renderizarEditorPropostas(); renderizarEditorTurmas(); renderizarAlunosCadastrados(); renderizarTurmasChecksAtividade(); carregarAtividadesServidor(true); carregarRankingArena(true); iniciarPollRankingArena();
       } catch (err) { mostrarToast(err.message, 'error'); if (err.message.includes('Sessão') || err.message.includes('negado')) fazerLogout(); }
       finally { mostrarLoading(false); }
     }
@@ -4302,7 +4743,7 @@
       box.innerHTML = html;
     }
 
-    function selecionarTurma(turmaId) { state.turmaSelecionada = turmaId; renderizarPillsTurmas(); renderizarTabelaProfessor(); }
+    function selecionarTurma(turmaId) { state.turmaSelecionada = turmaId; renderizarPillsTurmas(); renderizarTabelaProfessor(); carregarRankingArena(true); }
 
     function preencherFiltrosProfessor() {
       const selP = document.getElementById('filtroProposta'), valP = selP.value;
@@ -5687,6 +6128,8 @@
         mostrarLoading(false);
       }
       atualizarContadorAtividadesAluno();
+      renderizarPainelArenaAluno();
+      verificarENotificarDesbloqueioArena();
     }
 
 
@@ -5991,6 +6434,1481 @@
       });
     }
 
+
+    /* =========================================================================
+       ARENA EMENDARE — SERPENTE.IO (MULTIPLAYER POR TURMA + RANKINGS)
+       ========================================================================= */
+    const ARENA_LOCAL_RANK_KEY = 'emendare_arena_ranking_v1';
+    const ARENA_LOCAL_CFG_KEY = 'emendare_arena_cfg_v1';
+    const ARENA_RADIUS = 1250;
+    const ARENA_CENTER = 1250;
+    const BOT_NOMES_LITERARIOS = [
+      { nome: '[Bot] Machado', c1: '#c84b44', c2: '#7f1d1d' },
+      { nome: '[Bot] Clarice', c1: '#38bdf8', c2: '#1d4ed8' },
+      { nome: '[Bot] Drummond', c1: '#34d399', c2: '#15803d' },
+      { nome: '[Bot] Cecília', c1: '#c084fc', c2: '#6b21a8' },
+      { nome: '[Bot] Graciliano', c1: '#fbbf24', c2: '#b45309' }
+    ];
+
+    let arenaRankState = {
+      backendOk: true,
+      rankingTurma: [],
+      rankingSalas: [],
+      onlinePorTurma: {},
+      configModos: {},
+      abaAluno: 'turma',
+      abaProf: 'salas',
+      recolhidoAluno: false,
+      pollTimer: null,
+      jaNotificouDesbloqueio: false
+    };
+
+    function lerRankingArenaLocal() {
+      try { return JSON.parse(localStorage.getItem(ARENA_LOCAL_RANK_KEY) || '[]'); } catch (e) { return []; }
+    }
+    function salvarRankingArenaLocal(lista) {
+      try { localStorage.setItem(ARENA_LOCAL_RANK_KEY, JSON.stringify(lista || [])); } catch (e) {}
+    }
+    function lerCfgArenaLocal() {
+      try { return JSON.parse(localStorage.getItem(ARENA_LOCAL_CFG_KEY) || '{}'); } catch (e) { return {}; }
+    }
+    function salvarCfgArenaLocal(obj) {
+      try { localStorage.setItem(ARENA_LOCAL_CFG_KEY, JSON.stringify(obj || {})); } catch (e) {}
+    }
+
+    function obterTurmaFocoArena() {
+      if (state.role === 'aluno') {
+        return {
+          id: String((state.usuario && state.usuario.turma_id) || 'turma-local'),
+          nome: String((state.usuario && state.usuario.turma_nome) || 'Minha Turma')
+        };
+      }
+      if (state.turmaSelecionada && state.turmaSelecionada !== 'TODAS') {
+        const t = (state.turmas || []).find(x => String(x.id) === String(state.turmaSelecionada));
+        if (t) return { id: String(t.id), nome: String(t.nome) };
+      }
+      if (state.turmas && state.turmas.length > 0) {
+        return { id: String(state.turmas[0].id), nome: String(state.turmas[0].nome) };
+      }
+      return { id: 'turma-geral', nome: 'Sala Geral' };
+    }
+
+    function montarRankingLocalFallback(turmaFocoId) {
+      const todos = lerRankingArenaLocal();
+      const rankingTurma = todos
+        .filter(r => !turmaFocoId || String(r.turma_id) === String(turmaFocoId))
+        .sort((a, b) => (b.melhor_pontuacao - a.melhor_pontuacao) || (b.pontos_totais - a.pontos_totais));
+
+      const mapaSalas = {};
+      (state.turmas || []).forEach(t => {
+        mapaSalas[String(t.id)] = {
+          turma_id: String(t.id), turma_nome: String(t.nome), escola: String(t.escola || ''),
+          pontos_totais: 0, soma_rec: 0, recorde_sala: 0, recordista_nome: '—',
+          jogadores: 0, eliminacoes: 0, partidas: 0, online_agora: 0
+        };
+      });
+      if (state.role === 'aluno' && state.usuario && state.usuario.turma_id && !mapaSalas[String(state.usuario.turma_id)]) {
+        mapaSalas[String(state.usuario.turma_id)] = {
+          turma_id: String(state.usuario.turma_id), turma_nome: String(state.usuario.turma_nome || 'Minha Turma'),
+          escola: '', pontos_totais: 0, soma_rec: 0, recorde_sala: 0, recordista_nome: '—',
+          jogadores: 0, eliminacoes: 0, partidas: 0, online_agora: 0
+        };
+      }
+      todos.forEach(r => {
+        const tid = String(r.turma_id || '');
+        if (!tid) return;
+        if (!mapaSalas[tid]) {
+          mapaSalas[tid] = {
+            turma_id: tid, turma_nome: String(r.turma_nome || tid), escola: '',
+            pontos_totais: 0, soma_rec: 0, recorde_sala: 0, recordista_nome: '—',
+            jogadores: 0, eliminacoes: 0, partidas: 0, online_agora: 0
+          };
+        }
+        const s = mapaSalas[tid];
+        s.pontos_totais += Number(r.pontos_totais || 0);
+        s.soma_rec += Number(r.melhor_pontuacao || 0);
+        s.jogadores += 1;
+        s.eliminacoes += Number(r.eliminacoes || 0);
+        s.partidas += Number(r.partidas || 0);
+        if (Number(r.melhor_pontuacao || 0) > s.recorde_sala) {
+          s.recorde_sala = Number(r.melhor_pontuacao || 0);
+          s.recordista_nome = String(r.aluno_nome || 'Estudante');
+        }
+      });
+      const rankingSalas = Object.keys(mapaSalas).map(tid => {
+        const s = mapaSalas[tid];
+        return {
+          turma_id: s.turma_id, turma_nome: s.turma_nome, escola: s.escola,
+          pontos_totais: s.pontos_totais,
+          media_recorde: s.jogadores > 0 ? Math.round(s.soma_rec / s.jogadores) : 0,
+          recorde_sala: s.recorde_sala, recordista_nome: s.recordista_nome,
+          jogadores: s.jogadores, eliminacoes: s.eliminacoes, partidas: s.partidas,
+          online_agora: s.online_agora
+        };
+      }).sort((a, b) => (b.pontos_totais - a.pontos_totais) || (b.recorde_sala - a.recorde_sala));
+
+      return {
+        rankingTurma,
+        rankingSalas,
+        onlinePorTurma: {},
+        configModos: lerCfgArenaLocal()
+      };
+    }
+
+    async function carregarRankingArena(silencioso = true) {
+      if (!state.token) return;
+      const foco = obterTurmaFocoArena();
+      try {
+        const res = await chamarAPI('obterRankingArena', { token: state.token, turmaId: foco.id });
+        arenaRankState.backendOk = true;
+        arenaRankState.rankingTurma = res.rankingTurma || [];
+        arenaRankState.rankingSalas = res.rankingSalas || [];
+        arenaRankState.onlinePorTurma = res.onlinePorTurma || {};
+        arenaRankState.configModos = res.configModos || {};
+      } catch (err) {
+        arenaRankState.backendOk = false;
+        const fb = montarRankingLocalFallback(foco.id);
+        arenaRankState.rankingTurma = fb.rankingTurma;
+        arenaRankState.rankingSalas = fb.rankingSalas;
+        arenaRankState.onlinePorTurma = fb.onlinePorTurma;
+        arenaRankState.configModos = fb.configModos;
+        if (!silencioso) {
+          mostrarToast('Ranking em modo local. Cole arena-backend.txt no Code.gs para sala online no laboratório.', '');
+        }
+      }
+      if (state.role === 'aluno') renderizarPainelArenaAluno();
+      if (state.role === 'professor') renderizarPainelArenaProfessor();
+    }
+
+    function iniciarPollRankingArena() {
+      pararPollRankingArena();
+      arenaRankState.pollTimer = setInterval(() => {
+        if (!state.token || document.hidden || arenaGame.ativo) return;
+        carregarRankingArena(true);
+      }, 18000);
+    }
+
+    function pararPollRankingArena() {
+      if (arenaRankState.pollTimer) {
+        clearInterval(arenaRankState.pollTimer);
+        arenaRankState.pollTimer = null;
+      }
+    }
+
+    function verificarDesbloqueioArenaAluno() {
+      const turmaId = String((state.usuario && state.usuario.turma_id) || '');
+      const modo = arenaRankState.configModos[turmaId] || 'auto';
+
+      if (modo === 'pausada') {
+        return {
+          liberada: false,
+          motivo: 'pausada',
+          texto: 'A Arena desta turma está pausada pelo professor no momento.'
+        };
+      }
+      if (modo === 'livre') {
+        return {
+          liberada: true,
+          motivo: 'livre',
+          texto: 'Arena liberada pelo professor para a turma! Entre e desafie seus colegas.'
+        };
+      }
+
+      const atividadesTurma = obterAtividadesDaTurmaAluno();
+      const pendentes = atividadesTurma.filter(a => !obterEntregaDoAlunoParaAtividade(a.id));
+
+      if (atividadesTurma.length > 0) {
+        if (pendentes.length === 0) {
+          return {
+            liberada: true,
+            motivo: 'atividades_ok',
+            texto: `Parabéns! Você concluiu todas as ${atividadesTurma.length} atividades da turma — Arena liberada!`
+          };
+        }
+        return {
+          liberada: false,
+          motivo: 'atividades_pendentes',
+          pendentes: pendentes.length,
+          texto: `Falta${pendentes.length > 1 ? 'm' : ''} ${pendentes.length} atividade${pendentes.length > 1 ? 's' : ''} dirigida${pendentes.length > 1 ? 's' : ''} da turma para desbloquear a Arena online.`
+        };
+      }
+
+      // Se a turma não tem atividades dirigidas ativas, libera após enviar ao menos 1 redação
+      if ((state.redacoes || []).length > 0) {
+        return {
+          liberada: true,
+          motivo: 'redacao_ok',
+          texto: 'Redação enviada! A Arena da sua turma está desbloqueada para jogar com os colegas.'
+        };
+      }
+      return {
+        liberada: false,
+        motivo: 'redacao_pendente',
+        texto: 'Envie sua redação (ou conclua uma atividade da turma) para desbloquear a Arena online.'
+      };
+    }
+
+    function verificarENotificarDesbloqueioArena() {
+      if (state.role !== 'aluno') return;
+      const st = verificarDesbloqueioArenaAluno();
+      renderizarPainelArenaAluno();
+      if (st.liberada && !arenaRankState.jaNotificouDesbloqueio) {
+        arenaRankState.jaNotificouDesbloqueio = true;
+        mostrarToast('🎉 Tudo concluído! A Arena Emendare (Snake.io da turma) foi desbloqueada!', 'success');
+      }
+    }
+
+    function medalhaPosicao(idx) {
+      if (idx === 0) return '🥇';
+      if (idx === 1) return '🥈';
+      if (idx === 2) return '🥉';
+      return (idx + 1) + 'º';
+    }
+
+    function montarTabelaRankingTurmaHtml(lista, meuEmail) {
+      if (!lista || lista.length === 0) {
+        return '<p style="font-size:12.5px; color:var(--ink-muted); padding:8px 2px;">Nenhuma partida registrada nesta turma ainda. Seja o primeiro a entrar na Arena e inaugurar o placar!</p>';
+      }
+      const me = String(meuEmail || '').toLowerCase().trim();
+      return `
+        <table class="arena-rank-table">
+          <thead>
+            <tr>
+              <th style="width:52px;">Pos.</th>
+              <th>Estudante</th>
+              <th>Recorde</th>
+              <th>Pts Acumulados</th>
+              <th>Eliminações</th>
+              <th>Partidas</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${lista.slice(0, 12).map((r, idx) => {
+              const isMe = me && String(r.aluno_email || '').toLowerCase().trim() === me;
+              return `
+                <tr class="${isMe ? 'is-me' : ''}">
+                  <td><strong>${medalhaPosicao(idx)}</strong></td>
+                  <td>
+                    <span class="arena-color-dot" style="background:${escapeHtml(r.cor_principal || '#8f2d27')};"></span>
+                    ${escapeHtml(r.aluno_nome || 'Estudante')}
+                    ${isMe ? '<span class="badge badge-rec" style="margin-left:5px;">Você</span>' : ''}
+                  </td>
+                  <td><strong style="color:var(--accent-editorial);">${Number(r.melhor_pontuacao || 0)}</strong></td>
+                  <td>${Number(r.pontos_totais || 0)}</td>
+                  <td>${Number(r.eliminacoes || 0)}</td>
+                  <td>${Number(r.partidas || 0)}</td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function montarTabelaRankingSalasHtml(salas, minhaTurmaId) {
+      if (!salas || salas.length === 0) {
+        return '<p style="font-size:12.5px; color:var(--ink-muted); padding:8px 2px;">Nenhuma sala registrada para comparação ainda.</p>';
+      }
+      return `
+        <table class="arena-rank-table">
+          <thead>
+            <tr>
+              <th style="width:52px;">Pos.</th>
+              <th>Sala / Turma</th>
+              <th>Pontos da Sala</th>
+              <th>Média/Aluno</th>
+              <th>Recorde da Sala</th>
+              <th>Jogadores</th>
+              <th>Ao Vivo</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${salas.map((s, idx) => {
+              const isMyClass = minhaTurmaId && String(s.turma_id) === String(minhaTurmaId);
+              const on = Number(s.online_agora || 0);
+              return `
+                <tr class="${isMyClass ? 'is-me' : ''}">
+                  <td><strong>${medalhaPosicao(idx)}</strong></td>
+                  <td>
+                    <strong>${escapeHtml(s.turma_nome)}</strong>
+                    ${s.escola ? `<small style="color:var(--ink-muted); margin-left:4px;">(${escapeHtml(s.escola)})</small>` : ''}
+                    ${isMyClass ? '<span class="badge badge-corrigida" style="margin-left:5px;">Sua sala</span>' : ''}
+                  </td>
+                  <td><strong style="color:var(--accent-editorial);">${Number(s.pontos_totais || 0)}</strong></td>
+                  <td>${Number(s.media_recorde || 0)}</td>
+                  <td><strong>${Number(s.recorde_sala || 0)}</strong> <small style="color:var(--ink-muted);">(${escapeHtml(s.recordista_nome || '—')})</small></td>
+                  <td>${Number(s.jogadores || 0)}</td>
+                  <td>${on > 0 ? `<span class="badge badge-corrigida">🟢 ${on}</span>` : '<span style="color:var(--ink-muted);">—</span>'}</td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderizarPainelArenaAluno() {
+      const foco = obterTurmaFocoArena();
+      const nomeEl = document.getElementById('arenaAlunoTurmaNome');
+      const onlineEl = document.getElementById('arenaAlunoOnlinePill');
+      const btnEntrar = document.getElementById('btnEntrarArenaAluno');
+      const statusStrip = document.getElementById('arenaAlunoStatusStrip');
+      const syncTag = document.getElementById('arenaAlunoSyncTag');
+      const cont = document.getElementById('arenaAlunoRankConteudo');
+      if (!cont) return;
+
+      if (nomeEl) nomeEl.textContent = foco.nome;
+      const online = Number(arenaRankState.onlinePorTurma[foco.id] || 0);
+      if (onlineEl) {
+        onlineEl.innerHTML = `<span class="arena-live-dot"></span> ${online} ${online === 1 ? 'colega na sala' : 'colegas na sala'}`;
+      }
+
+      const st = verificarDesbloqueioArenaAluno();
+      if (btnEntrar) {
+        if (st.liberada) {
+          btnEntrar.className = 'btn btn-success btn-sm';
+          btnEntrar.textContent = '▶ Entrar na Arena Online';
+        } else if (st.motivo === 'atividades_pendentes') {
+          btnEntrar.className = 'btn btn-outline btn-sm';
+          btnEntrar.textContent = `🔒 Falta${st.pendentes > 1 ? 'm' : ''} ${st.pendentes} atividade${st.pendentes > 1 ? 's' : ''}`;
+        } else if (st.motivo === 'pausada') {
+          btnEntrar.className = 'btn btn-outline btn-sm';
+          btnEntrar.textContent = '⏸ Pausada pelo professor';
+        } else {
+          btnEntrar.className = 'btn btn-outline btn-sm';
+          btnEntrar.textContent = '🔒 Conclua a redação';
+        }
+      }
+
+      if (statusStrip) {
+        statusStrip.innerHTML = st.liberada
+          ? `<div class="arena-unlock-strip"><span>✅ <strong>${escapeHtml(st.texto)}</strong></span><button type="button" class="btn btn-success btn-sm" onclick="abrirArenaSnake()">Jogar agora na sala</button></div>`
+          : `<div class="arena-lock-strip"><span>🔒 ${escapeHtml(st.texto)}</span>${st.motivo === 'atividades_pendentes' ? '<button type="button" class="btn btn-danger btn-sm" onclick="trocarSubAbaAluno(\'atividades\')">Ir para Atividades</button>' : ''}</div>`;
+      }
+
+      if (syncTag) {
+        syncTag.textContent = arenaRankState.backendOk ? '🟢 Ranking sincronizado em nuvem' : '🟡 Modo local (salvo neste navegador)';
+      }
+
+      document.getElementById('btnRankTabTurma')?.classList.toggle('active', arenaRankState.abaAluno === 'turma');
+      document.getElementById('btnRankTabSalas')?.classList.toggle('active', arenaRankState.abaAluno === 'salas');
+
+      const meuEmail = state.usuario && state.usuario.email ? state.usuario.email : '';
+      if (arenaRankState.abaAluno === 'turma') {
+        cont.innerHTML = montarTabelaRankingTurmaHtml(arenaRankState.rankingTurma, meuEmail);
+      } else {
+        cont.innerHTML = montarTabelaRankingSalasHtml(arenaRankState.rankingSalas, foco.id);
+      }
+    }
+
+    function trocarAbaRankingAluno(aba) {
+      arenaRankState.abaAluno = aba;
+      renderizarPainelArenaAluno();
+    }
+
+    function alternarRecolherArenaAluno() {
+      arenaRankState.recolhidoAluno = !arenaRankState.recolhidoAluno;
+      const body = document.getElementById('arenaStudentCardBody');
+      const btn = document.getElementById('btnToggleArenaCard');
+      if (body) body.style.display = arenaRankState.recolhidoAluno ? 'none' : 'block';
+      if (btn) btn.textContent = arenaRankState.recolhidoAluno ? 'Ver Ranking' : 'Recolher';
+    }
+
+    function acionarBotaoArenaAluno() {
+      const st = verificarDesbloqueioArenaAluno();
+      if (st.liberada) {
+        abrirArenaSnake();
+        return;
+      }
+      if (st.motivo === 'atividades_pendentes') {
+        mostrarToast(st.texto, '');
+        trocarSubAbaAluno('atividades');
+      } else if (st.motivo === 'redacao_pendente') {
+        mostrarToast(st.texto, '');
+        trocarSubAbaAluno('enviar');
+        document.getElementById('alunoTexto')?.focus();
+      } else {
+        mostrarToast(st.texto, 'error');
+      }
+    }
+
+    /* PAINEL DA ARENA PARA O PROFESSOR */
+    function renderizarPainelArenaProfessor() {
+      const foco = obterTurmaFocoArena();
+      const totalOnline = (arenaRankState.rankingSalas || []).reduce((acc, s) => acc + Number(s.online_agora || 0), 0);
+      const pill = document.getElementById('arenaProfOnlineTotalPill');
+      if (pill) pill.innerHTML = `<span class="arena-live-dot"></span> ${totalOnline} online nas salas`;
+
+      const syncTag = document.getElementById('arenaProfSyncTag');
+      if (syncTag) syncTag.textContent = arenaRankState.backendOk ? '🟢 Sala online & Planilha conectadas' : '🟡 Modo local (cole arena-backend.txt no Code.gs)';
+
+      const modoAtual = arenaRankState.configModos[foco.id] || 'auto';
+      const bar = document.getElementById('arenaProfModeBar');
+      if (bar) {
+        bar.innerHTML = `
+          <span><strong>Controle da sala (${escapeHtml(foco.nome)}):</strong></span>
+          <button type="button" class="btn ${modoAtual === 'auto' ? 'btn-primary' : 'btn-outline'} btn-sm" onclick="definirModoArenaTurma('${escapeHtml(foco.id)}', 'auto')">Automático (pós-atividade)</button>
+          <button type="button" class="btn ${modoAtual === 'livre' ? 'btn-success' : 'btn-outline'} btn-sm" onclick="definirModoArenaTurma('${escapeHtml(foco.id)}', 'livre')">Liberar Agora</button>
+          <button type="button" class="btn ${modoAtual === 'pausada' ? 'btn-danger' : 'btn-outline'} btn-sm" onclick="definirModoArenaTurma('${escapeHtml(foco.id)}', 'pausada')">Pausar Arena</button>
+          <button type="button" class="btn btn-outline btn-sm" style="margin-left:auto;" onclick="zerarPlacarArenaTurma('${escapeHtml(foco.id)}', '${escapeHtml(foco.nome)}')">↺ Zerar Placar</button>
+        `;
+      }
+
+      document.getElementById('btnProfRankSalas')?.classList.toggle('active', arenaRankState.abaProf === 'salas');
+      document.getElementById('btnProfRankTurma')?.classList.toggle('active', arenaRankState.abaProf === 'turma');
+
+      const cont = document.getElementById('arenaProfRankConteudo');
+      if (!cont) return;
+      if (arenaRankState.abaProf === 'salas') {
+        cont.innerHTML = montarTabelaRankingSalasHtml(arenaRankState.rankingSalas, foco.id);
+      } else {
+        cont.innerHTML = `<div style="font-size:12px; color:var(--ink-secondary); margin-bottom:8px;">Exibindo jogadores da turma: <strong>${escapeHtml(foco.nome)}</strong></div>` +
+          montarTabelaRankingTurmaHtml(arenaRankState.rankingTurma, '');
+      }
+    }
+
+    function trocarAbaRankingProf(aba) {
+      arenaRankState.abaProf = aba;
+      renderizarPainelArenaProfessor();
+    }
+
+    async function definirModoArenaTurma(turmaId, modo) {
+      mostrarLoading(true);
+      try {
+        const res = await chamarAPI('configurarArenaTurma', { token: state.token, payload: { turma_id: turmaId, modo, acao: 'modo' } });
+        arenaRankState.backendOk = true;
+        arenaRankState.configModos = res.configModos || arenaRankState.configModos;
+        arenaRankState.rankingTurma = res.rankingTurma || arenaRankState.rankingTurma;
+        arenaRankState.rankingSalas = res.rankingSalas || arenaRankState.rankingSalas;
+      } catch (e) {
+        const cfg = lerCfgArenaLocal();
+        cfg[turmaId] = modo;
+        salvarCfgArenaLocal(cfg);
+        arenaRankState.configModos = cfg;
+      } finally {
+        mostrarLoading(false);
+      }
+      renderizarPainelArenaProfessor();
+      const nomes = { auto: 'Automático (desbloqueia ao concluir atividades)', livre: 'Liberada para todos na sala', pausada: 'Pausada' };
+      mostrarToast('Modo da Arena atualizado: ' + (nomes[modo] || modo), 'success');
+    }
+
+    async function zerarPlacarArenaTurma(turmaId, turmaNome) {
+      if (!confirm(`Deseja zerar o ranking da Arena para a turma "${turmaNome}" e iniciar uma nova temporada?`)) return;
+      mostrarLoading(true);
+      try {
+        const res = await chamarAPI('configurarArenaTurma', { token: state.token, payload: { turma_id: turmaId, acao: 'zerar_ranking' } });
+        arenaRankState.rankingTurma = res.rankingTurma || [];
+        arenaRankState.rankingSalas = res.rankingSalas || [];
+      } catch (e) {
+        const locais = lerRankingArenaLocal().filter(r => String(r.turma_id) !== String(turmaId));
+        salvarRankingArenaLocal(locais);
+        const fb = montarRankingLocalFallback(turmaId);
+        arenaRankState.rankingTurma = fb.rankingTurma;
+        arenaRankState.rankingSalas = fb.rankingSalas;
+      } finally {
+        mostrarLoading(false);
+      }
+      renderizarPainelArenaProfessor();
+      mostrarToast('Placar da turma zerado com sucesso!', 'success');
+    }
+
+    function entrarArenaComoProfessor() {
+      abrirArenaSnake();
+    }
+
+    /* =========================================================================
+       MOTOR DO JOGO SNAKE.IO (60FPS CANVAS + MULTIPLAYER POR SALA)
+       ========================================================================= */
+    let arenaGame = {
+      ativo: false,
+      morto: false,
+      salvouRodada: false,
+      rafId: null,
+      syncTimer: null,
+      bc: null,
+      syncEmAndamento: false,
+      lastTime: 0,
+      turmaId: '',
+      turmaNome: '',
+      meId: '',
+      meNome: '',
+      meCor1: '#c84b44',
+      meCor2: '#8f2d27',
+      bestScore: 0,
+      me: null,
+      orbs: [],
+      remotes: {},
+      bots: [],
+      keys: {},
+      mouseActive: false,
+      mouseDx: 1,
+      mouseDy: 0,
+      boostInput: false,
+      processedEvents: {},
+      processedLoot: {},
+      pendingKillEvent: null,
+      pendingLoot: [],
+      killfeed: [],
+      hudTick: 0,
+      syncOk: false,
+      canvas: null,
+      ctx: null
+    };
+
+    function obterCoresSerpenteUsuario() {
+      const email = state.usuario && state.usuario.email ? state.usuario.email : '';
+      const cfg = obterAvatarAlunoSalvo(email, state.usuario) || avatarConfigAtual;
+      const bg = CAS_PALETAS.fundo[(Number(cfg.fundo) || 0) % CAS_PALETAS.fundo.length];
+      const roupa = CAS_PALETAS.roupa[(Number(cfg.roupaCor) || 0) % CAS_PALETAS.roupa.length];
+      const cor1 = bg.c1 && bg.c1 !== '#e2e8f0' ? bg.c1 : '#c84b44';
+      const cor2 = roupa.main || '#8f2d27';
+      return { cor1, cor2 };
+    }
+
+    function criarSerpente(x, y, ang, len) {
+      const segs = [];
+      const spacing = 7.5;
+      for (let i = 0; i < len; i++) {
+        segs.push({ x: x - Math.cos(ang) * i * spacing, y: y - Math.sin(ang) * i * spacing });
+      }
+      return {
+        x, y, ang, targetAng: ang,
+        targetLen: len,
+        score: 0,
+        kills: 0,
+        boost: false,
+        boostCarry: 0,
+        segs
+      };
+    }
+
+    function gerarOrbeAleatorio(golden = false) {
+      const r = Math.sqrt(Math.random()) * (ARENA_RADIUS - 80);
+      const theta = Math.random() * Math.PI * 2;
+      const cores = ['#f87171', '#fbbf24', '#34d399', '#38bdf8', '#a78bfa', '#f472b6', '#fb923c'];
+      return {
+        id: 'o-' + Math.random().toString(36).slice(2, 9),
+        x: ARENA_CENTER + Math.cos(theta) * r,
+        y: ARENA_CENTER + Math.sin(theta) * r,
+        v: golden ? 12 : 2,
+        r: golden ? 8.5 : 5,
+        c: golden ? '#fde047' : cores[Math.floor(Math.random() * cores.length)],
+        golden: golden,
+        phase: Math.random() * Math.PI * 2
+      };
+    }
+
+    function adicionarFeedArena(msg) {
+      arenaGame.killfeed.unshift({ msg, ts: Date.now() });
+      arenaGame.killfeed = arenaGame.killfeed.slice(0, 4);
+      const box = document.getElementById('arenaKillfeed');
+      if (!box) return;
+      box.innerHTML = arenaGame.killfeed.map(item => `<div class="arena-killfeed-item">${escapeHtml(item.msg)}</div>`).join('');
+    }
+
+    function abrirArenaSnake() {
+      const foco = obterTurmaFocoArena();
+      const cores = obterCoresSerpenteUsuario();
+      const isProf = state.role === 'professor';
+
+      arenaGame.turmaId = foco.id;
+      arenaGame.turmaNome = foco.nome;
+      arenaGame.meId = isProf
+        ? ('prof_' + (state.professorEmail || 'docente'))
+        : String((state.usuario && state.usuario.email) || ('aluno_' + Date.now()));
+      arenaGame.meNome = isProf
+        ? 'Prof. (Emendare)'
+        : String((state.usuario && state.usuario.nome) || 'Estudante').split(' ').slice(0, 2).join(' ');
+      arenaGame.meCor1 = cores.cor1;
+      arenaGame.meCor2 = cores.cor2;
+
+      const meuReg = (arenaRankState.rankingTurma || []).find(r =>
+        String(r.aluno_email || '').toLowerCase().trim() === String((state.usuario && state.usuario.email) || state.professorEmail || '').toLowerCase().trim()
+      );
+      arenaGame.bestScore = meuReg ? Number(meuReg.melhor_pontuacao || 0) : 0;
+
+      jogoAvatarAtivo = true;
+      document.getElementById('modalArenaSnake').classList.add('open');
+      document.getElementById('arenaHudSalaNome').textContent = foco.nome;
+      document.getElementById('arenaHudBest').textContent = String(arenaGame.bestScore);
+
+      arenaGame.canvas = document.getElementById('arenaSnakeCanvas');
+      arenaGame.ctx = arenaGame.canvas.getContext('2d');
+      redimensionarCanvasArena();
+
+      // Abre BroadcastChannel local para sincronização instantânea entre abas no mesmo PC
+      if (arenaGame.bc) { try { arenaGame.bc.close(); } catch (e) {} }
+      if (typeof BroadcastChannel !== 'undefined') {
+        arenaGame.bc = new BroadcastChannel('emendare_arena_' + foco.id);
+        arenaGame.bc.onmessage = (ev) => processarMensagemBroadcastArena(ev.data);
+      }
+
+      window.addEventListener('resize', redimensionarCanvasArena);
+      window.addEventListener('keydown', arenaOnKeyDown);
+      window.addEventListener('keyup', arenaOnKeyUp);
+      arenaGame.canvas.addEventListener('mousemove', arenaOnMouseMove);
+      arenaGame.canvas.addEventListener('mousedown', arenaOnMouseDown);
+      window.addEventListener('mouseup', arenaOnMouseUp);
+      arenaGame.canvas.addEventListener('touchmove', arenaOnTouchMove, { passive: false });
+      arenaGame.canvas.addEventListener('touchstart', arenaOnTouchMove, { passive: false });
+
+      reiniciarPartidaArenaSnake();
+    }
+
+    function redimensionarCanvasArena() {
+      const stage = document.getElementById('arenaCanvasStage');
+      if (!stage || !arenaGame.canvas) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = stage.clientWidth || 960;
+      const h = stage.clientHeight || 620;
+      arenaGame.canvas.width = Math.round(w * dpr);
+      arenaGame.canvas.height = Math.round(h * dpr);
+      arenaGame.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      arenaGame.viewW = w;
+      arenaGame.viewH = h;
+    }
+
+    function reiniciarPartidaArenaSnake() {
+      arenaGame.ativo = true;
+      arenaGame.morto = false;
+      arenaGame.salvouRodada = false;
+      arenaGame.remotes = {};
+      arenaGame.bots = [];
+      arenaGame.killfeed = [];
+      arenaGame.pendingKillEvent = null;
+      arenaGame.pendingLoot = [];
+      arenaGame.boostInput = false;
+      arenaGame.keys = {};
+      document.getElementById('arenaKillfeed').innerHTML = '';
+      document.getElementById('arenaGameOverOverlay').classList.remove('show');
+
+      // Spawn seguro perto do centro
+      const spR = 160 + Math.random() * 480;
+      const spA = Math.random() * Math.PI * 2;
+      arenaGame.me = criarSerpente(
+        ARENA_CENTER + Math.cos(spA) * spR,
+        ARENA_CENTER + Math.sin(spA) * spR,
+        spA + Math.PI,
+        15
+      );
+
+      // Orbes iniciais
+      arenaGame.orbs = [];
+      for (let i = 0; i < 165; i++) arenaGame.orbs.push(gerarOrbeAleatorio(false));
+      for (let i = 0; i < 14; i++) arenaGame.orbs.push(gerarOrbeAleatorio(true));
+
+      rebalancearBotsArena();
+      adicionarFeedArena(`Você entrou na sala ${arenaGame.turmaNome}!`);
+
+      arenaGame.lastTime = performance.now();
+      cancelAnimationFrame(arenaGame.rafId);
+      arenaGame.rafId = requestAnimationFrame(loopArenaSnake);
+
+      clearInterval(arenaGame.syncTimer);
+      sincronizarSalaArena();
+      arenaGame.syncTimer = setInterval(sincronizarSalaArena, 650);
+    }
+
+    function fecharArenaSnake(silencioso = false) {
+      if (!arenaGame.ativo && !document.getElementById('modalArenaSnake')?.classList.contains('open')) return;
+      const tinhaPontos = arenaGame.me && arenaGame.me.score > 0 && !arenaGame.salvouRodada;
+      const ptsFinais = arenaGame.me ? Math.round(arenaGame.me.score) : 0;
+      const killsFinais = arenaGame.me ? arenaGame.me.kills : 0;
+
+      arenaGame.ativo = false;
+      jogoAvatarAtivo = false;
+      cancelAnimationFrame(arenaGame.rafId);
+      clearInterval(arenaGame.syncTimer);
+
+      if (arenaGame.bc) {
+        try {
+          arenaGame.bc.postMessage({ type: 'leave', id: arenaGame.meId });
+          arenaGame.bc.close();
+        } catch (e) {}
+        arenaGame.bc = null;
+      }
+
+      if (state.token && arenaGame.turmaId && arenaRankState.backendOk) {
+        chamarAPI('syncArena', {
+          token: state.token,
+          payload: { turma_id: arenaGame.turmaId, player_id: arenaGame.meId, sair: true }
+        }).catch(() => {});
+      }
+
+      window.removeEventListener('resize', redimensionarCanvasArena);
+      window.removeEventListener('keydown', arenaOnKeyDown);
+      window.removeEventListener('keyup', arenaOnKeyUp);
+      if (arenaGame.canvas) {
+        arenaGame.canvas.removeEventListener('mousemove', arenaOnMouseMove);
+        arenaGame.canvas.removeEventListener('mousedown', arenaOnMouseDown);
+        arenaGame.canvas.removeEventListener('touchmove', arenaOnTouchMove);
+        arenaGame.canvas.removeEventListener('touchstart', arenaOnTouchMove);
+      }
+      window.removeEventListener('mouseup', arenaOnMouseUp);
+
+      document.getElementById('modalArenaSnake')?.classList.remove('open');
+
+      if (tinhaPontos && !silencioso) {
+        salvarPontuacaoRodadaArena(ptsFinais, killsFinais);
+      } else if (!silencioso && state.token) {
+        carregarRankingArena(true);
+      }
+    }
+
+    /* INPUTS DO JOGO */
+    function arenaOnMouseMove(ev) {
+      if (!arenaGame.canvas) return;
+      const rect = arenaGame.canvas.getBoundingClientRect();
+      arenaGame.mouseDx = (ev.clientX - rect.left) - (rect.width / 2);
+      arenaGame.mouseDy = (ev.clientY - rect.top) - (rect.height / 2);
+      arenaGame.mouseActive = true;
+    }
+    function arenaOnTouchMove(ev) {
+      if (!arenaGame.canvas || !ev.touches || !ev.touches[0]) return;
+      ev.preventDefault();
+      const rect = arenaGame.canvas.getBoundingClientRect();
+      arenaGame.mouseDx = (ev.touches[0].clientX - rect.left) - (rect.width / 2);
+      arenaGame.mouseDy = (ev.touches[0].clientY - rect.top) - (rect.height / 2);
+      arenaGame.mouseActive = true;
+    }
+    function arenaOnMouseDown(ev) { if (ev.button === 0) arenaGame.boostInput = true; }
+    function arenaOnMouseUp() { arenaGame.boostInput = false; }
+    function arenaSetBoost(on, ev) { if (ev) ev.stopPropagation(); arenaGame.boostInput = Boolean(on); }
+    function arenaOnKeyDown(ev) {
+      arenaGame.keys[ev.code] = true;
+      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(ev.code)) {
+        ev.preventDefault();
+      }
+      if (ev.code === 'Space' || ev.code === 'ShiftLeft' || ev.code === 'ShiftRight') {
+        arenaGame.boostInput = true;
+      }
+      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyW', 'KeyA', 'KeyS', 'KeyD'].includes(ev.code)) {
+        arenaGame.mouseActive = false;
+      }
+      if (ev.code === 'Escape') fecharArenaSnake();
+    }
+    function arenaOnKeyUp(ev) {
+      arenaGame.keys[ev.code] = false;
+      if (ev.code === 'Space' || ev.code === 'ShiftLeft' || ev.code === 'ShiftRight') {
+        arenaGame.boostInput = false;
+      }
+    }
+
+    /* SINCRONIZAÇÃO MULTIPLAYER (BROADCASTCHANNEL + GAS CACHESERVICE) */
+    function montarPacoteEstadoLocal() {
+      const m = arenaGame.me;
+      if (!m) return null;
+      const passo = Math.max(1, Math.floor(m.segs.length / 20));
+      const pts = [];
+      for (let i = 0; i < m.segs.length && pts.length < 22; i += passo) {
+        pts.push([Math.round(m.segs[i].x), Math.round(m.segs[i].y)]);
+      }
+      return {
+        turma_id: arenaGame.turmaId,
+        player_id: arenaGame.meId,
+        nome: arenaGame.meNome,
+        cor1: arenaGame.meCor1,
+        cor2: arenaGame.meCor2,
+        x: Math.round(m.x),
+        y: Math.round(m.y),
+        ang: Number(m.ang.toFixed(2)),
+        score: Math.round(m.score),
+        len: Math.round(m.targetLen),
+        boost: Boolean(m.boost),
+        vivo: !arenaGame.morto,
+        pts: pts,
+        killEvent: arenaGame.pendingKillEvent,
+        droppedLoot: arenaGame.pendingLoot
+      };
+    }
+
+    function processarMensagemBroadcastArena(msg) {
+      if (!arenaGame.ativo || !msg) return;
+      if (msg.type === 'leave' && msg.id) {
+        delete arenaGame.remotes[msg.id];
+        return;
+      }
+      if (msg.type === 'state' && msg.data && msg.data.player_id !== arenaGame.meId) {
+        atualizarJogadorRemoto(msg.data);
+        if (msg.data.killEvent) processarEventoSala(msg.data.killEvent);
+        if (Array.isArray(msg.data.droppedLoot)) incorporarLootSala(msg.data.droppedLoot);
+      }
+    }
+
+    function atualizarJogadorRemoto(p) {
+      if (!p || !p.id || p.id === arenaGame.meId) return;
+      if (!p.vivo) {
+        delete arenaGame.remotes[p.id];
+        return;
+      }
+      const prev = arenaGame.remotes[p.id];
+      const segsRecebidos = Array.isArray(p.pts) && p.pts.length > 0
+        ? p.pts.map(pt => ({ x: Number(pt[0]), y: Number(pt[1]) }))
+        : [{ x: Number(p.x), y: Number(p.y) }];
+
+      if (!prev) {
+        arenaGame.remotes[p.id] = {
+          id: p.id,
+          nome: p.nome || 'Colega',
+          cor1: p.cor1 || '#38bdf8',
+          cor2: p.cor2 || '#1d4ed8',
+          x: Number(p.x),
+          y: Number(p.y),
+          tx: Number(p.x),
+          ty: Number(p.y),
+          ang: Number(p.ang || 0),
+          score: Number(p.score || 0),
+          len: Number(p.len || 15),
+          boost: Boolean(p.boost),
+          segs: segsRecebidos,
+          lastSeen: Date.now()
+        };
+        adicionarFeedArena(`${p.nome || 'Um colega'} entrou na sala!`);
+      } else {
+        prev.nome = p.nome || prev.nome;
+        prev.cor1 = p.cor1 || prev.cor1;
+        prev.cor2 = p.cor2 || prev.cor2;
+        prev.tx = Number(p.x);
+        prev.ty = Number(p.y);
+        prev.ang = Number(p.ang || prev.ang);
+        prev.score = Number(p.score || 0);
+        prev.len = Number(p.len || 15);
+        prev.boost = Boolean(p.boost);
+        if (segsRecebidos.length >= 2) prev.segs = segsRecebidos;
+        prev.lastSeen = Date.now();
+      }
+    }
+
+    function processarEventoSala(ev) {
+      if (!ev || !ev.id || arenaGame.processedEvents[ev.id]) return;
+      arenaGame.processedEvents[ev.id] = true;
+      adicionarFeedArena(`${ev.killerNome} eliminou ${ev.victimNome} (+${ev.pts || 50} pts)!`);
+      if (ev.killerId === arenaGame.meId && !arenaGame.morto && arenaGame.me) {
+        arenaGame.me.kills += 1;
+        arenaGame.me.score += Number(ev.pts || 50);
+        arenaGame.me.targetLen += 6;
+      }
+    }
+
+    function incorporarLootSala(lootList) {
+      if (!Array.isArray(lootList)) return;
+      lootList.forEach(o => {
+        if (!o || !o.id || arenaGame.processedLoot[o.id]) return;
+        arenaGame.processedLoot[o.id] = true;
+        arenaGame.orbs.push({
+          id: o.id, x: Number(o.x), y: Number(o.y),
+          v: Number(o.v || 5), r: 7.2, c: o.c || '#fde68a',
+          golden: true, phase: Math.random() * 6
+        });
+      });
+    }
+
+    async function sincronizarSalaArena() {
+      if (!arenaGame.ativo || !arenaGame.me) return;
+      const pkt = montarPacoteEstadoLocal();
+      if (!pkt) return;
+
+      if (arenaGame.bc) {
+        try { arenaGame.bc.postMessage({ type: 'state', data: Object.assign({ id: pkt.player_id }, pkt) }); } catch (e) {}
+      }
+
+      if (arenaGame.syncEmAndamento || !state.token) return;
+      arenaGame.syncEmAndamento = true;
+      const sentEvent = arenaGame.pendingKillEvent;
+      const sentLoot = arenaGame.pendingLoot;
+      arenaGame.pendingKillEvent = null;
+      arenaGame.pendingLoot = [];
+
+      try {
+        const res = await chamarAPI('syncArena', { token: state.token, payload: pkt });
+        arenaGame.syncOk = true;
+        arenaRankState.backendOk = true;
+        const badge = document.getElementById('arenaHudConnBadge');
+        if (badge) badge.textContent = 'Sala Online (Lab)';
+
+        (res.players || []).forEach(pl => atualizarJogadorRemoto(pl));
+        (res.events || []).forEach(ev => processarEventoSala(ev));
+        incorporarLootSala(res.loot || []);
+      } catch (e) {
+        arenaGame.syncOk = false;
+        const badge = document.getElementById('arenaHudConnBadge');
+        if (badge) badge.textContent = 'Modo Local + Bots';
+        if (sentEvent && !arenaGame.pendingKillEvent) arenaGame.pendingKillEvent = sentEvent;
+        if (sentLoot && sentLoot.length && !arenaGame.pendingLoot.length) arenaGame.pendingLoot = sentLoot;
+      } finally {
+        arenaGame.syncEmAndamento = false;
+      }
+
+      // Remove remotos inativos há > 8s
+      const agora = Date.now();
+      Object.keys(arenaGame.remotes).forEach(k => {
+        if ((agora - arenaGame.remotes[k].lastSeen) > 8500) delete arenaGame.remotes[k];
+      });
+      rebalancearBotsArena();
+    }
+
+    function rebalancearBotsArena() {
+      const qtdReais = 1 + Object.keys(arenaGame.remotes).length;
+      const alvoBots = Math.max(0, 4 - qtdReais);
+      while (arenaGame.bots.length > alvoBots) arenaGame.bots.pop();
+      while (arenaGame.bots.length < alvoBots) {
+        const idx = arenaGame.bots.length % BOT_NOMES_LITERARIOS.length;
+        const cfg = BOT_NOMES_LITERARIOS[idx];
+        const a = Math.random() * Math.PI * 2;
+        const r = 250 + Math.random() * 680;
+        const bot = criarSerpente(ARENA_CENTER + Math.cos(a) * r, ARENA_CENTER + Math.sin(a) * r, Math.random() * Math.PI * 2, 14 + Math.floor(Math.random() * 14));
+        bot.id = 'bot_' + idx + '_' + Math.random().toString(36).slice(2, 5);
+        bot.nome = cfg.nome;
+        bot.cor1 = cfg.c1;
+        bot.cor2 = cfg.c2;
+        bot.score = Math.floor(Math.random() * 30);
+        bot.turnTimer = 0;
+        arenaGame.bots.push(bot);
+      }
+    }
+
+    /* FÍSICA DA SERPENTE */
+    function normalizarAngulo(a) {
+      while (a > Math.PI) a -= Math.PI * 2;
+      while (a < -Math.PI) a += Math.PI * 2;
+      return a;
+    }
+
+    function moverSerpente(s, dt, speed) {
+      const diff = normalizarAngulo(s.targetAng - s.ang);
+      const maxTurn = 4.6 * dt;
+      s.ang += Math.max(-maxTurn, Math.min(maxTurn, diff));
+      s.x += Math.cos(s.ang) * speed * dt;
+      s.y += Math.sin(s.ang) * speed * dt;
+
+      const segs = s.segs;
+      segs[0].x = s.x;
+      segs[0].y = s.y;
+      const spacing = 7.5;
+      for (let i = 1; i < segs.length; i++) {
+        const dx = segs[i].x - segs[i - 1].x;
+        const dy = segs[i].y - segs[i - 1].y;
+        const d = Math.hypot(dx, dy) || 0.001;
+        if (d > spacing) {
+          segs[i].x = segs[i - 1].x + (dx / d) * spacing;
+          segs[i].y = segs[i - 1].y + (dy / d) * spacing;
+        }
+      }
+      const alvoInt = Math.max(10, Math.min(180, Math.round(s.targetLen)));
+      while (segs.length < alvoInt) {
+        const tail = segs[segs.length - 1];
+        segs.push({ x: tail.x, y: tail.y });
+      }
+      while (segs.length > alvoInt) {
+        segs.pop();
+      }
+    }
+
+    function transformarSerpenteEmOrbes(segs, cor) {
+      const loot = [];
+      for (let i = 0; i < segs.length; i += 2) {
+        const orb = {
+          id: 'd-' + Date.now() + '-' + i + '-' + Math.random().toString(36).slice(2, 5),
+          x: segs[i].x + (Math.random() - 0.5) * 14,
+          y: segs[i].y + (Math.random() - 0.5) * 14,
+          v: 6, r: 7.4, c: cor || '#fde68a', golden: true, phase: Math.random() * 6
+        };
+        arenaGame.orbs.push(orb);
+        if (loot.length < 12) loot.push({ id: orb.id, x: orb.x, y: orb.y, v: 6, c: orb.c });
+      }
+      return loot;
+    }
+
+    function eliminarJogadorLocal(motivo, killerId, killerNome) {
+      if (arenaGame.morto) return;
+      arenaGame.morto = true;
+      const m = arenaGame.me;
+      const loot = transformarSerpenteEmOrbes(m.segs, arenaGame.meCor1);
+      arenaGame.pendingLoot = loot;
+
+      if (killerId && killerNome) {
+        arenaGame.pendingKillEvent = {
+          id: 'k-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          killerId: killerId,
+          killerNome: killerNome,
+          victimNome: arenaGame.meNome,
+          pts: 50
+        };
+        adicionarFeedArena(`${killerNome} eliminou você!`);
+      } else {
+        adicionarFeedArena(`Fim da rodada: ${motivo}`);
+      }
+
+      sincronizarSalaArena();
+
+      const pts = Math.round(m.score);
+      const kills = m.kills;
+      const novoRec = pts > arenaGame.bestScore;
+      if (novoRec) arenaGame.bestScore = pts;
+
+      document.getElementById('arenaGoBadge').className = novoRec ? 'badge badge-corrigida' : 'badge badge-zero';
+      document.getElementById('arenaGoBadge').textContent = novoRec ? '🏆 Novo Recorde Pessoal!' : 'Fim da Rodada';
+      document.getElementById('arenaGoTitle').textContent = novoRec ? 'Excelente partida!' : 'Você foi eliminado!';
+      document.getElementById('arenaGoReason').textContent = motivo;
+      document.getElementById('arenaGoScore').textContent = String(pts);
+      document.getElementById('arenaGoKills').textContent = String(kills);
+      document.getElementById('arenaGoBest').textContent = String(arenaGame.bestScore);
+      document.getElementById('arenaHudBest').textContent = String(arenaGame.bestScore);
+      document.getElementById('arenaGameOverOverlay').classList.add('show');
+
+      salvarPontuacaoRodadaArena(pts, kills);
+    }
+
+    async function salvarPontuacaoRodadaArena(pts, kills) {
+      arenaGame.salvouRodada = true;
+      const stEl = document.getElementById('arenaGoSaveStatus');
+      if (stEl) stEl.textContent = 'Salvando pontuação no ranking da turma...';
+
+      const payload = {
+        pontuacao: pts,
+        eliminacoes: kills,
+        cor_principal: arenaGame.meCor1,
+        turma_id: arenaGame.turmaId,
+        turma_nome: arenaGame.turmaNome,
+        aluno_nome: arenaGame.meNome,
+        aluno_email: (state.usuario && state.usuario.email) || state.professorEmail || ''
+      };
+
+      try {
+        const res = await chamarAPI('salvarPontuacaoArena', { token: state.token, payload });
+        arenaRankState.backendOk = true;
+        arenaRankState.rankingTurma = res.rankingTurma || arenaRankState.rankingTurma;
+        arenaRankState.rankingSalas = res.rankingSalas || arenaRankState.rankingSalas;
+        arenaRankState.onlinePorTurma = res.onlinePorTurma || arenaRankState.onlinePorTurma;
+        if (stEl) stEl.textContent = '✓ Pontuação salva no ranking oficial da turma e entre salas!';
+      } catch (e) {
+        arenaRankState.backendOk = false;
+        const locais = lerRankingArenaLocal();
+        const email = String(payload.aluno_email || '').toLowerCase().trim();
+        const ex = locais.find(x => String(x.aluno_email || '').toLowerCase().trim() === email && String(x.turma_id) === String(payload.turma_id));
+        if (ex) {
+          ex.melhor_pontuacao = Math.max(Number(ex.melhor_pontuacao || 0), pts);
+          ex.pontos_totais = Number(ex.pontos_totais || 0) + pts;
+          ex.eliminacoes = Number(ex.eliminacoes || 0) + kills;
+          ex.partidas = Number(ex.partidas || 0) + 1;
+          ex.cor_principal = payload.cor_principal;
+        } else {
+          locais.push({
+            aluno_email: email, aluno_nome: payload.aluno_nome,
+            turma_id: payload.turma_id, turma_nome: payload.turma_nome,
+            melhor_pontuacao: pts, pontos_totais: pts, eliminacoes: kills,
+            partidas: 1, cor_principal: payload.cor_principal
+          });
+        }
+        salvarRankingArenaLocal(locais);
+        const fb = montarRankingLocalFallback(payload.turma_id);
+        arenaRankState.rankingTurma = fb.rankingTurma;
+        arenaRankState.rankingSalas = fb.rankingSalas;
+        if (stEl) stEl.textContent = '✓ Pontuação salva no ranking local!';
+      }
+
+      if (state.role === 'aluno') renderizarPainelArenaAluno();
+      if (state.role === 'professor') renderizarPainelArenaProfessor();
+    }
+
+    function atualizarArenaLogica(dt) {
+      registrarAtividadeUsuario();
+      const m = arenaGame.me;
+
+      if (!arenaGame.morto && m) {
+        // Direção via teclado ou mouse
+        let kx = 0, ky = 0;
+        if (arenaGame.keys['ArrowLeft'] || arenaGame.keys['KeyA']) kx -= 1;
+        if (arenaGame.keys['ArrowRight'] || arenaGame.keys['KeyD']) kx += 1;
+        if (arenaGame.keys['ArrowUp'] || arenaGame.keys['KeyW']) ky -= 1;
+        if (arenaGame.keys['ArrowDown'] || arenaGame.keys['KeyS']) ky += 1;
+
+        if (kx !== 0 || ky !== 0) {
+          m.targetAng = Math.atan2(ky, kx);
+        } else if (arenaGame.mouseActive && (Math.abs(arenaGame.mouseDx) > 6 || Math.abs(arenaGame.mouseDy) > 6)) {
+          m.targetAng = Math.atan2(arenaGame.mouseDy, arenaGame.mouseDx);
+        }
+
+        m.boost = arenaGame.boostInput && m.targetLen > 12;
+        const speed = m.boost ? 360 : 210;
+        if (m.boost) {
+          m.boostCarry += dt * 4.2;
+          if (m.boostCarry >= 1) {
+            m.boostCarry -= 1;
+            m.targetLen = Math.max(12, m.targetLen - 0.55);
+            const tail = m.segs[m.segs.length - 1];
+            arenaGame.orbs.push({
+              id: 'b-' + Math.random().toString(36).slice(2, 8),
+              x: tail.x, y: tail.y, v: 2, r: 4.5, c: arenaGame.meCor1, golden: false, phase: 0
+            });
+          }
+        }
+        moverSerpente(m, dt, speed);
+
+        // Colisão com borda circular da arena
+        const distCentro = Math.hypot(m.x - ARENA_CENTER, m.y - ARENA_CENTER);
+        if (distCentro > ARENA_RADIUS - 12) {
+          eliminarJogadorLocal('Você encostou na barreira da arena!', null, null);
+        }
+
+        // Coleta de orbes
+        for (let i = arenaGame.orbs.length - 1; i >= 0; i--) {
+          const o = arenaGame.orbs[i];
+          const d = Math.hypot(m.x - o.x, m.y - o.y);
+          if (d < 22 + o.r) {
+            m.score += o.v;
+            m.targetLen += o.golden ? 1.5 : 0.35;
+            arenaGame.orbs.splice(i, 1);
+          }
+        }
+      }
+
+      // Repõe orbes
+      while (arenaGame.orbs.length < 175) {
+        arenaGame.orbs.push(gerarOrbeAleatorio(Math.random() < 0.08));
+      }
+
+      // Interpolação suave dos colegas remotos (dead-reckoning + lerp)
+      Object.keys(arenaGame.remotes).forEach(k => {
+        const rm = arenaGame.remotes[k];
+        const spd = rm.boost ? 340 : 200;
+        rm.tx += Math.cos(rm.ang) * spd * dt * 0.45;
+        rm.ty += Math.sin(rm.ang) * spd * dt * 0.45;
+        rm.x += (rm.tx - rm.x) * Math.min(1, dt * 8);
+        rm.y += (rm.ty - rm.y) * Math.min(1, dt * 8);
+        if (rm.segs && rm.segs.length > 0) {
+          rm.segs[0].x = rm.x;
+          rm.segs[0].y = rm.y;
+          const sp = 11;
+          for (let i = 1; i < rm.segs.length; i++) {
+            const dx = rm.segs[i].x - rm.segs[i - 1].x;
+            const dy = rm.segs[i].y - rm.segs[i - 1].y;
+            const d = Math.hypot(dx, dy) || 0.001;
+            if (d > sp) {
+              rm.segs[i].x = rm.segs[i - 1].x + (dx / d) * sp;
+              rm.segs[i].y = rm.segs[i - 1].y + (dy / d) * sp;
+            }
+          }
+        }
+      });
+
+      // IA dos bots literários
+      arenaGame.bots.forEach((b, bIdx) => {
+        b.turnTimer -= dt;
+        const dc = Math.hypot(b.x - ARENA_CENTER, b.y - ARENA_CENTER);
+        if (dc > ARENA_RADIUS - 170) {
+          b.targetAng = Math.atan2(ARENA_CENTER - b.y, ARENA_CENTER - b.x);
+          b.turnTimer = 0.6;
+        } else if (b.turnTimer <= 0) {
+          // Procura orbe próximo
+          let bestOrb = null, bestD = 260;
+          for (let i = 0; i < arenaGame.orbs.length; i += 3) {
+            const o = arenaGame.orbs[i];
+            const d = Math.hypot(o.x - b.x, o.y - b.y);
+            if (d < bestD) { bestD = d; bestOrb = o; }
+          }
+          b.targetAng = bestOrb
+            ? Math.atan2(bestOrb.y - b.y, bestOrb.x - b.x)
+            : b.ang + (Math.random() - 0.5) * 1.4;
+          b.turnTimer = 0.45 + Math.random() * 0.7;
+        }
+        moverSerpente(b, dt, 185);
+
+        // Bot coleta orbes
+        for (let i = arenaGame.orbs.length - 1; i >= 0; i--) {
+          const o = arenaGame.orbs[i];
+          if (Math.hypot(b.x - o.x, b.y - o.y) < 18 + o.r) {
+            b.score += o.v;
+            b.targetLen += o.golden ? 1.2 : 0.25;
+            arenaGame.orbs.splice(i, 1);
+          }
+        }
+
+        // Bot bateu no corpo do jogador local -> jogador elimina o bot!
+        if (!arenaGame.morto && m) {
+          for (let j = 2; j < m.segs.length; j += 2) {
+            if (Math.hypot(b.x - m.segs[j].x, b.y - m.segs[j].y) < 17) {
+              transformarSerpenteEmOrbes(b.segs, b.cor1);
+              m.kills += 1;
+              m.score += 50;
+              m.targetLen += 5;
+              adicionarFeedArena(`Você eliminou ${b.nome} (+50 pts)!`);
+              // Respawn do bot em outro ponto
+              const ra = Math.random() * Math.PI * 2;
+              const rr = 300 + Math.random() * 650;
+              const nb = criarSerpente(ARENA_CENTER + Math.cos(ra) * rr, ARENA_CENTER + Math.sin(ra) * rr, ra + Math.PI, 15);
+              nb.id = b.id; nb.nome = b.nome; nb.cor1 = b.cor1; nb.cor2 = b.cor2; nb.turnTimer = 0;
+              arenaGame.bots[bIdx] = nb;
+              break;
+            }
+          }
+        }
+      });
+
+      // Colisão da cabeça do jogador local contra corpos de colegas remotos e bots
+      if (!arenaGame.morto && m) {
+        const checarColisaoContra = (inimigo, isBot) => {
+          const segs = inimigo.segs || [];
+          for (let i = 1; i < segs.length; i++) {
+            if (Math.hypot(m.x - segs[i].x, m.y - segs[i].y) < 16.5) {
+              eliminarJogadorLocal(
+                `Você colidiu com ${inimigo.nome}!`,
+                isBot ? null : inimigo.id,
+                inimigo.nome
+              );
+              return true;
+            }
+          }
+          return false;
+        };
+
+        for (const k of Object.keys(arenaGame.remotes)) {
+          if (checarColisaoContra(arenaGame.remotes[k], false)) break;
+        }
+        if (!arenaGame.morto) {
+          for (const b of arenaGame.bots) {
+            if (checarColisaoContra(b, true)) break;
+          }
+        }
+      }
+    }
+
+    function desenharSerpenteCanvas(ctx, segs, ang, cor1, cor2, nome, boost, isMe) {
+      if (!segs || segs.length === 0) return;
+      const head = segs[0];
+
+      // Aura de turbo
+      if (boost) {
+        ctx.save();
+        ctx.strokeStyle = cor1;
+        ctx.globalAlpha = 0.25;
+        ctx.lineWidth = 26;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        segs.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Segmentos da cauda para a cabeça
+      for (let i = segs.length - 1; i >= 0; i--) {
+        const p = segs[i];
+        const ratio = 1 - (i / Math.max(segs.length, 1)) * 0.42;
+        const rad = (i === 0 ? 13 : 11.2) * ratio;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, rad, 0, Math.PI * 2);
+        ctx.fillStyle = i % 2 === 0 ? cor1 : cor2;
+        ctx.fill();
+        if (i === 0 || i % 3 === 0) {
+          ctx.lineWidth = isMe ? 1.8 : 1.2;
+          ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+          ctx.stroke();
+        }
+      }
+
+      // Olhos direcionais na cabeça
+      const eyeOff = 5.5;
+      const eyeFwd = 4.5;
+      const perpX = -Math.sin(ang);
+      const perpY = Math.cos(ang);
+      const fwdX = Math.cos(ang);
+      const fwdY = Math.sin(ang);
+      [-1, 1].forEach(side => {
+        const ex = head.x + fwdX * eyeFwd + perpX * eyeOff * side;
+        const ey = head.y + fwdY * eyeFwd + perpY * eyeOff * side;
+        ctx.beginPath();
+        ctx.arc(ex, ey, 3.6, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(ex + fwdX * 1.4, ey + fwdY * 1.4, 1.8, 0, Math.PI * 2);
+        ctx.fillStyle = '#0f172a';
+        ctx.fill();
+      });
+
+      // Nome flutuante acima da cabeça
+      ctx.save();
+      ctx.font = isMe ? '700 12.5px "Plus Jakarta Sans", sans-serif' : '600 11.5px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(9, 13, 19, 0.72)';
+      const tw = ctx.measureText(nome).width + 12;
+      ctx.fillRect(head.x - tw / 2, head.y - 31, tw, 17);
+      ctx.fillStyle = isMe ? '#fde68a' : '#f8fafc';
+      ctx.fillText(nome, head.x, head.y - 18.5);
+      ctx.restore();
+    }
+
+    function desenharArenaCanvas(now) {
+      const ctx = arenaGame.ctx;
+      const w = arenaGame.viewW || 960;
+      const h = arenaGame.viewH || 620;
+      const m = arenaGame.me;
+      if (!ctx || !m) return;
+
+      const camX = m.x;
+      const camY = m.y;
+
+      // Fundo escuro elegante
+      ctx.fillStyle = '#0b0f14';
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.save();
+      ctx.translate(w / 2 - camX, h / 2 - camY);
+
+      // Piso circular da arena
+      ctx.beginPath();
+      ctx.arc(ARENA_CENTER, ARENA_CENTER, ARENA_RADIUS, 0, Math.PI * 2);
+      ctx.fillStyle = '#111722';
+      ctx.fill();
+
+      // Grade sutil estilo caderno/atelier
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(ARENA_CENTER, ARENA_CENTER, ARENA_RADIUS, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.08)';
+      ctx.lineWidth = 1;
+      const grid = 64;
+      const minX = Math.max(0, Math.floor((camX - w / 2) / grid) * grid);
+      const maxX = Math.min(ARENA_RADIUS * 2, camX + w / 2 + grid);
+      const minY = Math.max(0, Math.floor((camY - h / 2) / grid) * grid);
+      const maxY = Math.min(ARENA_RADIUS * 2, camY + h / 2 + grid);
+      ctx.beginPath();
+      for (let gx = minX; gx <= maxX; gx += grid) { ctx.moveTo(gx, minY); ctx.lineTo(gx, maxY); }
+      for (let gy = minY; gy <= maxY; gy += grid) { ctx.moveTo(minX, gy); ctx.lineTo(maxX, gy); }
+      ctx.stroke();
+      ctx.restore();
+
+      // Barreira luminosa da arena
+      ctx.beginPath();
+      ctx.arc(ARENA_CENTER, ARENA_CENTER, ARENA_RADIUS, 0, Math.PI * 2);
+      ctx.strokeStyle = '#c84b44';
+      ctx.lineWidth = 8;
+      ctx.stroke();
+
+      // Orbes coletáveis
+      const tSec = now * 0.004;
+      for (let i = 0; i < arenaGame.orbs.length; i++) {
+        const o = arenaGame.orbs[i];
+        if (Math.abs(o.x - camX) > w / 2 + 30 || Math.abs(o.y - camY) > h / 2 + 30) continue;
+        const pulse = o.golden ? (1 + Math.sin(tSec + o.phase) * 0.18) : 1;
+        ctx.beginPath();
+        ctx.arc(o.x, o.y, o.r * pulse, 0, Math.PI * 2);
+        ctx.fillStyle = o.c;
+        ctx.fill();
+        if (o.golden) {
+          ctx.beginPath();
+          ctx.arc(o.x, o.y, o.r * 1.65 * pulse, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(253, 224, 71, 0.22)';
+          ctx.fill();
+        }
+      }
+
+      // Bots
+      arenaGame.bots.forEach(b => {
+        desenharSerpenteCanvas(ctx, b.segs, b.ang, b.cor1, b.cor2, b.nome, false, false);
+      });
+
+      // Colegas reais da mesma sala
+      Object.keys(arenaGame.remotes).forEach(k => {
+        const rm = arenaGame.remotes[k];
+        desenharSerpenteCanvas(ctx, rm.segs, rm.ang, rm.cor1, rm.cor2, rm.nome, rm.boost, false);
+      });
+
+      // Jogador local
+      if (!arenaGame.morto) {
+        desenharSerpenteCanvas(ctx, m.segs, m.ang, arenaGame.meCor1, arenaGame.meCor2, arenaGame.meNome, m.boost, true);
+      }
+
+      ctx.restore();
+
+      // Minimapa circular no canto inferior direito
+      const mmR = 54;
+      const mmX = w - mmR - 16;
+      const mmY = h - mmR - 16;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(mmX, mmY, mmR, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(15, 20, 28, 0.8)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(200, 75, 68, 0.7)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      const scale = (mmR - 4) / ARENA_RADIUS;
+      arenaGame.bots.forEach(b => {
+        ctx.beginPath();
+        ctx.arc(mmX + (b.x - ARENA_CENTER) * scale, mmY + (b.y - ARENA_CENTER) * scale, 2.2, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.75)';
+        ctx.fill();
+      });
+      Object.keys(arenaGame.remotes).forEach(k => {
+        const rm = arenaGame.remotes[k];
+        ctx.beginPath();
+        ctx.arc(mmX + (rm.x - ARENA_CENTER) * scale, mmY + (rm.y - ARENA_CENTER) * scale, 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = rm.cor1 || '#38bdf8';
+        ctx.fill();
+      });
+      if (!arenaGame.morto) {
+        ctx.beginPath();
+        ctx.arc(mmX + (m.x - ARENA_CENTER) * scale, mmY + (m.y - ARENA_CENTER) * scale, 3.8, 0, Math.PI * 2);
+        ctx.fillStyle = '#fde047';
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function atualizarHudAoVivoArena() {
+      const m = arenaGame.me;
+      if (!m) return;
+      document.getElementById('arenaHudScore').textContent = String(Math.round(m.score));
+      document.getElementById('arenaHudLen').textContent = String(m.segs.length);
+      document.getElementById('arenaHudKills').textContent = String(m.kills);
+      if (Math.round(m.score) > arenaGame.bestScore) {
+        document.getElementById('arenaHudBest').textContent = String(Math.round(m.score));
+      }
+
+      const lista = [];
+      if (!arenaGame.morto) {
+        lista.push({ nome: arenaGame.meNome, score: Math.round(m.score), me: true });
+      }
+      Object.keys(arenaGame.remotes).forEach(k => {
+        const rm = arenaGame.remotes[k];
+        lista.push({ nome: rm.nome, score: Math.round(rm.score || 0), me: false });
+      });
+      arenaGame.bots.forEach(b => {
+        lista.push({ nome: b.nome, score: Math.round(b.score || 0), me: false });
+      });
+      lista.sort((a, b) => b.score - a.score);
+
+      const reaisOnline = (arenaGame.morto ? 0 : 1) + Object.keys(arenaGame.remotes).length;
+      document.getElementById('arenaHudOnlineNum').textContent = `${reaisOnline} real${reaisOnline === 1 ? '' : 'is'}`;
+      document.getElementById('arenaLiveBoardRows').innerHTML = lista.slice(0, 5).map((item, i) => `
+        <div class="arena-live-board-row ${item.me ? 'me' : ''}">
+          <span>${i + 1}. ${escapeHtml(item.nome)}</span>
+          <strong>${item.score}</strong>
+        </div>
+      `).join('');
+    }
+
+    function loopArenaSnake(now) {
+      if (!arenaGame.ativo) return;
+      const dt = Math.min(0.05, Math.max(0.001, (now - arenaGame.lastTime) / 1000));
+      arenaGame.lastTime = now;
+
+      atualizarArenaLogica(dt);
+      desenharArenaCanvas(now);
+
+      arenaGame.hudTick += dt;
+      if (arenaGame.hudTick >= 0.2) {
+        arenaGame.hudTick = 0;
+        atualizarHudAoVivoArena();
+      }
+      arenaGame.rafId = requestAnimationFrame(loopArenaSnake);
+    }
+
     /* UTILITÁRIOS */
     function formatarNota(n) { const num = Number(String(n ?? 0).replace(',', '.')); return isNaN(num) ? '0,0' : num.toFixed(1).replace('.', ','); }
     function escapeHtml(str) { return String(str ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
@@ -6010,6 +7928,81 @@
     <span>•</span>
     <button type="button" onclick="ativarDescansoTela()" style="background:none; border:none; color:var(--ink-secondary); text-decoration:underline; font-size:12px; font-weight:600;">Galeria em Tela Cheia</button>
   </footer>
+  <!-- MODAL ARENA EMENDARE (SERPENTE.IO MULTIPLAYER DA TURMA) -->
+  <div id="modalArenaSnake" class="modal-backdrop arena-modal-backdrop">
+    <div class="modal-box arena-modal-shell">
+      <div class="arena-canvas-stage" id="arenaCanvasStage">
+        <canvas id="arenaSnakeCanvas"></canvas>
+
+        <div class="arena-hud-top-left">
+          <div class="arena-hud-pill">
+            <span class="arena-live-dot"></span>
+            <span id="arenaHudSalaNome">Sala da Turma</span>
+            <span style="opacity:0.5;">•</span>
+            <span id="arenaHudConnBadge">Conectando...</span>
+          </div>
+          <div id="arenaKillfeed" class="arena-killfeed"></div>
+        </div>
+
+        <div class="arena-hud-top-right">
+          <div class="arena-hud-actions">
+            <button type="button" class="game-close-btn" onclick="fecharArenaSnake()">Sair da Arena</button>
+          </div>
+          <div class="arena-live-board">
+            <div class="arena-live-board-title">
+              <span>Top da Sala Agora</span>
+              <span id="arenaHudOnlineNum">1 online</span>
+            </div>
+            <div id="arenaLiveBoardRows"></div>
+          </div>
+        </div>
+
+        <div class="arena-hud-bottom-left">
+          <div class="arena-stats-strip">
+            <div class="arena-stat-chip">Pontos<strong id="arenaHudScore">0</strong></div>
+            <div class="arena-stat-chip">Tamanho<strong id="arenaHudLen">14</strong></div>
+            <div class="arena-stat-chip">Eliminações<strong id="arenaHudKills">0</strong></div>
+            <div class="arena-stat-chip">Seu Recorde<strong id="arenaHudBest">0</strong></div>
+          </div>
+          <div class="arena-controls-hint">Mova o mouse (ou setas/WASD) para guiar • Segure clique ou Espaço para TURBO</div>
+        </div>
+
+        <button type="button" id="arenaTouchBoostBtn" class="arena-touch-boost"
+          ontouchstart="arenaSetBoost(true, event)" ontouchend="arenaSetBoost(false, event)"
+          onmousedown="arenaSetBoost(true, event)" onmouseup="arenaSetBoost(false, event)">⚡ TURBO</button>
+
+        <div id="arenaGameOverOverlay" class="arena-overlay-panel">
+          <div class="arena-gameover-card">
+            <span id="arenaGoBadge" class="badge badge-zero" style="margin-bottom:8px;">Fim da Rodada</span>
+            <h3 id="arenaGoTitle" style="font-size:22px; margin-bottom:4px; color:#ffffff;">Você foi eliminado!</h3>
+            <p id="arenaGoReason" style="font-size:13px; color:#cbd5e1;"></p>
+
+            <div class="arena-gameover-grid">
+              <div class="arena-gameover-kpi">
+                <span>Pontuação</span>
+                <strong id="arenaGoScore">0</strong>
+              </div>
+              <div class="arena-gameover-kpi">
+                <span>Eliminações</span>
+                <strong id="arenaGoKills">0</strong>
+              </div>
+              <div class="arena-gameover-kpi">
+                <span>Recorde</span>
+                <strong id="arenaGoBest">0</strong>
+              </div>
+            </div>
+
+            <p id="arenaGoSaveStatus" style="font-size:12px; color:#86efac; margin-bottom:14px;">Salvando pontuação no ranking da turma...</p>
+            <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-success" onclick="reiniciarPartidaArenaSnake()">↻ Jogar Novamente</button>
+              <button type="button" class="btn btn-outline" onclick="fecharArenaSnake()">Ver Ranking da Turma</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL MINIJOGO DO AVATAR (ABERTO APENAS AO CLICAR NO AVATAR DE 30s) -->
   <div id="modalJogoAvatar" class="modal-backdrop">
     <div id="gameModalBox" class="modal-box game-modal-box">
