@@ -1613,6 +1613,15 @@
       0%, 100% { height: 3px; }
       50% { height: 12px; }
     }
+    .screensaver-top-actions {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
 </style>
 </head>
 <body>
@@ -2427,6 +2436,12 @@
     <img id="ssImgA" class="screensaver-slide" alt="">
     <img id="ssImgB" class="screensaver-slide" alt="">
     <div class="screensaver-vignette"></div>
+    <div class="screensaver-top-actions">
+      <button type="button" id="btnMusicaScreensaver" class="install-app-float music-float-btn" onclick="alternarMusicaClassica(event)" title="Música clássica — Erik Satie (Gymnopédie nº 1)" aria-label="Tocar ou pausar música clássica na tela de descanso">
+        <span class="music-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span id="btnMusicaScreensaverLabel">Música</span>
+      </button>
+    </div>
     <div id="ssQuoteStage" class="ss-quote-stage" aria-live="polite">
       <div class="ss-quote-box">
         <div class="ss-quote-mark">“</div>
@@ -3703,6 +3718,11 @@
       exibirSlideScreensaver(ssIndiceAtual);
       overlay.classList.add('active');
       requestAnimationFrame(() => overlay.classList.add('visible'));
+      if (!musicaState.silenciadaPeloUsuario) {
+        tocarMusicaClassica().then(ok => {
+          if (!ok) armarAutoplayMusicaLogin();
+        });
+      }
       if (ssSlideshowTimer) clearInterval(ssSlideshowTimer);
       ssSlideshowTimer = setInterval(() => {
         if (!ssAtivo) return;
@@ -3743,6 +3763,10 @@
       if (ssSlideshowTimer) { clearInterval(ssSlideshowTimer); ssSlideshowTimer = null; }
       const overlay = document.getElementById('screensaverOverlay');
       if (overlay) { overlay.classList.remove('visible'); setTimeout(() => { if (!ssAtivo) overlay.classList.remove('active'); }, 900); }
+      const naTelaLogin = document.getElementById('view-login')?.classList.contains('active');
+      if (!naTelaLogin) {
+        pausarMusicaClassica(true);
+      }
       reiniciarTimerInatividade();
     }
 
@@ -5843,11 +5867,17 @@
     }
 
     function atualizarBotaoMusicaUI() {
-      const btn = document.getElementById('btnMusicaLogin');
-      const lbl = document.getElementById('btnMusicaLabel');
-      if (!btn || !lbl) return;
-      btn.classList.toggle('playing', musicaState.tocando);
-      lbl.textContent = musicaState.tocando ? 'Pausar música' : 'Música';
+      const pares = [
+        ['btnMusicaLogin', 'btnMusicaLabel'],
+        ['btnMusicaScreensaver', 'btnMusicaScreensaverLabel']
+      ];
+      pares.forEach(([btnId, lblId]) => {
+        const btn = document.getElementById(btnId);
+        const lbl = document.getElementById(lblId);
+        if (!btn || !lbl) return;
+        btn.classList.toggle('playing', musicaState.tocando);
+        lbl.textContent = musicaState.tocando ? 'Pausar música' : 'Música';
+      });
     }
 
     async function tocarMusicaClassica() {
@@ -5910,13 +5940,22 @@
       }
     }
 
+    function desbloquearContextoAudioSilencioso() {
+      const ctx = inicializarAudioClassico();
+      if (ctx && ctx.state === 'suspended') {
+        ctx.resume().catch(() => {});
+      }
+      window.removeEventListener('pointerdown', desbloquearContextoAudioSilencioso);
+      window.removeEventListener('keydown', desbloquearContextoAudioSilencioso);
+    }
+
     function armarAutoplayMusicaLogin() {
       if (musicaState.silenciadaPeloUsuario || musicaState.autoplayArmado) return;
       musicaState.autoplayArmado = true;
       const dispararAoInteragir = async (ev) => {
-        if (ev && ev.target && ev.target.closest && ev.target.closest('#btnMusicaLogin')) return;
+        if (ev && ev.target && ev.target.closest && (ev.target.closest('#btnMusicaLogin') || ev.target.closest('#btnMusicaScreensaver'))) return;
         const naTelaLogin = document.getElementById('view-login')?.classList.contains('active');
-        if (!naTelaLogin || musicaState.silenciadaPeloUsuario) return;
+        if ((!naTelaLogin && !ssAtivo) || musicaState.silenciadaPeloUsuario) return;
         const ok = await tocarMusicaClassica();
         if (ok) {
           musicaState.autoplayArmado = false;
@@ -5930,17 +5969,25 @@
 
     function iniciarMusicaAbertura() {
       atualizarBotaoMusicaUI();
+      // Pré-desbloqueia o AudioContext no 1º gesto para que a música toque imediatamente ao entrar na tela de descanso por inatividade
+      window.addEventListener('pointerdown', desbloquearContextoAudioSilencioso, { passive: true });
+      window.addEventListener('keydown', desbloquearContextoAudioSilencioso, { passive: true });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          if (musicaState.tocando) pausarMusicaClassica(false);
+        } else {
+          const deveTocar = ssAtivo || (document.getElementById('view-login')?.classList.contains('active') && !state.token);
+          if (deveTocar && !musicaState.silenciadaPeloUsuario) {
+            tocarMusicaClassica();
+          }
+        }
+      });
+
       if (state.token || musicaState.silenciadaPeloUsuario) return;
       // Tenta iniciar imediatamente; se o navegador bloquear o autoplay até o 1º clique, ativa no 1º toque na tela inicial
       tocarMusicaClassica().then(ok => {
         if (!ok) armarAutoplayMusicaLogin();
-      });
-      document.addEventListener('visibilitychange', () => {
-        if (document.hidden) {
-          if (musicaState.tocando) pausarMusicaClassica(false);
-        } else if (document.getElementById('view-login')?.classList.contains('active') && !musicaState.silenciadaPeloUsuario && !state.token) {
-          tocarMusicaClassica();
-        }
       });
     }
 
