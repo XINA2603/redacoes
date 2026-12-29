@@ -10,7 +10,15 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Emendare">
   <link rel="manifest" href="manifest.json">
-  <meta name="description" content="Emendare — Plataforma de escrita, atividades dirigidas e correção de redações para professores e estudantes.">
+  <meta name="description" content="Emendare — Plataforma de escrita, atividades dirigidas, provas objetivas e correção de redações para professores e estudantes.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Emendare — Escrita, Provas &amp; Correção de Redações">
+  <meta property="og:description" content="Plataforma pedagógica completa para redações com espelho e calibração IA às cegas, atividades dirigidas e provas objetivas com Modo Prova anti-cola.">
+  <meta property="og:image" content="/favicon-192x192.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Emendare — Escrita &amp; Correção">
+  <meta name="twitter:description" content="Plataforma completa de produção textual, correção por critérios e provas seguras para escolas e professores.">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
@@ -250,11 +258,12 @@
       position: relative;
       align-items: center;
       justify-content: center;
-      padding: 28px 16px;
-      overflow: hidden;
+      padding: 64px 16px 32px;
+      overflow-y: auto;
+      overflow-x: hidden;
       background: #14181d;
     }
-    .login-bg-layer { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+    .login-bg-layer { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
     .login-bg-slide {
       position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
       opacity: 0; transform: scale(1);
@@ -266,6 +275,8 @@
     .login-shell {
       position: relative;
       z-index: 3;
+      margin: auto;
+      flex-shrink: 0;
       width: 282px;
       height: 282px;
       border-radius: 141px;
@@ -397,7 +408,7 @@
       transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s var(--ease-silky), box-shadow 0.2s ease;
     }
     .btn:active { transform: translateY(1px); }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn:disabled, button:disabled { opacity: 0.55; cursor: not-allowed !important; }
     .btn-primary { background: var(--sapphire); color: #fff; }
     .btn-primary:hover:not(:disabled) { background: var(--sapphire-hover); }
     .btn-success { background: var(--forest); color: #fff; }
@@ -870,9 +881,7 @@
     }
 
     /* AJUSTES FINOS DO MODO ESCURO */
-    html.dark-mode header.topbar {
-      background: rgba(22, 27, 34, 0.94);
-    }
+
     html.dark-mode .brand-mark {
       background: #222a35;
       border: 1px solid var(--border);
@@ -1106,9 +1115,11 @@
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
       border: 1.5px solid #ffffff;
       display: none;
+      align-items: center;
+      gap: 4px;
     }
     .avatar-peek-stage.aluno-clickable .avatar-peek-play-pill {
-      display: inline-block;
+      display: inline-flex;
     }
 
     /* MINIJOGO TEMATIZADO COM AS CORES DO AVATAR */
@@ -1124,6 +1135,7 @@
       overflow: hidden;
       border: 2px solid var(--game-bg1);
       background: var(--bg-paper);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45), 0 0 0 4px rgba(51, 65, 85, 0.35);
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45), 0 0 0 4px color-mix(in srgb, var(--game-bg1) 30%, transparent);
     }
     .game-hero-header {
@@ -1267,6 +1279,7 @@
       text-align: left;
       padding: 11px 14px;
       border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
       border: 1.5px solid color-mix(in srgb, var(--game-bg2) 28%, var(--border));
       background: var(--bg-subtle);
       color: var(--ink-primary);
@@ -1276,6 +1289,7 @@
     }
     .game-opt-btn:hover:not(:disabled) {
       border-color: var(--game-bg2);
+      background: var(--accent-soft);
       background: color-mix(in srgb, var(--game-bg1) 24%, var(--bg-paper));
       transform: translateY(-1px);
     }
@@ -1295,6 +1309,7 @@
       border-radius: 9px;
       font-size: 12.5px;
       font-weight: 600;
+      background: var(--bg-subtle);
       background: color-mix(in srgb, var(--game-bg1) 20%, var(--bg-subtle));
       border-left: 3.5px solid var(--game-bg2);
       color: var(--ink-primary);
@@ -2063,14 +2078,7 @@
       flex-wrap: wrap;
       margin-bottom: 12px;
     }
-    .avatar-peek-play-pill {
-      display: none;
-      align-items: center;
-      gap: 4px;
-    }
-    .avatar-peek-stage.aluno-clickable .avatar-peek-play-pill {
-      display: inline-flex;
-    }
+
 
     /* =====================================================================
        MÓDULO PROVAS OBJETIVAS + MODO PROVA ANTI-COLA (TELA CHEIA)
@@ -2494,6 +2502,7 @@
       box-shadow: 0 16px 34px rgba(143, 45, 39, 0.36), inset 0 1.5px 1px rgba(255, 255, 255, 0.42);
     }
     .play-orb-quiz:hover::before {
+      border-color: rgba(212, 93, 84, 0.55);
       border-color: color-mix(in srgb, var(--quiz-orb-c1) 60%, transparent);
       animation: orbOrbitSpin 6s linear infinite reverse;
     }
@@ -2862,6 +2871,39 @@
     html.dark-mode .badge-icon {
       background: #253349;
     }
+
+    .lgpd-consent-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--ink-secondary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 10px;
+      margin-bottom: 12px;
+    }
+    .lgpd-consent-box input[type="checkbox"] {
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    .draft-status-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--forest);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .conta-quota-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
 </style>
 </head>
 <body>
@@ -2895,6 +2937,9 @@
     <div class="user-session-box">
       <button type="button" id="btnThemeTopbar" class="btn btn-outline btn-sm theme-toggle-btn" onclick="alternarModoEscuro()" title="Alternar modo escuro" aria-label="Alternar modo escuro">
         <svg class="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button type="button" id="btnContaProfessor" class="btn btn-outline btn-sm" style="display:none;" onclick="abrirModalContaProfessor()" title="Plano, cota de IA e senha docente">
+        <span>Minha Conta</span>
       </button>
       <button type="button" class="btn btn-outline btn-sm" onclick="abrirModalAutor()" title="Sobre o criador do Emendare">
         <span>Sobre</span>
@@ -2967,11 +3012,11 @@
           <div id="subAlunoEntrar">
             <div class="field">
               <label for="loginEmailAluno">E-mail</label>
-              <input type="email" id="loginEmailAluno" placeholder="ex: seu.email@gmail.com">
+              <input type="email" id="loginEmailAluno" autocomplete="email" placeholder="ex: seu.email@gmail.com">
             </div>
             <div class="field">
               <label for="loginSenhaAluno">Senha</label>
-              <input type="password" id="loginSenhaAluno" placeholder="Sua senha cadastrada" onkeydown="if(event.key==='Enter') entrarAluno()">
+              <input type="password" id="loginSenhaAluno" autocomplete="current-password" placeholder="Sua senha cadastrada" onkeydown="if(event.key==='Enter') entrarAluno()">
             </div>
             <button class="btn btn-primary btn-full" onclick="entrarAluno()">Entrar no Portal do Aluno</button>
             <div style="text-align:center; margin-top:14px;">
@@ -2987,7 +3032,7 @@
             </div>
             <div class="field">
               <label for="cadEmail">Seu e-mail *</label>
-              <input type="email" id="cadEmail" placeholder="ex: seu.email@gmail.com">
+              <input type="email" id="cadEmail" autocomplete="email" placeholder="ex: seu.email@gmail.com">
             </div>
             <div class="field">
               <label for="cadCodigoTurma">Código da Turma (fornecido pelo professor) *</label>
@@ -2995,9 +3040,13 @@
             </div>
             <div class="field">
               <label for="cadSenha">Crie uma senha (mín. 4 caracteres) *</label>
-              <input type="password" id="cadSenha" placeholder="Crie uma senha fácil de lembrar">
+              <input type="password" id="cadSenha" autocomplete="new-password" placeholder="Crie uma senha fácil de lembrar">
             </div>
             <div id="avatarStudioCadWrap"></div>
+            <label class="lgpd-consent-box">
+              <input type="checkbox" id="cadAceiteLgpd">
+              <span>Li e concordo com os <button type="button" class="link-btn" style="font-size:11.5px;" onclick="abrirModalTermosUso()">Termos de Uso</button> e a <a href="privacidade.html" target="_blank" rel="noopener noreferrer" style="color:var(--accent-editorial); font-weight:700;">Política de Privacidade (LGPD)</a> para fins educacionais.</span>
+            </label>
             <button class="btn btn-success btn-full" onclick="registrarAluno()">Criar Conta e Entrar</button>
             <div style="text-align:center; margin-top:14px;">
               <button type="button" class="link-btn" onclick="alternarCadastroAluno(false)">Já tenho conta — voltar ao login</button>
@@ -3029,18 +3078,25 @@
               <label for="googleCodigoTurma">Código de Convite Docente *</label>
               <input type="text" id="googleCodigoTurma" placeholder="Ex.: PROF2027" style="text-transform:uppercase;">
             </div>
+            <label class="lgpd-consent-box">
+              <input type="checkbox" id="googleAceiteLgpd">
+              <span>Concordo com os <button type="button" class="link-btn" style="font-size:11.5px;" onclick="abrirModalTermosUso()">Termos de Uso</button> e a <a href="privacidade.html" target="_blank" rel="noopener noreferrer" style="color:var(--accent-editorial); font-weight:700;">Política de Privacidade (LGPD)</a>.</span>
+            </label>
             <button class="btn btn-success btn-full" onclick="finalizarCadastroGoogle()">Concluir Cadastro Docente</button>
           </div>
 
           <div class="field">
             <label for="loginEmailProf">E-mail do Professor *</label>
-            <input type="email" id="loginEmailProf" placeholder="ex: seu.email@gmail.com">
+            <input type="email" id="loginEmailProf" autocomplete="email" placeholder="ex: seu.email@gmail.com">
           </div>
           <div class="field">
             <label for="loginSenhaProf">Senha do Professor *</label>
-            <input type="password" id="loginSenhaProf" placeholder="Digite a senha do corretor" onkeydown="if(event.key==='Enter') entrarProfessor()">
+            <input type="password" id="loginSenhaProf" autocomplete="current-password" placeholder="Digite a senha do corretor" onkeydown="if(event.key==='Enter') entrarProfessor()">
           </div>
           <button class="btn btn-danger btn-full" onclick="entrarProfessor()">Acessar Painel de Correção</button>
+          <div style="text-align:center; margin-top:12px;">
+            <button type="button" class="link-btn" style="font-size:12px;" onclick="recuperarSenhaProfessorUI()">Esqueci minha senha docente</button>
+          </div>
         </div>
       </div>
     </div>
@@ -3092,7 +3148,7 @@
 
         <div class="field">
           <label for="alunoTitulo">Título da Redação (opcional)</label>
-          <input type="text" id="alunoTitulo" placeholder="Digite o título do seu texto">
+          <input type="text" id="alunoTitulo" placeholder="Digite o título do seu texto" oninput="agendarSalvarRascunhoRedacao()">
         </div>
 
         <div class="toggle-tipo">
@@ -3103,8 +3159,9 @@
         <div id="boxDigitada" class="field">
           <label for="alunoTexto">Texto da Redação *</label>
           <textarea id="alunoTexto" rows="13" placeholder="Escreva sua redação aqui..." oninput="atualizarContadores()"></textarea>
-          <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--ink-muted); margin-top:4px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; font-size:12px; color:var(--ink-muted); margin-top:4px;">
             <span id="contPalavras">0 palavras</span>
+            <span id="draftStatusAluno" class="draft-status-tag"></span>
             <span id="contLinhas">~0 linhas estimadas</span>
           </div>
           <div id="alunoEditorAvatarAssinatura"></div>
@@ -3116,7 +3173,7 @@
             <p style="font-weight:700;">Clique para selecionar ou tirar foto da folha</p>
             <p style="font-size:12px; color:var(--ink-muted); margin-top:4px;">A imagem é reduzida automaticamente para envio rápido.</p>
             <input type="file" id="inputFoto" accept="image/*" style="display:none;" onchange="processarFotoUpload(event)">
-            <img id="previewFoto" class="preview-upload" style="display:none;">
+            <img id="previewFoto" class="preview-upload" alt="Pré-visualização da folha manuscrita" style="display:none;">
           </div>
         </div>
 
@@ -3804,6 +3861,400 @@
   </div>
   <div id="toast" class="toast"></div>
 
+
+  <footer class="app-footer">
+    <button type="button" onclick="abrirModalAutor()">Sobre o Criador</button>
+    <span>•</span>
+    <button type="button" onclick="abrirModalTermosUso()">Termos de Uso</button>
+    <span>•</span>
+    <a href="privacidade.html" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>
+    <span>•</span>
+    <button type="button" onclick="ativarDescansoTela()">Galeria em Tela Cheia</button>
+  </footer>
+  <!-- MODAL RESULTADOS & INTEGRIDADE DA PROVA (PROFESSOR) -->
+  <div id="modalResultadosProva" class="modal-backdrop">
+    <div class="modal-box" style="max-width:920px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+        <h3 id="modalResProvaTitulo" style="font-size:17px;">Resultados da Prova</h3>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" id="btnExportarCsvProva" class="btn btn-outline btn-sm" onclick="exportarCsvProvaAtual()">Exportar CSV</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('modalResultadosProva').classList.remove('open')">Fechar</button>
+        </div>
+      </div>
+      <div id="modalResProvaConteudo"></div>
+    </div>
+  </div>
+
+  <!-- MODAL GABARITO / DETALHE DA ENTREGA DE PROVA -->
+  <div id="modalGabaritoProva" class="modal-backdrop">
+    <div class="modal-box" style="max-width:780px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+        <h3 id="modalGabProvaTitulo" style="font-size:17px;">Gabarito da Prova</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('modalGabaritoProva').classList.remove('open')">Fechar</button>
+      </div>
+      <div id="modalGabProvaConteudo"></div>
+    </div>
+  </div>
+
+  <!-- MODO PROVA EM TELA CHEIA (ANTI-COLA COM ENCERRAMENTO AUTOMÁTICO) -->
+  <div id="modalModoProva" class="exam-fullscreen-overlay" role="dialog" aria-modal="true" aria-label="Modo Prova em Tela Cheia">
+    <div class="exam-topbar">
+      <div>
+        <div id="examTopTitulo" style="font-weight:800; font-size:14.5px;">Prova em Andamento</div>
+        <div id="examTopSub" style="font-size:11px; color:#94a3b8;">Modo Prova Seguro • Tela cheia obrigatória</div>
+      </div>
+      <div class="exam-topbar-pills">
+        <span id="examPillProgresso" class="exam-pill">0 / 0 respondidas</span>
+        <span id="examPillViolacoes" class="exam-pill">🛡️ Saídas: 0 / 2</span>
+        <span id="examPillTimer" class="exam-pill">⏱️ --:--</span>
+        <button type="button" id="btnExamFinalizarTop" class="btn btn-success btn-sm" onclick="confirmarEnvioProvaAluno()">Finalizar e Enviar</button>
+      </div>
+    </div>
+
+    <div class="exam-main-body">
+      <div class="exam-workspace">
+        <div id="examNavStrip" class="exam-nav-strip"></div>
+        <div id="examQuestionCard" class="exam-question-card"></div>
+        <div class="exam-footer-nav">
+          <button type="button" id="btnExamPrev" class="btn btn-outline" onclick="navegarQuestaoProva(-1)">← Anterior</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" id="btnExamNext" class="btn btn-primary" onclick="navegarQuestaoProva(1)">Próxima →</button>
+            <button type="button" id="btnExamFinishBottom" class="btn btn-success" onclick="confirmarEnvioProvaAluno()">Finalizar Prova</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ESCUDO DE AVISO / ENCERRAMENTO AUTOMÁTICO -->
+    <div id="examShieldOverlay" class="exam-shield-overlay">
+      <div id="examShieldCard" class="exam-shield-card"></div>
+    </div>
+  </div>
+
+  <!-- MODAL MINIMALISTA: INSPIRA-TEXTO (CÍRCULOS DE CONECTIVO & REPERTÓRIO + CHECKLIST) -->
+  <div id="modalInspiraAluno" class="modal-backdrop" onclick="if(event.target===this) fecharModalInspiraAluno()">
+    <div class="modal-box arena-hub-minimal-box">
+      <div class="arena-hub-top">
+        <div class="arena-hub-top-id">
+          <span class="trophy-circle-btn" style="pointer-events:none; width:30px; height:30px; color:var(--accent-editorial); border-color:var(--accent-border); background:var(--accent-soft);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z"/></svg></span>
+          <h3 style="font-size:17px; margin:0;">Inspira-Texto</h3>
+        </div>
+        <button type="button" class="arena-icon-mini-btn" onclick="fecharModalInspiraAluno()" title="Fechar" aria-label="Fechar">×</button>
+      </div>
+
+      <div class="arena-orbs-stage" style="padding:16px 8px 14px;">
+        <div class="play-orb-wrap">
+          <button type="button" id="orbSortearConectivo" class="play-orb play-orb-conectivo" onclick="sortearInspiracao('conectivo', this)" title="Sortear conectivo de coesão" aria-label="Sortear Conectivo">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          </button>
+          <span class="play-orb-caption">Conectivo</span>
+        </div>
+
+        <div class="play-orb-wrap">
+          <button type="button" id="orbSortearRepertorio" class="play-orb play-orb-repertorio" onclick="sortearInspiracao('repertorio', this)" title="Sortear repertório sociocultural" aria-label="Sortear Repertório">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </button>
+          <span class="play-orb-caption">Repertório</span>
+        </div>
+      </div>
+
+      <div id="boxInspiracaoAluno" class="inspira-result-card">
+        <div class="inspira-result-head">
+          <strong style="font-size:12px; color:var(--accent-editorial);">Toque em um círculo acima</strong>
+        </div>
+        <p style="font-size:13px; line-height:1.5; color:var(--ink-secondary);">
+          Sorteie um conectivo ou uma referência literária e filosófica para destravar seu parágrafo.
+        </p>
+      </div>
+
+      <div style="border-top:1px solid var(--border); padding-top:12px;">
+        <div style="font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink-muted); margin-bottom:6px;">Checklist antes de enviar</div>
+        <div class="checklist-pre" style="font-size:12.5px;">
+          <label><input type="checkbox"> Atendi ao tema e ao gênero pedidos?</label>
+          <label><input type="checkbox"> Cada parágrafo tem ideia central e conectivo?</label>
+          <label><input type="checkbox"> Revisei pontuação, crase e concordância?</label>
+          <label><input type="checkbox"> Se for foto, a letra está nítida e bem iluminada?</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL MINIMALISTA: MINHAS CONQUISTAS -->
+  <div id="modalConquistasAluno" class="modal-backdrop" onclick="if(event.target===this) fecharModalConquistasAluno()">
+    <div class="modal-box" style="max-width:520px; padding:20px 22px;">
+      <div class="arena-hub-top" style="margin-bottom:10px;">
+        <div class="arena-hub-top-id">
+          <span class="trophy-circle-btn" style="pointer-events:none; width:30px; height:30px; color:var(--forest); border-color:rgba(31,111,74,0.35); background:rgba(31,111,74,0.1);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="m9 14-1.5 8 4.5-2.5L16.5 22 15 14"/></svg></span>
+          <h3 style="font-size:17px; margin:0;">Conquistas</h3>
+          <span id="conquistasContador" class="badge badge-corrigida">0 / 8</span>
+        </div>
+        <button type="button" class="arena-icon-mini-btn" onclick="fecharModalConquistasAluno()" title="Fechar" aria-label="Fechar">×</button>
+      </div>
+      <div class="ativ-progress-track" style="margin-top:0; height:6px;">
+        <div id="conquistasProgFill" class="ativ-progress-fill" style="width:0%;"></div>
+      </div>
+      <div id="gridConquistasAluno" class="conquistas-modal-grid"></div>
+    </div>
+  </div>
+
+  <!-- MODAL MINIMALISTA: TROFÉU / RANKING & JOGOS (ALUNO) -->
+  <div id="modalArenaHubAluno" class="modal-backdrop" onclick="if(event.target===this) fecharModalArenaHubAluno()">
+    <div class="modal-box arena-hub-minimal-box">
+      <div class="arena-hub-top">
+        <div class="arena-hub-top-id">
+          <span class="trophy-circle-btn" style="pointer-events:none; width:30px; height:30px; color:var(--accent-editorial); border-color:var(--accent-border); background:var(--accent-soft);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>
+          <h3 id="arenaAlunoTurmaNome" style="font-size:17px; margin:0;">Sua Turma</h3>
+        </div>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button type="button" id="btnRefreshArenaAluno" class="arena-icon-mini-btn" onclick="carregarRankingArena(false)" title="Atualizar ranking" aria-label="Atualizar ranking">↻</button>
+          <button type="button" class="arena-icon-mini-btn" onclick="fecharModalArenaHubAluno()" title="Fechar" aria-label="Fechar">×</button>
+        </div>
+      </div>
+
+      <!-- DOIS CÍRCULOS LÚDICOS E INTERATIVOS (ARENA & QUIZ) -->
+      <div class="arena-orbs-stage">
+        <div class="play-orb-wrap">
+          <button type="button" id="btnEntrarArenaAluno" class="play-orb play-orb-arena" onclick="acionarBotaoArenaAluno()" title="Arena multiplayer da turma" aria-label="Jogar Arena da turma">
+            <svg class="orb-svg-snake" width="38" height="38" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9 28 C9 22, 16 22, 16 17 C16 12, 23 11, 27 14 C30 16.2, 30.5 21, 27.5 23.5" stroke="#ffffff" stroke-width="5.2" stroke-linecap="round"/>
+              <circle cx="29" cy="15.5" r="4.8" fill="#ffffff"/>
+              <circle cx="30.5" cy="14.6" r="1.25" fill="#12492f"/>
+              <path d="M33.5 16.2 L36.2 15.2 M33.5 16.2 L35.9 17.5" stroke="#fde68a" stroke-width="1.3" stroke-linecap="round"/>
+              <circle cx="11" cy="12" r="2.6" fill="#fde047"/>
+            </svg>
+            <span id="arenaOrbCornerBadge" class="orb-corner-badge dot-only" aria-hidden="true"></span>
+          </button>
+          <span class="play-orb-caption">Arena</span>
+        </div>
+
+        <div class="play-orb-wrap">
+          <button type="button" id="btnQuizOrbAluno" class="play-orb play-orb-quiz" onclick="abrirQuizDoHubAluno()" title="Desafio rápido de língua portuguesa" aria-label="Jogar Quiz rápido">
+            <svg class="orb-svg-spark" width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 6 L23.4 16.6 L34 20 L23.4 23.4 L20 34 L16.6 23.4 L6 20 L16.6 16.6 Z" fill="#ffffff"/>
+              <circle cx="30.5" cy="10" r="2.2" fill="#fde68a"/>
+              <circle cx="10.5" cy="29.5" r="1.7" fill="#fde68a" opacity="0.85"/>
+            </svg>
+          </button>
+          <span class="play-orb-caption">Quiz</span>
+        </div>
+      </div>
+
+      <div id="arenaAlunoStatusStrip"></div>
+
+      <div class="arena-seg-bar">
+        <div class="arena-seg-pill">
+          <button type="button" id="btnRankTabTurma" class="arena-seg-btn active" onclick="trocarAbaRankingAluno('turma')">Turma</button>
+          <button type="button" id="btnRankTabSalas" class="arena-seg-btn" onclick="trocarAbaRankingAluno('salas')">Salas</button>
+        </div>
+      </div>
+
+      <div id="arenaAlunoRankConteudo" class="table-wrap">
+        <p style="font-size:12.5px; color:var(--ink-muted); text-align:center;">Carregando...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL MINIMALISTA: TROFÉU / CONTROLE DA ARENA & RANKING ENTRE SALAS (PROFESSOR) -->
+  <div id="modalArenaHubProf" class="modal-backdrop">
+    <div class="modal-box" style="max-width:740px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+        <div style="display:flex; align-items:center; gap:9px; flex-wrap:wrap;">
+          <span class="trophy-circle-btn" style="pointer-events:none; width:32px; height:32px; color:var(--accent-editorial); border-color:var(--accent-border); background:var(--accent-soft);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>
+          <div>
+            <h3 style="font-size:17px; margin:0;">Arena do Laboratório &amp; Rankings</h3>
+            <span id="arenaProfOnlineTotalPill" class="arena-live-pill" style="margin-top:3px;"><span class="arena-live-dot"></span> 0 online nas salas</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="entrarArenaComoProfessor()">▶ Entrar na Sala</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="carregarRankingArena(false)" title="Atualizar">↻</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="fecharModalArenaHubProf()">Fechar</button>
+        </div>
+      </div>
+
+      <div id="arenaProfModeBar" class="arena-mode-bar"></div>
+
+      <div class="arena-rank-tabs">
+        <div class="arena-rank-tab-group">
+          <button type="button" id="btnProfRankSalas" class="arena-rank-tab active" onclick="trocarAbaRankingProf('salas')">Comparativo entre Salas</button>
+          <button type="button" id="btnProfRankTurma" class="arena-rank-tab" onclick="trocarAbaRankingProf('turma')">Ranking da Turma Selecionada</button>
+        </div>
+        <span id="arenaProfSyncTag" style="font-size:11px; color:var(--ink-muted); font-weight:600;"></span>
+      </div>
+
+      <div id="arenaProfRankConteudo" class="table-wrap">
+        <p style="font-size:12.5px; color:var(--ink-muted);">Carregando rankings da Arena...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ARENA EMENDARE (SERPENTE.IO MULTIPLAYER DA TURMA) -->
+  <div id="modalArenaSnake" class="modal-backdrop arena-modal-backdrop">
+    <div class="modal-box arena-modal-shell">
+      <div class="arena-canvas-stage" id="arenaCanvasStage">
+        <canvas id="arenaSnakeCanvas"></canvas>
+
+        <div class="arena-hud-top-left">
+          <div class="arena-hud-pill">
+            <span class="arena-live-dot"></span>
+            <span id="arenaHudSalaNome">Sala da Turma</span>
+            <span style="opacity:0.5;">•</span>
+            <span id="arenaHudConnBadge">Conectando...</span>
+          </div>
+          <div id="arenaKillfeed" class="arena-killfeed"></div>
+        </div>
+
+        <div class="arena-hud-top-right">
+          <div class="arena-hud-actions">
+            <button type="button" class="game-close-btn" onclick="fecharArenaSnake()">Sair da Arena</button>
+          </div>
+          <div class="arena-live-board">
+            <div class="arena-live-board-title">
+              <span>Top da Sala Agora</span>
+              <span id="arenaHudOnlineNum">1 online</span>
+            </div>
+            <div id="arenaLiveBoardRows"></div>
+          </div>
+        </div>
+
+        <div class="arena-hud-bottom-left">
+          <div class="arena-stats-strip">
+            <div class="arena-stat-chip">Pontos<strong id="arenaHudScore">0</strong></div>
+            <div class="arena-stat-chip">Tamanho<strong id="arenaHudLen">14</strong></div>
+            <div class="arena-stat-chip">Eliminações<strong id="arenaHudKills">0</strong></div>
+            <div class="arena-stat-chip">Seu Recorde<strong id="arenaHudBest">0</strong></div>
+          </div>
+          <div class="arena-controls-hint">Mova o mouse (ou setas/WASD) para guiar • Segure clique ou Espaço para TURBO</div>
+        </div>
+
+        <button type="button" id="arenaTouchBoostBtn" class="arena-touch-boost"
+          ontouchstart="arenaSetBoost(true, event)" ontouchend="arenaSetBoost(false, event)"
+          onmousedown="arenaSetBoost(true, event)" onmouseup="arenaSetBoost(false, event)">⚡ TURBO</button>
+
+        <div id="arenaGameOverOverlay" class="arena-overlay-panel">
+          <div class="arena-gameover-card">
+            <span id="arenaGoBadge" class="badge badge-zero" style="margin-bottom:8px;">Fim da Rodada</span>
+            <h3 id="arenaGoTitle" style="font-size:22px; margin-bottom:4px; color:#ffffff;">Você foi eliminado!</h3>
+            <p id="arenaGoReason" style="font-size:13px; color:#cbd5e1;"></p>
+
+            <div class="arena-gameover-grid">
+              <div class="arena-gameover-kpi">
+                <span>Pontuação</span>
+                <strong id="arenaGoScore">0</strong>
+              </div>
+              <div class="arena-gameover-kpi">
+                <span>Eliminações</span>
+                <strong id="arenaGoKills">0</strong>
+              </div>
+              <div class="arena-gameover-kpi">
+                <span>Recorde</span>
+                <strong id="arenaGoBest">0</strong>
+              </div>
+            </div>
+
+            <p id="arenaGoSaveStatus" style="font-size:12px; color:#86efac; margin-bottom:14px;">Salvando pontuação no ranking da turma...</p>
+            <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-success" onclick="reiniciarPartidaArenaSnake()">↻ Jogar Novamente</button>
+              <button type="button" class="btn btn-outline" onclick="fecharArenaSnake(false, true)">Ver Ranking da Turma</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL MINIJOGO DO AVATAR (ABERTO APENAS AO CLICAR NO AVATAR DE 30s) -->
+  <div id="modalJogoAvatar" class="modal-backdrop">
+    <div id="gameModalBox" class="modal-box game-modal-box">
+      <div class="game-hero-header">
+        <div class="game-hero-top">
+          <span class="game-badge-pill">✦ Desafio do Atelier</span>
+          <button type="button" class="game-close-btn" onclick="fecharJogoDoAvatar()">Fechar</button>
+        </div>
+        <div class="game-stage-row">
+          <div id="gameAvatarStage" class="game-avatar-stage"></div>
+          <div class="game-hud-grid">
+            <div class="game-hud-card">
+              <div class="game-hud-label">Pontos</div>
+              <div id="gameScoreVal" class="game-hud-val">0</div>
+            </div>
+            <div class="game-hud-card">
+              <div class="game-hud-label">Combo</div>
+              <div id="gameComboVal" class="game-hud-val">x1</div>
+            </div>
+            <div class="game-hud-card">
+              <div class="game-hud-label">Vidas</div>
+              <div id="gameLivesVal" class="game-hud-val">❤️❤️❤️</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="game-timer-track"><div id="gameTimerFill" class="game-timer-fill"></div></div>
+      <div id="gameBodyContent" class="game-body"></div>
+    </div>
+  </div>
+
+  <!-- PERSONAGEM ARTICULADO ESPIANDO DOS CANTOS A CADA 30s -->
+  <div id="avatarPeekStage" class="avatar-peek-stage corner-br" role="button" tabindex="0" title="Clique no seu avatar para jogar!" onclick="aoClicarNoAvatarEspiao()" onmouseenter="pausarOcultarEspiada()" onmouseleave="retomarOcultarEspiada()">
+    <div class="avatar-peek-character">
+      <div id="avatarPeekPortrait" style="width:100%;height:100%;"></div>
+    </div>
+    <span class="avatar-peek-play-pill"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg> Jogar</span>
+  </div>
+
+  <!-- MODAL MINHA CONTA DOCENTE (PLANO, COTA DE IA & SENHA INDIVIDUAL) -->
+  <div id="modalContaProfessor" class="modal-backdrop" onclick="if(event.target===this) fecharModalContaProfessor()">
+    <div class="modal-box" style="max-width:470px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="font-size:17px; color:var(--accent-editorial);">Minha Conta Docente</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="fecharModalContaProfessor()">Fechar</button>
+      </div>
+      <div id="contaProfResumoWrap" class="conta-quota-box"></div>
+      <div style="border-top:1px solid var(--border); padding-top:12px;">
+        <strong style="font-size:13.5px; display:block; margin-bottom:8px;">Definir ou alterar senha individual</strong>
+        <p style="font-size:12px; color:var(--ink-secondary); margin-bottom:10px;">
+          Defina uma senha pessoal para entrar com e-mail e senha sem depender da senha padrão compartilhada.
+        </p>
+        <div class="field" id="campoSenhaAtualProfWrap">
+          <label for="profSenhaAtual">Senha atual</label>
+          <input type="password" id="profSenhaAtual" autocomplete="current-password" placeholder="Sua senha atual (ou senha inicial)">
+        </div>
+        <div class="field">
+          <label for="profNovaSenha">Nova senha (mín. 6 caracteres) *</label>
+          <input type="password" id="profNovaSenha" autocomplete="new-password" placeholder="Digite a nova senha">
+        </div>
+        <div class="field">
+          <label for="profNovaSenhaConf">Confirmar nova senha *</label>
+          <input type="password" id="profNovaSenhaConf" autocomplete="new-password" placeholder="Repita a nova senha">
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="fecharModalContaProfessor()">Cancelar</button>
+          <button type="button" class="btn btn-success btn-sm" onclick="alterarSenhaProfessorUI()">Salvar Nova Senha</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL TERMOS DE USO & LGPD -->
+  <div id="modalTermosUso" class="modal-backdrop" onclick="if(event.target===this) fecharModalTermosUso()">
+    <div class="modal-box" style="max-width:560px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="font-size:17px; color:var(--accent-editorial);">Termos de Uso &amp; LGPD — Emendare</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="fecharModalTermosUso()">Fechar</button>
+      </div>
+      <div style="font-size:13px; line-height:1.65; color:var(--ink-primary); display:flex; flex-direction:column; gap:10px;">
+        <p><strong>1. Finalidade educacional:</strong> O Emendare é uma plataforma de apoio pedagógico para envio e correção de redações, atividades dirigidas e provas objetivas em ambiente escolar ou de preparação.</p>
+        <p><strong>2. Tratamento de dados (LGPD — Lei nº 13.709/2018):</strong> Coletamos apenas nome, e-mail, turma e produções acadêmicas estritamente necessários para a atividade docente. Os dados de cada professor são isolados e não são comercializados nem compartilhados com terceiros.</p>
+        <p><strong>3. Integridade acadêmica e Modo Prova:</strong> Durante provas objetivas em tela cheia, eventos de saída de aba ou janela podem ser registrados exclusivamente para fins de avaliação pedagógica pelo professor responsável.</p>
+        <p><strong>4. Inteligência Artificial assistiva:</strong> O parecer técnico e o gerador de atividades atuam como apoio didático sob revisão e autonomia do docente.</p>
+        <p><strong>5. Contato e exclusão de dados:</strong> Solicitações de suporte ou exclusão de dados podem ser enviadas para <strong>leo.schneider.los@gmail.com</strong>.</p>
+      </div>
+      <div style="display:flex; justify-content:flex-end; margin-top:14px;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="fecharModalTermosUso()">Entendi</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const IS_GAS = typeof google !== 'undefined' && google.script && google.script.run;
     const API_URL = 'https://script.google.com/macros/s/AKfycbzFKszlCj1dmXbZeY6ypmqt7qUumibwYnnaa3GMfVzshv9Bu2T27IQokAyFfD7c8T2s/exec';
@@ -3837,7 +4288,7 @@
       professorEmail: sessionStorage.getItem('redacao_prof_email') || '',
       userFoto: sessionStorage.getItem('redacao_user_foto') || '',
       googleLinked: sessionStorage.getItem('redacao_google_linked') === '1',
-      usuario: null, turmas: [], propostas: [], redacoes: [], alunos: [], atividades: [], entregasAtividades: [], provas: [], entregasProvas: [],
+      usuario: null, contaProfessor: null, turmas: [], propostas: [], redacoes: [], alunos: [], atividades: [], entregasAtividades: [], provas: [], entregasProvas: [],
       notaCorteRecuperacao: 6.0, recuperacaoOrigemId: '', turmaSelecionada: 'TODAS',
       tipoEnvio: 'digitada', fotoBase64Upload: '', redacaoAtualId: null, iaReveladaSessao: false,
       zoom: 1, rotacao: 0, ferramenta: null, anotacoes: [], desenhando: false, tracoAtual: null, cacheImagens: {}
@@ -4401,7 +4852,7 @@
             </div>
           </div>
           <div class="cas-tabs">
-            ${abas.map(a => `<button type="button" class="cas-tab-btn ${casAbaAtiva === a.id ? 'active' : ''}" onclick="trocarAbaCAS('${a.id}')">${a.label}</button>`).join('')}
+            ${abas.map(a => `<button type="button" class="cas-tab-btn ${casAbaAtiva === a.id ? 'active' : ''}" onclick="trocarAbaCAS('${escapeJsStr(a.id)}')">${a.label}</button>`).join('')}
           </div>
           <div class="cas-panel">${painelHtml}</div>
         </div>
@@ -4412,11 +4863,7 @@
         if (el) el.innerHTML = studioHtml;
       });
 
-      const miniPill = document.getElementById('alunoMiniAvatarPill');
-      if (miniPill && state.usuario) {
-        const cfgSalvo = obterAvatarAlunoSalvo(state.usuario.email, state.usuario) || avatarConfigAtual;
-        miniPill.innerHTML = gerarSvgAvatar(cfgSalvo);
-      }
+
       atualizarAssinaturaEditorAluno();
     }
 
@@ -4834,8 +5281,8 @@
 
       return `
         <div class="avatar-signature-box ${classeGesto}" style="margin-top:12px; padding-top:10px; justify-content:flex-end; gap:10px;">
-          <button type="button" class="btn ${gestoAtivo === 'joinha' ? 'btn-danger' : 'btn-outline'} btn-sm" onclick="acionarGestoPosCorrecao('${escapeHtml(r.id)}', 'joinha', { aluno_nome: '${escapeHtml(nome)}', aluno_email: '${escapeHtml(email)}' })">Joinha 👍</button>
-          <button type="button" class="btn ${gestoAtivo === 'amem' ? 'btn-danger' : 'btn-outline'} btn-sm" onclick="acionarGestoPosCorrecao('${escapeHtml(r.id)}', 'amem', { aluno_nome: '${escapeHtml(nome)}', aluno_email: '${escapeHtml(email)}' })">Amém 🙏</button>
+          <button type="button" class="btn ${gestoAtivo === 'joinha' ? 'btn-danger' : 'btn-outline'} btn-sm" onclick="acionarGestoPosCorrecao('${escapeJsStr(r.id)}', 'joinha', { aluno_nome: '${escapeJsStr(nome)}', aluno_email: '${escapeJsStr(email)}' })">Joinha 👍</button>
+          <button type="button" class="btn ${gestoAtivo === 'amem' ? 'btn-danger' : 'btn-outline'} btn-sm" onclick="acionarGestoPosCorrecao('${escapeJsStr(r.id)}', 'amem', { aluno_nome: '${escapeJsStr(nome)}', aluno_email: '${escapeJsStr(email)}' })">Amém 🙏</button>
           <div class="avatar-signature-badge" aria-hidden="true">${gerarSvgAvatar(retratoCfg)}</div>
         </div>
       `;
@@ -5432,7 +5879,27 @@
         return json;
       }
 
-      const resp = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, redirect: 'follow', body: JSON.stringify(payload) });
+      const acoesIA = ['gerarParecerIA', 'avaliarComIA', 'gerarAtividadeIA', 'gerarProvaIA'];
+      const timeoutMs = acoesIA.includes(action) ? 65000 : 30000;
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timerId = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+      let resp;
+      try {
+        resp = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          redirect: 'follow',
+          body: JSON.stringify(payload),
+          signal: controller ? controller.signal : undefined
+        });
+      } catch (fetchErr) {
+        if (fetchErr && fetchErr.name === 'AbortError') {
+          throw new Error('A conexão demorou demais para responder. Verifique sua internet e tente novamente.');
+        }
+        throw fetchErr;
+      } finally {
+        if (timerId) clearTimeout(timerId);
+      }
       const text = await resp.text();
       let json;
       try { json = JSON.parse(text); } catch (e) { throw new Error('A API não respondeu em JSON. Confira a implantação do Code.gs.'); }
@@ -5519,6 +5986,9 @@
     }
 
     async function finalizarCadastroGoogle() {
+      if (!document.getElementById('googleAceiteLgpd')?.checked) {
+        return mostrarToast('Confirme os Termos de Uso e a Política de Privacidade (LGPD) para concluir o cadastro.', 'error');
+      }
       const nome = document.getElementById('googleNomeAluno').value.trim(), codigo_turma = document.getElementById('googleCodigoTurma').value.trim();
       mostrarLoading(true);
       try {
@@ -5557,6 +6027,9 @@
     }
 
     async function registrarAluno() {
+      if (!document.getElementById('cadAceiteLgpd')?.checked) {
+        return mostrarToast('Confirme a leitura dos Termos de Uso e da Política de Privacidade (LGPD) para criar sua conta.', 'error');
+      }
       const payload = { nome: document.getElementById('cadNome').value.trim(), email: document.getElementById('cadEmail').value.trim(), codigo_turma: document.getElementById('cadCodigoTurma').value.trim(), senha: document.getElementById('cadSenha').value, avatar_config: JSON.stringify(avatarConfigAtual) };
       mostrarLoading(true);
       try {
@@ -5578,7 +6051,11 @@
         const res = await chamarAPI('loginProfessor', { senha, email });
         salvarSessaoLocal(res.token, 'professor', res.professorEmail || email, '', false);
         ativarSessaoProfessor(); await carregarPainelProfessor();
-        mostrarToast('Acesso do corretor liberado!', 'success');
+        if (res.precisaDefinirSenhaIndividual) {
+          mostrarToast('Acesso liberado! Recomendamos definir uma senha pessoal em "Minha Conta".', '');
+        } else {
+          mostrarToast('Acesso do corretor liberado!', 'success');
+        }
       } catch (err) { mostrarToast(err.message, 'error'); }
       finally { mostrarLoading(false); }
     }
@@ -5591,10 +6068,25 @@
       sessionStorage.setItem('redacao_google_linked', state.googleLinked ? '1' : '0');
     }
 
+    function limparCacheSensivelLocal() {
+      const chaves = [
+        'emendare_provas_v1', 'emendare_entregas_provas_v1',
+        'emendare_atividades_v1', 'emendare_entregas_ativ_v1',
+        'emendare_arena_ranking_v1', 'emendare_arena_cfg_v1',
+        'emendare_gestos_pos_correcao'
+      ];
+      chaves.forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+      try { sessionStorage.removeItem('emendare_prova_em_andamento_v1'); } catch (e) {}
+      state.turmas = []; state.propostas = []; state.redacoes = []; state.alunos = [];
+      state.atividades = []; state.entregasAtividades = []; state.provas = []; state.entregasProvas = [];
+      state.contaProfessor = null;
+    }
+
     function limparSessaoLocal() {
       state.token = ''; state.role = ''; state.professorEmail = ''; state.userFoto = ''; state.googleLinked = false; state.usuario = null;
       sessionStorage.removeItem('redacao_token'); sessionStorage.removeItem('redacao_role');
       sessionStorage.removeItem('redacao_prof_email'); sessionStorage.removeItem('redacao_user_foto'); sessionStorage.removeItem('redacao_google_linked');
+      limparCacheSensivelLocal();
     }
 
     function fazerLogout() {
@@ -5602,6 +6094,7 @@
       limparSessaoLocal(); renderizarAvatarTopo();
       document.getElementById('topbar').classList.remove('visible');
       document.getElementById('navProfessor').style.display = 'none';
+      const btnContaA = document.getElementById('btnContaProfessor'); if (btnContaA) btnContaA.style.display = 'none';
       document.getElementById('loginSenhaProf').value = ''; document.getElementById('loginSenhaAluno').value = '';
       recolherLoginParaCirculo(); navegar('login'); inicializarBotaoGoogle(); armarAutoplayMusicaLogin();
     }
@@ -5610,6 +6103,7 @@
       pausarMusicaClassica(true);
       document.getElementById('topbar').classList.add('visible');
       document.getElementById('navProfessor').style.display = 'none';
+      const btnContaA = document.getElementById('btnContaProfessor'); if (btnContaA) btnContaA.style.display = 'none';
       document.getElementById('topUserLabel').textContent = `${state.usuario.nome} • ${state.usuario.turma_nome}`;
       if (state.usuario && state.usuario.foto) state.userFoto = state.usuario.foto;
       if (state.usuario && state.usuario.googleLinked) state.googleLinked = true;
@@ -5623,6 +6117,7 @@
       pausarMusicaClassica(true);
       document.getElementById('topbar').classList.add('visible');
       document.getElementById('navProfessor').style.display = 'flex';
+      const btnContaP = document.getElementById('btnContaProfessor'); if (btnContaP) btnContaP.style.display = 'inline-flex';
       document.getElementById('topUserLabel').textContent = state.professorEmail ? `Professor (${state.professorEmail})` : 'Professor Corretor';
       renderizarAvatarTopo(); navegar('lista');
     }
@@ -5694,7 +6189,7 @@
 
     function atualizarDescPropostaAluno() {
       const p = state.propostas.find(x => x.id === document.getElementById('alunoProposta').value);
-      document.getElementById('alunoPropostaDesc').textContent = p ? `${p.descricao || ''} • Critério D: ${p.criterio_d_label}` : '';
+      document.getElementById('alunoPropostaDesc').textContent = p ? `${p.descricao || ''} • Critério D: ${p.criterio_d_label}` : ''; restaurarRascunhoRedacao();
     }
 
     function selecionarTipoEnvio(tipo) {
@@ -5705,10 +6200,61 @@
       document.getElementById('boxManuscrita').style.display = tipo === 'manuscrita' ? 'flex' : 'none';
     }
 
-    function atualizarContadores() {
+    let rascunhoRedacaoTimer = null;
+    function obterChaveRascunhoRedacao() {
+      const em = String((state.usuario && state.usuario.email) || '').toLowerCase().trim();
+      const propId = document.getElementById('alunoProposta')?.value || 'geral';
+      return em ? ('emendare_rasc_' + em + '_' + propId) : '';
+    }
+    function agendarSalvarRascunhoRedacao() {
+      clearTimeout(rascunhoRedacaoTimer);
+      rascunhoRedacaoTimer = setTimeout(() => {
+        const key = obterChaveRascunhoRedacao();
+        if (!key) return;
+        const titulo = document.getElementById('alunoTitulo')?.value || '';
+        const texto = document.getElementById('alunoTexto')?.value || '';
+        const tag = document.getElementById('draftStatusAluno');
+        if (!texto.trim() && !titulo.trim()) {
+          try { localStorage.removeItem(key); } catch (e) {}
+          if (tag) tag.textContent = '';
+          return;
+        }
+        try {
+          localStorage.setItem(key, JSON.stringify({ titulo, texto, salvoEm: Date.now() }));
+          if (tag) tag.textContent = '✓ Rascunho salvo';
+        } catch (e) {}
+      }, 900);
+    }
+    function restaurarRascunhoRedacao() {
+      if (state.recuperacaoOrigemId) return;
+      const key = obterChaveRascunhoRedacao();
+      const tag = document.getElementById('draftStatusAluno');
+      if (!key) return;
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) { if (tag) tag.textContent = ''; return; }
+        const data = JSON.parse(raw);
+        const curTxt = document.getElementById('alunoTexto')?.value || '';
+        if (!curTxt.trim() && data && (data.texto || data.titulo)) {
+          if (data.titulo) document.getElementById('alunoTitulo').value = data.titulo;
+          if (data.texto) document.getElementById('alunoTexto').value = data.texto;
+          atualizarContadores(true);
+          if (tag) tag.textContent = '✓ Rascunho restaurado';
+        }
+      } catch (e) {}
+    }
+    function limparRascunhoRedacaoAtual() {
+      const key = obterChaveRascunhoRedacao();
+      if (key) { try { localStorage.removeItem(key); } catch (e) {} }
+      const tag = document.getElementById('draftStatusAluno');
+      if (tag) tag.textContent = '';
+    }
+
+    function atualizarContadores(semSalvar = false) {
       const txt = document.getElementById('alunoTexto').value.trim();
       document.getElementById('contPalavras').textContent = (txt ? txt.split(/\s+/).length : 0) + ' palavras';
       document.getElementById('contLinhas').textContent = '~' + (txt ? Math.ceil(txt.length / 72) : 0) + ' linhas estimadas';
+      if (!semSalvar) agendarSalvarRascunhoRedacao();
     }
 
     function processarFotoUpload(event) {
@@ -5739,7 +6285,7 @@
       mostrarLoading(true);
       try {
         await chamarAPI('enviarRedacao', { token: state.token, payload: { proposta_id, titulo_redacao, tipo_envio: state.tipoEnvio, redacao_origem_id: state.recuperacaoOrigemId || '', texto: state.tipoEnvio === 'digitada' ? texto : '', imagem_base64: state.tipoEnvio === 'manuscrita' ? state.fotoBase64Upload : '' } });
-        cancelarModoRecuperacao(); document.getElementById('inputFoto').value = ''; document.getElementById('previewFoto').style.display = 'none'; state.fotoBase64Upload = '';
+        limparRascunhoRedacaoAtual(); cancelarModoRecuperacao(); document.getElementById('inputFoto').value = ''; document.getElementById('previewFoto').style.display = 'none'; state.fotoBase64Upload = '';
         await carregarPainelAluno(); trocarSubAbaAluno('notas');
         mostrarToast('Redação enviada e salva com sucesso!', 'success'); verificarENotificarDesbloqueioArena();
       } catch (err) { mostrarToast('Erro ao enviar: ' + err.message, 'error'); }
@@ -5768,8 +6314,8 @@
               ${r.observacoes ? `<div style="margin-top:8px; background:#fff; border:1px solid var(--border); padding:10px; border-radius:8px; font-size:13px;"><strong>Observações do corretor:</strong><br>${escapeHtml(r.observacoes).replace(/\n/g,'<br>')}</div>` : ''}
               ${r.tipo_envio !== 'manuscrita' ? montarAssinaturaAvatarTextoHtml(r.aluno_email || (state.usuario && state.usuario.email), r.aluno_nome || (state.usuario && state.usuario.nome), state.usuario) : ''}
               <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
-                <button class="btn btn-outline btn-sm" onclick="abrirEspelho('${r.id}')">Ver Espelho da Redação</button>
-                ${podeRecuperar ? `<button class="btn btn-primary btn-sm" onclick="iniciarRecuperacao('${r.id}')">Enviar Recuperação (Maior Nota)</button>` : ''}
+                <button class="btn btn-outline btn-sm" onclick="abrirEspelho('${escapeJsStr(r.id)}')">Ver Espelho da Redação</button>
+                ${podeRecuperar ? `<button class="btn btn-primary btn-sm" onclick="iniciarRecuperacao('${escapeJsStr(r.id)}')">Enviar Recuperação (Maior Nota)</button>` : ''}
               </div>
               ${montarBlocoAgradecimentoAluno(r)}
             ` : (r.tipo_envio !== 'manuscrita' ? montarAssinaturaAvatarTextoHtml(r.aluno_email || (state.usuario && state.usuario.email), r.aluno_nome || (state.usuario && state.usuario.nome), state.usuario) : '')}
@@ -5787,7 +6333,7 @@
       let corpo = '';
       if (r.tipo_envio === 'manuscrita' && r.imagem_file_id) {
         const src = await carregarImagemSegura(r.imagem_file_id, r.imagem_url);
-        corpo = `<img src="${src}" style="max-width:100%; border:1px solid var(--border); border-radius:8px;">`;
+        corpo = `<img src="${src}" alt="Folha manuscrita da redação" style="max-width:100%; border:1px solid var(--border); border-radius:8px;">`;
       } else {
         const assinaturaHtml = montarAssinaturaAvatarTextoHtml(r.aluno_email || (state.usuario && state.usuario.email), r.aluno_nome || (state.usuario && state.usuario.nome), state.usuario);
         corpo = `<div style="background:#fffdf7; color:#1e293b; border:1px solid #d6d3d1; padding:16px; border-radius:8px; white-space:pre-wrap; line-height:1.6; font-family:Georgia,serif;">${r.titulo_redacao ? `<h4 style="text-align:center; margin-bottom:10px;">${escapeHtml(r.titulo_redacao)}</h4>` : ''}${escapeHtml(r.texto)}${assinaturaHtml}</div>`;
@@ -5801,6 +6347,7 @@
       try {
         const res = await chamarAPI('obterPainelProfessor', { token: state.token });
         state.professorEmail = res.professorEmail || state.professorEmail;
+        state.contaProfessor = res.contaProfessor || null;
         if (res.foto) { state.userFoto = res.foto; state.googleLinked = Boolean(res.googleLinked); }
         state.turmas = res.turmas || []; state.propostas = res.propostas || []; state.redacoes = res.redacoes || []; state.alunos = res.alunos || [];
         if (!state.turmas.some(t => t.id === state.turmaSelecionada)) state.turmaSelecionada = 'TODAS';
@@ -5815,7 +6362,7 @@
       let html = `<button class="turma-pill ${state.turmaSelecionada === 'TODAS' ? 'active' : ''}" onclick="selecionarTurma('TODAS')">Minhas Turmas <span class="pill-count">${totalPend} pend.</span></button>`;
       state.turmas.forEach(t => {
         const pend = state.redacoes.filter(r => r.turma_id === t.id && r.status !== 'corrigida').length;
-        html += `<button class="turma-pill ${state.turmaSelecionada === t.id ? 'active' : ''}" onclick="selecionarTurma('${t.id}')">${escapeHtml(t.nome)} ${t.escola ? `<small style="opacity:0.75;">(${escapeHtml(t.escola)})</small>` : ''} <span class="pill-count">${pend} pend.</span></button>`;
+        html += `<button class="turma-pill ${state.turmaSelecionada === t.id ? 'active' : ''}" onclick="selecionarTurma('${escapeJsStr(t.id)}')">${escapeHtml(t.nome)} ${t.escola ? `<small style="opacity:0.75;">(${escapeHtml(t.escola)})</small>` : ''} <span class="pill-count">${pend} pend.</span></button>`;
       });
       box.innerHTML = html;
     }
@@ -5863,8 +6410,8 @@
             <td>${r.tipo_envio === 'manuscrita' ? 'Manuscrita' : 'Digitada'}</td>
             <td><span class="badge ${r.status === 'corrigida' ? 'badge-corrigida' : 'badge-pendente'}">${r.status === 'corrigida' ? 'Corrigida' : 'Pendente'}</span>${obterGestosPosCorrecao()[String(r.id)] ? `<br><span class="badge badge-rec" style="margin-top:4px;">${obterGestosPosCorrecao()[String(r.id)].gesto === 'amem' ? 'Amém 🙏' : 'Joinha 👍'}</span>` : ''}</td>
             <td><strong>${r.status === 'corrigida' ? formatarNota(r.nota_total) : '—'}</strong></td>
-            <td>${!ehRec ? `<button class="btn ${recOn ? 'btn-success' : 'btn-outline'} btn-sm" onclick="toggleRecuperacao('${r.id}', ${!recOn})">${recOn ? 'Liberada' : 'Liberar'}</button>` : '<span style="font-size:11px; color:var(--ink-muted);">Versão rec.</span>'}</td>
-            <td><button class="btn btn-danger btn-sm" onclick="abrirCorrecao('${r.id}')">${r.status === 'corrigida' ? 'Revisar' : 'Corrigir'}</button></td>
+            <td>${!ehRec ? `<button class="btn ${recOn ? 'btn-success' : 'btn-outline'} btn-sm" onclick="toggleRecuperacao('${escapeJsStr(r.id)}', ${!recOn})">${recOn ? 'Liberada' : 'Liberar'}</button>` : '<span style="font-size:11px; color:var(--ink-muted);">Versão rec.</span>'}</td>
+            <td><button class="btn btn-danger btn-sm" onclick="abrirCorrecao('${escapeJsStr(r.id)}')">${r.status === 'corrigida' ? 'Revisar' : 'Corrigir'}</button></td>
           </tr>
         `;
       }).join('');
@@ -5969,7 +6516,7 @@
       if (r.aluno_foto) { av.src = r.aluno_foto; av.onerror = () => { av.style.display = 'none'; }; av.style.display = 'block'; }
       else { av.style.display = 'none'; av.removeAttribute('src'); }
 
-      document.getElementById('corrPropostaRadios').innerHTML = state.propostas.map(p => `<label style="display:flex; align-items:center; gap:5px; font-weight:600;"><input type="radio" name="corrProposta" value="${p.id}" ${p.id === r.proposta_id ? 'checked' : ''} onchange="trocarPropCorrecao('${p.id}')"> Prop. ${p.numero}</label>`).join('');
+      document.getElementById('corrPropostaRadios').innerHTML = state.propostas.map(p => `<label style="display:flex; align-items:center; gap:5px; font-weight:600;"><input type="radio" name="corrProposta" value="${p.id}" ${p.id === r.proposta_id ? 'checked' : ''} onchange="trocarPropCorrecao('${escapeJsStr(p.id)}')"> Prop. ${p.numero}</label>`).join('');
       document.getElementById('selectCriterioD').value = r.criterio_d_label || 'Argumentação';
       document.getElementById('corrObservacoes').value = r.observacoes || '';
       const obsParent = document.getElementById('corrObservacoes')?.parentElement;
@@ -5993,7 +6540,7 @@
       if (r.tipo_envio === 'manuscrita' && (r.imagem_file_id || r.imagem_url)) {
         content.innerHTML = '<div style="padding:40px; color:#64748b;">Carregando folha manuscrita...</div>';
         const src = await carregarImagemSegura(r.imagem_file_id, r.imagem_url);
-        content.innerHTML = `<img id="imgFolha" class="manuscrita-img" src="${src}">`;
+        content.innerHTML = `<img id="imgFolha" class="manuscrita-img" alt="Folha manuscrita do estudante" src="${src}">`;
         document.getElementById('imgFolha').onload = redimensionarCanvas;
       } else {
         const nums = Array.from({ length: 30 }, (_, i) => String(i + 1).padStart(2, '0')).join('\n');
@@ -6045,9 +6592,24 @@
     }
     function inicializarCanvas() {
       const c = document.getElementById('drawCanvas');
-      const pos = (e) => { const rect = c.getBoundingClientRect(), cx = e.touches ? e.touches[0].clientX : e.clientX, cy = e.touches ? e.touches[0].clientY : e.clientY; return { x: (cx - rect.left) / rect.width, y: (cy - rect.top) / rect.height }; };
+      const pos = (e) => {
+        const rect = c.getBoundingClientRect(), cx = e.touches ? e.touches[0].clientX : e.clientX, cy = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: Math.round(((cx - rect.left) / rect.width) * 1000) / 1000,
+          y: Math.round(((cy - rect.top) / rect.height) * 1000) / 1000
+        };
+      };
       const start = (e) => { if (!state.ferramenta) return; e.preventDefault(); state.desenhando = true; state.tracoAtual = { color: state.ferramenta === 'yellow' ? 'rgba(250,204,21,0.42)' : 'rgba(220,38,38,0.88)', width: state.ferramenta === 'yellow' ? 16 : 3, points: [pos(e)] }; state.anotacoes.push(state.tracoAtual); };
-      const move = (e) => { if (!state.desenhando || !state.tracoAtual) return; e.preventDefault(); state.tracoAtual.points.push(pos(e)); redesenharAnotacoes(); };
+      const move = (e) => {
+        if (!state.desenhando || !state.tracoAtual) return;
+        e.preventDefault();
+        const pt = pos(e);
+        const pts = state.tracoAtual.points;
+        const prev = pts[pts.length - 1];
+        if (prev && Math.hypot(pt.x - prev.x, pt.y - prev.y) < 0.004) return;
+        pts.push(pt);
+        redesenharAnotacoes();
+      };
       const end = () => { state.desenhando = false; state.tracoAtual = null; };
       c.addEventListener('mousedown', start); c.addEventListener('mousemove', move); window.addEventListener('mouseup', end);
       c.addEventListener('touchstart', start, { passive: false }); c.addEventListener('touchmove', move, { passive: false }); window.addEventListener('touchend', end);
@@ -6079,7 +6641,7 @@
               <label>Minhas turmas com acesso a esta proposta</label>
               <div class="checkbox-turmas">
                 <label><input type="checkbox" ${todas ? 'checked' : ''} onchange="definirTurmaProposta(${idx}, 'TODAS', this.checked)"> <strong>Todas as minhas turmas</strong></label>
-                ${state.turmas.map(t => `<label><input type="checkbox" ${!todas && selecionadas.includes(t.id) ? 'checked' : ''} onchange="definirTurmaProposta(${idx}, '${t.id}', this.checked)"> ${escapeHtml(t.nome)}</label>`).join('')}
+                ${state.turmas.map(t => `<label><input type="checkbox" ${!todas && selecionadas.includes(t.id) ? 'checked' : ''} onchange="definirTurmaProposta(${idx}, '${escapeJsStr(t.id)}', this.checked)"> ${escapeHtml(t.nome)}</label>`).join('')}
               </div>
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -6141,7 +6703,7 @@
     function renderizarAlunosCadastrados() {
       const filtroTurma = document.getElementById('filtroAlunosTurma').value, lista = filtroTurma ? state.alunos.filter(a => a.turma_id === filtroTurma) : state.alunos, tbody = document.getElementById('tbodyAlunos');
       if (lista.length === 0) { tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--ink-muted); padding:18px;">Nenhum aluno cadastrado nesta turma ainda.</td></tr>'; return; }
-      tbody.innerHTML = lista.map(a => `<tr><td><div class="aluno-row-identity">${montarAvatarAlunoHtml(a.foto, a.nome)}<strong>${escapeHtml(a.nome)}</strong></div></td><td>${escapeHtml(a.email)}</td><td>${escapeHtml(a.turma_nome)}</td><td>${escapeHtml(a.data_cadastro || '')}</td><td><button class="btn btn-outline btn-sm" onclick="resetarSenhaAluno('${a.id}', '${escapeHtml(a.nome)}')">Redefinir Senha</button></td></tr>`).join('');
+      tbody.innerHTML = lista.map(a => `<tr><td><div class="aluno-row-identity">${montarAvatarAlunoHtml(a.foto, a.nome)}<strong>${escapeHtml(a.nome)}</strong></div></td><td>${escapeHtml(a.email)}</td><td>${escapeHtml(a.turma_nome)}</td><td>${escapeHtml(a.data_cadastro || '')}</td><td><button class="btn btn-outline btn-sm" onclick="resetarSenhaAluno('${escapeJsStr(a.id)}', '${escapeJsStr(a.nome)}')">Redefinir Senha</button></td></tr>`).join('');
     }
 
     async function resetarSenhaAluno(alunoId, nome) {
@@ -6194,7 +6756,7 @@
       const todas = ativProfTurmasSel.includes('TODAS') || ativProfTurmasSel.length === 0;
       box.innerHTML = `
         <label><input type="checkbox" ${todas ? 'checked' : ''} onchange="toggleTurmaCheckAtiv('TODAS', this.checked)"> <strong>Todas as minhas turmas</strong></label>
-        ${(state.turmas || []).map(t => `<label><input type="checkbox" ${!todas && ativProfTurmasSel.includes(t.id) ? 'checked' : ''} onchange="toggleTurmaCheckAtiv('${escapeHtml(t.id)}', this.checked)"> ${escapeHtml(t.nome)}</label>`).join('')}
+        ${(state.turmas || []).map(t => `<label><input type="checkbox" ${!todas && ativProfTurmasSel.includes(t.id) ? 'checked' : ''} onchange="toggleTurmaCheckAtiv('${escapeJsStr(t.id)}', this.checked)"> ${escapeHtml(t.nome)}</label>`).join('')}
       `;
     }
 
@@ -6242,8 +6804,10 @@
         ativBackendSincronizado = true;
         state.atividades = res.atividades || [];
         state.entregasAtividades = res.entregas || [];
-        salvarAtividadesLocal(state.atividades);
-        salvarEntregasAtivLocal(state.entregasAtividades);
+        if (state.role !== 'professor') {
+          salvarAtividadesLocal(state.atividades);
+          salvarEntregasAtivLocal(state.entregasAtividades);
+        }
       } catch (err) {
         ativBackendSincronizado = false;
         state.atividades = lerAtividadesLocal();
@@ -6701,9 +7265,9 @@
                 </div>
               </div>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button type="button" class="btn btn-primary btn-sm" onclick="abrirModalEntregasAtividade('${escapeHtml(a.id)}')">Ver Entregas (${entregas.length})</button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="alternarStatusAtividadeProf('${escapeHtml(a.id)}', ${!ativa})">${ativa ? 'Encerrar' : 'Reativar'}</button>
-                <button type="button" class="btn btn-danger btn-sm" onclick="excluirAtividadeProf('${escapeHtml(a.id)}')">Excluir</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="abrirModalEntregasAtividade('${escapeJsStr(a.id)}')">Ver Entregas (${entregas.length})</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="alternarStatusAtividadeProf('${escapeJsStr(a.id)}', ${!ativa})">${ativa ? 'Encerrar' : 'Reativar'}</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="excluirAtividadeProf('${escapeJsStr(a.id)}')">Excluir</button>
               </div>
             </div>
           </div>
@@ -6794,7 +7358,7 @@
               ${corpo}
               <div style="display:flex; gap:8px; margin-top:8px; align-items:center; flex-wrap:wrap;">
                 <input type="text" id="profFbAtiv_${idx}" value="${escapeHtml(ent.feedback_professor || '')}" placeholder="Devolutiva rápida do professor para o aluno..." style="flex:1; min-width:220px; font-size:12.5px; padding:7px 10px;">
-                <button type="button" class="btn btn-success btn-sm" onclick="salvarFeedbackEntregaAtiv('${escapeHtml(ent.id)}', ${idx}, '${escapeHtml(a.id)}')">Salvar Devolutiva</button>
+                <button type="button" class="btn btn-success btn-sm" onclick="salvarFeedbackEntregaAtiv('${escapeJsStr(ent.id)}', ${idx}, '${escapeJsStr(a.id)}')">Salvar Devolutiva</button>
               </div>
             </div>
           `;
@@ -6880,7 +7444,7 @@
                 ${entrega && entrega.feedback_professor ? `<div style="margin-top:8px; background:var(--bg-paper); border:1px solid var(--border); border-left:3px solid var(--forest); border-radius:8px; padding:8px 11px; font-size:12.5px;"><strong>Devolutiva do professor:</strong> ${escapeHtml(entrega.feedback_professor)}</div>` : ''}
               </div>
               <div>
-                <button type="button" class="btn ${entrega ? 'btn-outline' : 'btn-danger'} btn-sm" onclick="abrirAtividadeAluno('${escapeHtml(a.id)}')">${entrega ? 'Ver minha resposta' : 'Iniciar atividade'}</button>
+                <button type="button" class="btn ${entrega ? 'btn-outline' : 'btn-danger'} btn-sm" onclick="abrirAtividadeAluno('${escapeJsStr(a.id)}')">${entrega ? 'Ver minha resposta' : 'Iniciar atividade'}</button>
               </div>
             </div>
           </div>
@@ -7032,7 +7596,7 @@
           if (jaEnviou) {
             return `<span>${escapeHtml(s.texto)}</span>`;
           }
-          return `<span class="err-seg" id="errSeg_${sIdx}" onclick="clicarSegmentoCacaErros(${sIdx}, '${escapeHtml(s.erro_id || '')}')">${escapeHtml(s.texto)}</span>`;
+          return `<span class="err-seg" id="errSeg_${sIdx}" onclick="clicarSegmentoCacaErros(${sIdx}, '${escapeJsStr(s.erro_id || '')}')">${escapeHtml(s.texto)}</span>`;
         }).join('');
         return `<p>${inner}</p>`;
       }).join('');
@@ -8053,10 +8617,10 @@
       if (bar) {
         bar.innerHTML = `
           <span><strong>Controle da sala (${escapeHtml(foco.nome)}):</strong></span>
-          <button type="button" class="btn ${modoAtual === 'auto' ? 'btn-primary' : 'btn-outline'} btn-sm" onclick="definirModoArenaTurma('${escapeHtml(foco.id)}', 'auto')">Automático (pós-atividade)</button>
-          <button type="button" class="btn ${modoAtual === 'livre' ? 'btn-success' : 'btn-outline'} btn-sm" onclick="definirModoArenaTurma('${escapeHtml(foco.id)}', 'livre')">Liberar Agora</button>
-          <button type="button" class="btn ${modoAtual === 'pausada' ? 'btn-danger' : 'btn-outline'} btn-sm" onclick="definirModoArenaTurma('${escapeHtml(foco.id)}', 'pausada')">Pausar Arena</button>
-          <button type="button" class="btn btn-outline btn-sm" style="margin-left:auto;" onclick="zerarPlacarArenaTurma('${escapeHtml(foco.id)}', '${escapeHtml(foco.nome)}')">↺ Zerar Placar</button>
+          <button type="button" class="btn ${modoAtual === 'auto' ? 'btn-primary' : 'btn-outline'} btn-sm" onclick="definirModoArenaTurma('${escapeJsStr(foco.id)}', 'auto')">Automático (pós-atividade)</button>
+          <button type="button" class="btn ${modoAtual === 'livre' ? 'btn-success' : 'btn-outline'} btn-sm" onclick="definirModoArenaTurma('${escapeJsStr(foco.id)}', 'livre')">Liberar Agora</button>
+          <button type="button" class="btn ${modoAtual === 'pausada' ? 'btn-danger' : 'btn-outline'} btn-sm" onclick="definirModoArenaTurma('${escapeJsStr(foco.id)}', 'pausada')">Pausar Arena</button>
+          <button type="button" class="btn btn-outline btn-sm" style="margin-left:auto;" onclick="zerarPlacarArenaTurma('${escapeJsStr(foco.id)}', '${escapeJsStr(foco.nome)}')">↺ Zerar Placar</button>
         `;
       }
 
@@ -8315,7 +8879,7 @@
 
       clearInterval(arenaGame.syncTimer);
       sincronizarSalaArena();
-      arenaGame.syncTimer = setInterval(sincronizarSalaArena, 650);
+      arenaGame.syncTimer = setInterval(sincronizarSalaArena, 1600);
     }
 
     function fecharArenaSnake(silencioso = false, abrirRanking = false) {
@@ -9205,7 +9769,7 @@
       const todas = provaProfTurmasSel.includes('TODAS') || provaProfTurmasSel.length === 0;
       box.innerHTML = `
         <label><input type="checkbox" ${todas ? 'checked' : ''} onchange="toggleTurmaCheckProva('TODAS', this.checked)"> <strong>Todas as minhas turmas</strong></label>
-        ${(state.turmas || []).map(t => `<label><input type="checkbox" ${!todas && provaProfTurmasSel.includes(t.id) ? 'checked' : ''} onchange="toggleTurmaCheckProva('${escapeHtml(t.id)}', this.checked)"> ${escapeHtml(t.nome)}</label>`).join('')}
+        ${(state.turmas || []).map(t => `<label><input type="checkbox" ${!todas && provaProfTurmasSel.includes(t.id) ? 'checked' : ''} onchange="toggleTurmaCheckProva('${escapeJsStr(t.id)}', this.checked)"> ${escapeHtml(t.nome)}</label>`).join('')}
       `;
     }
 
@@ -9527,8 +10091,11 @@
         provaProfBackendOk = true;
         state.provas = res.provas || [];
         state.entregasProvas = res.entregas || [];
-        salvarProvasLocal(state.provas);
-        salvarEntregasProvasLocal(state.entregasProvas);
+        // Nunca grava provas do professor (que contêm gabarito e PIN) em localStorage em PCs compartilhados
+        if (state.role !== 'professor') {
+          salvarProvasLocal(state.provas);
+          salvarEntregasProvasLocal(state.entregasProvas);
+        }
       } catch (e) {
         provaProfBackendOk = false;
         state.provas = lerProvasLocal();
@@ -9604,11 +10171,11 @@
                 </div>
               </div>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button type="button" class="btn btn-primary btn-sm" onclick="abrirModalResultadosProva('${escapeHtml(pr.id)}')">Resultados (${entregas.length})</button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="alternarConfigProvaProf('${escapeHtml(pr.id)}', 'gabarito', ${!gabLib})">${gabLib ? 'Ocultar Gabarito' : 'Liberar Gabarito'}</button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="editarProvaProf('${escapeHtml(pr.id)}')">Editar</button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="alternarConfigProvaProf('${escapeHtml(pr.id)}', 'ativa', ${!ativa})">${ativa ? 'Encerrar' : 'Reativar'}</button>
-                <button type="button" class="btn btn-danger btn-sm" onclick="alternarConfigProvaProf('${escapeHtml(pr.id)}', 'excluir', true)">Excluir</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="abrirModalResultadosProva('${escapeJsStr(pr.id)}')">Resultados (${entregas.length})</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="alternarConfigProvaProf('${escapeJsStr(pr.id)}', 'gabarito', ${!gabLib})">${gabLib ? 'Ocultar Gabarito' : 'Liberar Gabarito'}</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="editarProvaProf('${escapeJsStr(pr.id)}')">Editar</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="alternarConfigProvaProf('${escapeJsStr(pr.id)}', 'ativa', ${!ativa})">${ativa ? 'Encerrar' : 'Reativar'}</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="alternarConfigProvaProf('${escapeJsStr(pr.id)}', 'excluir', true)">Excluir</button>
               </div>
             </div>
           </div>
@@ -9701,8 +10268,8 @@
                       <td>${rotuloEncerramentoProva(e.encerrada_por)}</td>
                       <td>
                         <div style="display:flex; gap:5px; flex-wrap:wrap;">
-                          <button type="button" class="btn btn-outline btn-sm" onclick="abrirDetalheEntregaProva('${escapeHtml(e.id)}')">Detalhes</button>
-                          <button type="button" class="btn btn-danger btn-sm" onclick="reabrirTentativaProvaProf('${escapeHtml(e.id)}', '${escapeHtml(e.aluno_nome)}')">Reabrir</button>
+                          <button type="button" class="btn btn-outline btn-sm" onclick="abrirDetalheEntregaProva('${escapeJsStr(e.id)}')">Detalhes</button>
+                          <button type="button" class="btn btn-danger btn-sm" onclick="reabrirTentativaProvaProf('${escapeJsStr(e.id)}', '${escapeJsStr(e.aluno_nome)}')">Reabrir</button>
                         </div>
                       </td>
                     </tr>
@@ -9870,9 +10437,9 @@
               <div style="display:flex; flex-direction:column; gap:6px; align-items:flex-end;">
                 ${!entrega ? `
                   ${pr.tem_pin ? `<input type="text" id="pinProvaAluno_${escapeHtml(pr.id)}" placeholder="PIN da sala" style="width:130px; text-transform:uppercase; font-size:12.5px; padding:6px 9px;">` : ''}
-                  <button type="button" class="btn btn-danger btn-sm" onclick="solicitarInicioProvaAluno('${escapeHtml(pr.id)}')">▶ Iniciar Prova (Tela Cheia)</button>
+                  <button type="button" class="btn btn-danger btn-sm" onclick="solicitarInicioProvaAluno('${escapeJsStr(pr.id)}')">▶ Iniciar Prova (Tela Cheia)</button>
                 ` : (entrega.gabarito_liberado && Array.isArray(entrega.correcao) && entrega.correcao.length > 0
-                  ? `<button type="button" class="btn btn-outline btn-sm" onclick="abrirDetalheEntregaProva('${escapeHtml(entrega.id)}')">Ver Gabarito Comentado</button>`
+                  ? `<button type="button" class="btn btn-outline btn-sm" onclick="abrirDetalheEntregaProva('${escapeJsStr(entrega.id)}')">Ver Gabarito Comentado</button>`
                   : `<span style="font-size:11.5px; color:var(--ink-muted); font-weight:600;">Gabarito retido pelo professor</span>`
                 )}
               </div>
@@ -9915,6 +10482,7 @@
       try {
         const res = await chamarAPI('iniciarProva', { token: state.token, provaId, pin });
         provaCarregada = res.prova;
+        if (res.inicio_servidor_ms) provaCarregada.inicio_servidor_ms = Number(res.inicio_servidor_ms);
         provaProfBackendOk = true;
       } catch (err) {
         if (err.message && (err.message.includes('PIN') || err.message.includes('já realizou') || err.message.includes('disponível'))) {
@@ -9996,9 +10564,24 @@
       provaExec.questoesExibidas = qs;
       provaExec.respostas = {};
       provaExec.qIdx = 0;
-      provaExec.inicioMs = Date.now();
-      provaExec.tempoRestanteSeg = Number(prova.tempo_minutos || 0) * 60;
+      provaExec.inicioMs = Number(prova.inicio_servidor_ms) > 0 ? Number(prova.inicio_servidor_ms) : Date.now();
+      const limiteTotalSeg = Number(prova.tempo_minutos || 0) * 60;
+      const decorridoInicialSeg = Math.max(0, Math.floor((Date.now() - provaExec.inicioMs) / 1000));
+      provaExec.tempoRestanteSeg = limiteTotalSeg > 0 ? Math.max(5, limiteTotalSeg - decorridoInicialSeg) : 0;
       provaExec.violacoes = [];
+
+      // Restaura respostas marcadas nesta sessão caso a página tenha recarregado durante a prova
+      try {
+        const rawProg = sessionStorage.getItem('emendare_prova_em_andamento_v1');
+        const emAtual = String((state.usuario && state.usuario.email) || '').toLowerCase().trim();
+        if (rawProg) {
+          const prog = JSON.parse(rawProg);
+          if (prog && String(prog.prova_id) === String(prova.id) && prog.email === emAtual) {
+            if (prog.respostas && typeof prog.respostas === 'object') provaExec.respostas = prog.respostas;
+            if (Array.isArray(prog.violacoes)) provaExec.violacoes = prog.violacoes;
+          }
+        }
+      } catch (e) {}
       provaExec.ultimaViolacaoMs = 0;
       provaExec.aguardandoRetorno = false;
       provaExec.entrouFullscreen = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
@@ -10216,7 +10799,7 @@
             ${q.alternativas.map((alt, dispIdx) => {
               const sel = marcadaOrigIdx !== undefined && Number(marcadaOrigIdx) === Number(alt.origIdx);
               return `
-                <button type="button" class="exam-opt-choice ${sel ? 'selected' : ''}" onclick="selecionarRespostaProva('${escapeHtml(q.id)}', ${alt.origIdx})">
+                <button type="button" class="exam-opt-choice ${sel ? 'selected' : ''}" onclick="selecionarRespostaProva('${escapeJsStr(q.id)}', ${alt.origIdx})">
                   <span class="exam-opt-badge">${LETRAS_ALT[dispIdx] || (dispIdx + 1)}</span>
                   <span>${escapeHtml(alt.txt)}</span>
                 </button>
@@ -10241,9 +10824,27 @@
     function navegarQuestaoProva(delta) {
       irParaQuestaoProva(provaExec.qIdx + delta);
     }
+    function salvarProgressoProvaSessao() {
+      if (!provaExec.prova) return;
+      try {
+        const em = String((state.usuario && state.usuario.email) || '').toLowerCase().trim();
+        sessionStorage.setItem('emendare_prova_em_andamento_v1', JSON.stringify({
+          prova_id: String(provaExec.prova.id),
+          email: em,
+          respostas: provaExec.respostas,
+          violacoes: provaExec.violacoes,
+          inicioMs: provaExec.inicioMs
+        }));
+      } catch (e) {}
+    }
+    function limparProgressoProvaSessao() {
+      try { sessionStorage.removeItem('emendare_prova_em_andamento_v1'); } catch (e) {}
+    }
+
     function selecionarRespostaProva(qid, origIdx) {
       if (!provaExec.ativa || provaExec.finalizada) return;
       provaExec.respostas[qid] = origIdx;
+      salvarProgressoProvaSessao();
       renderizarQuestaoModoProva();
     }
 
@@ -10299,6 +10900,7 @@
       if (provaExec.enviando || provaExec.finalizada) return;
       provaExec.enviando = true;
       provaExec.finalizada = true;
+      limparProgressoProvaSessao();
       clearInterval(provaExec.timerId);
       encerrarListenersProva();
 
@@ -10392,6 +10994,98 @@
     /* UTILITÁRIOS */
     function formatarNota(n) { const num = Number(String(n ?? 0).replace(',', '.')); return isNaN(num) ? '0,0' : num.toFixed(1).replace('.', ','); }
     function escapeHtml(str) { return String(str ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+    function escapeJsStr(str) {
+      return String(str ?? '')
+        .replace(/\\/g, '\\\\')
+        .replace(/'/g, "\\'")
+        .replace(/"/g, '&quot;')
+        .replace(/\r/g, '')
+        .replace(/\n/g, '\\n')
+        .replace(/</g, '\\x3c')
+        .replace(/>/g, '\\x3e');
+    }
+
+    /* TERMOS DE USO, CONTA DOCENTE, SENHA INDIVIDUAL E RECUPERAÇÃO */
+    function abrirModalTermosUso() {
+      document.getElementById('modalTermosUso')?.classList.add('open');
+    }
+    function fecharModalTermosUso() {
+      document.getElementById('modalTermosUso')?.classList.remove('open');
+    }
+
+    function abrirModalContaProfessor() {
+      const box = document.getElementById('contaProfResumoWrap');
+      const c = state.contaProfessor || {};
+      const limite = Number(c.cota_ia_mes || 0);
+      const uso = Number(c.uso_ia_mes || 0);
+      const pct = limite > 0 ? Math.min(100, Math.round((uso / limite) * 100)) : 0;
+      const cotaTxt = (c.is_admin || limite === 0) ? `${uso} usos no mês (ilimitado)` : `${uso} / ${limite} usos de IA (${c.mes_ref_ia || 'mês atual'})`;
+      if (box) {
+        box.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+            <div>
+              <strong style="font-size:14px;">${escapeHtml(c.nome || state.professorEmail || 'Professor')}</strong>
+              <div style="font-size:12px; color:var(--ink-muted);">${escapeHtml(state.professorEmail || '')}</div>
+            </div>
+            <span class="badge badge-corrigida">Plano: ${escapeHtml(c.plano || 'Padrão')}</span>
+          </div>
+          ${c.ativo_ate ? `<div style="font-size:12px; color:var(--ink-secondary); margin-bottom:6px;">Válido até: <strong>${escapeHtml(c.ativo_ate)}</strong></div>` : ''}
+          <div style="font-size:12px; color:var(--ink-secondary); display:flex; justify-content:space-between;">
+            <span>Consumo de IA</span><strong>${escapeHtml(cotaTxt)}</strong>
+          </div>
+          ${(!c.is_admin && limite > 0) ? `<div class="ativ-progress-track" style="height:6px; margin-top:6px;"><div class="ativ-progress-fill" style="width:${pct}%;"></div></div>` : ''}
+          <div style="margin-top:8px; font-size:11.5px; color:${c.tem_senha_individual ? 'var(--forest)' : '#b45309'}; font-weight:700;">
+            ${c.tem_senha_individual ? '✓ Senha individual configurada' : '⚠ Ainda utilizando senha padrão compartilhada — defina sua senha pessoal abaixo'}
+          </div>
+        `;
+      }
+      const wrapAtual = document.getElementById('campoSenhaAtualProfWrap');
+      if (wrapAtual) wrapAtual.style.display = state.googleLinked ? 'none' : 'flex';
+      ['profSenhaAtual', 'profNovaSenha', 'profNovaSenhaConf'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      document.getElementById('modalContaProfessor')?.classList.add('open');
+    }
+
+    function fecharModalContaProfessor() {
+      document.getElementById('modalContaProfessor')?.classList.remove('open');
+    }
+
+    async function alterarSenhaProfessorUI() {
+      const senha_atual = document.getElementById('profSenhaAtual')?.value || '';
+      const nova_senha = document.getElementById('profNovaSenha')?.value || '';
+      const conf = document.getElementById('profNovaSenhaConf')?.value || '';
+      if (nova_senha.length < 6) return mostrarToast('A nova senha deve ter no mínimo 6 caracteres.', 'error');
+      if (nova_senha !== conf) return mostrarToast('A confirmação da nova senha não confere.', 'error');
+
+      mostrarLoading(true);
+      try {
+        const res = await chamarAPI('alterarSenhaProfessor', { token: state.token, payload: { senha_atual, nova_senha } });
+        if (state.contaProfessor) state.contaProfessor.tem_senha_individual = true;
+        fecharModalContaProfessor();
+        mostrarToast(res.message || 'Senha atualizada com sucesso!', 'success');
+      } catch (err) {
+        mostrarToast(err.message, 'error');
+      } finally {
+        mostrarLoading(false);
+      }
+    }
+
+    async function recuperarSenhaProfessorUI() {
+      const emailPrefill = document.getElementById('loginEmailProf')?.value.trim() || '';
+      const email = prompt('Informe o e-mail docente cadastrado para receber uma senha temporária:', emailPrefill);
+      if (!email || !email.trim()) return;
+      mostrarLoading(true);
+      try {
+        const res = await chamarAPI('recuperarSenhaProfessor', { email: email.trim() });
+        mostrarToast(res.message || 'Verifique seu e-mail para a senha temporária.', 'success');
+      } catch (err) {
+        mostrarToast(err.message, 'error');
+      } finally {
+        mostrarLoading(false);
+      }
+    }
     function mostrarLoading(ativo) { document.getElementById('loadingOverlay').classList.toggle('show', ativo); }
     let toastTimer;
     function mostrarToast(msg, tipo = '') {
@@ -10400,344 +11094,5 @@
       clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 4500);
     }
   </script>
-
-  <footer class="app-footer">
-    <button type="button" onclick="abrirModalAutor()">Sobre o Criador</button>
-    <span>•</span>
-    <a href="privacidade.html" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>
-    <span>•</span>
-    <button type="button" onclick="ativarDescansoTela()">Galeria em Tela Cheia</button>
-  </footer>
-  <!-- MODAL RESULTADOS & INTEGRIDADE DA PROVA (PROFESSOR) -->
-  <div id="modalResultadosProva" class="modal-backdrop">
-    <div class="modal-box" style="max-width:920px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
-        <h3 id="modalResProvaTitulo" style="font-size:17px;">Resultados da Prova</h3>
-        <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button type="button" id="btnExportarCsvProva" class="btn btn-outline btn-sm" onclick="exportarCsvProvaAtual()">Exportar CSV</button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('modalResultadosProva').classList.remove('open')">Fechar</button>
-        </div>
-      </div>
-      <div id="modalResProvaConteudo"></div>
-    </div>
-  </div>
-
-  <!-- MODAL GABARITO / DETALHE DA ENTREGA DE PROVA -->
-  <div id="modalGabaritoProva" class="modal-backdrop">
-    <div class="modal-box" style="max-width:780px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
-        <h3 id="modalGabProvaTitulo" style="font-size:17px;">Gabarito da Prova</h3>
-        <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('modalGabaritoProva').classList.remove('open')">Fechar</button>
-      </div>
-      <div id="modalGabProvaConteudo"></div>
-    </div>
-  </div>
-
-  <!-- MODO PROVA EM TELA CHEIA (ANTI-COLA COM ENCERRAMENTO AUTOMÁTICO) -->
-  <div id="modalModoProva" class="exam-fullscreen-overlay" role="dialog" aria-modal="true" aria-label="Modo Prova em Tela Cheia">
-    <div class="exam-topbar">
-      <div>
-        <div id="examTopTitulo" style="font-weight:800; font-size:14.5px;">Prova em Andamento</div>
-        <div id="examTopSub" style="font-size:11px; color:#94a3b8;">Modo Prova Seguro • Tela cheia obrigatória</div>
-      </div>
-      <div class="exam-topbar-pills">
-        <span id="examPillProgresso" class="exam-pill">0 / 0 respondidas</span>
-        <span id="examPillViolacoes" class="exam-pill">🛡️ Saídas: 0 / 2</span>
-        <span id="examPillTimer" class="exam-pill">⏱️ --:--</span>
-        <button type="button" id="btnExamFinalizarTop" class="btn btn-success btn-sm" onclick="confirmarEnvioProvaAluno()">Finalizar e Enviar</button>
-      </div>
-    </div>
-
-    <div class="exam-main-body">
-      <div class="exam-workspace">
-        <div id="examNavStrip" class="exam-nav-strip"></div>
-        <div id="examQuestionCard" class="exam-question-card"></div>
-        <div class="exam-footer-nav">
-          <button type="button" id="btnExamPrev" class="btn btn-outline" onclick="navegarQuestaoProva(-1)">← Anterior</button>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" id="btnExamNext" class="btn btn-primary" onclick="navegarQuestaoProva(1)">Próxima →</button>
-            <button type="button" id="btnExamFinishBottom" class="btn btn-success" onclick="confirmarEnvioProvaAluno()">Finalizar Prova</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ESCUDO DE AVISO / ENCERRAMENTO AUTOMÁTICO -->
-    <div id="examShieldOverlay" class="exam-shield-overlay">
-      <div id="examShieldCard" class="exam-shield-card"></div>
-    </div>
-  </div>
-
-  <!-- MODAL MINIMALISTA: INSPIRA-TEXTO (CÍRCULOS DE CONECTIVO & REPERTÓRIO + CHECKLIST) -->
-  <div id="modalInspiraAluno" class="modal-backdrop" onclick="if(event.target===this) fecharModalInspiraAluno()">
-    <div class="modal-box arena-hub-minimal-box">
-      <div class="arena-hub-top">
-        <div class="arena-hub-top-id">
-          <span class="trophy-circle-btn" style="pointer-events:none; width:30px; height:30px; color:var(--accent-editorial); border-color:var(--accent-border); background:var(--accent-soft);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z"/></svg></span>
-          <h3 style="font-size:17px; margin:0;">Inspira-Texto</h3>
-        </div>
-        <button type="button" class="arena-icon-mini-btn" onclick="fecharModalInspiraAluno()" title="Fechar" aria-label="Fechar">×</button>
-      </div>
-
-      <div class="arena-orbs-stage" style="padding:16px 8px 14px;">
-        <div class="play-orb-wrap">
-          <button type="button" id="orbSortearConectivo" class="play-orb play-orb-conectivo" onclick="sortearInspiracao('conectivo', this)" title="Sortear conectivo de coesão" aria-label="Sortear Conectivo">
-            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-          </button>
-          <span class="play-orb-caption">Conectivo</span>
-        </div>
-
-        <div class="play-orb-wrap">
-          <button type="button" id="orbSortearRepertorio" class="play-orb play-orb-repertorio" onclick="sortearInspiracao('repertorio', this)" title="Sortear repertório sociocultural" aria-label="Sortear Repertório">
-            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-          </button>
-          <span class="play-orb-caption">Repertório</span>
-        </div>
-      </div>
-
-      <div id="boxInspiracaoAluno" class="inspira-result-card">
-        <div class="inspira-result-head">
-          <strong style="font-size:12px; color:var(--accent-editorial);">Toque em um círculo acima</strong>
-        </div>
-        <p style="font-size:13px; line-height:1.5; color:var(--ink-secondary);">
-          Sorteie um conectivo ou uma referência literária e filosófica para destravar seu parágrafo.
-        </p>
-      </div>
-
-      <div style="border-top:1px solid var(--border); padding-top:12px;">
-        <div style="font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink-muted); margin-bottom:6px;">Checklist antes de enviar</div>
-        <div class="checklist-pre" style="font-size:12.5px;">
-          <label><input type="checkbox"> Atendi ao tema e ao gênero pedidos?</label>
-          <label><input type="checkbox"> Cada parágrafo tem ideia central e conectivo?</label>
-          <label><input type="checkbox"> Revisei pontuação, crase e concordância?</label>
-          <label><input type="checkbox"> Se for foto, a letra está nítida e bem iluminada?</label>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL MINIMALISTA: MINHAS CONQUISTAS -->
-  <div id="modalConquistasAluno" class="modal-backdrop" onclick="if(event.target===this) fecharModalConquistasAluno()">
-    <div class="modal-box" style="max-width:520px; padding:20px 22px;">
-      <div class="arena-hub-top" style="margin-bottom:10px;">
-        <div class="arena-hub-top-id">
-          <span class="trophy-circle-btn" style="pointer-events:none; width:30px; height:30px; color:var(--forest); border-color:rgba(31,111,74,0.35); background:rgba(31,111,74,0.1);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="m9 14-1.5 8 4.5-2.5L16.5 22 15 14"/></svg></span>
-          <h3 style="font-size:17px; margin:0;">Conquistas</h3>
-          <span id="conquistasContador" class="badge badge-corrigida">0 / 8</span>
-        </div>
-        <button type="button" class="arena-icon-mini-btn" onclick="fecharModalConquistasAluno()" title="Fechar" aria-label="Fechar">×</button>
-      </div>
-      <div class="ativ-progress-track" style="margin-top:0; height:6px;">
-        <div id="conquistasProgFill" class="ativ-progress-fill" style="width:0%;"></div>
-      </div>
-      <div id="gridConquistasAluno" class="conquistas-modal-grid"></div>
-    </div>
-  </div>
-
-  <!-- MODAL MINIMALISTA: TROFÉU / RANKING & JOGOS (ALUNO) -->
-  <div id="modalArenaHubAluno" class="modal-backdrop" onclick="if(event.target===this) fecharModalArenaHubAluno()">
-    <div class="modal-box arena-hub-minimal-box">
-      <div class="arena-hub-top">
-        <div class="arena-hub-top-id">
-          <span class="trophy-circle-btn" style="pointer-events:none; width:30px; height:30px; color:var(--accent-editorial); border-color:var(--accent-border); background:var(--accent-soft);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>
-          <h3 id="arenaAlunoTurmaNome" style="font-size:17px; margin:0;">Sua Turma</h3>
-        </div>
-        <div style="display:flex; gap:6px; align-items:center;">
-          <button type="button" id="btnRefreshArenaAluno" class="arena-icon-mini-btn" onclick="carregarRankingArena(false)" title="Atualizar ranking" aria-label="Atualizar ranking">↻</button>
-          <button type="button" class="arena-icon-mini-btn" onclick="fecharModalArenaHubAluno()" title="Fechar" aria-label="Fechar">×</button>
-        </div>
-      </div>
-
-      <!-- DOIS CÍRCULOS LÚDICOS E INTERATIVOS (ARENA & QUIZ) -->
-      <div class="arena-orbs-stage">
-        <div class="play-orb-wrap">
-          <button type="button" id="btnEntrarArenaAluno" class="play-orb play-orb-arena" onclick="acionarBotaoArenaAluno()" title="Arena multiplayer da turma" aria-label="Jogar Arena da turma">
-            <svg class="orb-svg-snake" width="38" height="38" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M9 28 C9 22, 16 22, 16 17 C16 12, 23 11, 27 14 C30 16.2, 30.5 21, 27.5 23.5" stroke="#ffffff" stroke-width="5.2" stroke-linecap="round"/>
-              <circle cx="29" cy="15.5" r="4.8" fill="#ffffff"/>
-              <circle cx="30.5" cy="14.6" r="1.25" fill="#12492f"/>
-              <path d="M33.5 16.2 L36.2 15.2 M33.5 16.2 L35.9 17.5" stroke="#fde68a" stroke-width="1.3" stroke-linecap="round"/>
-              <circle cx="11" cy="12" r="2.6" fill="#fde047"/>
-            </svg>
-            <span id="arenaOrbCornerBadge" class="orb-corner-badge dot-only" aria-hidden="true"></span>
-          </button>
-          <span class="play-orb-caption">Arena</span>
-        </div>
-
-        <div class="play-orb-wrap">
-          <button type="button" id="btnQuizOrbAluno" class="play-orb play-orb-quiz" onclick="abrirQuizDoHubAluno()" title="Desafio rápido de língua portuguesa" aria-label="Jogar Quiz rápido">
-            <svg class="orb-svg-spark" width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M20 6 L23.4 16.6 L34 20 L23.4 23.4 L20 34 L16.6 23.4 L6 20 L16.6 16.6 Z" fill="#ffffff"/>
-              <circle cx="30.5" cy="10" r="2.2" fill="#fde68a"/>
-              <circle cx="10.5" cy="29.5" r="1.7" fill="#fde68a" opacity="0.85"/>
-            </svg>
-          </button>
-          <span class="play-orb-caption">Quiz</span>
-        </div>
-      </div>
-
-      <div id="arenaAlunoStatusStrip"></div>
-
-      <div class="arena-seg-bar">
-        <div class="arena-seg-pill">
-          <button type="button" id="btnRankTabTurma" class="arena-seg-btn active" onclick="trocarAbaRankingAluno('turma')">Turma</button>
-          <button type="button" id="btnRankTabSalas" class="arena-seg-btn" onclick="trocarAbaRankingAluno('salas')">Salas</button>
-        </div>
-      </div>
-
-      <div id="arenaAlunoRankConteudo" class="table-wrap">
-        <p style="font-size:12.5px; color:var(--ink-muted); text-align:center;">Carregando...</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL MINIMALISTA: TROFÉU / CONTROLE DA ARENA & RANKING ENTRE SALAS (PROFESSOR) -->
-  <div id="modalArenaHubProf" class="modal-backdrop">
-    <div class="modal-box" style="max-width:740px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
-        <div style="display:flex; align-items:center; gap:9px; flex-wrap:wrap;">
-          <span class="trophy-circle-btn" style="pointer-events:none; width:32px; height:32px; color:var(--accent-editorial); border-color:var(--accent-border); background:var(--accent-soft);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>
-          <div>
-            <h3 style="font-size:17px; margin:0;">Arena do Laboratório &amp; Rankings</h3>
-            <span id="arenaProfOnlineTotalPill" class="arena-live-pill" style="margin-top:3px;"><span class="arena-live-dot"></span> 0 online nas salas</span>
-          </div>
-        </div>
-        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary btn-sm" onclick="entrarArenaComoProfessor()">▶ Entrar na Sala</button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="carregarRankingArena(false)" title="Atualizar">↻</button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="fecharModalArenaHubProf()">Fechar</button>
-        </div>
-      </div>
-
-      <div id="arenaProfModeBar" class="arena-mode-bar"></div>
-
-      <div class="arena-rank-tabs">
-        <div class="arena-rank-tab-group">
-          <button type="button" id="btnProfRankSalas" class="arena-rank-tab active" onclick="trocarAbaRankingProf('salas')">Comparativo entre Salas</button>
-          <button type="button" id="btnProfRankTurma" class="arena-rank-tab" onclick="trocarAbaRankingProf('turma')">Ranking da Turma Selecionada</button>
-        </div>
-        <span id="arenaProfSyncTag" style="font-size:11px; color:var(--ink-muted); font-weight:600;"></span>
-      </div>
-
-      <div id="arenaProfRankConteudo" class="table-wrap">
-        <p style="font-size:12.5px; color:var(--ink-muted);">Carregando rankings da Arena...</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL ARENA EMENDARE (SERPENTE.IO MULTIPLAYER DA TURMA) -->
-  <div id="modalArenaSnake" class="modal-backdrop arena-modal-backdrop">
-    <div class="modal-box arena-modal-shell">
-      <div class="arena-canvas-stage" id="arenaCanvasStage">
-        <canvas id="arenaSnakeCanvas"></canvas>
-
-        <div class="arena-hud-top-left">
-          <div class="arena-hud-pill">
-            <span class="arena-live-dot"></span>
-            <span id="arenaHudSalaNome">Sala da Turma</span>
-            <span style="opacity:0.5;">•</span>
-            <span id="arenaHudConnBadge">Conectando...</span>
-          </div>
-          <div id="arenaKillfeed" class="arena-killfeed"></div>
-        </div>
-
-        <div class="arena-hud-top-right">
-          <div class="arena-hud-actions">
-            <button type="button" class="game-close-btn" onclick="fecharArenaSnake()">Sair da Arena</button>
-          </div>
-          <div class="arena-live-board">
-            <div class="arena-live-board-title">
-              <span>Top da Sala Agora</span>
-              <span id="arenaHudOnlineNum">1 online</span>
-            </div>
-            <div id="arenaLiveBoardRows"></div>
-          </div>
-        </div>
-
-        <div class="arena-hud-bottom-left">
-          <div class="arena-stats-strip">
-            <div class="arena-stat-chip">Pontos<strong id="arenaHudScore">0</strong></div>
-            <div class="arena-stat-chip">Tamanho<strong id="arenaHudLen">14</strong></div>
-            <div class="arena-stat-chip">Eliminações<strong id="arenaHudKills">0</strong></div>
-            <div class="arena-stat-chip">Seu Recorde<strong id="arenaHudBest">0</strong></div>
-          </div>
-          <div class="arena-controls-hint">Mova o mouse (ou setas/WASD) para guiar • Segure clique ou Espaço para TURBO</div>
-        </div>
-
-        <button type="button" id="arenaTouchBoostBtn" class="arena-touch-boost"
-          ontouchstart="arenaSetBoost(true, event)" ontouchend="arenaSetBoost(false, event)"
-          onmousedown="arenaSetBoost(true, event)" onmouseup="arenaSetBoost(false, event)">⚡ TURBO</button>
-
-        <div id="arenaGameOverOverlay" class="arena-overlay-panel">
-          <div class="arena-gameover-card">
-            <span id="arenaGoBadge" class="badge badge-zero" style="margin-bottom:8px;">Fim da Rodada</span>
-            <h3 id="arenaGoTitle" style="font-size:22px; margin-bottom:4px; color:#ffffff;">Você foi eliminado!</h3>
-            <p id="arenaGoReason" style="font-size:13px; color:#cbd5e1;"></p>
-
-            <div class="arena-gameover-grid">
-              <div class="arena-gameover-kpi">
-                <span>Pontuação</span>
-                <strong id="arenaGoScore">0</strong>
-              </div>
-              <div class="arena-gameover-kpi">
-                <span>Eliminações</span>
-                <strong id="arenaGoKills">0</strong>
-              </div>
-              <div class="arena-gameover-kpi">
-                <span>Recorde</span>
-                <strong id="arenaGoBest">0</strong>
-              </div>
-            </div>
-
-            <p id="arenaGoSaveStatus" style="font-size:12px; color:#86efac; margin-bottom:14px;">Salvando pontuação no ranking da turma...</p>
-            <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-success" onclick="reiniciarPartidaArenaSnake()">↻ Jogar Novamente</button>
-              <button type="button" class="btn btn-outline" onclick="fecharArenaSnake(false, true)">Ver Ranking da Turma</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL MINIJOGO DO AVATAR (ABERTO APENAS AO CLICAR NO AVATAR DE 30s) -->
-  <div id="modalJogoAvatar" class="modal-backdrop">
-    <div id="gameModalBox" class="modal-box game-modal-box">
-      <div class="game-hero-header">
-        <div class="game-hero-top">
-          <span class="game-badge-pill">✦ Desafio do Atelier</span>
-          <button type="button" class="game-close-btn" onclick="fecharJogoDoAvatar()">Fechar</button>
-        </div>
-        <div class="game-stage-row">
-          <div id="gameAvatarStage" class="game-avatar-stage"></div>
-          <div class="game-hud-grid">
-            <div class="game-hud-card">
-              <div class="game-hud-label">Pontos</div>
-              <div id="gameScoreVal" class="game-hud-val">0</div>
-            </div>
-            <div class="game-hud-card">
-              <div class="game-hud-label">Combo</div>
-              <div id="gameComboVal" class="game-hud-val">x1</div>
-            </div>
-            <div class="game-hud-card">
-              <div class="game-hud-label">Vidas</div>
-              <div id="gameLivesVal" class="game-hud-val">❤️❤️❤️</div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="game-timer-track"><div id="gameTimerFill" class="game-timer-fill"></div></div>
-      <div id="gameBodyContent" class="game-body"></div>
-    </div>
-  </div>
-
-  <!-- PERSONAGEM ARTICULADO ESPIANDO DOS CANTOS A CADA 30s -->
-  <div id="avatarPeekStage" class="avatar-peek-stage corner-br" role="button" tabindex="0" title="Clique no seu avatar para jogar!" onclick="aoClicarNoAvatarEspiao()" onmouseenter="pausarOcultarEspiada()" onmouseleave="retomarOcultarEspiada()">
-    <div class="avatar-peek-character">
-      <div id="avatarPeekPortrait" style="width:100%;height:100%;"></div>
-    </div>
-    <span class="avatar-peek-play-pill"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg> Jogar</span>
-  </div>
-
 </body>
 </html>
