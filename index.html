@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Emendare — Escrita &amp; Correção</title>
   <meta name="google-site-verification" content="WKOtqcARtamxScr0o6D5F5MCvM3Ubgq9lP0LTInr-ak" />
-  <meta name="theme-color" content="#1e242b">
+  <meta name="theme-color" content="#142136">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Emendare">
@@ -23,46 +23,46 @@
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
     :root {
-      --bg-app: #f4f6f8;
+      --bg-app: #152236;
       --bg-paper: #ffffff;
       --bg-subtle: #f8fafc;
-      --bg-viewer: #14181d;
+      --bg-viewer: #0e1624;
       --accent-editorial: #8f2d27;
       --accent-editorial-dark: #6e201b;
       --accent-soft: #fdf2f0;
       --accent-border: #e8c7c2;
-      --ink-primary: #1e242b;
+      --ink-primary: #1a2433;
       --ink-secondary: #475569;
       --ink-muted: #64748b;
       --forest: #1f6f4a;
       --forest-hover: #175739;
-      --sapphire: #1e242b;
-      --sapphire-hover: #334155;
+      --sapphire: #152236;
+      --sapphire-hover: #213452;
       --border: #e2e8f0;
       --border-strong: #cbd5e1;
-      --shadow-soft: 0 6px 22px rgba(20, 24, 29, 0.05);
+      --shadow-soft: 0 12px 32px rgba(6, 12, 24, 0.28);
       --ease-silky: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     html.dark-mode {
-      --bg-app: #0f1318;
-      --bg-paper: #161b22;
-      --bg-subtle: #1d242d;
-      --bg-viewer: #0a0d11;
+      --bg-app: #0a111d;
+      --bg-paper: #131c2b;
+      --bg-subtle: #1a2538;
+      --bg-viewer: #070c14;
       --accent-editorial: #d95d54;
       --accent-editorial-dark: #b8423a;
-      --accent-soft: rgba(217, 93, 84, 0.14);
-      --accent-border: rgba(217, 93, 84, 0.35);
+      --accent-soft: rgba(217, 93, 84, 0.15);
+      --accent-border: rgba(217, 93, 84, 0.36);
       --ink-primary: #f1f5f9;
       --ink-secondary: #cbd5e1;
       --ink-muted: #94a3b8;
       --forest: #248a5b;
       --forest-hover: #1c6e48;
-      --sapphire: #26303d;
-      --sapphire-hover: #334155;
-      --border: #28313e;
-      --border-strong: #374354;
-      --shadow-soft: 0 8px 26px rgba(0, 0, 0, 0.32);
+      --sapphire: #22324d;
+      --sapphire-hover: #2f4466;
+      --border: #253349;
+      --border-strong: #354764;
+      --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.42);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -70,13 +70,22 @@
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background-color: var(--bg-app);
-      background-image: radial-gradient(rgba(30, 36, 43, 0.055) 1px, transparent 0);
-      background-size: 22px 22px;
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.065) 1px, transparent 0),
+        linear-gradient(180deg, #111d30 0%, #192942 52%, #132035 100%);
+      background-size: 24px 24px, 100% 100%;
+      background-attachment: fixed;
       color: var(--ink-primary);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M4 4 L19.5 11 L11 19.5 Z' fill='%23111111' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 4 4, auto;
+    }
+
+    html.dark-mode body {
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 0),
+        linear-gradient(180deg, #080e18 0%, #0e1726 100%);
     }
 
     /* CURSOR DE MÃOZINHA PRETA ARREDONDADA EM ELEMENTOS CLICÁVEIS */
@@ -2617,6 +2626,242 @@
     .arena-rank-table.compact td:last-child {
       text-align: right;
     }
+
+    /* HARMONIZAÇÃO AZUL-MARINHO (TOPBAR, PLAYGROUND, RUBRIC, RODAPÉ) */
+    header.topbar {
+      background: rgba(14, 24, 40, 0.94);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 4px 22px rgba(4, 9, 18, 0.28);
+    }
+    html.dark-mode header.topbar {
+      background: rgba(9, 15, 26, 0.95);
+    }
+    header.topbar .brand-mark {
+      background: #1d2f4c;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+    }
+    header.topbar .brand-name-script {
+      color: #ffffff;
+    }
+    header.topbar .brand-sub {
+      color: rgba(203, 213, 225, 0.78);
+    }
+    header.topbar .nav-btn {
+      color: rgba(226, 232, 240, 0.86);
+    }
+    header.topbar .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+    header.topbar .nav-btn.active {
+      background: rgba(200, 75, 68, 0.24);
+      color: #ffd7d4;
+      border-color: rgba(217, 93, 84, 0.45);
+    }
+    header.topbar .btn-outline {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.18);
+      color: #f1f5f9;
+    }
+    header.topbar .btn-outline:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.17);
+      border-color: rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+    }
+    header.topbar .user-pill {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.16);
+      color: #f8fafc;
+    }
+    header.topbar .avatar-top {
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+    .subtabs .btn-outline {
+      background: rgba(255, 255, 255, 0.94);
+      border-color: rgba(255, 255, 255, 0.25);
+      color: #152236;
+      box-shadow: 0 4px 14px rgba(4, 9, 18, 0.2);
+    }
+    .subtabs .btn-outline:hover:not(:disabled) {
+      background: #ffffff;
+    }
+    html.dark-mode .subtabs .btn-outline {
+      background: #1a2538;
+      border-color: #354764;
+      color: #f1f5f9;
+    }
+    .subtabs .trophy-circle-btn {
+      background: rgba(255, 255, 255, 0.94);
+      border-color: rgba(255, 255, 255, 0.25);
+      color: #152236;
+      box-shadow: 0 4px 14px rgba(4, 9, 18, 0.24);
+    }
+    .subtabs .trophy-circle-btn:hover {
+      background: #ffffff;
+      color: var(--accent-editorial);
+      border-color: var(--accent-editorial);
+      transform: translateY(-2px) scale(1.05);
+    }
+    html.dark-mode .subtabs .trophy-circle-btn {
+      background: #1a2538;
+      border-color: #354764;
+      color: #cbd5e1;
+    }
+    html.dark-mode .subtabs .trophy-circle-btn:hover {
+      background: var(--accent-soft);
+      color: var(--accent-editorial);
+      border-color: var(--accent-editorial);
+    }
+    .circle-mini-count {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--forest);
+      color: #ffffff;
+      border: 1.5px solid #152236;
+      font-size: 9.5px;
+      font-weight: 800;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+    .circle-mini-count.show {
+      display: inline-flex;
+    }
+    .aluno-circles-dock {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .playground-divider {
+      color: rgba(226, 232, 240, 0.78);
+    }
+    .playground-divider::before,
+    .playground-divider::after {
+      background: rgba(255, 255, 255, 0.16);
+    }
+    .manual-player {
+      background: linear-gradient(145deg, #0d1727 0%, #172740 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 18px 42px rgba(4, 9, 18, 0.36);
+    }
+    .manual-player.prof-theme {
+      background: linear-gradient(145deg, #121728 0%, #241b2c 100%);
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+    .rubric-pane {
+      background: #eef2f7;
+    }
+    html.dark-mode .rubric-pane {
+      background: #0e1522;
+    }
+    .turma-pill {
+      box-shadow: 0 4px 14px rgba(4, 9, 18, 0.18);
+    }
+    footer.app-footer {
+      width: 100%;
+      padding: 14px 16px;
+      text-align: center;
+      font-size: 12px;
+      color: rgba(203, 213, 225, 0.72);
+      background: rgba(11, 20, 34, 0.92);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    footer.app-footer button,
+    footer.app-footer a {
+      background: none;
+      border: none;
+      color: rgba(241, 245, 249, 0.92);
+      text-decoration: underline;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    footer.app-footer button:hover,
+    footer.app-footer a:hover {
+      color: #ffffff;
+    }
+    html.dark-mode footer.app-footer {
+      background: rgba(7, 12, 21, 0.96) !important;
+      border-top-color: rgba(255, 255, 255, 0.08) !important;
+    }
+
+    /* CÍRCULOS LÚDICOS PARA INSPIRA-TEXTO (CONECTIVO & REPERTÓRIO) E CONQUISTAS */
+    .play-orb-conectivo {
+      background: radial-gradient(circle at 32% 28%, #2d4c7c 0%, #172a47 68%, #0e1b30 100%);
+      box-shadow: 0 12px 26px rgba(21, 34, 54, 0.34), inset 0 1.5px 1px rgba(255, 255, 255, 0.32);
+    }
+    .play-orb-conectivo:hover {
+      box-shadow: 0 16px 34px rgba(21, 34, 54, 0.44), inset 0 1.5px 1px rgba(255, 255, 255, 0.42);
+    }
+    .play-orb-conectivo:hover::before {
+      border-color: rgba(45, 76, 124, 0.52);
+      animation: orbOrbitSpin 7s linear infinite;
+    }
+    .play-orb-repertorio {
+      background: radial-gradient(circle at 32% 28%, #c94e47 0%, #8f2d27 68%, #5e1b17 100%);
+      box-shadow: 0 12px 26px rgba(143, 45, 39, 0.32), inset 0 1.5px 1px rgba(255, 255, 255, 0.32);
+    }
+    .play-orb-repertorio:hover {
+      box-shadow: 0 16px 34px rgba(143, 45, 39, 0.42), inset 0 1.5px 1px rgba(255, 255, 255, 0.42);
+    }
+    .play-orb-repertorio:hover::before {
+      border-color: rgba(201, 78, 71, 0.52);
+      animation: orbOrbitSpin 6s linear infinite reverse;
+    }
+    .play-orb.orb-pop {
+      animation: orbClickPop 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes orbClickPop {
+      0% { transform: scale(0.92); }
+      55% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+    .inspira-result-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--accent-editorial);
+      border-radius: 11px;
+      padding: 13px 15px;
+      margin-bottom: 14px;
+      animation: fadeSlideIn 0.28s var(--ease-silky);
+    }
+    .inspira-result-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+    .conquistas-modal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-top: 12px;
+    }
+    @media (max-width: 520px) {
+      .conquistas-modal-grid { grid-template-columns: 1fr; }
+    }
+    html.dark-mode .badge-card.unlocked {
+      background: #1a2538;
+      border-color: #354764;
+    }
+    html.dark-mode .badge-card.unlocked .badge-icon {
+      background: rgba(36, 138, 91, 0.24);
+    }
+    html.dark-mode .badge-icon {
+      background: #253349;
+    }
 </style>
 </head>
 <body>
@@ -2811,10 +3056,19 @@
           <button id="btnAbaAlunoAtividades" class="btn btn-outline" onclick="trocarSubAbaAluno('atividades')">Atividades da Turma <span id="badgeAlunoAtivPend" class="ativ-badge-count" style="display:none;">0</span></button>
           <button id="btnAbaAlunoProvas" class="btn btn-outline" onclick="trocarSubAbaAluno('provas')">Provas <span id="badgeAlunoProvasPend" class="ativ-badge-count" style="display:none;">0</span></button>
         </div>
-        <button type="button" id="btnArenaTrophyAluno" class="trophy-circle-btn" onclick="abrirModalArenaHubAluno()" title="Ranking e Arena da Turma" aria-label="Abrir ranking e Arena da turma">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
-          <span id="arenaTrophyDotAluno" class="trophy-dot" aria-hidden="true"></span>
-        </button>
+        <div class="aluno-circles-dock">
+          <button type="button" id="btnInspiraCircleAluno" class="trophy-circle-btn" onclick="abrirModalInspiraAluno()" title="Inspira-Texto: Conectivos, Repertório &amp; Checklist" aria-label="Abrir Inspira-Texto e Checklist">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z"/></svg>
+          </button>
+          <button type="button" id="btnConquistasCircleAluno" class="trophy-circle-btn" onclick="abrirModalConquistasAluno()" title="Minhas Conquistas de Escrita" aria-label="Abrir Minhas Conquistas">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="m9 14-1.5 8 4.5-2.5L16.5 22 15 14"/></svg>
+            <span id="conquistasCircleBadge" class="circle-mini-count" aria-hidden="true">0</span>
+          </button>
+          <button type="button" id="btnArenaTrophyAluno" class="trophy-circle-btn" onclick="abrirModalArenaHubAluno()" title="Ranking e Arena da Turma" aria-label="Abrir ranking e Arena da turma">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            <span id="arenaTrophyDotAluno" class="trophy-dot" aria-hidden="true"></span>
+          </button>
+        </div>
       </div>
 
       <div id="alunoBoxEnviar" class="card">
@@ -2900,7 +3154,7 @@
       </div>
 
       <div class="student-playground">
-        <div class="playground-divider">Guia Interativo &amp; Oficina de Escrita</div>
+        <div class="playground-divider">Tutorial Interativo da Plataforma</div>
 
         <div class="manual-player">
           <div class="manual-topbar">
@@ -2922,44 +3176,6 @@
           </div>
         </div>
 
-        <div class="grid-2">
-          <div class="card" style="margin-bottom:0;">
-            <div class="card-title">
-              <span>Minhas Conquistas de Escrita</span>
-              <span id="conquistasContador" class="badge badge-corrigida">0 / 6</span>
-            </div>
-            <p style="font-size:12.5px; color:var(--ink-secondary); margin-bottom:12px;">
-              Desbloqueie selos conforme envia seus textos, domina os critérios de correção e realiza reescritas.
-            </p>
-            <div id="gridConquistasAluno" class="achievements-grid"></div>
-          </div>
-
-          <div class="card" style="margin-bottom:0;">
-            <div class="card-title"><span>Inspira-Texto &amp; Checklist</span></div>
-            <p style="font-size:12.5px; color:var(--ink-secondary); margin-bottom:10px;">
-              Travou no meio do parágrafo? Sorteie um conectivo ou uma referência para enriquecer seu texto:
-            </p>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-primary btn-sm" onclick="sortearInspiracao('conectivo')">Sortear Conectivo</button>
-              <button type="button" class="btn btn-danger btn-sm" onclick="sortearInspiracao('repertorio')">Sortear Repertório</button>
-            </div>
-            <div id="boxInspiracaoAluno" class="inspira-box">
-              <strong style="font-size:12px; color:var(--accent-editorial);">Dica rápida de coesão:</strong>
-              <p style="font-size:13px; margin-top:4px; line-height:1.5;">
-                Clique em um dos botões acima para gerar sugestões prontas de conectivos ou referências literárias e filosóficas.
-              </p>
-            </div>
-            <div style="margin-top:14px; border-top:1px solid var(--border); padding-top:12px;">
-              <strong style="font-size:12.5px;">Checklist antes de enviar:</strong>
-              <div class="checklist-pre">
-                <label><input type="checkbox"> Respondi integralmente ao tema e ao gênero pedidos?</label>
-                <label><input type="checkbox"> Cada parágrafo tem ideia principal e conectivo de ligação?</label>
-                <label><input type="checkbox"> Revisei acentuação, pontuação e concordância verbal?</label>
-                <label><input type="checkbox"> Se for foto manuscrita, a letra está nítida e bem iluminada?</label>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -4894,18 +5110,121 @@
 
     /* MANUAIS INTERATIVOS & OFICINA LÚDICA */
     const PASSOS_MANUAL_ALUNO = [
-      { tag: 'Passo 1 de 4 • Escolha da Proposta', titulo: 'Leia o tema, o gênero e o Critério D', descricao: 'Selecione a proposta ativa da sua turma. Observe se o Critério D exige Argumentação, Informatividade ou Narratividade.', dica: 'Dica: Sublinhe as palavras-chave do comando para não fugir do recorte temático.', mockHtml: '<div style="font-size:11px;font-weight:700;color:#8f2d27;margin-bottom:4px;">PROPOSTA SELECIONADA</div><div style="font-weight:700;font-size:14px;margin-bottom:6px;">Proposta 1: Os impactos da IA na formação escolar</div><div style="font-size:12px;color:#475569;background:#f8fafc;padding:8px;border-radius:6px;margin-bottom:8px;">Gênero: <strong>Dissertação-argumentativa</strong><br>Critério D: <strong>Argumentação (0,0 a 2,5)</strong></div><span class="badge badge-corrigida">✓ Tema compreendido</span>' },
-      { tag: 'Passo 2 de 4 • Produção e Envio', titulo: 'Digite na plataforma ou fotografe sua folha', descricao: 'Escreva diretamente na caixa de texto — acompanhando palavras e linhas — ou envie uma foto nítida da sua redação manuscrita.', dica: 'Dica: Se enviar foto, apoie a folha em local bem iluminado e enquadre todas as margens.', mockHtml: '<div style="display:flex;gap:6px;margin-bottom:8px;"><span style="flex:1;text-align:center;padding:5px;border-radius:5px;background:#fdf2f0;border:1px solid #8f2d27;color:#8f2d27;font-size:11px;font-weight:700;">Digitar Redação</span><span style="flex:1;text-align:center;padding:5px;border-radius:5px;background:#f8fafc;color:#475569;font-size:11px;font-weight:600;">Foto Manuscrita</span></div><div style="font-family:Georgia,serif;font-size:12.5px;line-height:1.5;background:#fff;border:1px solid #e2e8f0;padding:8px;border-radius:6px;margin-bottom:6px;">“Na contemporaneidade, o avanço das ferramentas digitais transforma as práticas de leitura...”</div><div style="display:flex;justify-content:space-between;font-size:11px;color:#64748b;"><span>284 palavras</span><span>~26 linhas</span></div>' },
-      { tag: 'Passo 3 de 4 • Devolutiva & Espelho', titulo: 'Acompanhe os 4 critérios e o Espelho', descricao: 'Na aba "Minhas Redações e Notas", veja sua nota por critério (A, B, C e D), leia os comentários e abra o Espelho.', dica: 'Dica: Leia cada apontamento no Espelho antes de iniciar uma nova produção.', mockHtml: '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><strong style="font-size:13px;">Resultado</strong><span class="badge badge-corrigida">Nota: 8,5 / 10,0</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:11.5px;margin-bottom:8px;"><div style="background:#f8fafc;padding:6px;border-radius:5px;">A) Tema: <strong>2,5</strong></div><div style="background:#f8fafc;padding:6px;border-radius:5px;">B) Norma: <strong>2,0</strong></div><div style="background:#f8fafc;padding:6px;border-radius:5px;">C) Coesão: <strong>2,0</strong></div><div style="background:#f8fafc;padding:6px;border-radius:5px;">D) Argum.: <strong>2,0</strong></div></div><div style="font-size:11.5px;color:#1e242b;font-weight:600;">🔍 Clique em "Ver Espelho"</div>' },
-      { tag: 'Passo 4 de 4 • Recuperação por Maior Nota', titulo: 'Reescreva e evolua sem risco de baixar a nota', descricao: 'Quando a recuperação estiver disponível, clique em "Enviar Recuperação". O sistema mantém sempre a MAIOR NOTA.', dica: 'Regra de ouro: Se você tirou 5,5 e na recuperação alcançar 8,0, sua nota final passa a ser 8,0!', mockHtml: '<div style="font-size:12px;margin-bottom:8px;"><span class="badge badge-rec">Recuperação (Tentativa 2)</span></div><div style="display:flex;align-items:center;justify-content:space-between;background:#f8fafc;padding:8px 10px;border-radius:6px;font-size:12px;margin-bottom:8px;"><span>Tentativa 1: <strong>5,5</strong></span><span>➔</span><span style="color:#1f6f4a;">Tentativa 2: <strong>8,0</strong></span></div><div style="font-size:12px;font-weight:700;color:#1f6f4a;">🏆 Nota final: 8,0 (Maior Nota)</div>' }
+      {
+        pillLabel: 'Redação',
+        tag: 'Passo 1 de 7 • Proposta & Escrita',
+        titulo: 'Leia a proposta e envie digitada ou manuscrita',
+        descricao: 'Escolha a proposta ativa da sua turma, observe o gênero e o Critério D (Argumentação, Informatividade ou Narratividade) e escreva no editor acompanhando palavras e linhas — ou envie uma foto nítida da folha.',
+        dica: 'Dica: Se enviar foto manuscrita, apoie a folha em local bem iluminado e enquadre todas as margens.',
+        mockHtml: '<div style="font-size:11px;font-weight:700;color:#8f2d27;margin-bottom:4px;">PROPOSTA ATIVA</div><div style="font-weight:700;font-size:13.5px;margin-bottom:7px;">Proposta 1: Os impactos da IA na escola</div><div style="display:flex;gap:6px;margin-bottom:8px;"><span style="flex:1;text-align:center;padding:5px;border-radius:6px;background:#fdf2f0;border:1px solid #8f2d27;color:#8f2d27;font-size:11px;font-weight:700;">Digitar Redação</span><span style="flex:1;text-align:center;padding:5px;border-radius:6px;background:#f8fafc;color:#475569;font-size:11px;font-weight:600;">Foto Manuscrita</span></div><div style="display:flex;justify-content:space-between;font-size:11px;color:#64748b;"><span>284 palavras</span><span>Critério D: Argumentação</span></div>'
+      },
+      {
+        pillLabel: 'Círculos',
+        tag: 'Passo 2 de 7 • Apoio Minimalista no Topo',
+        titulo: 'Use os círculos discretos de apoio e gamificação',
+        descricao: 'No canto superior direito das abas, três círculos minimalistas reúnem recursos rápidos sem poluir sua tela: Lâmpada (sortear conectivos, repertórios e checklist), Medalha (suas conquistas) e Troféu (Arena, Quiz e Rankings).',
+        dica: 'Dica: Travou no parágrafo? Abra o círculo de lâmpada e toque nas esferas de Conectivo ou Repertório para copiar uma sugestão.',
+        mockHtml: '<div style="display:flex;justify-content:center;gap:14px;padding:6px 0 10px;"><div style="text-align:center;"><div style="width:42px;height:42px;border-radius:50%;background:#152236;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 6px 14px rgba(21,34,54,0.28);">💡</div><div style="font-size:10px;font-weight:700;margin-top:4px;color:#475569;">Inspira</div></div><div style="text-align:center;"><div style="width:42px;height:42px;border-radius:50%;background:#1f6f4a;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 6px 14px rgba(31,111,74,0.28);">🏅</div><div style="font-size:10px;font-weight:700;margin-top:4px;color:#475569;">Selos</div></div><div style="text-align:center;"><div style="width:42px;height:42px;border-radius:50%;background:#8f2d27;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 6px 14px rgba(143,45,39,0.28);">🏆</div><div style="font-size:10px;font-weight:700;margin-top:4px;color:#475569;">Arena</div></div></div><div style="font-size:11.5px;color:#475569;background:#f8fafc;padding:7px 9px;border-radius:6px;text-align:center;">Acesso direto, limpo e sem distrações.</div>'
+      },
+      {
+        pillLabel: 'Espelho',
+        tag: 'Passo 3 de 7 • Devolutiva, Espelho & Avatar',
+        titulo: 'Veja os 4 critérios, o Espelho e seu Avatar Literário',
+        descricao: 'Em "Minhas Redações e Notas", confira sua pontuação nos critérios A, B, C e D, abra o Espelho do texto e reaja à correção com seu Avatar personalizado (que também assina suas redações digitadas).',
+        dica: 'Dica: Você pode personalizar cabelo, traços, traje e arquétipo do seu Avatar clicando em "Personalizar" abaixo do editor.',
+        mockHtml: '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><strong style="font-size:13px;">Devolutiva</strong><span class="badge badge-corrigida">Nota: 8,5 / 10,0</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:11.5px;margin-bottom:8px;"><div style="background:#f8fafc;padding:6px;border-radius:5px;">A) Tema: <strong>2,5</strong></div><div style="background:#f8fafc;padding:6px;border-radius:5px;">B) Norma: <strong>2,0</strong></div><div style="background:#f8fafc;padding:6px;border-radius:5px;">C) Coesão: <strong>2,0</strong></div><div style="background:#f8fafc;padding:6px;border-radius:5px;">D) Argum.: <strong>2,0</strong></div></div><div style="display:flex;justify-content:space-between;font-size:11px;color:#1e242b;font-weight:700;"><span>🔍 Ver Espelho</span><span>👍 Joinha / 🙏 Amém</span></div>'
+      },
+      {
+        pillLabel: 'Recuperação',
+        tag: 'Passo 4 de 7 • Regra da Maior Nota',
+        titulo: 'Reescreva sem risco de diminuir sua nota',
+        descricao: 'Quando sua nota ficar abaixo da média (6,0) ou o professor habilitar a recuperação, clique em "Enviar Recuperação". Sua nova versão é avaliada preservando sempre a MAIOR NOTA entre as tentativas.',
+        dica: 'Regra de ouro: Se você tirou 5,5 na 1ª tentativa e alcançar 8,0 na reescrita, sua nota final sobe para 8,0!',
+        mockHtml: '<div style="font-size:12px;margin-bottom:8px;"><span class="badge badge-rec">Recuperação (Tentativa 2)</span></div><div style="display:flex;align-items:center;justify-content:space-between;background:#f8fafc;padding:8px 10px;border-radius:6px;font-size:12px;margin-bottom:8px;"><span>Tentativa 1: <strong>5,5</strong></span><span>➔</span><span style="color:#1f6f4a;">Tentativa 2: <strong>8,0</strong></span></div><div style="font-size:12px;font-weight:700;color:#1f6f4a;">🏆 Nota final mantida: 8,0 (Maior Nota)</div>'
+      },
+      {
+        pillLabel: 'Atividades',
+        tag: 'Passo 5 de 7 • Atividades Dirigidas com IA',
+        titulo: 'Complete textos ou enfrente o Jogo dos Erros',
+        descricao: 'Na aba "Atividades da Turma", realize tarefas práticas de dois tipos: preencher a lacuna de um texto incompleto no gênero pedido ou clicar em todos os erros escondidos no texto e justificar cada marcação.',
+        dica: 'Atenção: No Jogo dos Erros, o botão de envio só libera quando TODOS os erros forem encontrados e explicados!',
+        mockHtml: '<div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;"><span class="badge badge-rec">✍️ Continuar Texto</span><span class="badge badge-zero">🔍 Caça aos 7 Erros</span></div><div style="background:#f8fafc;padding:8px;border-radius:6px;font-size:11.5px;line-height:1.5;margin-bottom:7px;">“...ainda <span style="background:#fee2e2;color:#991b1b;padding:0 4px;border-radius:3px;font-weight:700;">existe diversos obstáculos</span> que dificultam...”</div><div style="font-size:11px;color:#1f6f4a;font-weight:700;">✓ 7/7 erros encontrados e justificados</div>'
+      },
+      {
+        pillLabel: 'Provas',
+        tag: 'Passo 6 de 7 • Provas Objetivas & Modo Prova',
+        titulo: 'Faça provas em tela cheia com correção automática',
+        descricao: 'Na aba "Provas", digite o PIN da sala (se solicitado) e inicie a avaliação em tela cheia obrigatória. Ao finalizar, o servidor corrige o gabarito automaticamente e registra sua nota na hora.',
+        dica: 'Importante (Anti-cola): Trocar de aba, usar Alt+Tab ou apertar Esc conta como saída — ao atingir o limite da prova, ela é encerrada e enviada automaticamente!',
+        mockHtml: '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;"><strong style="font-size:12.5px;">🛡️ Modo Prova Seguro</strong><span class="badge badge-zero">Auto-encerra</span></div><div style="background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:7px 9px;border-radius:6px;font-size:11px;margin-bottom:7px;">Tela cheia obrigatória • Sem troca de aba • Cronômetro ativo</div><div style="font-size:11.5px;color:#1f6f4a;font-weight:700;">✓ Gabarito corrigido no servidor</div>'
+      },
+      {
+        pillLabel: 'Arena',
+        tag: 'Passo 7 de 7 • Recompensa no Laboratório',
+        titulo: 'Conclua tudo para liberar a Arena Online e o Quiz',
+        descricao: 'Quando não houver provas ou atividades pendentes da turma, o círculo de Troféu (e o avatar que espia na tela) libera a Arena Serpente.io multiplayer com seus colegas de sala, o Quiz rápido e os rankings da turma e entre salas.',
+        dica: 'Foco primeiro, diversão depois: conclua suas entregas para desbloquear a sala online e somar pontos para a sua turma!',
+        mockHtml: '<div style="display:flex;justify-content:center;gap:18px;margin-bottom:8px;"><div style="text-align:center;"><div style="width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#2fa36c,#12492f);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:18px;">🐍</div><div style="font-size:10px;font-weight:800;margin-top:3px;">ARENA</div></div><div style="text-align:center;"><div style="width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#d45d54,#7f241f);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:18px;">✦</div><div style="font-size:10px;font-weight:800;margin-top:3px;">QUIZ</div></div></div><div style="font-size:11.5px;text-align:center;color:#1f6f4a;font-weight:700;">🏆 Ranking da Turma &amp; Ranking entre Salas</div>'
+      }
     ];
 
     const PASSOS_MANUAL_PROFESSOR = [
-      { tag: 'Etapa 1 de 5 • Isolamento Docente', titulo: 'Cadastre suas turmas e códigos de acesso', descricao: 'Na aba "Turmas e Alunos", crie suas turmas com um código único (ex.: 3A2027). Todo aluno cadastrado fica vinculado ao seu painel.', dica: 'Privacidade: Outros professores não enxergam suas turmas, propostas ou redações.', mockHtml: '<div style="font-size:11px;font-weight:700;color:#8f2d27;margin-bottom:6px;">SUA TURMA ATIVA</div><div style="background:#f8fafc;padding:9px;border-radius:6px;font-size:12px;margin-bottom:8px;"><strong>3º Ano EM - Turma A</strong><br>Código: <span class="badge badge-corrigida">3A2027</span></div><div style="font-size:11.5px;color:#475569;">✓ Alunos entram direto na sua fila</div>' },
-      { tag: 'Etapa 2 de 5 • Propostas & Critério D', titulo: 'Configure temas, gêneros e o Critério D', descricao: 'Na aba "Propostas", cadastre os comandos de produção e escolha o foco do Critério D para cada gênero.', dica: 'Flexibilidade: Libere uma proposta para todas as suas turmas ou restrinja a turmas específicas.', mockHtml: '<div style="font-size:12px;font-weight:700;margin-bottom:6px;">Proposta 2 • Texto Expositivo</div><div style="font-size:11.5px;background:#f8fafc;padding:8px;border-radius:6px;margin-bottom:8px;">Critério D: <strong>Informatividade</strong><br>Turmas: <strong>1º Ano A, 1º Ano B</strong></div><span class="badge badge-corrigida">Ativa para envios</span>' },
-      { tag: 'Etapa 3 de 5 • Leitura & Marcação Visual', titulo: 'Corrija textos digitados ou fotos manuscritas', descricao: 'No "Corretor", use zoom, rotação de 90°, caneta vermelha e marca-texto sobre a folha do aluno e assinale os 4 critérios.', dica: 'Agilidade: Use "Salvar e Próxima" para avançar na fila sem voltar à listagem.', mockHtml: '<div style="display:flex;gap:6px;margin-bottom:8px;font-size:11px;"><span style="background:#8f2d27;color:#fff;padding:3px 8px;border-radius:4px;">Caneta</span><span style="background:#fef3c7;color:#92400e;padding:3px 8px;border-radius:4px;">Marca-texto</span><span style="background:#e2e8f0;padding:3px 8px;border-radius:4px;">Girar 90°</span></div><div style="font-size:12px;background:#ffffff;border:1px solid #e2e8f0;padding:8px;border-radius:6px;">Critérios A + B + C + D = <strong>8,5 pts</strong></div>' },
-      { tag: 'Etapa 4 de 5 • Cegueira Dupla (IA)', titulo: 'Compare sua nota com o parecer técnico às cegas', descricao: 'O parecer da IA só é desbloqueado após você preencher os 4 critérios, servindo de espelho técnico para reflexão.', dica: 'Autonomia docente: Você decide se mantém 100% da sua nota ou se compõe a média.', mockHtml: '<div style="font-size:11.5px;background:#fdf2f0;border:1px solid #e8c7c2;padding:8px;border-radius:6px;margin-bottom:6px;"><strong>Sua nota:</strong> 8,0 | <strong>Parecer IA:</strong> 8,5</div><div style="font-size:11.5px;color:#1f6f4a;font-weight:700;">☑ Compor nota final: 8,3 (ou manter 8,0)</div>' },
-      { tag: 'Etapa 5 de 5 • Recuperação & Boletim CSV', titulo: 'Libere reescritas e exporte as notas da turma', descricao: 'Redações abaixo da média (6,0) liberam recuperação automaticamente — ou manualmente na fila. O sistema preserva a maior nota.', dica: 'Fechamento: Clique em "Exportar CSV" para baixar a planilha completa da turma.', mockHtml: '<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;background:#f8fafc;padding:8px;border-radius:6px;margin-bottom:8px;"><span>Recuperação (Maior Nota)</span><span class="badge badge-corrigida">Liberada</span></div><div style="font-size:11.5px;color:#1e242b;font-weight:700;">📊 Exportar CSV (notas_redacoes.csv)</div>' }
+      {
+        pillLabel: 'Turmas',
+        tag: 'Etapa 1 de 7 • Isolamento Multi-Docente',
+        titulo: 'Cadastre suas turmas e códigos de acesso',
+        descricao: 'Em "Turmas e Alunos", crie suas turmas com um código único (ex.: 3A2027) e passe-o aos estudantes no primeiro acesso. Cada professor gerencia apenas suas próprias turmas, propostas, atividades, provas e redações.',
+        dica: 'Dica: Você pode redefinir a senha de qualquer aluno diretamente na tabela de cadastrados.',
+        mockHtml: '<div style="font-size:11px;font-weight:700;color:#8f2d27;margin-bottom:6px;">SUA TURMA ATIVA</div><div style="background:#f8fafc;padding:9px;border-radius:6px;font-size:12px;margin-bottom:8px;"><strong>3º Ano EM — Turma A</strong><br>Código: <span class="badge badge-corrigida">3A2027</span></div><div style="font-size:11.5px;color:#475569;">✓ Isolamento automático por docente</div>'
+      },
+      {
+        pillLabel: 'Propostas',
+        tag: 'Etapa 2 de 7 • Propostas & Critério D',
+        titulo: 'Configure temas, gêneros e o Critério D',
+        descricao: 'Na aba "Propostas", cadastre os comandos de redação e escolha o foco do Critério D (Argumentação, Informatividade ou Narratividade), liberando cada proposta para todas as suas turmas ou turmas específicas.',
+        dica: 'Flexibilidade: Ative ou pause propostas a qualquer momento sem perder redações já enviadas.',
+        mockHtml: '<div style="font-size:12px;font-weight:700;margin-bottom:6px;">Proposta 2 • Texto Expositivo</div><div style="font-size:11.5px;background:#f8fafc;padding:8px;border-radius:6px;margin-bottom:8px;">Critério D: <strong>Informatividade</strong><br>Turmas: <strong>1º Ano A, 1º Ano B</strong></div><span class="badge badge-corrigida">Ativa para envios</span>'
+      },
+      {
+        pillLabel: 'Corretor',
+        tag: 'Etapa 3 de 7 • Leitura & Cegueira Dupla (IA)',
+        titulo: 'Corrija com marcações e calibre às cegas com IA',
+        descricao: 'No "Corretor", use zoom, rotação 90°, caneta vermelha e marca-texto sobre redações digitadas ou manuscritas. Após lançar os 4 critérios, desbloqueie o parecer técnico às cegas da IA para reflexão e decida se mantém sua nota ou compõe a média.',
+        dica: 'Agilidade: Use "Salvar e Próxima" para corrigir a turma inteira em fluxo contínuo.',
+        mockHtml: '<div style="display:flex;gap:6px;margin-bottom:7px;font-size:11px;"><span style="background:#8f2d27;color:#fff;padding:3px 8px;border-radius:4px;">Caneta</span><span style="background:#fef3c7;color:#92400e;padding:3px 8px;border-radius:4px;">Marca-texto</span><span style="background:#e2e8f0;padding:3px 8px;border-radius:4px;">IA às cegas</span></div><div style="font-size:11.5px;background:#fdf2f0;border:1px solid #e8c7c2;padding:7px 9px;border-radius:6px;"><strong>Sua nota:</strong> 8,0 | <strong>Parecer IA:</strong> 8,5<br><span style="color:#1f6f4a;font-weight:700;">☑ Compor média ou manter 100% docente</span></div>'
+      },
+      {
+        pillLabel: 'Boletim',
+        tag: 'Etapa 4 de 7 • Recuperação & Exportação CSV',
+        titulo: 'Libere reescritas e exporte o boletim da turma',
+        descricao: 'Redações abaixo de 6,0 liberam recuperação automaticamente — ou você pode liberar manualmente na fila. O sistema preserva a maior nota entre tentativas e exporta tudo em CSV pronto para o diário.',
+        dica: 'Dica: Use os filtros de turma no topo para acompanhar KPIs (total, pendentes, corrigidas e média) sala por sala.',
+        mockHtml: '<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;background:#f8fafc;padding:8px;border-radius:6px;margin-bottom:8px;"><span>Recuperação (Maior Nota)</span><span class="badge badge-corrigida">Liberada</span></div><div style="font-size:11.5px;color:#1e242b;font-weight:700;">📊 Exportar CSV (notas_redacoes.csv)</div>'
+      },
+      {
+        pillLabel: 'Atividades',
+        tag: 'Etapa 5 de 7 • Atividades Dirigidas com IA',
+        titulo: 'Gere textos incompletos ou Jogo dos Erros com IA',
+        descricao: 'Na aba "Atividades", gere em segundos exercícios de Continuar Texto (Introdução, Desenvolvimento ou Conclusão) ou Caça aos Erros focada nos critérios A, B, C, D ou Misto. Edite a prévia, publique e envie devolutivas rápidas.',
+        dica: 'Personalização: No Jogo dos Erros, você pode ajustar os trechos entre [[colchetes duplos]] e o gabarito antes de publicar.',
+        mockHtml: '<div style="display:flex;gap:6px;margin-bottom:8px;"><span class="badge badge-rec">✍️ Continuar Texto</span><span class="badge badge-zero">🔍 Jogo dos Erros</span></div><div style="font-size:11.5px;background:#f8fafc;padding:8px;border-radius:6px;margin-bottom:6px;">Prévia editável pela IA + Devolutiva por aluno</div><div style="font-size:11px;color:#1f6f4a;font-weight:700;">✓ Sincronizado com o Google Sheets</div>'
+      },
+      {
+        pillLabel: 'Provas',
+        tag: 'Etapa 6 de 7 • Provas Objetivas & Anti-Cola',
+        titulo: 'Aplique provas com gabarito seguro e auto-encerramento',
+        descricao: 'Na aba "Provas", monte questões manualmente ou com IA, defina tempo, PIN de sala e o limite de saídas da tela cheia para encerramento automático. O gabarito nunca vai ao navegador do aluno; você libera o gabarito comentado quando desejar.',
+        dica: 'Controle total: Em "Resultados", veja notas, saídas registradas, exporte CSV e reabra a tentativa de qualquer aluno se o PC travar.',
+        mockHtml: '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:7px;"><span class="badge badge-rec">PIN: PROVA1</span><span class="badge badge-zero">🛡️ Auto-encerra na 2ª saída</span></div><div style="font-size:11.5px;background:#f8fafc;padding:8px;border-radius:6px;margin-bottom:6px;">Correção no servidor • Log de saídas • Exportar CSV</div><div style="font-size:11px;color:#8f2d27;font-weight:700;">🔑 Liberar / Ocultar Gabarito + Reabrir tentativa</div>'
+      },
+      {
+        pillLabel: 'Arena',
+        tag: 'Etapa 7 de 7 • Arena do Laboratório & Salas',
+        titulo: 'Gerencie a Arena discreta pelo ícone de Troféu',
+        descricao: 'No cabeçalho da Fila de Correção, o botão circular de Troféu abre o controle da Arena: deixe em Automático (libera só após provas e atividades), libere agora para toda a sala, pause durante explicações ou compare o ranking entre turmas.',
+        dica: 'Nova temporada: Use "Zerar Placar" para iniciar uma competição limpa entre as turmas a cada bimestre.',
+        mockHtml: '<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;"><span class="badge badge-rec">Automático</span><span class="badge badge-corrigida">Liberar Agora</span><span class="badge badge-zero">Pausar</span></div><div style="font-size:11.5px;background:#f8fafc;padding:8px;border-radius:6px;">🏆 Comparativo entre Salas + Ranking da Turma + Entrar na Sala</div>'
+      }
     ];
 
     const BANCO_INSPIRACAO = {
@@ -4931,7 +5250,7 @@
     function iniciarManualInterativo() {
       const pills = document.getElementById('manualStepPills');
       if (!pills) return;
-      pills.innerHTML = PASSOS_MANUAL_ALUNO.map((p, i) => `<button type="button" class="m-step-btn ${i === 0 ? 'active' : ''}" onclick="irParaPassoManual(${i})">${i + 1}. ${p.titulo.split(' ')[0]}</button>`).join('');
+      pills.innerHTML = PASSOS_MANUAL_ALUNO.map((p, i) => `<button type="button" class="m-step-btn ${i === 0 ? 'active' : ''}" onclick="irParaPassoManual(${i})">${i + 1}. ${p.pillLabel || p.titulo.split(' ')[0]}</button>`).join('');
       renderizarPassoManual();
       if (manualTimer) clearInterval(manualTimer);
       manualTimer = setInterval(() => {
@@ -4963,7 +5282,7 @@
     function iniciarManualProfessor() {
       const pills = document.getElementById('profManualStepPills');
       if (!pills) return;
-      pills.innerHTML = PASSOS_MANUAL_PROFESSOR.map((p, i) => `<button type="button" class="m-step-btn ${i === 0 ? 'active' : ''}" onclick="irParaPassoManualProf(${i})">${i + 1}. ${p.titulo.split(' ')[0]}</button>`).join('');
+      pills.innerHTML = PASSOS_MANUAL_PROFESSOR.map((p, i) => `<button type="button" class="m-step-btn ${i === 0 ? 'active' : ''}" onclick="irParaPassoManualProf(${i})">${i + 1}. ${p.pillLabel || p.titulo.split(' ')[0]}</button>`).join('');
       renderizarPassoManualProf();
       if (profManualTimer) clearInterval(profManualTimer);
       profManualTimer = setInterval(() => {
@@ -4992,27 +5311,97 @@
       document.getElementById('profManualStatusBadge').textContent = profManualPausado ? 'PAUSADO' : 'TUTORIAL DOCENTE';
     }
 
+    let ultimaInspiracaoTexto = '';
+    let ultimoIndiceInspira = { conectivo: -1, repertorio: -1 };
+
+    function abrirModalInspiraAluno() {
+      document.getElementById('modalInspiraAluno')?.classList.add('open');
+    }
+    function fecharModalInspiraAluno() {
+      document.getElementById('modalInspiraAluno')?.classList.remove('open');
+    }
+    function abrirModalConquistasAluno() {
+      renderizarConquistasAluno();
+      document.getElementById('modalConquistasAluno')?.classList.add('open');
+    }
+    function fecharModalConquistasAluno() {
+      document.getElementById('modalConquistasAluno')?.classList.remove('open');
+    }
+
     function renderizarConquistasAluno() {
-      const grid = document.getElementById('gridConquistasAluno'), contador = document.getElementById('conquistasContador');
-      if (!grid) return;
-      const redacoes = state.redacoes || [], corrigidas = redacoes.filter(r => r.status === 'corrigida');
+      const grid = document.getElementById('gridConquistasAluno');
+      const contador = document.getElementById('conquistasContador');
+      const progFill = document.getElementById('conquistasProgFill');
+      const circleBadge = document.getElementById('conquistasCircleBadge');
+      const redacoes = state.redacoes || [];
+      const corrigidas = redacoes.filter(r => r.status === 'corrigida');
+      const email = String((state.usuario && state.usuario.email) || '').toLowerCase().trim();
+      const minhasAtiv = (state.entregasAtividades || []).filter(e => !email || String(e.aluno_email || '').toLowerCase().trim() === email);
+      const minhasProvas = (state.entregasProvas || []).filter(e => !email || String(e.aluno_email || '').toLowerCase().trim() === email);
+
       const lista = [
         { icone: '✍️', titulo: 'Primeira Pena', desc: 'Enviou a 1ª redação', ok: redacoes.length >= 1 },
         { icone: '📚', titulo: 'Escritor Constante', desc: '3 ou mais redações enviadas', ok: redacoes.length >= 3 },
         { icone: '📐', titulo: 'Domínio da Norma', desc: 'Nota ≥ 2,0 no Critério B', ok: corrigidas.some(r => Number(r.nota_b || 0) >= 2.0) },
         { icone: '🔗', titulo: 'Texto Coeso', desc: 'Nota ≥ 2,0 no Critério C', ok: corrigidas.some(r => Number(r.nota_c || 0) >= 2.0) },
         { icone: '🌟', titulo: 'Destaque da Turma', desc: 'Nota final ≥ 8,5', ok: corrigidas.some(r => Number(r.nota_total || 0) >= 8.5) },
-        { icone: '🔄', titulo: 'Fênix da Reescrita', desc: 'Concluiu uma recuperação', ok: redacoes.some(r => ((Number(r.tentativa) || 1) > 1 || Boolean(r.redacao_origem_id)) && r.status === 'corrigida') }
+        { icone: '🔄', titulo: 'Fênix da Reescrita', desc: 'Concluiu uma recuperação', ok: redacoes.some(r => ((Number(r.tentativa) || 1) > 1 || Boolean(r.redacao_origem_id)) && r.status === 'corrigida') },
+        { icone: '🔍', titulo: 'Olho de Revisor', desc: 'Concluiu uma atividade dirigida', ok: minhasAtiv.length >= 1 },
+        { icone: '🛡️', titulo: 'Foco de Prova', desc: 'Concluiu prova sem saídas', ok: minhasProvas.some(p => Number(p.violacoes_count || 0) === 0) }
       ];
-      if (contador) contador.textContent = `${lista.filter(x => x.ok).length} / ${lista.length}`;
-      grid.innerHTML = lista.map(item => `<div class="badge-card ${item.ok ? 'unlocked' : ''}"><div class="badge-icon">${item.icone}</div><div><div style="font-size:12.5px; font-weight:700;">${item.titulo}</div><div style="font-size:11px; color:var(--ink-muted); margin-top:2px;">${item.desc}</div></div></div>`).join('');
+
+      const desbloqueadas = lista.filter(x => x.ok).length;
+      if (contador) contador.textContent = `${desbloqueadas} / ${lista.length}`;
+      if (progFill) progFill.style.width = Math.round((desbloqueadas / lista.length) * 100) + '%';
+      if (circleBadge) {
+        circleBadge.textContent = String(desbloqueadas);
+        circleBadge.classList.toggle('show', desbloqueadas > 0);
+      }
+      if (grid) {
+        grid.innerHTML = lista.map(item => `<div class="badge-card ${item.ok ? 'unlocked' : ''}"><div class="badge-icon">${item.icone}</div><div><div style="font-size:12.5px; font-weight:700;">${item.titulo}</div><div style="font-size:11px; color:var(--ink-muted); margin-top:2px;">${item.desc}</div></div></div>`).join('');
+      }
     }
 
-    function sortearInspiracao(categoria) {
+    function sortearInspiracao(categoria, btnEl) {
       const lista = BANCO_INSPIRACAO[categoria] || [];
       if (!lista.length) return;
-      const item = lista[Math.floor(Math.random() * lista.length)], box = document.getElementById('boxInspiracaoAluno');
-      if (box) box.innerHTML = `<strong style="font-size:12px; color:var(--accent-editorial);">${escapeHtml(item.titulo)}</strong><p style="font-size:13px; margin-top:4px; line-height:1.5;">${escapeHtml(item.texto)}</p>`;
+      let idx = Math.floor(Math.random() * lista.length);
+      if (lista.length > 1 && idx === ultimoIndiceInspira[categoria]) {
+        idx = (idx + 1) % lista.length;
+      }
+      ultimoIndiceInspira[categoria] = idx;
+      const item = lista[idx];
+      ultimaInspiracaoTexto = item.texto || '';
+
+      if (btnEl) {
+        btnEl.classList.remove('orb-pop');
+        void btnEl.offsetWidth;
+        btnEl.classList.add('orb-pop');
+      }
+
+      const box = document.getElementById('boxInspiracaoAluno');
+      if (box) {
+        box.style.animation = 'none';
+        void box.offsetWidth;
+        box.style.animation = '';
+        box.innerHTML = `
+          <div class="inspira-result-head">
+            <strong style="font-size:12px; color:var(--accent-editorial);">${escapeHtml(item.titulo)}</strong>
+            <button type="button" class="btn btn-outline btn-sm" style="padding:2px 8px; font-size:11px;" onclick="copiarInspiracaoAtual()">Copiar</button>
+          </div>
+          <p style="font-size:13px; line-height:1.55; color:var(--ink-primary);">${escapeHtml(item.texto)}</p>
+        `;
+      }
+    }
+
+    async function copiarInspiracaoAtual() {
+      if (!ultimaInspiracaoTexto) return;
+      try {
+        await navigator.clipboard.writeText(ultimaInspiracaoTexto);
+        mostrarToast('Sugestão copiada para a área de transferência!', 'success');
+      } catch (e) {
+        mostrarToast('Selecione o texto acima para copiar.', '');
+      }
     }
 
     function renderizarAvatarTopo() {
@@ -5209,7 +5598,7 @@
     }
 
     function fazerLogout() {
-      fecharArenaSnake(true); fecharModalArenaHubAluno(); fecharModalArenaHubProf(); encerrarListenersProva(); pararPollRankingArena();
+      fecharArenaSnake(true); fecharModalArenaHubAluno(); fecharModalArenaHubProf(); fecharModalInspiraAluno(); fecharModalConquistasAluno(); encerrarListenersProva(); pararPollRankingArena();
       limparSessaoLocal(); renderizarAvatarTopo();
       document.getElementById('topbar').classList.remove('visible');
       document.getElementById('navProfessor').style.display = 'none';
@@ -5867,6 +6256,7 @@
       if (state.role === 'professor') renderizarListaAtividadesProfessor();
       if (state.role === 'aluno') {
         atualizarContadorAtividadesAluno();
+        renderizarConquistasAluno();
         if (document.getElementById('alunoBoxAtividades')?.style.display !== 'none' && !ativAlunoAtiva) {
           renderizarAtividadesAluno();
         }
@@ -9152,6 +9542,7 @@
       if (state.role === 'aluno') {
         atualizarContadorProvasAluno();
         renderizarProvasAluno();
+        renderizarConquistasAluno();
         renderizarPainelArenaAluno();
       }
     }
@@ -10010,12 +10401,12 @@
     }
   </script>
 
-  <footer style="width:100%; padding:14px 16px; text-align:center; font-size:12px; color:var(--ink-muted); background:#ffffff; border-top:1px solid var(--border); display:flex; justify-content:center; align-items:center; gap:14px; flex-wrap:wrap;">
-    <button type="button" onclick="abrirModalAutor()" style="background:none; border:none; color:var(--ink-primary); text-decoration:underline; font-size:12px; font-weight:600;">Sobre o Criador</button>
+  <footer class="app-footer">
+    <button type="button" onclick="abrirModalAutor()">Sobre o Criador</button>
     <span>•</span>
-    <a href="privacidade.html" target="_blank" rel="noopener noreferrer" style="color:var(--ink-primary); text-decoration:underline; font-weight:600;">Política de Privacidade</a>
+    <a href="privacidade.html" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>
     <span>•</span>
-    <button type="button" onclick="ativarDescansoTela()" style="background:none; border:none; color:var(--ink-secondary); text-decoration:underline; font-size:12px; font-weight:600;">Galeria em Tela Cheia</button>
+    <button type="button" onclick="ativarDescansoTela()">Galeria em Tela Cheia</button>
   </footer>
   <!-- MODAL RESULTADOS & INTEGRIDADE DA PROVA (PROFESSOR) -->
   <div id="modalResultadosProva" class="modal-backdrop">
@@ -10074,6 +10465,72 @@
     <!-- ESCUDO DE AVISO / ENCERRAMENTO AUTOMÁTICO -->
     <div id="examShieldOverlay" class="exam-shield-overlay">
       <div id="examShieldCard" class="exam-shield-card"></div>
+    </div>
+  </div>
+
+  <!-- MODAL MINIMALISTA: INSPIRA-TEXTO (CÍRCULOS DE CONECTIVO & REPERTÓRIO + CHECKLIST) -->
+  <div id="modalInspiraAluno" class="modal-backdrop" onclick="if(event.target===this) fecharModalInspiraAluno()">
+    <div class="modal-box arena-hub-minimal-box">
+      <div class="arena-hub-top">
+        <div class="arena-hub-top-id">
+          <span class="trophy-circle-btn" style="pointer-events:none; width:30px; height:30px; color:var(--accent-editorial); border-color:var(--accent-border); background:var(--accent-soft);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z"/></svg></span>
+          <h3 style="font-size:17px; margin:0;">Inspira-Texto</h3>
+        </div>
+        <button type="button" class="arena-icon-mini-btn" onclick="fecharModalInspiraAluno()" title="Fechar" aria-label="Fechar">×</button>
+      </div>
+
+      <div class="arena-orbs-stage" style="padding:16px 8px 14px;">
+        <div class="play-orb-wrap">
+          <button type="button" id="orbSortearConectivo" class="play-orb play-orb-conectivo" onclick="sortearInspiracao('conectivo', this)" title="Sortear conectivo de coesão" aria-label="Sortear Conectivo">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          </button>
+          <span class="play-orb-caption">Conectivo</span>
+        </div>
+
+        <div class="play-orb-wrap">
+          <button type="button" id="orbSortearRepertorio" class="play-orb play-orb-repertorio" onclick="sortearInspiracao('repertorio', this)" title="Sortear repertório sociocultural" aria-label="Sortear Repertório">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </button>
+          <span class="play-orb-caption">Repertório</span>
+        </div>
+      </div>
+
+      <div id="boxInspiracaoAluno" class="inspira-result-card">
+        <div class="inspira-result-head">
+          <strong style="font-size:12px; color:var(--accent-editorial);">Toque em um círculo acima</strong>
+        </div>
+        <p style="font-size:13px; line-height:1.5; color:var(--ink-secondary);">
+          Sorteie um conectivo ou uma referência literária e filosófica para destravar seu parágrafo.
+        </p>
+      </div>
+
+      <div style="border-top:1px solid var(--border); padding-top:12px;">
+        <div style="font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink-muted); margin-bottom:6px;">Checklist antes de enviar</div>
+        <div class="checklist-pre" style="font-size:12.5px;">
+          <label><input type="checkbox"> Atendi ao tema e ao gênero pedidos?</label>
+          <label><input type="checkbox"> Cada parágrafo tem ideia central e conectivo?</label>
+          <label><input type="checkbox"> Revisei pontuação, crase e concordância?</label>
+          <label><input type="checkbox"> Se for foto, a letra está nítida e bem iluminada?</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL MINIMALISTA: MINHAS CONQUISTAS -->
+  <div id="modalConquistasAluno" class="modal-backdrop" onclick="if(event.target===this) fecharModalConquistasAluno()">
+    <div class="modal-box" style="max-width:520px; padding:20px 22px;">
+      <div class="arena-hub-top" style="margin-bottom:10px;">
+        <div class="arena-hub-top-id">
+          <span class="trophy-circle-btn" style="pointer-events:none; width:30px; height:30px; color:var(--forest); border-color:rgba(31,111,74,0.35); background:rgba(31,111,74,0.1);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="m9 14-1.5 8 4.5-2.5L16.5 22 15 14"/></svg></span>
+          <h3 style="font-size:17px; margin:0;">Conquistas</h3>
+          <span id="conquistasContador" class="badge badge-corrigida">0 / 8</span>
+        </div>
+        <button type="button" class="arena-icon-mini-btn" onclick="fecharModalConquistasAluno()" title="Fechar" aria-label="Fechar">×</button>
+      </div>
+      <div class="ativ-progress-track" style="margin-top:0; height:6px;">
+        <div id="conquistasProgFill" class="ativ-progress-fill" style="width:0%;"></div>
+      </div>
+      <div id="gridConquistasAluno" class="conquistas-modal-grid"></div>
     </div>
   </div>
 
