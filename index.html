@@ -1299,6 +1299,314 @@
     .game-primary-btn:hover {
       filter: brightness(1.12);
     }
+
+    /* PÁGINA DE ATIVIDADES DIRIGIDAS COM IA (COMPLETAR TEXTO & CAÇA AOS ERROS) */
+    .ativ-type-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 720px) {
+      .ativ-type-grid { grid-template-columns: 1fr; }
+    }
+    .ativ-type-card {
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-subtle);
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-align: left;
+      transition: all 0.2s var(--ease-silky);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .ativ-type-card:hover {
+      border-color: var(--accent-editorial);
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+    .ativ-type-card.active {
+      border-color: var(--accent-editorial);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 3px rgba(143, 45, 39, 0.14);
+    }
+    .ativ-type-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ativ-type-card.active .ativ-type-title {
+      color: var(--accent-editorial);
+    }
+    .ativ-type-desc {
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--ink-secondary);
+    }
+
+    .ativ-preview-box {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1.5px dashed var(--accent-border);
+      background: var(--bg-subtle);
+    }
+    .ativ-sheet {
+      background: #fffdf7;
+      color: #1e293b;
+      border: 1px solid #d6d3d1;
+      border-radius: 10px;
+      padding: 20px 24px;
+      font-family: Georgia, serif;
+      font-size: 15px;
+      line-height: 1.85;
+      box-shadow: 0 4px 16px rgba(20, 24, 29, 0.05);
+    }
+    html.dark-mode .ativ-sheet {
+      background: #141920;
+      color: #e2e8f0;
+      border-color: #2c3746;
+    }
+    .ativ-sheet p {
+      margin-bottom: 12px;
+      text-indent: 1.6em;
+    }
+    .ativ-sheet p:last-child {
+      margin-bottom: 0;
+    }
+
+    .ativ-gap-slot {
+      margin: 14px 0;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 2px dashed var(--accent-editorial);
+      background: var(--accent-soft);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .ativ-gap-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-editorial);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .ativ-gap-slot textarea {
+      font-family: Georgia, serif;
+      font-size: 14.5px;
+      line-height: 1.65;
+      min-height: 155px;
+      background: var(--bg-paper);
+    }
+
+    /* JOGO DOS ERROS: SEGMENTOS INTERATIVOS (TODOS IDÊNTICOS ANTES DO CLIQUE) */
+    .err-seg {
+      display: inline;
+      padding: 1px 2px;
+      border-radius: 4px;
+      transition: background-color 0.16s ease, color 0.16s ease;
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M8.5 17.5 L8.5 4.2 C8.5 2.5 12 2.5 12 4.2 L12 11 C12 9.5 15.2 9.5 15.2 11.2 L15.2 12 C15.2 10.5 18.2 10.5 18.2 12.2 L18.2 13 C18.2 11.8 21 11.8 21 13.5 L21 18.5 C21 22.8 18.2 25 14.5 25 L11.5 25 C8.5 25 6.8 23.2 5.4 20.8 L3.8 17.8 C2.8 16 4.8 14.4 6.4 15.8 Z' fill='%23111111' stroke='%23ffffff' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E") 10 2, pointer !important;
+    }
+    .err-seg:hover {
+      background: rgba(143, 45, 39, 0.13);
+      text-decoration: underline dotted rgba(143, 45, 39, 0.45);
+    }
+    html.dark-mode .err-seg:hover {
+      background: rgba(217, 93, 84, 0.22);
+    }
+    .err-seg.found {
+      background: #fee2e2;
+      color: #991b1b;
+      border-bottom: 2px solid #b91c1c;
+      font-weight: 700;
+      padding: 1px 5px;
+    }
+    html.dark-mode .err-seg.found {
+      background: rgba(217, 93, 84, 0.28);
+      color: #fecaca;
+      border-bottom-color: #f87171;
+    }
+    .err-seg.wrong-flash {
+      background: rgba(100, 116, 139, 0.24);
+      animation: errShake 0.32s ease;
+    }
+    @keyframes errShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-2px); }
+      75% { transform: translateX(2px); }
+    }
+    .err-pin-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #b91c1c;
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      width: 17px;
+      height: 17px;
+      border-radius: 999px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .ativ-progress-wrap {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 14px 0;
+    }
+    .ativ-progress-track {
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .ativ-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-editorial), var(--forest));
+      transition: width 0.35s var(--ease-silky);
+    }
+
+    .err-just-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .err-just-card {
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent-editorial);
+      border-radius: 10px;
+      padding: 12px 14px;
+      background: var(--bg-paper);
+    }
+    .err-just-card.complete {
+      border-left-color: var(--forest);
+    }
+    .err-just-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .err-quote-chip {
+      font-family: Georgia, serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-editorial);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--accent-border);
+    }
+
+    .ativ-item-card {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ativ-meta-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+    }
+    .ativ-pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--bg-paper);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-primary);
+    }
+    .ativ-pill-badge.tipo-completar {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: #1e3a8a;
+    }
+    .ativ-pill-badge.tipo-erros {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-editorial);
+    }
+    .ativ-badge-count {
+      background: var(--accent-editorial);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-left: 4px;
+    }
+    .prof-err-mark {
+      background: #fee2e2;
+      color: #991b1b;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-weight: 700;
+      border-bottom: 2px solid #b91c1c;
+    }
+
+    /* BOTÃO DE MÚSICA CLÁSSICA NA TELA INICIAL */
+    .music-float-btn.playing {
+      background: #1e242b;
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+    html.dark-mode .music-float-btn.playing {
+      background: var(--accent-editorial);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+    .music-eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+      width: 12px;
+    }
+    .music-eq span {
+      display: block;
+      width: 2.5px;
+      background: currentColor;
+      border-radius: 2px;
+      height: 4px;
+    }
+    .music-float-btn.playing .music-eq span:nth-child(1) { animation: eqBounce 0.9s ease-in-out infinite; }
+    .music-float-btn.playing .music-eq span:nth-child(2) { animation: eqBounce 0.7s ease-in-out 0.2s infinite; }
+    .music-float-btn.playing .music-eq span:nth-child(3) { animation: eqBounce 1.05s ease-in-out 0.1s infinite; }
+    @keyframes eqBounce {
+      0%, 100% { height: 3px; }
+      50% { height: 12px; }
+    }
 </style>
 </head>
 <body>
@@ -1324,6 +1632,7 @@
       <button class="nav-btn" data-view="lista" onclick="navegar('lista')">Turmas e Fila</button>
       <button class="nav-btn" data-view="correcao" onclick="abrirProximaPendente()">Corretor</button>
       <button class="nav-btn" data-view="propostas" onclick="navegar('propostas')">Propostas</button>
+      <button class="nav-btn" data-view="atividades" onclick="abrirAbaAtividadesProfessor()">Atividades</button>
       <button class="nav-btn" data-view="turmas" onclick="navegar('turmas')">Turmas e Alunos</button>
     </nav>
 
@@ -1354,6 +1663,10 @@
       <div class="login-bg-vignette"></div>
     </div>
     <div class="login-top-actions">
+      <button type="button" id="btnMusicaLogin" class="install-app-float music-float-btn" onclick="alternarMusicaClassica(event)" title="Música clássica de abertura — Erik Satie (Gymnopédie nº 1)" aria-label="Tocar ou pausar música clássica">
+        <span class="music-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span id="btnMusicaLabel">Música</span>
+      </button>
       <button type="button" class="install-app-float icon-circle-float" onclick="alternarModoEscuro()" title="Alternar modo escuro" aria-label="Alternar modo escuro">
         <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
@@ -1484,6 +1797,7 @@
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button id="btnAbaAlunoEnviar" class="btn btn-danger" onclick="trocarSubAbaAluno('enviar')">Nova Redação</button>
           <button id="btnAbaAlunoNotas" class="btn btn-outline" onclick="trocarSubAbaAluno('notas')">Minhas Redações e Notas</button>
+          <button id="btnAbaAlunoAtividades" class="btn btn-outline" onclick="trocarSubAbaAluno('atividades')">Atividades da Turma <span id="badgeAlunoAtivPend" class="ativ-badge-count" style="display:none;">0</span></button>
         </div>
 
       </div>
@@ -1548,6 +1862,15 @@
           <button class="btn btn-outline btn-sm" onclick="carregarPainelAluno()">Atualizar</button>
         </div>
         <div id="listaRedacoesAluno"></div>
+      </div>
+
+      <div id="alunoBoxAtividades" class="card" style="display:none;">
+        <div class="card-title">
+          <span>Atividades Dirigidas da Turma</span>
+          <button class="btn btn-outline btn-sm" onclick="carregarAtividadesServidor()">Atualizar</button>
+        </div>
+        <div id="alunoAtividadesListaWrap"></div>
+        <div id="alunoAtividadeExecucaoWrap" style="display:none;"></div>
       </div>
 
       <div class="student-playground">
@@ -1809,6 +2132,128 @@
     </div>
   </section>
 
+  <!-- PROFESSOR: ATIVIDADES COM IA -->
+  <section id="view-atividades" class="view">
+    <div class="container">
+      <div class="card">
+        <div class="card-title">
+          <span>Criar Nova Atividade com IA</span>
+          <span id="badgeModoAtivSync" class="badge badge-rec">Sincronização ativa</span>
+        </div>
+        <p style="font-size:13px; color:var(--ink-secondary); margin-bottom:14px;">
+          Escolha um dos dois formatos abaixo, configure o gênero e a turma de destino, gere a atividade com IA, revise a prévia e publique para os alunos.
+        </p>
+
+        <div class="ativ-type-grid">
+          <button type="button" id="cardTipoAtivCompletar" class="ativ-type-card active" onclick="selecionarTipoAtividadeProf('completar')">
+            <div class="ativ-type-title">
+              <span>✍️ 1. Continuar Texto Incompleto</span>
+              <span class="badge badge-rec">Escrita guiada</span>
+            </div>
+            <div class="ativ-type-desc">
+              A IA gera um texto do gênero escolhido com uma lacuna estrutural (Introdução, Desenvolvimento ou Conclusão) para o aluno completar de acordo com o gênero e a norma linguística.
+            </div>
+          </button>
+          <button type="button" id="cardTipoAtivErros" class="ativ-type-card" onclick="selecionarTipoAtividadeProf('caca_erros')">
+            <div class="ativ-type-title">
+              <span>🔍 2. Jogo dos Erros (Caça às Inadequações)</span>
+              <span class="badge badge-zero">7 erros</span>
+            </div>
+            <div class="ativ-type-desc">
+              A IA produz um texto com inadequações em um dos 4 critérios de correção. O aluno precisa encontrar todos os erros no texto e justificar cada marcação para liberar o envio.
+            </div>
+          </button>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="ativProfGenero">Gênero Textual *</label>
+            <select id="ativProfGenero">
+              <option value="Dissertação-argumentativa">Dissertação-argumentativa</option>
+              <option value="Artigo de opinião">Artigo de opinião</option>
+              <option value="Crônica">Crônica</option>
+              <option value="Carta aberta">Carta aberta</option>
+              <option value="Texto expositivo">Texto expositivo</option>
+              <option value="Narrativa / Conto">Narrativa / Conto</option>
+              <option value="Notícia / Reportagem">Notícia / Reportagem</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ativProfVariedade">Norma / Registro Linguístico *</label>
+            <select id="ativProfVariedade">
+              <option value="Norma-padrão (variedade culta)">Norma-padrão (variedade culta)</option>
+              <option value="Registro formal jornalístico">Registro formal jornalístico</option>
+              <option value="Registro literário / expressivo">Registro literário / expressivo</option>
+              <option value="Registro semiformal adequado ao gênero">Registro semiformal adequado ao gênero</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ativProfTema">Tema / Assunto *</label>
+            <input type="text" id="ativProfTema" placeholder="Ex.: Desafios da inteligência artificial na escola">
+          </div>
+        </div>
+
+        <!-- OPÇÕES ESPECÍFICAS: COMPLETAR TEXTO -->
+        <div id="ativOpcoesCompletar" class="grid-2">
+          <div class="field">
+            <label for="ativProfLacuna">Etapa ausente (lacuna a ser escrita pelo aluno) *</label>
+            <select id="ativProfLacuna">
+              <option value="Conclusão">Conclusão (falta o fechamento / proposta)</option>
+              <option value="Desenvolvimento">Desenvolvimento (falta o parágrafo central)</option>
+              <option value="Introdução">Introdução (falta a abertura e tese)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ativProfInstrucoes">Orientação adicional ao aluno (opcional)</label>
+            <input type="text" id="ativProfInstrucoes" placeholder="Ex.: Retome a tese e empregue ao menos dois conectivos coesivos.">
+          </div>
+        </div>
+
+        <!-- OPÇÕES ESPECÍFICAS: CAÇA AOS ERROS -->
+        <div id="ativOpcoesErros" class="grid-2" style="display:none;">
+          <div class="field">
+            <label for="ativProfCriterio">Critério / Nível das inadequações *</label>
+            <select id="ativProfCriterio">
+              <option value="B">B) Modalidade escrita na variedade padrão (norma culta)</option>
+              <option value="C">C) Coerência e Coesão textual</option>
+              <option value="D">D) Argumentação / Informatividade / Narratividade</option>
+              <option value="A">A) Adequação ao tema e à proposta / gênero</option>
+              <option value="MISTO">Misto (problemas distribuídos nos 4 critérios)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ativProfQtdErros">Quantidade de erros no texto *</label>
+            <select id="ativProfQtdErros">
+              <option value="7" selected>7 erros (clássico Jogo dos 7 Erros)</option>
+              <option value="6">6 erros</option>
+              <option value="5">5 erros</option>
+              <option value="4">4 erros</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Turmas com acesso a esta atividade</label>
+          <div id="ativProfTurmasChecks" class="checkbox-turmas"></div>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;">
+          <button type="button" class="btn btn-primary" onclick="gerarPreviaAtividadeIA()">✨ Gerar prévia com IA</button>
+        </div>
+
+        <div id="ativProfPreviaWrap" class="ativ-preview-box" style="display:none;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Atividades Publicadas para Minhas Turmas</span>
+          <button class="btn btn-outline btn-sm" onclick="carregarAtividadesServidor()">Atualizar</button>
+        </div>
+        <div id="listaAtividadesProfessor"></div>
+      </div>
+    </div>
+  </section>
+
   <!-- PROFESSOR: TURMAS E ALUNOS -->
   <section id="view-turmas" class="view">
     <div class="container">
@@ -1844,6 +2289,17 @@
       </div>
     </div>
   </section>
+
+  <!-- MODAL ENTREGAS DE ATIVIDADE (PROFESSOR) -->
+  <div id="modalEntregasAtividade" class="modal-backdrop">
+    <div class="modal-box" style="max-width:860px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:10px;">
+        <h3 id="modalEntregasAtivTitulo" style="font-size:17px;">Entregas dos Alunos</h3>
+        <button class="btn btn-outline btn-sm" onclick="document.getElementById('modalEntregasAtividade').classList.remove('open')">Fechar</button>
+      </div>
+      <div id="modalEntregasAtivConteudo"></div>
+    </div>
+  </div>
 
   <!-- MODAL ESPELHO -->
   <div id="modalEspelho" class="modal-backdrop">
@@ -2022,7 +2478,7 @@
       professorEmail: sessionStorage.getItem('redacao_prof_email') || '',
       userFoto: sessionStorage.getItem('redacao_user_foto') || '',
       googleLinked: sessionStorage.getItem('redacao_google_linked') === '1',
-      usuario: null, turmas: [], propostas: [], redacoes: [], alunos: [],
+      usuario: null, turmas: [], propostas: [], redacoes: [], alunos: [], atividades: [], entregasAtividades: [],
       notaCorteRecuperacao: 6.0, recuperacaoOrigemId: '', turmaSelecionada: 'TODAS',
       tipoEnvio: 'digitada', fotoBase64Upload: '', redacaoAtualId: null, iaReveladaSessao: false,
       zoom: 1, rotacao: 0, ferramenta: null, anotacoes: [], desenhando: false, tracoAtual: null, cacheImagens: {}
@@ -3468,6 +3924,7 @@
       iniciarGaleriaObras();
       iniciarEspiadaPeriodica30s();
       iniciarPWA();
+      iniciarMusicaAbertura();
 
       inicializarBotaoGoogle();
       let tentativasGSI = 0;
@@ -3604,10 +4061,11 @@
       document.getElementById('topbar').classList.remove('visible');
       document.getElementById('navProfessor').style.display = 'none';
       document.getElementById('loginSenhaProf').value = ''; document.getElementById('loginSenhaAluno').value = '';
-      recolherLoginParaCirculo(); navegar('login'); inicializarBotaoGoogle();
+      recolherLoginParaCirculo(); navegar('login'); inicializarBotaoGoogle(); armarAutoplayMusicaLogin();
     }
 
     function ativarSessaoAluno() {
+      pausarMusicaClassica(true);
       document.getElementById('topbar').classList.add('visible');
       document.getElementById('navProfessor').style.display = 'none';
       document.getElementById('topUserLabel').textContent = `${state.usuario.nome} • ${state.usuario.turma_nome}`;
@@ -3620,6 +4078,7 @@
     }
 
     function ativarSessaoProfessor() {
+      pausarMusicaClassica(true);
       document.getElementById('topbar').classList.add('visible');
       document.getElementById('navProfessor').style.display = 'flex';
       document.getElementById('topUserLabel').textContent = state.professorEmail ? `Professor (${state.professorEmail})` : 'Professor Corretor';
@@ -3644,7 +4103,7 @@
         state.propostas = res.propostas || []; state.redacoes = res.redacoes || []; state.notaCorteRecuperacao = Number(res.notaCorteRecuperacao ?? 6.0);
         const sel = document.getElementById('alunoProposta');
         sel.innerHTML = state.propostas.length === 0 ? '<option value="">Nenhuma proposta ativa para sua turma</option>' : state.propostas.map(p => `<option value="${p.id}">Proposta ${p.numero}: ${escapeHtml(p.titulo)} (${escapeHtml(p.genero)})</option>`).join('');
-        atualizarDescPropostaAluno(); renderizarRedacoesAluno(); renderizarConquistasAluno();
+        atualizarDescPropostaAluno(); renderizarRedacoesAluno(); renderizarConquistasAluno(); carregarAtividadesServidor(true);
       } catch (err) { mostrarToast(err.message, 'error'); if (err.message.includes('Sessão')) fazerLogout(); }
       finally { mostrarLoading(false); }
     }
@@ -3673,8 +4132,16 @@
     function trocarSubAbaAluno(aba) {
       document.getElementById('alunoBoxEnviar').style.display = aba === 'enviar' ? 'block' : 'none';
       document.getElementById('alunoBoxNotas').style.display = aba === 'notas' ? 'block' : 'none';
+      const boxAtiv = document.getElementById('alunoBoxAtividades');
+      if (boxAtiv) boxAtiv.style.display = aba === 'atividades' ? 'block' : 'none';
       document.getElementById('btnAbaAlunoEnviar').className = aba === 'enviar' ? 'btn btn-danger' : 'btn btn-outline';
       document.getElementById('btnAbaAlunoNotas').className = aba === 'notas' ? 'btn btn-danger' : 'btn btn-outline';
+      const btnAtiv = document.getElementById('btnAbaAlunoAtividades');
+      if (btnAtiv) btnAtiv.className = aba === 'atividades' ? 'btn btn-danger' : 'btn btn-outline';
+      if (aba === 'atividades') {
+        fecharExecucaoAtividadeAluno();
+        renderizarAtividadesAluno();
+      }
     }
 
     function atualizarDescPropostaAluno() {
@@ -3790,7 +4257,7 @@
         state.turmas = res.turmas || []; state.propostas = res.propostas || []; state.redacoes = res.redacoes || []; state.alunos = res.alunos || [];
         if (!state.turmas.some(t => t.id === state.turmaSelecionada)) state.turmaSelecionada = 'TODAS';
         ativarSessaoProfessor(); renderizarPillsTurmas(); preencherFiltrosProfessor(); renderizarTabelaProfessor();
-        renderizarEditorPropostas(); renderizarEditorTurmas(); renderizarAlunosCadastrados();
+        renderizarEditorPropostas(); renderizarEditorTurmas(); renderizarAlunosCadastrados(); renderizarTurmasChecksAtividade(); carregarAtividadesServidor(true);
       } catch (err) { mostrarToast(err.message, 'error'); if (err.message.includes('Sessão') || err.message.includes('negado')) fazerLogout(); }
       finally { mostrarLoading(false); }
     }
@@ -4136,6 +4603,1339 @@
       try { await chamarAPI('redefinirSenhaAluno', { token: state.token, alunoId, novaSenha: nova }); mostrarToast('Senha redefinida com sucesso!', 'success'); }
       catch (err) { mostrarToast(err.message, 'error'); }
       finally { mostrarLoading(false); }
+    }
+
+
+    /* =========================================================================
+       MÓDULO DE ATIVIDADES COM IA (COMPLETAR TEXTO & JOGO DOS ERROS)
+       ========================================================================= */
+    let ativProfTipoAtual = 'completar';
+    let ativProfTurmasSel = ['TODAS'];
+    let ativProfRascunho = null;
+    let ativBackendSincronizado = true;
+    let ativAlunoAtiva = null;
+    let ativErrosEstado = { encontrados: {}, justificativas: {}, criterios: {}, tentativasErradas: 0, segmentos: [] };
+
+    const CRITERIOS_ATIV_LABELS = {
+      A: 'A) Adequação ao tema e à proposta',
+      B: 'B) Modalidade escrita na variedade padrão',
+      C: 'C) Coerência e Coesão',
+      D: 'D) Argumentação / Informatividade / Narratividade',
+      MISTO: 'Misto (os 4 critérios de correção)'
+    };
+
+    function abrirAbaAtividadesProfessor() {
+      navegar('atividades');
+      renderizarTurmasChecksAtividade();
+      renderizarListaAtividadesProfessor();
+    }
+
+    function selecionarTipoAtividadeProf(tipo) {
+      ativProfTipoAtual = tipo;
+      document.getElementById('cardTipoAtivCompletar')?.classList.toggle('active', tipo === 'completar');
+      document.getElementById('cardTipoAtivErros')?.classList.toggle('active', tipo === 'caca_erros');
+      const opComp = document.getElementById('ativOpcoesCompletar');
+      const opErr = document.getElementById('ativOpcoesErros');
+      if (opComp) opComp.style.display = tipo === 'completar' ? 'grid' : 'none';
+      if (opErr) opErr.style.display = tipo === 'caca_erros' ? 'grid' : 'none';
+    }
+
+    function renderizarTurmasChecksAtividade() {
+      const box = document.getElementById('ativProfTurmasChecks');
+      if (!box) return;
+      const todas = ativProfTurmasSel.includes('TODAS') || ativProfTurmasSel.length === 0;
+      box.innerHTML = `
+        <label><input type="checkbox" ${todas ? 'checked' : ''} onchange="toggleTurmaCheckAtiv('TODAS', this.checked)"> <strong>Todas as minhas turmas</strong></label>
+        ${(state.turmas || []).map(t => `<label><input type="checkbox" ${!todas && ativProfTurmasSel.includes(t.id) ? 'checked' : ''} onchange="toggleTurmaCheckAtiv('${escapeHtml(t.id)}', this.checked)"> ${escapeHtml(t.nome)}</label>`).join('')}
+      `;
+    }
+
+    function toggleTurmaCheckAtiv(turmaId, marcado) {
+      if (turmaId === 'TODAS') {
+        ativProfTurmasSel = marcado ? ['TODAS'] : [];
+      } else {
+        let lista = ativProfTurmasSel.filter(x => x !== 'TODAS');
+        if (marcado && !lista.includes(turmaId)) lista.push(turmaId);
+        if (!marcado) lista = lista.filter(x => x !== turmaId);
+        ativProfTurmasSel = lista.length ? lista : ['TODAS'];
+      }
+      renderizarTurmasChecksAtividade();
+    }
+
+    function lerAtividadesLocal() {
+      try { return JSON.parse(localStorage.getItem('emendare_atividades_v1') || '[]'); } catch (e) { return []; }
+    }
+    function salvarAtividadesLocal(lista) {
+      try { localStorage.setItem('emendare_atividades_v1', JSON.stringify(lista || [])); } catch (e) {}
+    }
+    function lerEntregasAtivLocal() {
+      try { return JSON.parse(localStorage.getItem('emendare_entregas_ativ_v1') || '[]'); } catch (e) { return []; }
+    }
+    function salvarEntregasAtivLocal(lista) {
+      try { localStorage.setItem('emendare_entregas_ativ_v1', JSON.stringify(lista || [])); } catch (e) {}
+    }
+
+    function atualizarBadgeModoAtivSync() {
+      const b = document.getElementById('badgeModoAtivSync');
+      if (!b) return;
+      if (ativBackendSincronizado) {
+        b.className = 'badge badge-corrigida';
+        b.textContent = 'IA & Planilha conectadas';
+      } else {
+        b.className = 'badge badge-pendente';
+        b.textContent = 'Modo local (atualize Code.gs p/ nuvem)';
+      }
+    }
+
+    async function carregarAtividadesServidor(silencioso = false) {
+      if (!state.token) return;
+      try {
+        const res = await chamarAPI('listarAtividades', { token: state.token });
+        ativBackendSincronizado = true;
+        state.atividades = res.atividades || [];
+        state.entregasAtividades = res.entregas || [];
+        salvarAtividadesLocal(state.atividades);
+        salvarEntregasAtivLocal(state.entregasAtividades);
+      } catch (err) {
+        ativBackendSincronizado = false;
+        state.atividades = lerAtividadesLocal();
+        state.entregasAtividades = lerEntregasAtivLocal();
+        if (!silencioso) {
+          mostrarToast('Atividades carregadas em modo local. Para sincronizar em nuvem, cole o atividades-backend.gs no Code.gs.', '');
+        }
+      }
+      atualizarBadgeModoAtivSync();
+      if (state.role === 'professor') renderizarListaAtividadesProfessor();
+      if (state.role === 'aluno') {
+        atualizarContadorAtividadesAluno();
+        if (document.getElementById('alunoBoxAtividades')?.style.display !== 'none' && !ativAlunoAtiva) {
+          renderizarAtividadesAluno();
+        }
+      }
+    }
+
+    /* SEGMENTADOR INTELIGENTE PARA O JOGO DOS ERROS:
+       Transforma `[[trecho errado]]` em segmentos clicáveis e também fatiando os trechos corretos
+       em blocos naturais de 3 a 6 palavras com a mesma aparência antes do clique! */
+    function segmentarTextoCacaErros(textoMarcado, errosMeta) {
+      const paragrafosBrutos = String(textoMarcado || '').split(/\n+/).map(s => s.trim()).filter(Boolean);
+      const paragrafos = [];
+      const errosDetectados = [];
+      let erroSeq = 0;
+
+      paragrafosBrutos.forEach(pStr => {
+        const segs = [];
+        const regex = /\[\[([\s\S]*?)\]\]/g;
+        let lastIdx = 0;
+        let match;
+
+        const empurrarTrechosNormais = (txt) => {
+          if (!txt) return;
+          // Divide por frases/cláusulas ou blocos de 3-5 palavras mantendo espaços
+          const tokens = txt.match(/\S+\s*/g) || [];
+          let buf = '';
+          let count = 0;
+          tokens.forEach((tk, idx) => {
+            buf += tk;
+            count++;
+            const terminaPont = /[.,;:!?—]$/.test(tk.trim());
+            if (terminaPont || count >= 4 || idx === tokens.length - 1) {
+              segs.push({ texto: buf, erro_id: null });
+              buf = '';
+              count = 0;
+            }
+          });
+        };
+
+        while ((match = regex.exec(pStr)) !== null) {
+          if (match.index > lastIdx) {
+            empurrarTrechosNormais(pStr.slice(lastIdx, match.index));
+          }
+          const trecho = match[1].trim();
+          const eid = 'e' + (++erroSeq);
+          const meta = (Array.isArray(errosMeta) && errosMeta[erroSeq - 1]) || {};
+          errosDetectados.push({
+            id: eid,
+            trecho: trecho,
+            criterio: meta.criterio || 'B',
+            explicacao: meta.explicacao || 'Inadequação linguística ou estrutural identificada neste trecho.',
+            sugestao: meta.sugestao || ''
+          });
+          segs.push({ texto: trecho, erro_id: eid });
+          // Preserva espaço após o marcador caso o próximo caractere não seja pontuação
+          const proxChar = pStr[regex.lastIndex] || '';
+          if (proxChar && !/[.,;:!?)\]]/.test(proxChar) && !/^\s/.test(pStr.slice(regex.lastIndex))) {
+            segs.push({ texto: ' ', erro_id: null, espaco: true });
+          }
+          lastIdx = regex.lastIndex;
+        }
+        if (lastIdx < pStr.length) {
+          empurrarTrechosNormais(pStr.slice(lastIdx));
+        }
+        paragrafos.push(segs);
+      });
+
+      return { paragrafos, erros: errosDetectados };
+    }
+
+    function gerarAtividadeFallbackLocal(params) {
+      const tema = params.tema || 'o papel da leitura crítica na sociedade digital';
+      const genero = params.genero || 'Dissertação-argumentativa';
+      const variedade = params.variedade || 'Norma-padrão (variedade culta)';
+
+      if (params.tipo === 'completar') {
+        const etapa = params.lacuna_etapa || 'Conclusão';
+        let textoAntes = '';
+        let textoDepois = '';
+        let intro = '';
+        let desenv = '';
+        let concl = '';
+
+        if (genero === 'Crônica' || genero === 'Narrativa / Conto') {
+          intro = `Naquela manhã de segunda-feira, enquanto a cidade ainda despertava sob o ruído constante das notificações, observei pela janela do ônibus como ${tema} parecia atravessar cada gesto cotidiano. Uma senhora dobrava o jornal com calma, ao passo que dois estudantes disputavam a mesma tela iluminada.`;
+          desenv = `À medida que o trajeto avançava, ficou evidente que o verdadeiro contraste não estava apenas entre o papel e o visor, mas no ritmo com que cada pessoa escolhia prestar atenção ao mundo ao redor. Entre uma parada e outra, pequenas conversas surgiam e desapareciam, revelando como ${tema} altera nossa percepção do tempo e dos encontros.`;
+          concl = `Quando finalmente desci no ponto final, guardei o celular no bolso e caminhei mais devagar. Talvez compreender ${tema} comece exatamente assim: criando pequenas pausas capazes de devolver sentido ao que vivemos todos os dias.`;
+        } else if (genero === 'Carta aberta') {
+          intro = `Prezados integrantes da comunidade escolar e gestores públicos,\n\nEscrevemos esta carta aberta para chamar atenção para um debate urgente que impacta diretamente nossa formação cidadã: ${tema}. Diante das transformações recentes no cotidiano das escolas, torna-se indispensável abrir um diálogo transparente e responsável sobre esse cenário.`;
+          desenv = `Observamos diariamente que a ausência de planejamento coletivo aprofunda desigualdades de aprendizagem e limita o potencial educativo das instituições. Quando não há espaços estruturados de escuta, formação continuada e acesso equitativo aos recursos necessários, ${tema} deixa de ser oportunidade de crescimento e passa a gerar insegurança e exclusão.`;
+          concl = `Diante do exposto, reivindicamos a criação de fóruns periódicos envolvendo docentes, estudantes e famílias, bem como políticas públicas consistentes voltadas a enfrentar ${tema} com responsabilidade. Contamos com o compromisso de todos para transformar esse debate em ações concretas.`;
+        } else {
+          intro = `Na contemporaneidade, o debate acerca de ${tema} assume papel central nas discussões educacionais e sociais do Brasil. Embora os avanços das últimas décadas tenham ampliado o acesso à informação, ainda persistem entraves estruturais que impedem uma abordagem crítica e equitativa dessa questão. Diante disso, cabe analisar tanto os desafios formativos quanto as responsabilidades coletivas envolvidas nesse cenário.`;
+          desenv = `Em primeiro plano, evidencia-se que a falta de mediação pedagógica qualificada contribui para agravar os impasses relacionados a ${tema}. Nesse sentido, o educador Paulo Freire já destacava que a educação deve promover autonomia e leitura crítica do mundo, e não a mera reprodução passiva de conteúdos. Quando a escola e a sociedade negligenciam essa dimensão reflexiva, acentuam-se desigualdades e dificulta-se a construção de cidadãos conscientes.`;
+          concl = `Portanto, medidas articuladas são indispensáveis para enfrentar os desafios ligados a ${tema}. Cabe ao Ministério da Educação, em parceria com as redes estaduais e municipais, promover oficinas contínuas de leitura crítica e formação docente, por meio de investimentos direcionados e projetos interdisciplinares, a fim de assegurar uma formação ética, autônoma e democrática.`;
+        }
+
+        if (etapa === 'Introdução') {
+          textoAntes = '';
+          textoDepois = desenv + '\n\n' + concl;
+        } else if (etapa === 'Desenvolvimento') {
+          textoAntes = intro;
+          textoDepois = concl;
+        } else {
+          textoAntes = intro + '\n\n' + desenv;
+          textoDepois = '';
+        }
+
+        return {
+          titulo: `Completar ${etapa} — ${genero}`,
+          instrucoes: params.instrucoes || `Leia atentamente o texto acima/abaixo e redija a etapa ausente (${etapa}) respeitando o gênero ${genero} e a ${variedade}.`,
+          lacuna_etapa: etapa,
+          texto_antes: textoAntes,
+          texto_depois: textoDepois
+        };
+      }
+
+      // TIPO 2: CAÇA AOS ERROS (BANCO PEDAGÓGICO DE 7 ERROS POR CRITÉRIO)
+      const qtd = Number(params.qtd_erros) || 7;
+      const crit = params.criterio_foco || 'B';
+      let textoMarcado = '';
+      let erros = [];
+
+      if (crit === 'B') {
+        textoMarcado = `Na sociedade contemporânea, [[fazem muitos anos]] que os educadores discutem ${tema} nas escolas brasileiras. Contudo, ainda [[existe diversos obstáculos]] que dificultam a formação de leitores críticos e autônomos.\n\nEm primeiro lugar, muitos estudantes começam [[à utilizar]] fontes pouco confiáveis sem verificar sua procedência. Além disso, o uso excessivo de telas sem orientação faz [[mau]] ao desenvolvimento da atenção e da escrita formal, [[onde]] prejudica o desempenho acadêmico.\n\nPor fim, é indispensável que as instituições [[promova]] debates constantes sobre o tema, [[haja visto]] a relevância da escola na construção da cidadania.`;
+        erros = [
+          { trecho: 'fazem muitos anos', criterio: 'B', explicacao: 'O verbo "fazer" indicando tempo decorrido é impessoal e deve ficar no singular ("faz muitos anos").', sugestao: 'faz muitos anos' },
+          { trecho: 'existe diversos obstáculos', criterio: 'B', explicacao: 'Erro de concordância verbal: o sujeito "diversos obstáculos" está no plural, exigindo "existem".', sugestao: 'existem diversos obstáculos' },
+          { trecho: 'à utilizar', criterio: 'B', explicacao: 'Não se usa acento indicativo de crase antes de verbos no infinitivo ("a utilizar").', sugestao: 'a utilizar' },
+          { trecho: 'mau', criterio: 'B', explicacao: 'Confusão ortográfica entre "mau" (adjetivo, contrário de bom) e "mal" (advérbio, contrário de bem). Aqui o correto é "mal".', sugestao: 'mal' },
+          { trecho: 'onde', criterio: 'B', explicacao: '"Onde" deve retomar apenas lugar físico; para retomar uma ideia ou fato, usa-se "o que".', sugestao: 'o que' },
+          { trecho: 'promova', criterio: 'B', explicacao: 'Erro de concordância verbal com o sujeito plural "as instituições" ("promovam").', sugestao: 'promovam' },
+          { trecho: 'haja visto', criterio: 'B', explicacao: 'A locução correta na variedade padrão é "haja vista" (invariável em "vista").', sugestao: 'haja vista' }
+        ];
+      } else if (crit === 'C') {
+        textoMarcado = `O debate sobre ${tema} é fundamental na escola atual. [[Portanto]], muitos alunos ainda desconhecem os impactos desse tema no cotidiano, o que mostra a necessidade de aprofundar a discussão.\n\nEm primeiro plano, a escola precisa estimular a leitura crítica. [[A escola]] também deve oferecer projetos coletivos porque [[a escola]] forma cidadãos. [[Entretanto]], essa formação amplia a capacidade de análise e fortalece o diálogo democrático.\n\n[[Por isso]], mesmo que existam iniciativas interessantes em algumas redes, [[eles]] ainda enfrentam falta de continuidade. [[Embora]] medidas integradas sejam urgentes, concluímos que a participação de toda a comunidade é essencial.`;
+        erros = [
+          { trecho: 'Portanto', criterio: 'C', explicacao: 'Conectivo conclusivo inadequado no início do raciocínio; o contexto pede ideia de oposição/ressalva (ex.: "Contudo" ou "Entretanto").', sugestao: 'Contudo' },
+          { trecho: 'A escola', criterio: 'C', explicacao: 'Repetição lexical excessiva do mesmo termo em períodos contíguos sem uso de substituição ou pronome retomador.', sugestao: 'Essa instituição' },
+          { trecho: 'a escola', criterio: 'C', explicacao: 'Nova repetição desnecessária de "a escola" na mesma frase, comprometendo a fluidez coesiva.', sugestao: 'esse espaço formativo' },
+          { trecho: 'Entretanto', criterio: 'C', explicacao: 'Quebra de coerência no uso do conectivo: a frase confirma e soma à ideia anterior, não se opõe a ela (adequado: "Ademais" ou "Desse modo").', sugestao: 'Desse modo' },
+          { trecho: 'Por isso', criterio: 'C', explicacao: 'O operador conclusivo não articula adequadamente a concessão que vem logo em seguida.', sugestao: 'Além disso' },
+          { trecho: 'eles', criterio: 'C', explicacao: 'Erro de referenciação pronominal: o antecedente feminino "iniciativas" exige o pronome "elas", não "eles".', sugestao: 'elas' },
+          { trecho: 'Embora', criterio: 'C', explicacao: 'Para fechar a conclusão com síntese lógica, o conectivo concessivo "Embora" gera quebra de sentido; o adequado é "Portanto" ou "Logo".', sugestao: 'Portanto' }
+        ];
+      } else if (crit === 'D') {
+        textoMarcado = `Atualmente, ${tema} é um assunto muito importante porque [[todo mundo sabe que isso é verdade]]. Sem dúvida, esse problema afeta a vida de várias pessoas no país.\n\nPrimeiramente, [[os jovens de hoje não querem saber de nada]], o que comprova que a tecnologia destruiu completamente a educação. Além disso, [[segundo pesquisas científicas]], ler ajuda a pensar melhor, [[então basta distribuir celulares para tudo se resolver]].\n\nPor fim, [[é óbvio que ninguém nunca fez nada]] para melhorar a escola brasileira. Assim, [[o governo deveria fazer alguma coisa]] para que [[o mundo fique perfeito para todos]].`;
+        erros = [
+          { trecho: 'todo mundo sabe que isso é verdade', criterio: 'D', explicacao: 'Apelo ao senso comum sem fundamentação argumentativa ou explicação consistente.', sugestao: 'dados educacionais recentes evidenciam o impacto direto na aprendizagem' },
+          { trecho: 'os jovens de hoje não querem saber de nada', criterio: 'D', explicacao: 'Generalização apressada e estereotipada, inadequada à argumentação crítica.', sugestao: 'parte dos estudantes enfrenta dificuldades de foco diante da sobrecarga de estímulos digitais' },
+          { trecho: 'segundo pesquisas científicas', criterio: 'D', explicacao: 'Referência vaga e sem fonte identificável, enfraquecendo a credibilidade do repertório.', sugestao: 'segundo levantamentos da OCDE sobre leitura na educação básica' },
+          { trecho: 'então basta distribuir celulares para tudo se resolver', criterio: 'D', explicacao: 'Contradição lógica com a frase anterior e simplificação extrema do problema.', sugestao: 'o que reforça a importância de projetos mediados de leitura crítica' },
+          { trecho: 'é óbvio que ninguém nunca fez nada', criterio: 'D', explicacao: 'Afirmação absolutista e sem comprovação histórica ou factual.', sugestao: 'ainda há lacunas na continuidade de políticas públicas educacionais' },
+          { trecho: 'o governo deveria fazer alguma coisa', criterio: 'D', explicacao: 'Proposta excessivamente genérica, sem especificar agente, ação ou meio.', sugestao: 'o Ministério da Educação deve ampliar programas de formação docente' },
+          { trecho: 'o mundo fique perfeito para todos', criterio: 'D', explicacao: 'Clichê vago e irrealista no fechamento do argumento.', sugestao: 'se reduzam as desigualdades no acesso à cultura escrita' }
+        ];
+      } else if (crit === 'A') {
+        textoMarcado = `[[Oi galera, tudo beleza?]] Hoje vamos conversar um pouquinho sobre ${tema}, mas antes [[vou contar o que eu almocei ontem na casa da minha tia]], pois estava muito gostoso.\n\nVoltando ao assunto, o debate escolar é relevante. Contudo, [[o campeonato brasileiro de futebol teve jogos emocionantes neste domingo]], deixando os torcedores animados. [[Tipo assim, na real]], a gente percebe que a escrita muda bastante dependendo da situação.\n\n[[Bom, vou encerrar por aqui porque já deu bastante linha]], mas [[deixa o like e se inscreve no canal]] para mais dicas. [[Um forte abraço a todos!]]`;
+        erros = [
+          { trecho: 'Oi galera, tudo beleza?', criterio: 'A', explicacao: 'Saudação informal de vídeo/rede social incompatível com o gênero dissertativo-argumentativo.', sugestao: 'Na sociedade contemporânea,' },
+          { trecho: 'vou contar o que eu almocei ontem na casa da minha tia', criterio: 'A', explicacao: 'Tangenciamento e fuga do recorte temático proposto com relato pessoal irrelevante.', sugestao: 'é fundamental examinar os impactos sociais dessa temática' },
+          { trecho: 'o campeonato brasileiro de futebol teve jogos emocionantes neste domingo', criterio: 'A', explicacao: 'Fuga completa do tema no desenvolvimento do texto.', sugestao: 'a ausência de políticas de incentivo à leitura aprofunda desigualdades' },
+          { trecho: 'Tipo assim, na real', criterio: 'A', explicacao: 'Marcas de oralidade e gírias inadequadas ao registro exigido pela proposta.', sugestao: 'Dessa maneira' },
+          { trecho: 'Bom, vou encerrar por aqui porque já deu bastante linha', criterio: 'A', explicacao: 'Metalinguagem inadequada e quebra do projeto textual exigido pelo gênero.', sugestao: 'Portanto, torna-se indispensável' },
+          { trecho: 'deixa o like e se inscreve no canal', criterio: 'A', explicacao: 'Estrutura típica de roteiro de vídeo, violando as convenções do gênero solicitado.', sugestao: 'promover ações educativas contínuas nas escolas' },
+          { trecho: 'Um forte abraço a todos!', criterio: 'A', explicacao: 'Despedida epistolar incompatível com o fechamento do gênero dissertativo.', sugestao: 'a fim de consolidar uma formação cidadã crítica.' }
+        ];
+      } else {
+        // MISTO (A, B, C, D)
+        textoMarcado = `[[E aí, pessoal!]] Atualmente, [[houveram muitos debates]] sobre ${tema} no cenário educacional brasileiro. [[Porém]], essa discussão evidencia o quanto a escola precisa acompanhar as mudanças culturais.\n\nEm primeiro lugar, [[todo mundo sabe que estudar é chato hoje em dia]], o que afasta os jovens da leitura. Além disso, muitos alunos passam [[à copiar]] textos prontos sem reflexão crítica, [[onde]] compromete a própria autoria.\n\n[[Embora]] medidas conjuntas sejam necessárias, cabe às escolas e às famílias fortalecer projetos de escrita autoral com mediação docente qualificada.`;
+        erros = [
+          { trecho: 'E aí, pessoal!', criterio: 'A', explicacao: 'Adequação ao gênero (A): saudação informal incompatível com o texto formal solicitado.', sugestao: 'No contexto atual,' },
+          { trecho: 'houveram muitos debates', criterio: 'B', explicacao: 'Norma-padrão (B): verbo "haver" no sentido de existir é impessoal ("houve muitos debates").', sugestao: 'houve muitos debates' },
+          { trecho: 'Porém', criterio: 'C', explicacao: 'Coesão (C): conectivo adversativo usado indevidamente; a frase reforça a ideia anterior ("Nesse sentido").', sugestao: 'Nesse sentido' },
+          { trecho: 'todo mundo sabe que estudar é chato hoje em dia', criterio: 'D', explicacao: 'Argumentação (D): senso comum e generalização sem fundamentação crítica.', sugestao: 'a sobrecarga de estímulos digitais pode dificultar a concentração na leitura' },
+          { trecho: 'à copiar', criterio: 'B', explicacao: 'Norma-padrão (B): não ocorre crase antes de verbo no infinitivo ("a copiar").', sugestao: 'a copiar' },
+          { trecho: 'onde', criterio: 'B', explicacao: 'Norma-padrão/Coesão (B/C): "onde" refere-se apenas a lugar físico; o adequado é "o que".', sugestao: 'o que' },
+          { trecho: 'Embora', criterio: 'C', explicacao: 'Coesão (C): operador concessivo no fechamento do texto gera quebra lógica; use "Portanto".', sugestao: 'Portanto' }
+        ];
+      }
+
+      // Se o professor pediu menos de 7 erros (4, 5 ou 6), substitui os extras pela sugestão correta!
+      if (qtd < erros.length) {
+        let count = 0;
+        textoMarcado = textoMarcado.replace(/\[\[([\s\S]*?)\]\]/g, (full, inner) => {
+          count++;
+          if (count <= qtd) return full;
+          const item = erros[count - 1];
+          return (item && item.sugestao) ? item.sugestao : inner;
+        });
+        erros = erros.slice(0, qtd);
+      }
+
+      return {
+        titulo: `Caça aos ${erros.length} Erros — ${genero}`,
+        instrucoes: `Leia o texto com atenção, clique nos ${erros.length} trechos com inadequações (${CRITERIOS_ATIV_LABELS[crit] || crit}) e explique por que sinalizou cada um. O envio só será liberado quando todos os ${erros.length} erros forem encontrados e justificados.`,
+        criterio_foco: crit,
+        qtd_erros: erros.length,
+        texto_marcado: textoMarcado,
+        erros: erros
+      };
+    }
+
+    async function gerarPreviaAtividadeIA() {
+      const genero = document.getElementById('ativProfGenero').value;
+      const variedade = document.getElementById('ativProfVariedade').value;
+      const tema = document.getElementById('ativProfTema').value.trim();
+      if (!tema) return mostrarToast('Informe o tema/assunto antes de gerar a atividade.', 'error');
+
+      const params = {
+        tipo: ativProfTipoAtual,
+        genero,
+        variedade,
+        tema,
+        lacuna_etapa: document.getElementById('ativProfLacuna')?.value || 'Conclusão',
+        instrucoes: document.getElementById('ativProfInstrucoes')?.value.trim() || '',
+        criterio_foco: document.getElementById('ativProfCriterio')?.value || 'B',
+        qtd_erros: Number(document.getElementById('ativProfQtdErros')?.value || 7)
+      };
+
+      mostrarLoading(true);
+      let gerado = null;
+      let usouIA = false;
+      try {
+        const res = await chamarAPI('gerarAtividadeIA', { token: state.token, payload: params });
+        if (res && res.atividade) {
+          gerado = res.atividade;
+          usouIA = true;
+          ativBackendSincronizado = true;
+        }
+      } catch (err) {
+        ativBackendSincronizado = false;
+        gerado = gerarAtividadeFallbackLocal(params);
+      } finally {
+        mostrarLoading(false);
+      }
+      atualizarBadgeModoAtivSync();
+
+      ativProfRascunho = Object.assign({
+        id: 'ativ-' + Date.now(),
+        tipo: params.tipo,
+        genero: params.genero,
+        variedade: params.variedade,
+        tema: params.tema,
+        turmas_permitidas: ativProfTurmasSel.length ? ativProfTurmasSel.join(',') : 'TODAS',
+        ativa: true,
+        data_criacao: new Date().toLocaleDateString('pt-BR')
+      }, gerado);
+
+      renderizarPreviaAtividadeProf();
+      mostrarToast(usouIA ? 'Atividade gerada pela IA! Revise a prévia abaixo antes de publicar.' : 'Prévia gerada no modo local (edite livremente e publique ou atualize o Code.gs para IA em nuvem).', 'success');
+    }
+
+    function renderizarPreviaAtividadeProf() {
+      const wrap = document.getElementById('ativProfPreviaWrap');
+      if (!wrap || !ativProfRascunho) return;
+      wrap.style.display = 'block';
+      const r = ativProfRascunho;
+
+      if (r.tipo === 'completar') {
+        wrap.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <strong style="font-size:14px; color:var(--accent-editorial);">Prévia Editável • Continuar Texto (${escapeHtml(r.lacuna_etapa)})</strong>
+            <button type="button" class="btn btn-outline btn-sm" onclick="gerarPreviaAtividadeIA()">↻ Gerar outra versão</button>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Título da atividade</label><input type="text" id="prevAtivTitulo" value="${escapeHtml(r.titulo || '')}"></div>
+            <div class="field"><label>Instrução exibida ao aluno</label><input type="text" id="prevAtivInstrucoes" value="${escapeHtml(r.instrucoes || '')}"></div>
+          </div>
+          ${r.lacuna_etapa !== 'Introdução' ? `
+            <div class="field">
+              <label>Texto pré-escrito ANTES da lacuna</label>
+              <textarea id="prevAtivAntes" rows="5">${escapeHtml(r.texto_antes || '')}</textarea>
+            </div>` : '<input type="hidden" id="prevAtivAntes" value="">'}
+          <div class="ativ-gap-slot" style="margin:8px 0 12px; text-align:center;">
+            <div class="ativ-gap-label" style="justify-content:center; margin-bottom:0;">
+              <span>[ LACUNA DO ALUNO: ESCREVER ${escapeHtml(String(r.lacuna_etapa || '').toUpperCase())} ]</span>
+            </div>
+          </div>
+          ${r.lacuna_etapa !== 'Conclusão' ? `
+            <div class="field">
+              <label>Texto pré-escrito DEPOIS da lacuna</label>
+              <textarea id="prevAtivDepois" rows="5">${escapeHtml(r.texto_depois || '')}</textarea>
+            </div>` : '<input type="hidden" id="prevAtivDepois" value="">'}
+          <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:10px;">
+            <button type="button" class="btn btn-outline" onclick="cancelarPreviaAtividade()">Descartar</button>
+            <button type="button" class="btn btn-success" onclick="publicarAtividadeProf()">Publicar Atividade para as Turmas</button>
+          </div>
+        `;
+      } else {
+        const parsed = segmentarTextoCacaErros(r.texto_marcado, r.erros);
+        const previewHtml = parsed.paragrafos.map(segs => `<p>${segs.map(s => s.erro_id ? `<span class="prof-err-mark">${escapeHtml(s.texto)}</span>` : escapeHtml(s.texto)).join('')}</p>`).join('');
+        wrap.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <strong style="font-size:14px; color:var(--accent-editorial);">Prévia Editável • Jogo dos ${parsed.erros.length} Erros</strong>
+            <button type="button" class="btn btn-outline btn-sm" onclick="gerarPreviaAtividadeIA()">↻ Gerar outra versão</button>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Título da atividade</label><input type="text" id="prevAtivTitulo" value="${escapeHtml(r.titulo || '')}"></div>
+            <div class="field"><label>Instrução exibida ao aluno</label><input type="text" id="prevAtivInstrucoes" value="${escapeHtml(r.instrucoes || '')}"></div>
+          </div>
+          <div class="field">
+            <label>Texto com marcação dos erros (use [[trecho com erro]] para delimitar cada problema)</label>
+            <textarea id="prevAtivTextoMarcado" rows="6" oninput="atualizarPreviewErrosAoVivo()">${escapeHtml(r.texto_marcado || '')}</textarea>
+          </div>
+          <div style="margin-bottom:12px;">
+            <div style="font-size:12px; font-weight:700; color:var(--ink-secondary); margin-bottom:6px;">Visão do gabarito (os alunos verão o texto limpo, sem destaques):</div>
+            <div id="prevAtivVisualErros" class="ativ-sheet" style="font-size:13.5px; padding:14px 18px;">${previewHtml}</div>
+          </div>
+          <div style="margin-bottom:12px;">
+            <div style="font-size:12px; font-weight:700; color:var(--ink-secondary); margin-bottom:6px;">Gabarito dos erros (${parsed.erros.length} encontrados no texto marcado):</div>
+            <div id="prevAtivListaGabarito">
+              ${parsed.erros.map((er, i) => `
+                <div style="display:grid; grid-template-columns:160px 110px 1fr; gap:8px; align-items:center; margin-bottom:6px; font-size:12px;">
+                  <span class="err-quote-chip">${i + 1}. ${escapeHtml(er.trecho)}</span>
+                  <select id="prevErrCrit_${i}" style="padding:5px 8px; font-size:12px;">
+                    <option value="A" ${er.criterio === 'A' ? 'selected' : ''}>Critério A</option>
+                    <option value="B" ${er.criterio === 'B' ? 'selected' : ''}>Critério B</option>
+                    <option value="C" ${er.criterio === 'C' ? 'selected' : ''}>Critério C</option>
+                    <option value="D" ${er.criterio === 'D' ? 'selected' : ''}>Critério D</option>
+                  </select>
+                  <input type="text" id="prevErrExp_${i}" value="${escapeHtml(er.explicacao || '')}" placeholder="Explicação esperada do erro" style="padding:6px 9px; font-size:12px;">
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div style="display:flex; justify-content:flex-end; gap:8px;">
+            <button type="button" class="btn btn-outline" onclick="cancelarPreviaAtividade()">Descartar</button>
+            <button type="button" class="btn btn-success" onclick="publicarAtividadeProf()">Publicar Atividade para as Turmas</button>
+          </div>
+        `;
+      }
+    }
+
+    function atualizarPreviewErrosAoVivo() {
+      if (!ativProfRascunho) return;
+      const txt = document.getElementById('prevAtivTextoMarcado')?.value || '';
+      ativProfRascunho.texto_marcado = txt;
+      const parsed = segmentarTextoCacaErros(txt, ativProfRascunho.erros);
+      const vis = document.getElementById('prevAtivVisualErros');
+      if (vis) {
+        vis.innerHTML = parsed.paragrafos.map(segs => `<p>${segs.map(s => s.erro_id ? `<span class="prof-err-mark">${escapeHtml(s.texto)}</span>` : escapeHtml(s.texto)).join('')}</p>`).join('');
+      }
+    }
+
+    function cancelarPreviaAtividade() {
+      ativProfRascunho = null;
+      const wrap = document.getElementById('ativProfPreviaWrap');
+      if (wrap) { wrap.style.display = 'none'; wrap.innerHTML = ''; }
+    }
+
+    async function publicarAtividadeProf() {
+      if (!ativProfRascunho) return;
+      const r = Object.assign({}, ativProfRascunho);
+      r.titulo = document.getElementById('prevAtivTitulo')?.value.trim() || r.titulo || 'Atividade Dirigida';
+      r.instrucoes = document.getElementById('prevAtivInstrucoes')?.value.trim() || r.instrucoes || '';
+      r.turmas_permitidas = ativProfTurmasSel.length ? ativProfTurmasSel.join(',') : 'TODAS';
+      r.professor_email = state.professorEmail || '';
+
+      if (r.tipo === 'completar') {
+        r.texto_antes = document.getElementById('prevAtivAntes')?.value || '';
+        r.texto_depois = document.getElementById('prevAtivDepois')?.value || '';
+        if (!r.texto_antes.trim() && !r.texto_depois.trim()) {
+          return mostrarToast('O texto pré-escrito não pode ficar completamente vazio.', 'error');
+        }
+      } else {
+        r.texto_marcado = document.getElementById('prevAtivTextoMarcado')?.value || '';
+        const parsed = segmentarTextoCacaErros(r.texto_marcado, r.erros);
+        if (parsed.erros.length === 0) {
+          return mostrarToast('Marque ao menos um erro usando [[trecho com erro]] no texto.', 'error');
+        }
+        r.erros = parsed.erros.map((er, i) => ({
+          id: er.id,
+          trecho: er.trecho,
+          criterio: document.getElementById('prevErrCrit_' + i)?.value || er.criterio || 'B',
+          explicacao: document.getElementById('prevErrExp_' + i)?.value.trim() || er.explicacao || '',
+          sugestao: er.sugestao || ''
+        }));
+        r.qtd_erros = r.erros.length;
+      }
+
+      mostrarLoading(true);
+      try {
+        await chamarAPI('salvarAtividade', { token: state.token, payload: r });
+        ativBackendSincronizado = true;
+        await carregarAtividadesServidor(true);
+      } catch (err) {
+        ativBackendSincronizado = false;
+        const locais = lerAtividadesLocal();
+        locais.unshift(r);
+        salvarAtividadesLocal(locais);
+        state.atividades = locais;
+      } finally {
+        mostrarLoading(false);
+      }
+
+      atualizarBadgeModoAtivSync();
+      cancelarPreviaAtividade();
+      renderizarListaAtividadesProfessor();
+      mostrarToast('Atividade publicada com sucesso para as turmas selecionadas!', 'success');
+    }
+
+    function formatarTurmasAtividade(permStr) {
+      const s = String(permStr || 'TODAS').trim();
+      if (!s || s.toUpperCase() === 'TODAS') return 'Todas as turmas';
+      const ids = s.split(',').map(x => x.trim());
+      const nomes = ids.map(id => (state.turmas.find(t => t.id === id) || {}).nome || id);
+      return nomes.join(', ');
+    }
+
+    function renderizarListaAtividadesProfessor() {
+      const box = document.getElementById('listaAtividadesProfessor');
+      if (!box) return;
+      const lista = state.atividades || [];
+      if (lista.length === 0) {
+        box.innerHTML = '<p style="color:var(--ink-muted); font-size:13px;">Nenhuma atividade publicada ainda. Use o gerador acima para criar a primeira!</p>';
+        return;
+      }
+      box.innerHTML = lista.map(a => {
+        const entregas = (state.entregasAtividades || []).filter(e => String(e.atividade_id) === String(a.id));
+        const ativa = a.ativa !== false && String(a.ativa).toUpperCase() !== 'FALSE';
+        const isComp = a.tipo === 'completar';
+        return `
+          <div class="ativ-item-card">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
+              <div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:4px;">
+                  <span class="ativ-pill-badge ${isComp ? 'tipo-completar' : 'tipo-erros'}">${isComp ? '✍️ Continuar Texto' : '🔍 Jogo dos ' + (a.qtd_erros || (a.erros && a.erros.length) || 7) + ' Erros'}</span>
+                  <span class="badge ${ativa ? 'badge-corrigida' : 'badge-pendente'}">${ativa ? 'Ativa' : 'Encerrada'}</span>
+                </div>
+                <strong style="font-size:14.5px;">${escapeHtml(a.titulo || 'Atividade')}</strong>
+                <div class="ativ-meta-row" style="margin-top:3px;">
+                  <span><strong>Gênero:</strong> ${escapeHtml(a.genero || '')}</span>
+                  <span>•</span>
+                  <span><strong>Registro:</strong> ${escapeHtml(a.variedade || '')}</span>
+                  ${isComp ? `<span>•</span><span><strong>Lacuna:</strong> ${escapeHtml(a.lacuna_etapa || '')}</span>` : `<span>•</span><span><strong>Foco:</strong> ${escapeHtml(CRITERIOS_ATIV_LABELS[a.criterio_foco] || a.criterio_foco || '')}</span>`}
+                </div>
+                <div class="ativ-meta-row" style="margin-top:2px;">
+                  <span><strong>Turmas:</strong> ${escapeHtml(formatarTurmasAtividade(a.turmas_permitidas))}</span>
+                  <span>•</span>
+                  <span>Criada em ${escapeHtml(a.data_criacao || '')}</span>
+                </div>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary btn-sm" onclick="abrirModalEntregasAtividade('${escapeHtml(a.id)}')">Ver Entregas (${entregas.length})</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="alternarStatusAtividadeProf('${escapeHtml(a.id)}', ${!ativa})">${ativa ? 'Encerrar' : 'Reativar'}</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="excluirAtividadeProf('${escapeHtml(a.id)}')">Excluir</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function alternarStatusAtividadeProf(id, ativa) {
+      mostrarLoading(true);
+      try {
+        await chamarAPI('alternarStatusAtividade', { token: state.token, atividadeId: id, ativa });
+        await carregarAtividadesServidor(true);
+      } catch (e) {
+        const locais = lerAtividadesLocal().map(a => String(a.id) === String(id) ? Object.assign({}, a, { ativa }) : a);
+        salvarAtividadesLocal(locais);
+        state.atividades = locais;
+      } finally { mostrarLoading(false); }
+      renderizarListaAtividadesProfessor();
+      mostrarToast(ativa ? 'Atividade reativada!' : 'Atividade encerrada.', 'success');
+    }
+
+    async function excluirAtividadeProf(id) {
+      if (!confirm('Deseja excluir esta atividade?')) return;
+      mostrarLoading(true);
+      try {
+        await chamarAPI('excluirAtividade', { token: state.token, atividadeId: id });
+        await carregarAtividadesServidor(true);
+      } catch (e) {
+        const locais = lerAtividadesLocal().filter(a => String(a.id) !== String(id));
+        salvarAtividadesLocal(locais);
+        state.atividades = locais;
+      } finally { mostrarLoading(false); }
+      renderizarListaAtividadesProfessor();
+      mostrarToast('Atividade removida.', 'success');
+    }
+
+    function abrirModalEntregasAtividade(atividadeId) {
+      const a = (state.atividades || []).find(x => String(x.id) === String(atividadeId));
+      if (!a) return;
+      const entregas = (state.entregasAtividades || []).filter(e => String(e.atividade_id) === String(atividadeId));
+      document.getElementById('modalEntregasAtivTitulo').textContent = `Entregas — ${a.titulo} (${entregas.length})`;
+      const cont = document.getElementById('modalEntregasAtivConteudo');
+      if (entregas.length === 0) {
+        cont.innerHTML = '<p style="color:var(--ink-muted); font-size:13.5px;">Nenhum aluno enviou esta atividade ainda.</p>';
+      } else {
+        cont.innerHTML = entregas.map((ent, idx) => {
+          let corpo = '';
+          if (a.tipo === 'completar') {
+            corpo = `
+              <div class="ativ-sheet" style="font-size:13.5px; padding:14px 16px; margin-top:8px;">
+                ${a.texto_antes ? `<p style="opacity:0.78;">${escapeHtml(a.texto_antes).replace(/\n+/g, '</p><p style="opacity:0.78;">')}</p>` : ''}
+                <p style="background:var(--accent-soft); padding:8px 10px; border-left:3px solid var(--accent-editorial); border-radius:6px; text-indent:0;">
+                  <strong style="font-family:'Plus Jakarta Sans',sans-serif; font-size:11px; color:var(--accent-editorial); display:block; margin-bottom:4px;">ESCRITA DO ALUNO (${escapeHtml(a.lacuna_etapa)}):</strong>
+                  ${escapeHtml(ent.texto_resposta || '').replace(/\n/g, '<br>')}
+                </p>
+                ${a.texto_depois ? `<p style="opacity:0.78;">${escapeHtml(a.texto_depois).replace(/\n+/g, '</p><p style="opacity:0.78;">')}</p>` : ''}
+              </div>
+            `;
+          } else {
+            const itens = Array.isArray(ent.justificativas) ? ent.justificativas : [];
+            corpo = `
+              <div style="margin-top:8px; display:flex; flex-direction:column; gap:6px;">
+                ${itens.map((j, i) => {
+                  const gab = (a.erros || []).find(er => er.id === j.erro_id) || (a.erros || [])[i] || {};
+                  return `
+                    <div style="background:var(--bg-paper); border:1px solid var(--border); border-radius:8px; padding:9px 12px; font-size:12.5px;">
+                      <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+                        <span class="err-quote-chip">${i + 1}. "${escapeHtml(j.trecho || gab.trecho || '')}"</span>
+                        <span class="badge badge-rec">Marcou: Critério ${escapeHtml(j.criterio_aluno || '—')} • Gabarito: ${escapeHtml(gab.criterio || '—')}</span>
+                      </div>
+                      <div><strong>Justificativa do aluno:</strong> ${escapeHtml(j.explicacao || '')}</div>
+                      ${gab.explicacao ? `<div style="color:var(--ink-muted); margin-top:3px;"><strong>Referência:</strong> ${escapeHtml(gab.explicacao)}</div>` : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `;
+          }
+          return `
+            <div class="ativ-item-card" style="margin-bottom:14px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <div>
+                  <strong>${escapeHtml(ent.aluno_nome || 'Estudante')}</strong>
+                  <span style="font-size:12px; color:var(--ink-muted); margin-left:6px;">${escapeHtml(ent.turma_nome || '')} • ${escapeHtml(ent.data_envio || '')}</span>
+                </div>
+                <span class="badge badge-corrigida">Enviada</span>
+              </div>
+              ${corpo}
+              <div style="display:flex; gap:8px; margin-top:8px; align-items:center; flex-wrap:wrap;">
+                <input type="text" id="profFbAtiv_${idx}" value="${escapeHtml(ent.feedback_professor || '')}" placeholder="Devolutiva rápida do professor para o aluno..." style="flex:1; min-width:220px; font-size:12.5px; padding:7px 10px;">
+                <button type="button" class="btn btn-success btn-sm" onclick="salvarFeedbackEntregaAtiv('${escapeHtml(ent.id)}', ${idx}, '${escapeHtml(a.id)}')">Salvar Devolutiva</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+      document.getElementById('modalEntregasAtividade').classList.add('open');
+    }
+
+    async function salvarFeedbackEntregaAtiv(entregaId, idx, atividadeId) {
+      const fb = document.getElementById('profFbAtiv_' + idx)?.value.trim() || '';
+      mostrarLoading(true);
+      try {
+        await chamarAPI('avaliarEntregaAtividade', { token: state.token, entregaId, feedback: fb });
+        await carregarAtividadesServidor(true);
+      } catch (e) {
+        const locais = lerEntregasAtivLocal().map(x => String(x.id) === String(entregaId) ? Object.assign({}, x, { feedback_professor: fb }) : x);
+        salvarEntregasAtivLocal(locais);
+        state.entregasAtividades = locais;
+      } finally { mostrarLoading(false); }
+      mostrarToast('Devolutiva salva!', 'success');
+      abrirModalEntregasAtividade(atividadeId);
+    }
+
+    /* ==================== PORTAL DO ALUNO: ATIVIDADES ==================== */
+    function obterAtividadesDaTurmaAluno() {
+      const turmaId = state.usuario && state.usuario.turma_id ? String(state.usuario.turma_id) : '';
+      return (state.atividades || []).filter(a => {
+        const ativa = a.ativa !== false && String(a.ativa).toUpperCase() !== 'FALSE';
+        if (!ativa) return false;
+        const perm = String(a.turmas_permitidas || 'TODAS').trim();
+        if (!perm || perm.toUpperCase() === 'TODAS') return true;
+        return perm.split(',').map(s => s.trim()).includes(turmaId);
+      });
+    }
+
+    function obterEntregaDoAlunoParaAtividade(atividadeId) {
+      const email = String((state.usuario && state.usuario.email) || '').toLowerCase().trim();
+      return (state.entregasAtividades || []).find(e => String(e.atividade_id) === String(atividadeId) && String(e.aluno_email || '').toLowerCase().trim() === email);
+    }
+
+    function atualizarContadorAtividadesAluno() {
+      const badge = document.getElementById('badgeAlunoAtivPend');
+      if (!badge) return;
+      const lista = obterAtividadesDaTurmaAluno();
+      const pend = lista.filter(a => !obterEntregaDoAlunoParaAtividade(a.id)).length;
+      if (pend > 0) {
+        badge.textContent = String(pend);
+        badge.style.display = 'inline-block';
+      } else {
+        badge.style.display = 'none';
+      }
+    }
+
+    function renderizarAtividadesAluno() {
+      const wrap = document.getElementById('alunoAtividadesListaWrap');
+      if (!wrap) return;
+      const lista = obterAtividadesDaTurmaAluno();
+      atualizarContadorAtividadesAluno();
+
+      if (lista.length === 0) {
+        wrap.innerHTML = '<p style="color:var(--ink-muted); font-size:13.5px;">Nenhuma atividade dirigida disponível para sua turma no momento.</p>';
+        return;
+      }
+
+      wrap.innerHTML = lista.map(a => {
+        const entrega = obterEntregaDoAlunoParaAtividade(a.id);
+        const isComp = a.tipo === 'completar';
+        return `
+          <div class="ativ-item-card">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
+              <div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:5px;">
+                  <span class="ativ-pill-badge ${isComp ? 'tipo-completar' : 'tipo-erros'}">${isComp ? '✍️ Continuar Texto (' + escapeHtml(a.lacuna_etapa || '') + ')' : '🔍 Caça aos ' + (a.qtd_erros || (a.erros && a.erros.length) || 7) + ' Erros'}</span>
+                  <span class="badge ${entrega ? 'badge-corrigida' : 'badge-pendente'}">${entrega ? 'Concluída' : 'Pendente'}</span>
+                </div>
+                <strong style="font-size:15px;">${escapeHtml(a.titulo || 'Atividade')}</strong>
+                <div class="ativ-meta-row" style="margin-top:4px;">
+                  <span><strong>Gênero:</strong> ${escapeHtml(a.genero || '')}</span>
+                  <span>•</span>
+                  <span><strong>Norma:</strong> ${escapeHtml(a.variedade || '')}</span>
+                </div>
+                <p style="font-size:12.5px; color:var(--ink-secondary); margin-top:6px;">${escapeHtml(a.instrucoes || '')}</p>
+                ${entrega && entrega.feedback_professor ? `<div style="margin-top:8px; background:var(--bg-paper); border:1px solid var(--border); border-left:3px solid var(--forest); border-radius:8px; padding:8px 11px; font-size:12.5px;"><strong>Devolutiva do professor:</strong> ${escapeHtml(entrega.feedback_professor)}</div>` : ''}
+              </div>
+              <div>
+                <button type="button" class="btn ${entrega ? 'btn-outline' : 'btn-danger'} btn-sm" onclick="abrirAtividadeAluno('${escapeHtml(a.id)}')">${entrega ? 'Ver minha resposta' : 'Iniciar atividade'}</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function fecharExecucaoAtividadeAluno() {
+      ativAlunoAtiva = null;
+      const lista = document.getElementById('alunoAtividadesListaWrap');
+      const exec = document.getElementById('alunoAtividadeExecucaoWrap');
+      if (lista) lista.style.display = 'block';
+      if (exec) { exec.style.display = 'none'; exec.innerHTML = ''; }
+    }
+
+    function abrirAtividadeAluno(atividadeId) {
+      const a = (state.atividades || []).find(x => String(x.id) === String(atividadeId));
+      if (!a) return;
+      ativAlunoAtiva = a;
+      const entrega = obterEntregaDoAlunoParaAtividade(a.id);
+
+      document.getElementById('alunoAtividadesListaWrap').style.display = 'none';
+      const exec = document.getElementById('alunoAtividadeExecucaoWrap');
+      exec.style.display = 'block';
+
+      if (a.tipo === 'completar') {
+        renderizarExecucaoCompletarAluno(a, entrega);
+      } else {
+        iniciarExecucaoCacaErrosAluno(a, entrega);
+      }
+    }
+
+    function renderizarExecucaoCompletarAluno(a, entrega) {
+      const exec = document.getElementById('alunoAtividadeExecucaoWrap');
+      const jaEnviou = Boolean(entrega);
+      const textoAntesHtml = a.texto_antes ? String(a.texto_antes).split(/\n+/).filter(Boolean).map(p => `<p>${escapeHtml(p)}</p>`).join('') : '';
+      const textoDepoisHtml = a.texto_depois ? String(a.texto_depois).split(/\n+/).filter(Boolean).map(p => `<p>${escapeHtml(p)}</p>`).join('') : '';
+
+      const blocoLacuna = jaEnviou
+        ? `<div class="ativ-gap-slot" style="border-style:solid; border-color:var(--forest); background:rgba(31,111,74,0.08);">
+             <div class="ativ-gap-label" style="color:var(--forest);"><span>✓ Sua continuação (${escapeHtml(a.lacuna_etapa)})</span><span>Enviada em ${escapeHtml(entrega.data_envio || '')}</span></div>
+             <div style="font-family:Georgia,serif; font-size:15px; line-height:1.75; white-space:pre-wrap; color:var(--ink-primary);">${escapeHtml(entrega.texto_resposta || '')}</div>
+           </div>`
+        : `<div class="ativ-gap-slot">
+             <div class="ativ-gap-label">
+               <span>✍️ Escreva aqui a etapa ausente: ${escapeHtml(a.lacuna_etapa)}</span>
+               <span id="ativCompCont">0 palavras</span>
+             </div>
+             <textarea id="ativAlunoTextoResp" placeholder="Continue o texto respeitando o gênero ${escapeHtml(a.genero)} e a ${escapeHtml(a.variedade)}..." oninput="atualizarContAtivCompletar()"></textarea>
+           </div>`;
+
+      exec.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="fecharExecucaoAtividadeAluno()">← Voltar às atividades</button>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <span class="ativ-pill-badge tipo-completar">${escapeHtml(a.genero || '')}</span>
+            <span class="ativ-pill-badge">${escapeHtml(a.variedade || '')}</span>
+          </div>
+        </div>
+        <h3 style="font-size:18px; margin-bottom:6px;">${escapeHtml(a.titulo || '')}</h3>
+        <p style="font-size:13px; color:var(--ink-secondary); margin-bottom:14px;">${escapeHtml(a.instrucoes || '')}</p>
+        ${entrega && entrega.feedback_professor ? `<div style="margin-bottom:12px; padding:10px 12px; background:var(--accent-soft); border-radius:8px; font-size:13px;"><strong>Devolutiva do professor:</strong> ${escapeHtml(entrega.feedback_professor)}</div>` : ''}
+        <div class="ativ-sheet">
+          ${textoAntesHtml}
+          ${blocoLacuna}
+          ${textoDepoisHtml}
+        </div>
+        ${!jaEnviou ? `
+          <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+            <button type="button" class="btn btn-success" onclick="enviarAtividadeCompletarAluno()">Enviar Continuação</button>
+          </div>` : ''}
+      `;
+    }
+
+    function atualizarContAtivCompletar() {
+      const txt = (document.getElementById('ativAlunoTextoResp')?.value || '').trim();
+      const pal = txt ? txt.split(/\s+/).length : 0;
+      const el = document.getElementById('ativCompCont');
+      if (el) el.textContent = pal + ' palavras';
+    }
+
+    async function enviarAtividadeCompletarAluno() {
+      if (!ativAlunoAtiva) return;
+      const texto = (document.getElementById('ativAlunoTextoResp')?.value || '').trim();
+      if (texto.length < 25) return mostrarToast('Escreva um parágrafo mais completo antes de enviar.', 'error');
+
+      const entrega = {
+        id: 'ent-' + Date.now(),
+        atividade_id: ativAlunoAtiva.id,
+        tipo: 'completar',
+        aluno_nome: (state.usuario && state.usuario.nome) || 'Estudante',
+        aluno_email: (state.usuario && state.usuario.email) || '',
+        turma_id: (state.usuario && state.usuario.turma_id) || '',
+        turma_nome: (state.usuario && state.usuario.turma_nome) || '',
+        data_envio: new Date().toLocaleDateString('pt-BR'),
+        texto_resposta: texto
+      };
+
+      await salvarEntregaAtividade(entrega);
+      mostrarToast('Continuação enviada com sucesso!', 'success');
+      abrirAtividadeAluno(ativAlunoAtiva.id);
+    }
+
+    function iniciarExecucaoCacaErrosAluno(a, entrega) {
+      const parsed = segmentarTextoCacaErros(a.texto_marcado, a.erros);
+      const listaErros = parsed.erros;
+      ativErrosEstado = {
+        encontrados: {},
+        justificativas: {},
+        criterios: {},
+        tentativasErradas: 0,
+        paragrafos: parsed.paragrafos,
+        erros: listaErros
+      };
+
+      if (entrega && Array.isArray(entrega.justificativas)) {
+        entrega.justificativas.forEach((j, i) => {
+          const eid = j.erro_id || (listaErros[i] && listaErros[i].id);
+          if (eid) {
+            ativErrosEstado.encontrados[eid] = i + 1;
+            ativErrosEstado.justificativas[eid] = j.explicacao || '';
+            ativErrosEstado.criterios[eid] = j.criterio_aluno || '';
+          }
+        });
+      }
+
+      renderizarExecucaoCacaErrosAluno(a, entrega);
+    }
+
+    function renderizarExecucaoCacaErrosAluno(a, entrega) {
+      const exec = document.getElementById('alunoAtividadeExecucaoWrap');
+      const jaEnviou = Boolean(entrega);
+      const total = ativErrosEstado.erros.length;
+      const encontradosIds = Object.keys(ativErrosEstado.encontrados);
+      const qtdEnc = encontradosIds.length;
+      const qtdExp = encontradosIds.filter(eid => String(ativErrosEstado.justificativas[eid] || '').trim().length >= 8).length;
+      const pct = total > 0 ? Math.round(((qtdEnc + qtdExp) / (total * 2)) * 100) : 0;
+      const podeEnviar = !jaEnviou && total > 0 && qtdEnc === total && qtdExp === total;
+
+      let segCounter = 0;
+      const textoHtml = ativErrosEstado.paragrafos.map(segs => {
+        const inner = segs.map(s => {
+          if (s.espaco) return ' ';
+          const sIdx = segCounter++;
+          const numEncontrado = s.erro_id ? ativErrosEstado.encontrados[s.erro_id] : null;
+          if (numEncontrado) {
+            return `<span class="err-seg found" data-sidx="${sIdx}"><span class="err-pin-num">${numEncontrado}</span>${escapeHtml(s.texto)}</span>`;
+          }
+          if (jaEnviou) {
+            return `<span>${escapeHtml(s.texto)}</span>`;
+          }
+          return `<span class="err-seg" id="errSeg_${sIdx}" onclick="clicarSegmentoCacaErros(${sIdx}, '${escapeHtml(s.erro_id || '')}')">${escapeHtml(s.texto)}</span>`;
+        }).join('');
+        return `<p>${inner}</p>`;
+      }).join('');
+
+      const ordenados = encontradosIds.sort((x, y) => ativErrosEstado.encontrados[x] - ativErrosEstado.encontrados[y]);
+
+      const cardsJustHtml = ordenados.length === 0
+        ? `<div style="font-size:13px; color:var(--ink-muted); padding:12px; border:1px dashed var(--border-strong); border-radius:8px; text-align:center;">Clique diretamente nos trechos do texto acima que apresentam problemas de escrita para listá-los e justificá-los aqui.</div>`
+        : ordenados.map(eid => {
+            const num = ativErrosEstado.encontrados[eid];
+            const erObj = ativErrosEstado.erros.find(x => x.id === eid) || {};
+            const valJust = ativErrosEstado.justificativas[eid] || '';
+            const valCrit = ativErrosEstado.criterios[eid] || (a.criterio_foco && a.criterio_foco !== 'MISTO' ? a.criterio_foco : 'B');
+            const ok = valJust.trim().length >= 8;
+            return `
+              <div class="err-just-card ${ok ? 'complete' : ''}" id="justCard_${eid}">
+                <div class="err-just-head">
+                  <span class="err-quote-chip"><span class="err-pin-num">${num}</span>"${escapeHtml(erObj.trecho || '')}"</span>
+                  ${jaEnviou
+                    ? `<span class="badge badge-rec">Sua marcação: Critério ${escapeHtml(valCrit)} • Gabarito: ${escapeHtml(erObj.criterio || '')}</span>`
+                    : `<select style="width:auto; font-size:12px; padding:4px 8px;" onchange="atualizarCriterioJustErro('${eid}', this.value)">
+                         <option value="A" ${valCrit === 'A' ? 'selected' : ''}>Critério A (Tema/Gênero)</option>
+                         <option value="B" ${valCrit === 'B' ? 'selected' : ''}>Critério B (Norma-padrão)</option>
+                         <option value="C" ${valCrit === 'C' ? 'selected' : ''}>Critério C (Coerência/Coesão)</option>
+                         <option value="D" ${valCrit === 'D' ? 'selected' : ''}>Critério D (Argumentação)</option>
+                       </select>`}
+                </div>
+                ${jaEnviou
+                  ? `<div style="font-size:13px;"><strong>Sua explicação:</strong> ${escapeHtml(valJust)}</div>
+                     <div style="font-size:12.5px; color:var(--forest); margin-top:5px;"><strong>Gabarito comentado:</strong> ${escapeHtml(erObj.explicacao || '')}${erObj.sugestao ? ` (Sugestão: <em>${escapeHtml(erObj.sugestao)}</em>)` : ''}</div>`
+                  : `<textarea rows="2" id="justInput_${eid}" placeholder="Explique por que você sinalizou este trecho como erro e como deveria ser escrito..." oninput="atualizarTextoJustErro('${eid}', this.value)">${escapeHtml(valJust)}</textarea>`}
+              </div>
+            `;
+          }).join('');
+
+      exec.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="fecharExecucaoAtividadeAluno()">← Voltar às atividades</button>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <span class="ativ-pill-badge tipo-erros">${escapeHtml(CRITERIOS_ATIV_LABELS[a.criterio_foco] || 'Caça aos Erros')}</span>
+            <span class="ativ-pill-badge">${escapeHtml(a.genero || '')}</span>
+          </div>
+        </div>
+        <h3 style="font-size:18px; margin-bottom:6px;">${escapeHtml(a.titulo || '')}</h3>
+        <p style="font-size:13px; color:var(--ink-secondary); margin-bottom:10px;">${escapeHtml(a.instrucoes || '')}</p>
+
+        <div class="ativ-progress-wrap">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:12.5px; font-weight:700;">
+            <span>🔍 Erros encontrados: <strong id="cacaContEnc" style="color:var(--accent-editorial);">${qtdEnc} / ${total}</strong></span>
+            <span>✍️ Explicações preenchidas: <strong id="cacaContExp" style="color:var(--forest);">${qtdExp} / ${total}</strong></span>
+          </div>
+          <div class="ativ-progress-track"><div id="cacaProgFill" class="ativ-progress-fill" style="width:${pct}%;"></div></div>
+        </div>
+
+        ${entrega && entrega.feedback_professor ? `<div style="margin-bottom:12px; padding:10px 12px; background:var(--accent-soft); border-radius:8px; font-size:13px;"><strong>Devolutiva do professor:</strong> ${escapeHtml(entrega.feedback_professor)}</div>` : ''}
+
+        <div class="ativ-sheet">${textoHtml}</div>
+
+        <div class="err-just-list">${cardsJustHtml}</div>
+
+        ${!jaEnviou ? `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:16px; padding-top:12px; border-top:1px solid var(--border);">
+            <span id="cacaStatusEnvioMsg" style="font-size:12.5px; color:var(--ink-secondary); font-weight:600;">
+              ${podeEnviar ? '✓ Todos os erros foram encontrados e justificados! Pronto para enviar.' : `Encontre todos os ${total} erros e explique cada um para liberar o envio.`}
+            </span>
+            <button type="button" id="btnEnviarCacaErros" class="btn btn-success" ${podeEnviar ? '' : 'disabled'} onclick="enviarAtividadeCacaErrosAluno()">Enviar Atividade Completa</button>
+          </div>` : ''}
+      `;
+    }
+
+    function clicarSegmentoCacaErros(sIdx, erroId) {
+      if (!ativAlunoAtiva) return;
+      if (!erroId) {
+        ativErrosEstado.tentativasErradas++;
+        const el = document.getElementById('errSeg_' + sIdx);
+        if (el) {
+          el.classList.remove('wrong-flash');
+          void el.offsetWidth;
+          el.classList.add('wrong-flash');
+          setTimeout(() => el.classList.remove('wrong-flash'), 420);
+        }
+        mostrarToast('Esse trecho está adequado! Continue procurando os problemas de escrita.', '');
+        return;
+      }
+      if (ativErrosEstado.encontrados[erroId]) return;
+      const proxNum = Object.keys(ativErrosEstado.encontrados).length + 1;
+      ativErrosEstado.encontrados[erroId] = proxNum;
+      ativErrosEstado.criterios[erroId] = (ativAlunoAtiva.criterio_foco && ativAlunoAtiva.criterio_foco !== 'MISTO') ? ativAlunoAtiva.criterio_foco : 'B';
+      renderizarExecucaoCacaErrosAluno(ativAlunoAtiva, null);
+      mostrarToast(`Erro #${proxNum} encontrado! Agora explique abaixo por que você o sinalizou.`, 'success');
+      setTimeout(() => {
+        const inp = document.getElementById('justInput_' + erroId);
+        if (inp) inp.focus();
+      }, 60);
+    }
+
+    function atualizarCriterioJustErro(eid, val) {
+      ativErrosEstado.criterios[eid] = val;
+    }
+
+    function atualizarTextoJustErro(eid, val) {
+      ativErrosEstado.justificativas[eid] = val;
+      const card = document.getElementById('justCard_' + eid);
+      if (card) card.classList.toggle('complete', val.trim().length >= 8);
+
+      const total = ativErrosEstado.erros.length;
+      const encontradosIds = Object.keys(ativErrosEstado.encontrados);
+      const qtdEnc = encontradosIds.length;
+      const qtdExp = encontradosIds.filter(id => String(ativErrosEstado.justificativas[id] || '').trim().length >= 8).length;
+      const pct = total > 0 ? Math.round(((qtdEnc + qtdExp) / (total * 2)) * 100) : 0;
+      const podeEnviar = total > 0 && qtdEnc === total && qtdExp === total;
+
+      const cExp = document.getElementById('cacaContExp');
+      const fill = document.getElementById('cacaProgFill');
+      const btn = document.getElementById('btnEnviarCacaErros');
+      const msg = document.getElementById('cacaStatusEnvioMsg');
+      if (cExp) cExp.textContent = `${qtdExp} / ${total}`;
+      if (fill) fill.style.width = pct + '%';
+      if (btn) btn.disabled = !podeEnviar;
+      if (msg) msg.textContent = podeEnviar ? '✓ Todos os erros foram encontrados e justificados! Pronto para enviar.' : `Encontre todos os ${total} erros e explique cada um para liberar o envio.`;
+    }
+
+    async function enviarAtividadeCacaErrosAluno() {
+      if (!ativAlunoAtiva) return;
+      const total = ativErrosEstado.erros.length;
+      const encontradosIds = Object.keys(ativErrosEstado.encontrados);
+      if (encontradosIds.length < total) {
+        return mostrarToast(`Você ainda precisa encontrar todos os ${total} erros antes de enviar.`, 'error');
+      }
+      const justificativas = ativErrosEstado.erros.map(er => ({
+        erro_id: er.id,
+        trecho: er.trecho,
+        criterio_aluno: ativErrosEstado.criterios[er.id] || 'B',
+        explicacao: String(ativErrosEstado.justificativas[er.id] || '').trim()
+      }));
+      if (justificativas.some(j => j.explicacao.length < 8)) {
+        return mostrarToast('Explique o motivo de cada erro sinalizado antes de enviar.', 'error');
+      }
+
+      const entrega = {
+        id: 'ent-' + Date.now(),
+        atividade_id: ativAlunoAtiva.id,
+        tipo: 'caca_erros',
+        aluno_nome: (state.usuario && state.usuario.nome) || 'Estudante',
+        aluno_email: (state.usuario && state.usuario.email) || '',
+        turma_id: (state.usuario && state.usuario.turma_id) || '',
+        turma_nome: (state.usuario && state.usuario.turma_nome) || '',
+        data_envio: new Date().toLocaleDateString('pt-BR'),
+        justificativas: justificativas,
+        tentativas_erradas: ativErrosEstado.tentativasErradas
+      };
+
+      await salvarEntregaAtividade(entrega);
+      mostrarToast('Parabéns! Todos os erros encontrados e atividade enviada!', 'success');
+      abrirAtividadeAluno(ativAlunoAtiva.id);
+    }
+
+    async function salvarEntregaAtividade(entrega) {
+      mostrarLoading(true);
+      try {
+        await chamarAPI('enviarEntregaAtividade', { token: state.token, payload: entrega });
+        ativBackendSincronizado = true;
+        await carregarAtividadesServidor(true);
+      } catch (e) {
+        ativBackendSincronizado = false;
+        const locais = lerEntregasAtivLocal().filter(x => !(String(x.atividade_id) === String(entrega.atividade_id) && String(x.aluno_email || '').toLowerCase() === String(entrega.aluno_email || '').toLowerCase()));
+        locais.unshift(entrega);
+        salvarEntregasAtivLocal(locais);
+        state.entregasAtividades = locais;
+      } finally {
+        mostrarLoading(false);
+      }
+      atualizarContadorAtividadesAluno();
+    }
+
+
+    /* =========================================================================
+       MÚSICA CLÁSSICA DE ABERTURA — ERIK SATIE (GYMNOPÉDIE Nº 1 • PIANO SUAVE)
+       Sintetizada via Web Audio API (zero dependência externa, funciona offline)
+       ========================================================================= */
+    const SATIE_FREQ = {
+      D2: 73.42, E2: 82.41, 'F#2': 92.50, G2: 98.00, A2: 110.00, B2: 123.47,
+      G3: 196.00, A3: 220.00, B3: 246.94, 'C#4': 277.18, D4: 293.66, E4: 329.63,
+      'F#4': 369.99, G4: 392.00, A4: 440.00, B4: 493.88, 'C#5': 554.37,
+      D5: 587.33, E5: 659.25, 'F#5': 739.99, G5: 783.99, A5: 880.00
+    };
+
+    // 16 compassos em 3/4 (Lent et douloureux) — arranjo fiel em Ré Maior
+    const PARTITURA_GYMNOPEDIE = [
+      { bass: 'G2', chord: ['B3', 'D4', 'F#4'], mel: [] },
+      { bass: 'D2', chord: ['A3', 'C#4', 'F#4'], mel: [] },
+      { bass: 'G2', chord: ['B3', 'D4', 'F#4'], mel: [{ b: 1, n: 'F#5', d: 1.1 }, { b: 2, n: 'A5', d: 1.1 }] },
+      { bass: 'D2', chord: ['A3', 'C#4', 'F#4'], mel: [{ b: 0, n: 'G5', d: 1.1 }, { b: 1, n: 'F#5', d: 1.1 }, { b: 2, n: 'C#5', d: 1.1 }] },
+      { bass: 'G2', chord: ['B3', 'D4', 'F#4'], mel: [{ b: 0, n: 'B4', d: 1.1 }, { b: 1, n: 'C#5', d: 1.1 }, { b: 2, n: 'D5', d: 1.1 }] },
+      { bass: 'D2', chord: ['A3', 'C#4', 'F#4'], mel: [{ b: 0, n: 'A4', d: 3.1 }] },
+      { bass: 'G2', chord: ['B3', 'D4', 'F#4'], mel: [{ b: 0, n: 'F#4', d: 3.4 }] },
+      { bass: 'D2', chord: ['A3', 'C#4', 'F#4'], mel: [] },
+      { bass: 'G2', chord: ['B3', 'D4', 'F#4'], mel: [{ b: 1, n: 'F#5', d: 1.1 }, { b: 2, n: 'A5', d: 1.1 }] },
+      { bass: 'D2', chord: ['A3', 'C#4', 'F#4'], mel: [{ b: 0, n: 'G5', d: 1.1 }, { b: 1, n: 'F#5', d: 1.1 }, { b: 2, n: 'C#5', d: 1.1 }] },
+      { bass: 'G2', chord: ['B3', 'D4', 'F#4'], mel: [{ b: 0, n: 'B4', d: 1.1 }, { b: 1, n: 'C#5', d: 1.1 }, { b: 2, n: 'D5', d: 1.1 }] },
+      { bass: 'D2', chord: ['A3', 'C#4', 'F#4'], mel: [{ b: 0, n: 'A4', d: 3.1 }] },
+      { bass: 'F#2', chord: ['A3', 'C#4', 'F#4'], mel: [{ b: 0, n: 'C#5', d: 3.1 }] },
+      { bass: 'B2', chord: ['B3', 'D4', 'F#4'], mel: [{ b: 0, n: 'F#5', d: 3.1 }] },
+      { bass: 'E2', chord: ['G3', 'B3', 'D4'], mel: [{ b: 0, n: 'E5', d: 2.1 }, { b: 2, n: 'D5', d: 1.1 }] },
+      { bass: 'A2', chord: ['G3', 'A3', 'C#4', 'E4'], mel: [{ b: 0, n: 'C#5', d: 3.2 }] }
+    ];
+
+    let musicaState = {
+      ctx: null,
+      masterGain: null,
+      reverbIn: null,
+      tocando: false,
+      timerId: null,
+      compassoIdx: 0,
+      proximoTempo: 0,
+      autoplayArmado: false,
+      silenciadaPeloUsuario: localStorage.getItem('emendare_musica_off') === '1'
+    };
+
+    function inicializarAudioClassico() {
+      if (musicaState.ctx) return musicaState.ctx;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+
+      const ctx = new AudioCtx();
+      const masterGain = ctx.createGain();
+      masterGain.gain.value = 0.0001;
+
+      // Filtro suave de "piano com feltro" para timbre quente e acolhedor
+      const warmFilter = ctx.createBiquadFilter();
+      warmFilter.type = 'lowpass';
+      warmFilter.frequency.value = 1650;
+      warmFilter.Q.value = 0.6;
+
+      // Reverberação de sala leve (duas linhas de eco suaves)
+      const reverbIn = ctx.createGain();
+      reverbIn.gain.value = 0.34;
+      const delayA = ctx.createDelay(1.0);
+      delayA.delayTime.value = 0.165;
+      const delayB = ctx.createDelay(1.0);
+      delayB.delayTime.value = 0.275;
+      const fbA = ctx.createGain();
+      fbA.gain.value = 0.28;
+      const fbB = ctx.createGain();
+      fbB.gain.value = 0.24;
+      const revFilter = ctx.createBiquadFilter();
+      revFilter.type = 'lowpass';
+      revFilter.frequency.value = 950;
+
+      reverbIn.connect(delayA);
+      reverbIn.connect(delayB);
+      delayA.connect(revFilter);
+      delayB.connect(revFilter);
+      revFilter.connect(fbA);
+      fbA.connect(delayA);
+      revFilter.connect(fbB);
+      fbB.connect(delayB);
+      revFilter.connect(masterGain);
+
+      warmFilter.connect(masterGain);
+      warmFilter.connect(reverbIn);
+      masterGain.connect(ctx.destination);
+
+      musicaState.ctx = ctx;
+      musicaState.masterGain = masterGain;
+      musicaState.warmFilter = warmFilter;
+      return ctx;
+    }
+
+    function tocarNotaFeltPiano(freq, inicio, duracao, volume) {
+      const ctx = musicaState.ctx;
+      if (!ctx || !freq || !musicaState.warmFilter) return;
+
+      const noteGain = ctx.createGain();
+      const oscFund = ctx.createOscillator();
+      const oscWarm = ctx.createOscillator();
+      const oscHarm = ctx.createOscillator();
+      const gainWarm = ctx.createGain();
+      const gainHarm = ctx.createGain();
+
+      oscFund.type = 'sine';
+      oscFund.frequency.setValueAtTime(freq, inicio);
+
+      oscWarm.type = 'triangle';
+      oscWarm.frequency.setValueAtTime(freq, inicio);
+      gainWarm.gain.setValueAtTime(0.16, inicio);
+
+      oscHarm.type = 'sine';
+      oscHarm.frequency.setValueAtTime(freq * 2, inicio);
+      gainHarm.gain.setValueAtTime(0.12, inicio);
+      gainHarm.gain.exponentialRampToValueAtTime(0.001, inicio + Math.min(duracao * 0.65, 1.2));
+
+      oscFund.connect(noteGain);
+      oscWarm.connect(gainWarm);
+      gainWarm.connect(noteGain);
+      oscHarm.connect(gainHarm);
+      gainHarm.connect(noteGain);
+      noteGain.connect(musicaState.warmFilter);
+
+      // Envelope natural de martelo suave
+      const attack = 0.024;
+      const cauda = Math.max(duracao, 1.4) + 0.9;
+      noteGain.gain.setValueAtTime(0.0001, inicio);
+      noteGain.gain.linearRampToValueAtTime(volume, inicio + attack);
+      noteGain.gain.exponentialRampToValueAtTime(volume * 0.42, inicio + attack + duracao * 0.55);
+      noteGain.gain.exponentialRampToValueAtTime(0.0001, inicio + cauda);
+
+      oscFund.start(inicio);
+      oscWarm.start(inicio);
+      oscHarm.start(inicio);
+      oscFund.stop(inicio + cauda + 0.05);
+      oscWarm.stop(inicio + cauda + 0.05);
+      oscHarm.stop(inicio + cauda + 0.05);
+    }
+
+    function agendarCompassoSatie() {
+      if (!musicaState.tocando || !musicaState.ctx) return;
+      const ctx = musicaState.ctx;
+      const beatSec = 0.84; // ~71 BPM, andamento calmo e contemplativo
+      const compassoSec = beatSec * 3;
+
+      while (musicaState.proximoTempo < ctx.currentTime + 0.65) {
+        const comp = PARTITURA_GYMNOPEDIE[musicaState.compassoIdx % PARTITURA_GYMNOPEDIE.length];
+        const t0 = musicaState.proximoTempo;
+
+        // Tempo 1: Baixo profundo e suave
+        if (comp.bass && SATIE_FREQ[comp.bass]) {
+          tocarNotaFeltPiano(SATIE_FREQ[comp.bass], t0, beatSec * 2.7, 0.22);
+        }
+        // Tempo 2: Acorde levemente arpejado (como mão esquerda de pianista)
+        if (Array.isArray(comp.chord)) {
+          comp.chord.forEach((nota, i) => {
+            if (SATIE_FREQ[nota]) {
+              tocarNotaFeltPiano(SATIE_FREQ[nota], t0 + beatSec + (i * 0.022), beatSec * 1.9, 0.105);
+            }
+          });
+        }
+        // Melodia flutuante da mão direita
+        if (Array.isArray(comp.mel)) {
+          comp.mel.forEach(m => {
+            if (SATIE_FREQ[m.n]) {
+              const jitter = (Math.random() - 0.5) * 0.014;
+              tocarNotaFeltPiano(SATIE_FREQ[m.n], t0 + (m.b * beatSec) + jitter, beatSec * m.d, 0.175);
+            }
+          });
+        }
+
+        musicaState.proximoTempo += compassoSec;
+        musicaState.compassoIdx = (musicaState.compassoIdx + 1) % PARTITURA_GYMNOPEDIE.length;
+      }
+    }
+
+    function atualizarBotaoMusicaUI() {
+      const btn = document.getElementById('btnMusicaLogin');
+      const lbl = document.getElementById('btnMusicaLabel');
+      if (!btn || !lbl) return;
+      btn.classList.toggle('playing', musicaState.tocando);
+      lbl.textContent = musicaState.tocando ? 'Pausar música' : 'Música';
+    }
+
+    async function tocarMusicaClassica() {
+      const ctx = inicializarAudioClassico();
+      if (!ctx) return false;
+      try {
+        if (ctx.state === 'suspended') await ctx.resume();
+      } catch (e) {}
+      if (ctx.state !== 'running') {
+        atualizarBotaoMusicaUI();
+        return false;
+      }
+      if (musicaState.tocando) {
+        atualizarBotaoMusicaUI();
+        return true;
+      }
+
+      musicaState.tocando = true;
+      musicaState.proximoTempo = ctx.currentTime + 0.08;
+      musicaState.masterGain.gain.cancelScheduledValues(ctx.currentTime);
+      musicaState.masterGain.gain.setValueAtTime(Math.max(0.0001, musicaState.masterGain.gain.value), ctx.currentTime);
+      musicaState.masterGain.gain.linearRampToValueAtTime(0.38, ctx.currentTime + 1.4);
+
+      agendarCompassoSatie();
+      clearInterval(musicaState.timerId);
+      musicaState.timerId = setInterval(agendarCompassoSatie, 320);
+      atualizarBotaoMusicaUI();
+      return true;
+    }
+
+    function pausarMusicaClassica(suave = true) {
+      if (!musicaState.tocando) {
+        atualizarBotaoMusicaUI();
+        return;
+      }
+      musicaState.tocando = false;
+      clearInterval(musicaState.timerId);
+      musicaState.timerId = null;
+
+      if (musicaState.ctx && musicaState.masterGain) {
+        const agora = musicaState.ctx.currentTime;
+        const tempoFade = suave ? 0.9 : 0.12;
+        musicaState.masterGain.gain.cancelScheduledValues(agora);
+        musicaState.masterGain.gain.setValueAtTime(Math.max(0.0001, musicaState.masterGain.gain.value), agora);
+        musicaState.masterGain.gain.linearRampToValueAtTime(0.0001, agora + tempoFade);
+      }
+      atualizarBotaoMusicaUI();
+    }
+
+    async function alternarMusicaClassica(ev) {
+      if (ev && ev.stopPropagation) ev.stopPropagation();
+      if (musicaState.tocando) {
+        musicaState.silenciadaPeloUsuario = true;
+        try { localStorage.setItem('emendare_musica_off', '1'); } catch (e) {}
+        pausarMusicaClassica(false);
+      } else {
+        musicaState.silenciadaPeloUsuario = false;
+        try { localStorage.setItem('emendare_musica_off', '0'); } catch (e) {}
+        await tocarMusicaClassica();
+      }
+    }
+
+    function armarAutoplayMusicaLogin() {
+      if (musicaState.silenciadaPeloUsuario || musicaState.autoplayArmado) return;
+      musicaState.autoplayArmado = true;
+      const dispararAoInteragir = async (ev) => {
+        if (ev && ev.target && ev.target.closest && ev.target.closest('#btnMusicaLogin')) return;
+        const naTelaLogin = document.getElementById('view-login')?.classList.contains('active');
+        if (!naTelaLogin || musicaState.silenciadaPeloUsuario) return;
+        const ok = await tocarMusicaClassica();
+        if (ok) {
+          musicaState.autoplayArmado = false;
+          window.removeEventListener('pointerdown', dispararAoInteragir);
+          window.removeEventListener('keydown', dispararAoInteragir);
+        }
+      };
+      window.addEventListener('pointerdown', dispararAoInteragir, { passive: true });
+      window.addEventListener('keydown', dispararAoInteragir, { passive: true });
+    }
+
+    function iniciarMusicaAbertura() {
+      atualizarBotaoMusicaUI();
+      if (state.token || musicaState.silenciadaPeloUsuario) return;
+      // Tenta iniciar imediatamente; se o navegador bloquear o autoplay até o 1º clique, ativa no 1º toque na tela inicial
+      tocarMusicaClassica().then(ok => {
+        if (!ok) armarAutoplayMusicaLogin();
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          if (musicaState.tocando) pausarMusicaClassica(false);
+        } else if (document.getElementById('view-login')?.classList.contains('active') && !musicaState.silenciadaPeloUsuario && !state.token) {
+          tocarMusicaClassica();
+        }
+      });
     }
 
     /* UTILITÁRIOS */
