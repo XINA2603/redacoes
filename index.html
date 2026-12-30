@@ -2904,6 +2904,22 @@
       padding: 12px 14px;
       margin-bottom: 14px;
     }
+
+    header.topbar #topUserLabel {
+      max-width: 190px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    @media (max-width: 1420px) and (min-width: 960px) {
+      header.topbar { padding: 8px 14px; gap: 8px; }
+      header.topbar .nav-btn { padding: 6px 9px; font-size: 12.5px; }
+      header.topbar .user-session-box { gap: 6px; }
+      header.topbar .btn-sm { padding: 5px 8px; font-size: 11.5px; }
+      header.topbar #topUserLabel { max-width: 145px; }
+    }
 </style>
 </head>
 <body>
@@ -3096,6 +3112,9 @@
           <button class="btn btn-danger btn-full" onclick="entrarProfessor()">Acessar Painel de Correção</button>
           <div style="text-align:center; margin-top:12px;">
             <button type="button" class="link-btn" style="font-size:12px;" onclick="recuperarSenhaProfessorUI()">Esqueci minha senha docente</button>
+          </div>
+          <div style="text-align:center; margin-top:8px;">
+            <button type="button" class="link-btn" style="font-size:12px;" onclick="abrirModalAssinaturaFundador()">Assinar vaga de Professor Fundador</button>
           </div>
         </div>
       </div>
@@ -4255,9 +4274,45 @@
     </div>
   </div>
 
+  <div id="modalAssinaturaFundador" class="modal-backdrop" onclick="if(event.target===this) fecharModalAssinaturaFundador()">
+    <div class="modal-box modal-compact">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="font-size:16px; color:var(--accent-editorial);">Lote de 20 Professores Fundadores</h3>
+        <button type="button" class="btn btn-outline btn-sm" onclick="fecharModalAssinaturaFundador()">Fechar</button>
+      </div>
+      <p style="font-size:12.5px; color:var(--ink-secondary); margin-bottom:10px;">
+        Informe o mesmo e-mail que utilizará no Emendare. Assim que o pagamento for confirmado, o acesso é liberado na folha.
+      </p>
+      <div class="field">
+        <label for="checkoutEmailProf">E-mail docente *</label>
+        <input type="email" id="checkoutEmailProf" placeholder="ex: professor@escola.com.br">
+      </div>
+      <button type="button" class="btn btn-success btn-full" onclick="irParaCheckoutFundador()">Continuar para pagamento</button>
+    </div>
+  </div>
+
   <script>
     const IS_GAS = typeof google !== 'undefined' && google.script && google.script.run;
     const API_URL = 'https://script.google.com/macros/s/AKfycbzFKszlCj1dmXbZeY6ypmqt7qUumibwYnnaa3GMfVzshv9Bu2T27IQokAyFfD7c8T2s/exec';
+    const CHECKOUT_FUNDADOR_URL = 'https://SEU-LINK-DE-CHECKOUT-AQUI';
+    function abrirModalAssinaturaFundador() {
+      const atual = document.getElementById('loginEmailProf')?.value || '';
+      const inp = document.getElementById('checkoutEmailProf');
+      if (inp && atual) inp.value = atual;
+      document.getElementById('modalAssinaturaFundador')?.classList.add('open');
+    }
+    function fecharModalAssinaturaFundador() {
+      document.getElementById('modalAssinaturaFundador')?.classList.remove('open');
+    }
+    function irParaCheckoutFundador() {
+      const email = (document.getElementById('checkoutEmailProf')?.value || '').trim().toLowerCase();
+      if (!email || !email.includes('@')) {
+        return mostrarToast('Informe um e-mail válido para liberar o acesso.', 'error');
+      }
+      const sep = CHECKOUT_FUNDADOR_URL.includes('?') ? '&' : '?';
+      const destino = `${CHECKOUT_FUNDADOR_URL}${sep}prefilled_email=${encodeURIComponent(email)}`;
+      window.open(destino, '_blank', 'noopener,noreferrer');
+    }
     const GOOGLE_CLIENT_ID = '869625466636-g7ar5kplpsl0qhmi7ok8au480ea5ivlc.apps.googleusercontent.com';
     const SCORES = [0, 0.5, 1.0, 1.5, 2.0, 2.5];
     const TEMPO_INATIVIDADE_MS = 90000;
@@ -5871,40 +5926,93 @@
 
     async function chamarAPI(action, data = {}) {
       const payload = { action, ...data };
-      if (IS_GAS) {
-        const json = await new Promise((resolve, reject) => {
-          google.script.run.withSuccessHandler(resolve).withFailureHandler(err => reject(new Error(err && err.message ? err.message : String(err)))).executarAcao(payload);
-        });
-        if (!json || !json.ok) throw new Error((json && json.error) || 'Erro ao comunicar com a planilha.');
-        return json;
-      }
-
       const acoesIA = ['gerarParecerIA', 'avaliarComIA', 'gerarAtividadeIA', 'gerarProvaIA'];
-      const timeoutMs = acoesIA.includes(action) ? 65000 : 30000;
-      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      const timerId = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
-      let resp;
-      try {
-        resp = await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          redirect: 'follow',
-          body: JSON.stringify(payload),
-          signal: controller ? controller.signal : undefined
-        });
-      } catch (fetchErr) {
-        if (fetchErr && fetchErr.name === 'AbortError') {
-          throw new Error('A conexão demorou demais para responder. Verifique sua internet e tente novamente.');
+      const acoesSemRetry = acoesIA.concat(['syncArena']);
+      const maxTentativas = acoesSemRetry.includes(action) ? 1 : 4;
+
+      const ehErroTransitorio = (msg, statusHttp) => {
+        if (statusHttp === 429 || (statusHttp >= 500 && statusHttp < 600)) return true;
+        const low = String(msg || '').toLowerCase();
+        return (
+          low.includes('bloqueio') ||
+          low.includes('lock') ||
+          low.includes('demorou demais') ||
+          low.includes('failed to fetch') ||
+          low.includes('networkerror') ||
+          low.includes('load failed') ||
+          low.includes('too many requests') ||
+          low.includes('serviço invocado')
+        );
+      };
+
+      const aguardar = (ms) => new Promise(res => setTimeout(res, ms));
+      let ultimoErro = null;
+
+      for (let tentativa = 1; tentativa <= maxTentativas; tentativa++) {
+        try {
+          if (IS_GAS) {
+            const json = await new Promise((resolve, reject) => {
+              google.script.run.withSuccessHandler(resolve).withFailureHandler(err => reject(new Error(err && err.message ? err.message : String(err)))).executarAcao(payload);
+            });
+            if (!json || !json.ok) {
+              const msgGas = (json && json.error) || 'Erro ao comunicar com a planilha.';
+              if (tentativa < maxTentativas && ehErroTransitorio(msgGas, 200)) {
+                await aguardar(650 * tentativa + Math.floor(Math.random() * 900));
+                continue;
+              }
+              throw new Error(msgGas);
+            }
+            return json;
+          }
+
+          const timeoutMs = acoesIA.includes(action) ? 65000 : 30000;
+          const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          const timerId = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+          let resp;
+          try {
+            resp = await fetch(API_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              redirect: 'follow',
+              body: JSON.stringify(payload),
+              signal: controller ? controller.signal : undefined
+            });
+          } catch (fetchErr) {
+            if (fetchErr && fetchErr.name === 'AbortError') {
+              throw new Error('A conexão demorou demais para responder. Verifique sua internet e tente novamente.');
+            }
+            throw fetchErr;
+          } finally {
+            if (timerId) clearTimeout(timerId);
+          }
+
+          if (tentativa < maxTentativas && ehErroTransitorio('', resp.status)) {
+            await aguardar(750 * tentativa + Math.floor(Math.random() * 1100));
+            continue;
+          }
+
+          const text = await resp.text();
+          let json;
+          try { json = JSON.parse(text); } catch (e) { throw new Error('A API não respondeu em JSON. Confira a implantação do Code.gs.'); }
+          if (!json.ok) {
+            const msgApi = json.error || 'Erro ao comunicar com a planilha.';
+            if (tentativa < maxTentativas && ehErroTransitorio(msgApi, resp.status)) {
+              await aguardar(700 * tentativa + Math.floor(Math.random() * 1000));
+              continue;
+            }
+            throw new Error(msgApi);
+          }
+          return json;
+        } catch (err) {
+          ultimoErro = err;
+          if (tentativa < maxTentativas && ehErroTransitorio(err && err.message, 0)) {
+            await aguardar(700 * tentativa + Math.floor(Math.random() * 1000));
+            continue;
+          }
+          throw err;
         }
-        throw fetchErr;
-      } finally {
-        if (timerId) clearTimeout(timerId);
       }
-      const text = await resp.text();
-      let json;
-      try { json = JSON.parse(text); } catch (e) { throw new Error('A API não respondeu em JSON. Confira a implantação do Code.gs.'); }
-      if (!json.ok) throw new Error(json.error || 'Erro ao comunicar com a planilha.');
-      return json;
+      throw ultimoErro || new Error('Falha de comunicação com o servidor.');
     }
 
     /* INICIALIZAÇÃO & GOOGLE IDENTITY SERVICES */
@@ -6118,7 +6226,7 @@
       document.getElementById('topbar').classList.add('visible');
       document.getElementById('navProfessor').style.display = 'flex';
       const btnContaP = document.getElementById('btnContaProfessor'); if (btnContaP) btnContaP.style.display = 'inline-flex';
-      document.getElementById('topUserLabel').textContent = state.professorEmail ? `Professor (${state.professorEmail})` : 'Professor Corretor';
+      document.getElementById('topUserLabel').textContent = state.professorEmail ? `Prof. • ${state.professorEmail}` : 'Professor'; document.getElementById('topUserLabel').title = state.professorEmail || 'Professor';
       renderizarAvatarTopo(); navegar('lista');
     }
 
@@ -10735,7 +10843,16 @@
         provaExec.tempoRestanteSeg = Math.max(0, provaExec.tempoRestanteSeg - 1);
         atualizarTopbarModoProva();
         if (provaExec.tempoRestanteSeg <= 0) {
-          encerrarEEnviarProva('tempo_esgotado');
+          clearInterval(provaExec.timerId);
+          provaExec.ativa = false;
+          const card = document.getElementById('examShieldCard');
+          if (card) {
+            card.className = 'exam-shield-card ok-mode';
+            card.innerHTML = '<div class="loading-spinner" style="margin:0 auto 14px;"></div><h3 style="font-size:19px; color:#ffffff; margin-bottom:6px;">Tempo esgotado — Enviando respostas...</h3><p style="font-size:13px; color:#94a3b8;">Aguarde alguns segundos pela fila segura de entrega.</p>';
+            document.getElementById('examShieldOverlay')?.classList.add('show');
+          }
+          const jitterMs = Math.floor(Math.random() * 3500);
+          setTimeout(() => encerrarEEnviarProva('tempo_esgotado'), jitterMs);
         }
       } else {
         atualizarTopbarModoProva();
