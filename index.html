@@ -4362,81 +4362,76 @@
         <button type="button" class="btn btn-outline btn-sm" onclick="fecharModalAssinaturaFundador()">Fechar</button>
       </div>
       <p style="font-size:12.5px; color:var(--ink-secondary); margin-bottom:10px;">
-        Informe o mesmo e-mail que utilizará no Emendare. Assim que o pagamento for confirmado, o acesso é liberado na folha.
+        Use o <strong>mesmo e-mail</strong> aqui e na página de pagamento do Asaas. Assim que o Pix ou cartão for confirmado, o acesso é liberado automaticamente.
       </p>
       <div class="field">
         <label for="checkoutEmailProf">E-mail docente *</label>
         <input type="email" id="checkoutEmailProf" placeholder="ex: professor@escola.com.br">
       </div>
-      <div class="field">
-        <label for="checkoutPaymentId">ID do pagamento / Pix (opcional, se pagou em outro celular)</label>
-        <input type="text" id="checkoutPaymentId" placeholder="Ex.: 13456789012">
-      </div>
-      <button type="button" class="btn btn-success btn-full" onclick="irParaCheckoutFundador()">Continuar para pagamento</button>
+      <button type="button" class="btn btn-success btn-full" onclick="irParaCheckoutFundador()">Continuar para pagamento (Asaas)</button>
       <button type="button" class="btn btn-outline btn-full" style="margin-top:8px;" onclick="verificarLiberacaoPagamentoUI()">Já paguei — verificar liberação</button>
-      <div id="statusLiberacaoCheckout" style="font-size:12px; color:var(--ink-secondary); margin-top:8px; text-align:center;"></div>
+      <div id="statusLiberacaoCheckout" style="font-size:12px; color:var(--ink-secondary); margin-top:8px; text-align:center; line-height:1.45;"></div>
     </div>
   </div>
 
   <script>
     const IS_GAS = typeof google !== 'undefined' && google.script && google.script.run;
     const API_URL = 'https://script.google.com/macros/s/AKfycbzFKszlCj1dmXbZeY6ypmqt7qUumibwYnnaa3GMfVzshv9Bu2T27IQokAyFfD7c8T2s/exec';
-    const CHECKOUT_FUNDADOR_URL = 'https://mpago.la/2tmB9Ar';
+    const CHECKOUT_FUNDADOR_URL = 'https://sandbox.asaas.com/000/c/wt7lwiju8xabe4ko';
     function abrirModalAssinaturaFundador() {
       const atual = document.getElementById('loginEmailProf')?.value || '';
       const inp = document.getElementById('checkoutEmailProf');
       if (inp && atual) inp.value = atual;
+      const box = document.getElementById('statusLiberacaoCheckout');
+      if (box) box.textContent = '';
       document.getElementById('modalAssinaturaFundador')?.classList.add('open');
     }
     function fecharModalAssinaturaFundador() {
       document.getElementById('modalAssinaturaFundador')?.classList.remove('open');
     }
-    async function irParaCheckoutFundador() {
+    function irParaCheckoutFundador() {
       const email = (document.getElementById('checkoutEmailProf')?.value || '').trim().toLowerCase();
       if (!email || !email.includes('@')) {
-        return mostrarToast('Informe um e-mail válido para liberar o acesso.', 'error');
+        return mostrarToast('Informe um e-mail docente válido antes de continuar.', 'error');
       }
       const box = document.getElementById('statusLiberacaoCheckout');
-      mostrarLoading(true);
-      try {
-        const res = await chamarAPI('criarCheckoutFundador', { payload: { email } });
-        if (res && res.checkout_url) {
-          if (box) box.innerHTML = 'Link vinculado ao e-mail <strong>' + escapeHtml(email) + '</strong> aberto. Após pagar, clique em <em>Já paguei — verificar liberação</em>.';
-          window.open(res.checkout_url, '_blank', 'noopener,noreferrer');
-          return;
-        }
-      } catch (e) {
-        // Fallback para o link base caso a preferência API não esteja habilitada na conta
-      } finally {
-        mostrarLoading(false);
+      if (box) {
+        box.innerHTML = 'Página do Asaas aberta! Preencha o e-mail <strong>' + escapeHtml(email) + '</strong> no checkout e, após pagar, clique em <em>Já paguei — verificar liberação</em>.';
       }
-      const sep = CHECKOUT_FUNDADOR_URL.includes('?') ? '&' : '?';
-      const destino = `${CHECKOUT_FUNDADOR_URL}${sep}prefilled_email=${encodeURIComponent(email)}`;
-      window.open(destino, '_blank', 'noopener,noreferrer');
+      window.open(CHECKOUT_FUNDADOR_URL, '_blank', 'noopener,noreferrer');
     }
     async function verificarLiberacaoPagamentoUI() {
       const email = (document.getElementById('checkoutEmailProf')?.value || '').trim().toLowerCase();
-      const paymentId = (document.getElementById('checkoutPaymentId')?.value || '').trim();
       if (!email || !email.includes('@')) {
-        return mostrarToast('Informe o e-mail usado no pagamento.', 'error');
+        return mostrarToast('Informe o e-mail usado no pagamento do Asaas.', 'error');
       }
       const box = document.getElementById('statusLiberacaoCheckout');
       mostrarLoading(true);
       try {
-        const res = await chamarAPI('verificarPagamentoMercadoPago', { payload: { email, paymentId } });
+        const res = await chamarAPI('verificarPagamentoAsaas', { payload: { email } });
         if (res && res.liberado) {
-          if (box) box.innerHTML = '<span style="color:var(--forest); font-weight:700;">Acesso liberado para ' + escapeHtml(email) + '! Já pode entrar no login docente.</span>';
+          if (box) {
+            box.innerHTML = '<span style="color:var(--forest); font-weight:700;">Acesso liberado para ' + escapeHtml(email) + '! Já pode entrar no login docente.</span>';
+          }
           const loginInp = document.getElementById('loginEmailProf');
           if (loginInp) loginInp.value = email;
-          mostrarToast('Acesso liberado na planilha!', 'success');
+          mostrarToast('Acesso liberado automaticamente na planilha!', 'success');
         } else if (res && res.pendente_config) {
-          if (box) box.textContent = 'Adicione MERCADO_PAGO_ACCESS_TOKEN nas Propriedades do Script para consulta automática, ou ative na aba Professores.';
-          mostrarToast('Consulta automática pendente de token do Mercado Pago.', '');
+          if (box) box.textContent = 'Chave ASAAS_API_KEY ainda não configurada no Apps Script.';
+          mostrarToast('Configure ASAAS_API_KEY nas Propriedades do Script.', 'error');
+        } else if (res && res.pendente_pagamento) {
+          if (box) {
+            box.innerHTML = '<span style="color:#b45309; font-weight:600;">Cobrança encontrada no Asaas, mas ainda pendente de confirmação. Assim que o pagamento compensar, clique novamente (ou aguarde até 5 min).</span>';
+          }
+          mostrarToast('Pagamento encontrado, aguardando confirmação.', '');
         } else {
-          if (box) box.textContent = 'Pagamento ainda não localizado para ' + email + '. Se pagou com outro e-mail no Pix, avise no suporte.';
-          mostrarToast('Pagamento ainda não confirmado para este e-mail.', '');
+          if (box) {
+            box.textContent = 'Nenhum pagamento confirmado encontrado para ' + email + '. Confira se você digitou exatamente este e-mail na tela do Asaas.';
+          }
+          mostrarToast('Pagamento ainda não localizado para este e-mail.', '');
         }
       } catch (err) {
+        if (box) box.textContent = 'Erro ao consultar: ' + (err.message || String(err));
         mostrarToast(err.message, 'error');
       } finally {
         mostrarLoading(false);
