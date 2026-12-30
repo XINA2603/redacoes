@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://emendare.app.br/sitemap.xml
