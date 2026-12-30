@@ -6345,13 +6345,13 @@
       navegar('aluno');
     }
 
-    function ativarSessaoProfessor() {
+    function ativarSessaoProfessor(manterView = false) {
       pausarMusicaClassica(true);
       document.getElementById('topbar').classList.add('visible');
       document.getElementById('navProfessor').style.display = 'flex';
       const btnContaP = document.getElementById('btnContaProfessor'); if (btnContaP) btnContaP.style.display = 'inline-flex';
       document.getElementById('topUserLabel').textContent = state.professorEmail ? `Prof. • ${state.professorEmail}` : 'Professor'; document.getElementById('topUserLabel').title = state.professorEmail || 'Professor';
-      renderizarAvatarTopo(); navegar('lista');
+      renderizarAvatarTopo(); if (!manterView) navegar('lista');
     }
 
     function navegar(view) {
@@ -6574,7 +6574,7 @@
     }
 
     /* PROFESSOR */
-    async function carregarPainelProfessor() {
+    async function carregarPainelProfessor(manterView = false) {
       mostrarLoading(true);
       try {
         const res = await chamarAPI('obterPainelProfessor', { token: state.token });
@@ -6583,7 +6583,7 @@
         if (res.foto) { state.userFoto = res.foto; state.googleLinked = Boolean(res.googleLinked); }
         state.turmas = res.turmas || []; state.propostas = res.propostas || []; state.redacoes = res.redacoes || []; state.alunos = res.alunos || [];
         if (!state.turmas.some(t => t.id === state.turmaSelecionada)) state.turmaSelecionada = 'TODAS';
-        ativarSessaoProfessor(); renderizarPillsTurmas(); preencherFiltrosProfessor(); renderizarTabelaProfessor();
+        ativarSessaoProfessor(manterView); renderizarPillsTurmas(); preencherFiltrosProfessor(); renderizarTabelaProfessor();
         renderizarEditorPropostas(); renderizarEditorTurmas(); renderizarAlunosCadastrados(); renderizarTurmasChecksAtividade(); renderizarTurmasChecksProva(); carregarAtividadesServidor(true); carregarProvasServidor(true); carregarRankingArena(true); iniciarPollRankingArena();
       } catch (err) { mostrarToast(err.message, 'error'); if (err.message.includes('Sessão') || err.message.includes('negado')) fazerLogout(); }
       finally { mostrarLoading(false); }
@@ -6719,7 +6719,7 @@
       mostrarLoading(true);
       try {
         await chamarAPI('gerarParecerIA', { token: state.token, redacaoId: state.redacaoAtualId });
-        await carregarPainelProfessor(); renderizarPainelIA(state.redacoes.find(x => x.id === state.redacaoAtualId));
+        await carregarPainelProfessor(true); renderizarPainelIA(state.redacoes.find(x => x.id === state.redacaoAtualId));
         mostrarToast('Parecer às cegas gerado! Clique em "Comparar com minha avaliação".', 'success');
       } catch (err) { mostrarToast('Erro ao gerar parecer: ' + err.message, 'error'); }
       finally { mostrarLoading(false); }
@@ -6792,7 +6792,7 @@
       mostrarLoading(true);
       try {
         await chamarAPI('salvarCorrecao', { token: state.token, payload: { id: state.redacaoAtualId, proposta_id: propId, proposta_titulo: propObj.titulo || '', nota_a: obterNota('A'), nota_b: obterNota('B'), nota_c: obterNota('C'), nota_d: obterNota('D'), criterio_d_label: document.getElementById('selectCriterioD').value, motivo_zero, usar_media_ia: usarMediaIA, revelar_ia: state.iaReveladaSessao, observacoes: document.getElementById('corrObservacoes').value.trim(), anotacoes: state.anotacoes } });
-        mostrarToast('Correção salva na planilha!', 'success'); await carregarPainelProfessor();
+        mostrarToast('Correção salva na planilha!', 'success'); await carregarPainelProfessor(!irParaProxima);
         if (irParaProxima) {
           const prox = obterRedacoesDaTurmaAtual().find(r => r.status !== 'corrigida' && r.id !== state.redacaoAtualId);
           if (prox) abrirCorrecao(prox.id); else { mostrarToast('Todas as redações pendentes desta turma foram corrigidas!', 'success'); navegar('lista'); }
