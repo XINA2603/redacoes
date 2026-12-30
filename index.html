@@ -4369,6 +4369,8 @@
         <input type="email" id="checkoutEmailProf" placeholder="ex: professor@escola.com.br">
       </div>
       <button type="button" class="btn btn-success btn-full" onclick="irParaCheckoutFundador()">Continuar para pagamento</button>
+      <button type="button" class="btn btn-outline btn-full" style="margin-top:8px;" onclick="verificarLiberacaoPagamentoUI()">Já paguei — verificar liberação</button>
+      <div id="statusLiberacaoCheckout" style="font-size:12px; color:var(--ink-secondary); margin-top:8px; text-align:center;"></div>
     </div>
   </div>
 
@@ -4393,6 +4395,33 @@
       const sep = CHECKOUT_FUNDADOR_URL.includes('?') ? '&' : '?';
       const destino = `${CHECKOUT_FUNDADOR_URL}${sep}prefilled_email=${encodeURIComponent(email)}`;
       window.open(destino, '_blank', 'noopener,noreferrer');
+    }
+    async function verificarLiberacaoPagamentoUI() {
+      const email = (document.getElementById('checkoutEmailProf')?.value || '').trim().toLowerCase();
+      if (!email || !email.includes('@')) {
+        return mostrarToast('Informe o e-mail usado no pagamento.', 'error');
+      }
+      const box = document.getElementById('statusLiberacaoCheckout');
+      mostrarLoading(true);
+      try {
+        const res = await chamarAPI('verificarPagamentoMercadoPago', { payload: { email } });
+        if (res && res.liberado) {
+          if (box) box.innerHTML = '<span style="color:var(--forest); font-weight:700;">Acesso liberado para ' + escapeHtml(email) + '! Já pode entrar no login docente.</span>';
+          const loginInp = document.getElementById('loginEmailProf');
+          if (loginInp) loginInp.value = email;
+          mostrarToast('Acesso liberado na planilha!', 'success');
+        } else if (res && res.pendente_config) {
+          if (box) box.textContent = 'Adicione MERCADO_PAGO_ACCESS_TOKEN nas Propriedades do Script para consulta automática, ou ative na aba Professores.';
+          mostrarToast('Consulta automática pendente de token do Mercado Pago.', '');
+        } else {
+          if (box) box.textContent = 'Pagamento ainda não localizado para ' + email + '. Se pagou com outro e-mail no Pix, avise no suporte.';
+          mostrarToast('Pagamento ainda não confirmado para este e-mail.', '');
+        }
+      } catch (err) {
+        mostrarToast(err.message, 'error');
+      } finally {
+        mostrarLoading(false);
+      }
     }
     const GOOGLE_CLIENT_ID = '869625466636-g7ar5kplpsl0qhmi7ok8au480ea5ivlc.apps.googleusercontent.com';
     const SCORES = [0, 0.5, 1.0, 1.5, 2.0, 2.5];
