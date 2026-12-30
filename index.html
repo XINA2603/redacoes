@@ -2920,6 +2920,70 @@
       header.topbar .btn-sm { padding: 5px 8px; font-size: 11.5px; }
       header.topbar #topUserLabel { max-width: 145px; }
     }
+
+    .founder-offer-banner {
+      background: linear-gradient(135deg, #152236 0%, #243858 58%, #3a191a 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-left: 4px solid #c84b44;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 24px rgba(10, 17, 29, 0.24);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .founder-offer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(200, 75, 68, 0.28);
+      border: 1px solid rgba(255, 190, 185, 0.35);
+      color: #ffe4e1;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .founder-offer-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #ffffff;
+    }
+    .founder-offer-copy {
+      font-size: 11.8px;
+      line-height: 1.45;
+      color: rgba(226, 232, 240, 0.92);
+    }
+    .founder-offer-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+    .founder-offer-cta {
+      background: #c84b44;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(200, 75, 68, 0.38);
+      transition: transform 0.16s ease, background-color 0.16s ease;
+    }
+    .founder-offer-cta:hover {
+      background: #b03b35;
+      transform: translateY(-1px);
+    }
 </style>
 </head>
 <body>
@@ -3071,6 +3135,15 @@
         </div>
 
         <div id="formLoginProfessor" class="login-body" style="display:none;">
+          <div class="founder-offer-banner">
+            <span class="founder-offer-badge">Fase de testes • 20 vagas</span>
+            <div class="founder-offer-title">Professor Fundador por R$ 20,00</div>
+            <div class="founder-offer-copy">Acesso vitalício com valor fixo para os 20 primeiros docentes — correção com IA às cegas, provas anti-cola e turmas isoladas.</div>
+            <div class="founder-offer-actions">
+              <span style="font-size:11px; color:#cbd5e1;">Liberação pelo e-mail do login</span>
+              <button type="button" class="founder-offer-cta" onclick="abrirModalAssinaturaFundador()">Garantir vaga →</button>
+            </div>
+          </div>
           <p style="font-size:13px; color:var(--ink-secondary); margin-bottom:12px;">
             Área restrita ao corretor para avaliar redações, gerenciar suas turmas e configurar propostas.
           </p>
@@ -3113,9 +3186,7 @@
           <div style="text-align:center; margin-top:12px;">
             <button type="button" class="link-btn" style="font-size:12px;" onclick="recuperarSenhaProfessorUI()">Esqueci minha senha docente</button>
           </div>
-          <div style="text-align:center; margin-top:8px;">
-            <button type="button" class="link-btn" style="font-size:12px;" onclick="abrirModalAssinaturaFundador()">Assinar vaga de Professor Fundador</button>
-          </div>
+
         </div>
       </div>
     </div>
@@ -3259,6 +3330,14 @@
   <!-- PROFESSOR: TURMAS E FILA -->
   <section id="view-lista" class="view">
     <div class="container">
+      <div id="profOfferBanner" class="founder-offer-banner" style="flex-direction:row; align-items:center; justify-content:space-between;">
+        <div>
+          <span class="founder-offer-badge">Lote Fundadores • R$ 20,00</span>
+          <div class="founder-offer-title" style="margin-top:4px;">Indique colegas ou garanta seu acesso vitalício com valor fixo</div>
+          <div class="founder-offer-copy">As 20 primeiras vagas mantêm condição de teste e liberação vinculada ao e-mail docente.</div>
+        </div>
+        <button type="button" class="founder-offer-cta" onclick="abrirModalAssinaturaFundador()">Ver oferta / Assinar</button>
+      </div>
       <div class="turma-pills" id="turmaPillsContainer"></div>
 
       <div class="grid-4" style="margin-bottom:16px;">
@@ -3889,6 +3968,8 @@
     <a href="privacidade.html" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>
     <span>•</span>
     <button type="button" onclick="ativarDescansoTela()">Galeria em Tela Cheia</button>
+    <span>•</span>
+    <button type="button" onclick="abrirModalAssinaturaFundador()" style="color:#fca5a5;">20 Vagas Fundadores (R$ 20)</button>
   </footer>
   <!-- MODAL RESULTADOS & INTEGRIDADE DA PROVA (PROFESSOR) -->
   <div id="modalResultadosProva" class="modal-backdrop">
